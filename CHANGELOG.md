@@ -4,6 +4,12 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+## [2.8.1+610] - 2026-11-29
+
+### Fixed
+- Xesim X7: a card renamed with letters A–F in its six-character suffix is still recognised as an Xesim card, so it can connect and be renamed back (#68).
+- Xesim X7: right after a rename, connect with the name the card now advertises instead of the old one, which made authentication fail even with the correct password (#68).
+
 ## [2.8.0+609] - 2026-11-29
 
 ### Added
