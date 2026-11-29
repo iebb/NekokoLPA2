@@ -4,6 +4,11 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+## [2.8.2+611] - 2026-11-29
+
+### Fixed
+- Store builds can fetch authentication keys for supported eSIM cards.
+
 ## [2.8.1+610] - 2026-11-29
 
 ### Fixed
