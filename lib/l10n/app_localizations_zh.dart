@@ -9,11 +9,10 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get addBluetoothReader => 'Add Bluetooth reader';
+  String get addBluetoothReader => '添加蓝牙读卡器';
 
   @override
-  String get bluetoothSetupFailed =>
-      'Unable to set up the Bluetooth reader. Check that Bluetooth is on and the reader is nearby, then try again.';
+  String get bluetoothSetupFailed => '无法设置蓝牙读卡器，检查蓝牙是否已开启并确保读卡器在附近，然后重试。';
 
   @override
   String get settingsTitle => '设置';
@@ -31,13 +30,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get darkMode => '深色模式';
 
   @override
-  String get themeStyle => '主题样式';
+  String get themeStyle => '主题风格';
 
   @override
   String get themeStyleSubtitle => '在自定义和 MD3 样式之间选择';
 
   @override
-  String get customDesign => 'Nekoko 样式';
+  String get customDesign => 'Nekoko 风格';
 
   @override
   String get stockMD3 => '原生 MD3';
@@ -172,13 +171,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get enableOmapi => 'OMAPI 连接器';
 
   @override
-  String get enableOmapiSubtitle => '通过 OMAPI 启用内置 eUICC 访问';
+  String get enableOmapiSubtitle => '通过 OMAPI 启用内置 eUICC 访问。';
 
   @override
-  String get enableTmapi => 'Telephony API 连接器';
+  String get enableTmapi => 'Telephony API 连接器\n';
 
   @override
-  String get enableTmapiSubtitle => '通过 Telephony API API 启用特权访问';
+  String get enableTmapiSubtitle => '通过 Telephony API API 启用特权访问。';
 
   @override
   String get readerTypes => '读卡器类型';
@@ -205,11 +204,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ccidReaderSubtitle => 'USB智能卡读卡器和PC/SC设备';
 
   @override
-  String get phoenixReaderTitle => 'Phoenix serial reader';
+  String get phoenixReaderTitle => 'Phoenix 串行阅读器';
 
   @override
   String get phoenixReaderSubtitle =>
-      'RS-232 Phoenix/Smartmouse readers on a COM port (PL2303, CH340)';
+      'COM端口上的RS-232 Phoenix/Smartmouse读卡器（PL2303, CH340）';
 
   @override
   String get bluetoothReaderTitle => '蓝牙';
@@ -406,7 +405,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get smartCardExtensionMessage => '此浏览器需要扩展程序才能访问 USB CCID 读卡器。';
 
   @override
-  String get scanForBluetooth => '扫描蓝牙设备';
+  String get scanForBluetooth => '扫描蓝牙';
 
   @override
   String get connectRemote => '连接远程设备';
@@ -518,34 +517,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectingToReader => '正在连接到读卡器...';
 
   @override
-  String get waitingForBluetooth => 'Waiting for Bluetooth to turn on...';
+  String get waitingForBluetooth => '等待蓝牙开启...';
 
   @override
-  String get connectingOverBluetooth => 'Connecting over Bluetooth...';
+  String get connectingOverBluetooth => '正在通过蓝牙连接...';
 
   @override
   String connectingOverBluetoothAttempt(int attempt, int total) {
-    return 'Connecting over Bluetooth (attempt $attempt of $total)...';
+    return '正在通过蓝牙连接（尝试 $attempt 次，共 $total 次）...';
   }
 
   @override
-  String get discoveringReaderServices => 'Discovering reader services...';
+  String get discoveringReaderServices => '发现读卡器服务...';
 
   @override
-  String get settingUpBluetoothLink => 'Setting up the Bluetooth link...';
+  String get settingUpBluetoothLink => '正在设置蓝牙链接…';
 
   @override
-  String get authenticatingWithReader => 'Authenticating with the reader...';
+  String get authenticatingWithReader => '正在验证读卡器...';
 
   @override
-  String get initializingReader => 'Initializing the reader...';
+  String get initializingReader => '正在初始化读卡器...';
 
   @override
-  String get switchingReaderToEuiccMode =>
-      'Switching the reader to eUICC mode...';
+  String get switchingReaderToEuiccMode => '正在切换读卡器到 eUICC 模式...';
 
   @override
-  String get waitingForReaderRestart => 'Waiting for the reader to restart...';
+  String get waitingForReaderRestart => '正在等待读卡器重启...';
 
   @override
   String get moreOptions => '更多选项';
@@ -795,11 +793,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get connectReaderSubtitlePhoenix =>
-      'Make sure your Phoenix (serial) reader is plugged in, and turn it on under Settings → Reader types.';
+      '请确保您的 Phoenix (串行) 读卡器已插入，并在“设置 -> 阅读器类型”下开启。';
 
   @override
   String get connectReaderSubtitleDesktop =>
-      'Ensure your CCID reader is connected. Using a Phoenix serial reader? Enable it under Settings → Reader types.';
+      '请确认您的 CCID 读取器已连接。使用Phoenix 串行读卡器吗？在“设置 -> 读卡器类型”下启用。';
 
   @override
   String get downloadExtension => '下载智能卡扩展';
@@ -946,17 +944,16 @@ class AppLocalizationsZh extends AppLocalizations {
       'VoWiFi 为实验性功能。它会直接与您的移动网络运营商通信，且仅支持兼容原始 APDU 的外置 SIM/eSIM 读卡器。运营商与读卡器的兼容性可能有所不同。';
 
   @override
-  String get vowifiAutoRenewTitle => 'Auto-renew sessions';
+  String get vowifiAutoRenewTitle => '自动刷新会话';
 
   @override
-  String get vowifiAutoRenewSubtitle =>
-      'Renew sessions with less than 10% time remaining, switching profiles and authenticating when needed.';
+  String get vowifiAutoRenewSubtitle => '在剩余时间少于10%时续订会话，必要时切换配置文件并进行身份验证。';
 
   @override
-  String get vowifiAutoRenewEnabled => 'Auto-renew enabled';
+  String get vowifiAutoRenewEnabled => '已启用自动续订';
 
   @override
-  String get vowifiAutoRenewDue => 'Renewal due (<10% remaining)';
+  String get vowifiAutoRenewDue => '续订到期（剩余<10%）';
 
   @override
   String get processing => '处理中...';
@@ -2108,7 +2105,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get editDeviceImei => '编辑设备 IMEI';
 
   @override
-  String get editDeviceImeiInfo => '输入 16 位数 (8 字节)。标准 IMEI 以 35 开始。';
+  String get editDeviceImeiInfo => '请输入一个8位TAC, 或者一个15位IMEI。默认TAC： 35383741。';
 
   @override
   String get imeiDigits => 'IMEI (Digits)';
@@ -2239,52 +2236,49 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get downloadBusyCannotLeave =>
-      'Please wait for the current operation to finish.';
+  String get downloadBusyCannotLeave => '请等待当前操作完成。';
 
   @override
-  String get qrtrReaderTitle => 'Qualcomm modem (QRTR)';
+  String get qrtrReaderTitle => '高通调制解调器（QRTR）';
 
   @override
-  String get qrtrReaderSubtitle =>
-      'Qualcomm\'s low-level modem protocol (requires Shizuku)';
+  String get qrtrReaderSubtitle => '高通的低级调制解调器协议 (需要 Shizuku)';
 
   @override
-  String get voWifiCallHistory => 'Call history';
+  String get voWifiCallHistory => '通话记录';
 
   @override
-  String get voWifiRefreshCallHistory => 'Refresh call history';
+  String get voWifiRefreshCallHistory => '刷新通话记录';
 
   @override
-  String get voWifiKeypad => 'Keypad';
+  String get voWifiKeypad => '数字键盘';
 
   @override
-  String get voWifiAllCalls => 'All calls';
+  String get voWifiAllCalls => '所有通话';
 
   @override
   String get voWifiMissed => 'Missed';
 
   @override
-  String get voWifiCouldNotLoadCallHistoryPullDownToRetry =>
-      'Could not load call history. Pull down to retry.';
+  String get voWifiCouldNotLoadCallHistoryPullDownToRetry => '无法加载通话历史，下拉重试。';
 
   @override
-  String get voWifiNoCallHistoryYet => 'No call history yet';
+  String get voWifiNoCallHistoryYet => '尚无通话记录';
 
   @override
-  String get voWifiCompleted => 'Completed';
+  String get voWifiCompleted => '已完成';
 
   @override
-  String get voWifiInCall => 'In call';
+  String get voWifiInCall => '通话中';
 
   @override
-  String get voWifiFailed => 'Failed';
+  String get voWifiFailed => '出问题了';
 
   @override
-  String get voWifiDeclinedBusy => 'Declined / busy';
+  String get voWifiDeclinedBusy => '已拒绝/正在忙线中';
 
   @override
-  String get voWifiNotAnswered => 'Not answered';
+  String get voWifiNotAnswered => '无解答';
 
   @override
   String get voWifiInterruptedFinalStateUnknown =>
@@ -2300,13 +2294,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiOutgoing => 'Outgoing';
 
   @override
-  String get voWifiUnknownCaller => 'Unknown caller';
+  String get voWifiUnknownCaller => '未知来电';
 
   @override
   String get voWifiDuration => 'Duration';
 
   @override
-  String get voWifiUseNumberInDialer => 'Use number in dialer';
+  String get voWifiUseNumberInDialer => '在拨号器中使用号码';
 
   @override
   String get voWifiFilterMessages => 'Filter messages';
@@ -2318,10 +2312,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiInbox => 'Inbox';
 
   @override
-  String get voWifiSent => 'Sent';
+  String get voWifiSent => '已发送';
 
   @override
-  String get voWifiUnhideToSearch => 'Unhide to search';
+  String get voWifiUnhideToSearch => '取消隐藏搜索';
 
   @override
   String get voWifiSearch => 'Search';
@@ -2333,8 +2327,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiMessages => 'Messages';
 
   @override
-  String get voWifiCouldNotLoadMessagesPullDownToRetry =>
-      'Could not load messages. Pull down to retry.';
+  String get voWifiCouldNotLoadMessagesPullDownToRetry => '无法加载消息，下拉重试。';
 
   @override
   String get voWifiNoConversations => 'No conversations';
@@ -2350,23 +2343,22 @@ class AppLocalizationsZh extends AppLocalizations {
       'Connect Wi-Fi calling and keep the app in the foreground to receive calls and SMS.';
 
   @override
-  String get voWifiMessageHidden => 'Message hidden';
+  String get voWifiMessageHidden => '消息已隐藏';
 
   @override
-  String get voWifiYesterday => 'Yesterday';
+  String get voWifiYesterday => '昨天';
 
   @override
   String get voWifiConversations => 'Conversations';
 
   @override
-  String get voWifiReply => 'Reply';
+  String get voWifiReply => '回复';
 
   @override
   String get voWifiReceived => 'Received';
 
   @override
-  String get voWifiSubmittedDeliveryUnconfirmed =>
-      'Submitted, delivery unconfirmed';
+  String get voWifiSubmittedDeliveryUnconfirmed => '已提交，未确认';
 
   @override
   String get voWifiSubmitting => 'Submitting';
@@ -2417,13 +2409,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiBack => 'Back';
 
   @override
-  String get voWifiConnectionSettings => 'Connection settings';
+  String get voWifiConnectionSettings => '连接设置';
 
   @override
-  String get voWifiConnectionOverview => 'Connection overview';
+  String get voWifiConnectionOverview => '连接总览';
 
   @override
-  String get voWifiOverview => 'Overview';
+  String get voWifiOverview => '总览';
 
   @override
   String get voWifiRecentCalls => 'Recent calls';
@@ -2447,14 +2439,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiCopied => 'Copied';
 
   @override
-  String get voWifiCopyMyNumber => 'Copy my number';
+  String get voWifiCopyMyNumber => '复制我的号码';
 
   @override
   String get voWifiTheCarrierHasNotSuppliedAPhoneNumber =>
       'The carrier has not supplied a phone number';
 
   @override
-  String get voWifiConnectionDetails => 'Connection details';
+  String get voWifiConnectionDetails => '连接详情';
 
   @override
   String get voWifiStoppingWiFiCalling => 'Stopping Wi-Fi calling…';
@@ -2476,14 +2468,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiEPDGHostOptional => 'ePDG host (optional)';
 
   @override
-  String get voWifiProxyURLOptional => 'Proxy URL (optional)';
+  String get voWifiProxyURLOptional => '代理 URL (可选)';
 
   @override
   String get voWifi127001RefersToThisIPhoneNot =>
-      '127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.';
+      '127.0.0.1 是指此 iPhone 而不是您的 Mac。要在您的 Mac 上使用代理，请输入其局域网地址。';
 
   @override
-  String get voWifiIMEIOptional => 'IMEI (optional)';
+  String get voWifiIMEIOptional => 'IMEI (可选)';
 
   @override
   String get voWifiStopWiFiCallingBeforeManagingProfilesOrChanging =>
@@ -2494,20 +2486,20 @@ class AppLocalizationsZh extends AppLocalizations {
       'Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.';
 
   @override
-  String get voWifiPhoneNumber => 'Phone number';
+  String get voWifiPhoneNumber => '手机号码';
 
   @override
-  String get voWifiCountryCodeAndNumber => '+ country code and number';
+  String get voWifiCountryCodeAndNumber => '+ 国家/地区代码和数字';
 
   @override
-  String get voWifiHideKeyboard => 'Hide keyboard';
+  String get voWifiHideKeyboard => '隐藏键盘';
 
   @override
-  String get voWifiCalls => 'Calls';
+  String get voWifiCalls => '通话';
 
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
-      'Ready for incoming calls · system Answer / Decline';
+      '已准备好来电 · 系统接听器/拒绝';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>
@@ -2522,11 +2514,10 @@ class AppLocalizationsZh extends AppLocalizations {
       'Incoming, outgoing and missed calls';
 
   @override
-  String get voWifiAllMessages => 'All messages';
+  String get voWifiAllMessages => '全部信息';
 
   @override
-  String get voWifiYourRecentReaderMessagesWillAppearHere =>
-      'Your recent reader messages will appear here.';
+  String get voWifiYourRecentReaderMessagesWillAppearHere => '您最近的阅读消息将出现在这里。';
 
   @override
   String get voWifiStoredOnThisDeviceSubmittedMessagesAreNotConfirmed =>
@@ -2551,7 +2542,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiFrom => 'From';
 
   @override
-  String get voWifiAudioConnected => 'Audio connected';
+  String get voWifiAudioConnected => '已连接音频';
 
   @override
   String get voWifiAnswer => 'Answer';
@@ -2653,10 +2644,10 @@ class AppLocalizationsZh extends AppLocalizations {
       'Ready to connect with the active SIM';
 
   @override
-  String get voWifiShowSensitiveInformation => 'Show sensitive information';
+  String get voWifiShowSensitiveInformation => '显示敏感信息';
 
   @override
-  String get voWifiHideSensitiveInformation => 'Hide sensitive information';
+  String get voWifiHideSensitiveInformation => '隐藏敏感信息';
 
   @override
   String get voWifiTheActionCouldNotBeCompletedTryAgain =>
@@ -2697,17 +2688,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voWifiDeselectAll => 'Deselect all';
 
   @override
-  String get voWifiSelectAll => 'Select all';
+  String get voWifiSelectAll => '全选';
 
   @override
-  String get voWifiDeleteSelected => 'Delete selected';
+  String get voWifiDeleteSelected => '删除所选';
 
   @override
   String get voWifiRead => 'Read';
 
   @override
   String voWifiDeleteRecordCount(int count) {
-    return 'Delete the $count selected records from this device? This cannot be undone.';
+    return '要从此设备中删除所选的 $count 条记录吗？此操作无法撤销。';
   }
 
   @override
@@ -2862,7 +2853,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get adbBridgeTitle => 'Connect using computer';
+  String get adbBridgeTitle => '连接正在使用的电脑';
 
   @override
   String get adbBridgeSubtitle =>
@@ -2870,31 +2861,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get adbBridgeDescription =>
-      'Opening a channel to the card needs a caller the system trusts, which the app is not. The shell user is, and a computer can start a helper as shell over ADB.\n\nWith the phone plugged in and USB debugging on, open the connection, copy the command, and run it on the computer while the timer is going. Keep that terminal open — closing it ends the session. Reconnect after a reboot or an app update.';
+      '打开到卡的通道需要系统信任的调用者，而应用程序不被信任。Shell 用户被信任，并且计算机可以通过 ADB 以 shell 身份启动辅助程序。\n\n在手机连接且开启 USB 调试的情况下，打开连接，复制命令，并在计时器运行时在计算机上执行。保持终端打开——关闭它会结束会话。重启或应用更新后重新连接。';
 
   @override
-  String get adbBridgeStart => 'Start connection';
+  String get adbBridgeStart => '开启动连接';
 
   @override
-  String get adbBridgeRestart => 'Start connection again';
+  String get adbBridgeRestart => '再次启动连接';
 
   @override
   String get adbBridgeDisconnect => 'Disconnect';
 
   @override
-  String get adbBridgeCopy => 'Copy ADB command';
+  String get adbBridgeCopy => '复制ADB命令';
 
   @override
   String get adbBridgeCopied => 'Command copied';
 
   @override
-  String get adbBridgeConnected => 'Connected';
+  String get adbBridgeConnected => '已连接';
 
   @override
-  String get adbBridgeWaiting => 'Waiting for the computer…';
+  String get adbBridgeWaiting => '正在等待电脑响应…';
 
   @override
-  String get adbBridgeDisconnected => 'Not connected';
+  String get adbBridgeDisconnected => '无连接';
 
   @override
   String adbBridgeWindow(int seconds) {
@@ -2902,14 +2893,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get seHalReaderTitle => 'SE HAL (direct access)';
+  String get seHalReaderTitle => 'SE HAL (直接访问)';
 
   @override
-  String get seHalReaderSubtitle =>
-      'SIM cards and built-in eSIMs through the Secure Element HAL (requires Shizuku)';
+  String get seHalReaderSubtitle => 'SIM卡和内置eSIM卡通过SE HAL (需要 Shizuku)';
 
   @override
-  String get seHalAdvancedSettings => 'SE HAL advanced settings';
+  String get seHalAdvancedSettings => 'SE HAL高级设置';
 
   @override
   String seHalBorrowSlot(int slot) {
@@ -2936,60 +2926,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get seHalInstallWarning =>
-      'This installs the profile and keeps the existing ones. Do not use another LPA or remove the SIM until it finishes. If it fails, check the profile list before using the activation code again.';
+      '这会安装配置文件并保留现有的。完成之前不要使用其他 LPA 或移移除SIM。如果失败了，检查配置文件列表之后，重新使用激活码。';
 
   @override
-  String get seHalPreviewWarning =>
-      'The preview talks to the server and the card but installs nothing; you confirm again before installing. Do not use another LPA meanwhile.';
+  String get seHalPreviewWarning => '预览与服务器和卡片的对话，但没有安装；安装前你再次确认。同时不要使用另一个LPA。';
 
   @override
-  String get seHalAcceptInstall => 'Install';
+  String get seHalAcceptInstall => '安装';
 
   @override
-  String get seHalContinuePreview => 'Continue to preview';
+  String get seHalContinuePreview => '继续预览';
 
   @override
-  String get seHalDownloadUnusedQr => 'Download (unused QR only)';
+  String get seHalDownloadUnusedQr => '下载（仅未使用的二维码）';
 
   @override
   String get seHalReturnToEnable => 'Return to profiles to enable';
 
   @override
-  String get seHalSwitchTitle => 'SE HAL: enable profile';
+  String get seHalSwitchTitle => 'SE HAL：启用配置文件';
 
   @override
-  String get seHalDisableTitle => 'SE HAL: disable profile';
+  String get seHalDisableTitle => 'SE HAL：禁用配置文件';
 
   @override
   String get seHalEnableWarning =>
-      'The currently enabled profile will be disabled, and the connection may drop for a moment. If the result is unclear, restart the device and check before trying again.';
+      '当前启用的配置文件将被禁用，连接可能会稍微下降。 如果结果不清楚，请重新启动设备，然后再重试。';
 
   @override
   String get seHalDisableWarning =>
-      'Calls and data through this profile will stop. If the result is unclear, restart the device and check before trying again.';
+      '通过此配置文件进行的调用和数据将停止。如果结果不清楚，请重新启动设备并再次尝试前检查。';
 
   @override
-  String get seHalAcceptSwitch => 'Enable';
+  String get seHalAcceptSwitch => '启用';
 
   @override
-  String get seHalAcceptDisable => 'Disable';
+  String get seHalAcceptDisable => '禁用';
 
   @override
-  String get seHalStateChanged =>
-      'Profile state changed. Restart the device if the connection does not come back.';
+  String get seHalStateChanged => '配置文件状态已更改。如果连接不返回，请重启设备。';
 
   @override
   String seHalStateUnknown(String error) {
-    return 'SE HAL: $error\nThe result is unknown. Refresh to check the profile state before trying again.';
+    return 'SE HAL：$error 结果未知。在重试之前，请刷新以检查配置文件状态。';
   }
 
   @override
-  String get seHalInstallNotVerified =>
-      'SE HAL: the installation could not be confirmed. Check the profile list before using the activation code again.';
+  String get seHalInstallNotVerified => 'SE HAL：无法确认安装。请在再次使用激活码之前检查配置文件列表。';
 
   @override
   String seHalDeleteUnknown(String error) {
-    return 'The deletion could not be confirmed: $error\nRefresh the profile list to check.';
+    return '无法确认删除：$error 请刷新配置文件列表后检查。';
   }
 
   @override
@@ -3002,46 +2989,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pluginEsimGgProfile => 'eSIM.gg Profile';
 
   @override
-  String get pluginEsimGgPortal => 'eSIM.gg Portal';
+  String get pluginEsimGgPortal => 'eSIM.gg 门户网站';
 
   @override
-  String get pluginEsimGgWelcome => 'Welcome to eSIM.gg Portal';
+  String get pluginEsimGgWelcome => '欢迎来到 eSIM.gg 门户网站';
 
   @override
-  String get pluginVisitWebsite => 'Visit Website';
+  String get pluginVisitWebsite => '访问网站';
 
   @override
-  String get omapiEuiccDetectedTitle => 'Keep this eUICC available';
+  String get omapiEuiccDetectedTitle => '保持此 eUICC 可用';
 
   @override
   String get omapiEuiccSystemDisableWarning =>
-      'Disabling this SIM/eSIM slot in Android system settings may stop OMAPI from detecting it. Enable or switch profiles in this app instead. If the slot is already disabled, re-enable it in system settings and refresh the reader list.';
+      '在安卓系统设置禁用此 SIM 卡或eSIM 槽可能会阻止OMAPI 检测。请在此应用中启用或切换配置文件。 如果栏位已被禁用，在系统设置中重新启用并刷新阅读器列表。';
 
   @override
-  String get deleteNotificationHistoryEntry => 'Delete local history entry';
+  String get deleteNotificationHistoryEntry => '删除本地历史条目';
 
   @override
-  String get sendErrorReport => 'Send report';
+  String get sendErrorReport => '发送报告';
 
   @override
-  String get sendErrorReportTitle => 'Send error report?';
+  String get sendErrorReportTitle => '发送错误报告？';
 
   @override
   String get sendErrorReportMessage =>
-      'This sends the error, your device model and the app\'s recent log to the developers for review. The log can include your eSIM\'s EID and profile ICCIDs.';
+      '这将错误、您的设备型号和应用程序最近的日志发送给开发者审核。 日志可以包含您的 eSIM EID 和个人资料 ICCID。';
 
   @override
   String errorReportSent(String reference) {
-    return 'Report sent. Reference: $reference';
+    return '报告已发送。参考：$reference';
   }
 
   @override
-  String get errorReportFailed =>
-      'Couldn\'t send the report. Check your connection and try again.';
+  String get errorReportFailed => '无法发送报告，请检查您的连接并重试。';
 
   @override
-  String get linklanPasswordHint =>
-      '6-digit card password (default: last six digits of the EID)';
+  String get linklanPasswordHint => '6 位卡密码 (默认：EID的最后六位)';
 
   @override
   String get omapiSwitchOutcomeUnknown =>
