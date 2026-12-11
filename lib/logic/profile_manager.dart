@@ -389,11 +389,15 @@ class ProfileManager {
     HalDownloadChannel useChannel,
     bool enable,
   ) async {
-    if (!RegExp(r'^89[0-9]{17,18}$').hasMatch(iccid)) {
+    // Callers pass the card's raw ICCID, which keeps the F filler of a
+    // 19-digit ICCID.
+    final digits =
+        RegExp(r'^(89[0-9]{17})[Ff]$').firstMatch(iccid)?.group(1) ?? iccid;
+    if (!RegExp(r'^89[0-9]{17,18}$').hasMatch(digits)) {
       throw ArgumentError('Invalid ICCID');
     }
     final eid = await getEid(useChannel: useChannel);
-    final padded = iccid.length.isOdd ? '${iccid}F' : iccid;
+    final padded = digits.length.isOdd ? '${digits}F' : digits;
     final response = await SeHalHost.halSwitchProfile(
       useChannel.slot,
       HexUtils.hexToBytes(HexUtils.swapNibbles(padded)),

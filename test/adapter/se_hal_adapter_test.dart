@@ -579,6 +579,67 @@ void main() {
       expect(calls, isNot(contains('halOpenOwned')));
     },
   );
+  group('HAL switch accepts the raw ICCID of a 19-digit profile', () {
+    Future<List<Uint8List>> switchWith(String iccid) async {
+      final sent = <Uint8List>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(const MethodChannel('nlpa2/qrtr'), (
+            call,
+          ) async {
+            if (call.method == 'halUseBorrowed' ||
+                call.method == 'halEndDownload' ||
+                call.method == 'halCloseOwned') {
+              return null;
+            }
+            if (call.method == 'halRead') {
+              final data = (call.arguments as Map)['data'] as Uint8List;
+              return HexUtils.hexToBytes(
+                data[6] == 0x3E
+                    ? 'BF3E125A10890490320000000000000000000000009000'
+                    : 'BF2D02A0009000',
+              );
+            }
+            if (call.method == 'halSwitchProfile') {
+              sent.add((call.arguments as Map)['iccid'] as Uint8List);
+              return HexUtils.hexToBytes('BF31038001009000');
+            }
+            throw StateError('Unexpected call: ${call.method}');
+          });
+      final adapter = _OwnedReconnectAdapter();
+      await adapter.connect(
+        Reader(id: 'hal:SIM1', name: 'HAL', source: adapter),
+      );
+      final channel = await adapter.openChannel();
+      try {
+        await ProfileManager(adapter).enableProfile(iccid, useChannel: channel);
+      } finally {
+        await channel.close();
+      }
+      return sent;
+    }
+
+    for (final iccid in [
+      '8952140000000000017',
+      '8952140000000000017F',
+      '8952140000000000017f',
+    ]) {
+      test(iccid, () async {
+        final sent = await switchWith(iccid);
+        expect(sent, hasLength(1));
+        // 89 52 14 00 00 00 00 00 01 7F, nibble-swapped.
+        expect(
+          HexUtils.bytesToHex(sent.single).toUpperCase(),
+          '982541000000000010F7',
+        );
+      });
+    }
+
+    for (final iccid in ['89521400000000000F17', '8952140000000000017FF']) {
+      test('rejects $iccid', () async {
+        await expectLater(switchWith(iccid), throwsArgumentError);
+      });
+    }
+  });
   test(
     'explicit refresh recovers an invalidated borrowed reader without a write',
     () async {
