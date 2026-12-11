@@ -2325,6 +2325,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get transferEnablingSource => 'Preparazione del profilo di origine…';
 
   @override
+  String get transferSwitchSourceTitle => 'Enable this profile first?';
+
+  @override
+  String get transferSwitchSourceBody =>
+      'The transfer has to enable this profile first. On some cards, a profile\'s access rules block this app once it is enabled. If that happens, switch back to your previous profile with SIM Toolkit to regain access.';
+
+  @override
+  String get transferSwitchSourceConfirm => 'Enable and continue';
+
+  @override
+  String transferSwitchSourceLostAccess(String error) {
+    return 'The app may have lost access to the card after enabling this profile, because its access rules can block this app. Switch back to your previous profile with SIM Toolkit, then reopen the app.\n\n$error';
+  }
+
+  @override
   String get transferClose => 'Chiudi';
 
   @override

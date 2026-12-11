@@ -4289,6 +4289,30 @@ abstract class AppLocalizations {
   /// **'Preparing source profile…'**
   String get transferEnablingSource;
 
+  /// No description provided for @transferSwitchSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable this profile first?'**
+  String get transferSwitchSourceTitle;
+
+  /// No description provided for @transferSwitchSourceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The transfer has to enable this profile first. On some cards, a profile\'s access rules block this app once it is enabled. If that happens, switch back to your previous profile with SIM Toolkit to regain access.'**
+  String get transferSwitchSourceBody;
+
+  /// No description provided for @transferSwitchSourceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable and continue'**
+  String get transferSwitchSourceConfirm;
+
+  /// No description provided for @transferSwitchSourceLostAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may have lost access to the card after enabling this profile, because its access rules can block this app. Switch back to your previous profile with SIM Toolkit, then reopen the app.\n\n{error}'**
+  String transferSwitchSourceLostAccess(String error);
+
   /// No description provided for @transferClose.
   ///
   /// In en, this message translates to:

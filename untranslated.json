@@ -1,1 +1,64 @@
-{}
+{
+  "de": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "es": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "fr": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "it": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "ja": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "ko": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "ru": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "zh": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ],
+
+  "zh_TW": [
+    "transferSwitchSourceTitle",
+    "transferSwitchSourceBody",
+    "transferSwitchSourceConfirm",
+    "transferSwitchSourceLostAccess"
+  ]
+}
