@@ -165,24 +165,8 @@ func (s *Session) buildIKEAuthInitPayloads() ([]ikev2.Payload, error) {
 	if s.canResumeAuthenticatedSession() {
 		payloads = append(payloads, ticketReqPayload)
 	}
-	if s.cfg.deviceIdentityIsEnabled() {
-		p, ok := s.cfg.SIM.(sim.IMEIProvider)
-		if !ok {
-			return payloads, nil
-		}
-		if imei, err := p.GetIMEI(); err == nil && imei != "" {
-			data := append([]byte{0x01}, []byte(imei)...)
-			payloads = append(payloads, &ikev2.EncryptedPayloadNotify{
-				ProtocolID: ikev2.ProtoIKE,
-				NotifyType: ikev2.DEVICE_IDENTITY_3GPP,
-				NotifyData: data,
-			})
-			payloads = append(payloads, &ikev2.EncryptedPayloadNotify{
-				ProtocolID: ikev2.ProtoIKE,
-				NotifyType: ikev2.DEVICE_IDENTITY,
-				NotifyData: data,
-			})
-		}
+	if notify := s.deviceIdentityNotify(); notify != nil {
+		payloads = append(payloads, notify)
 	}
 	return payloads, nil
 }

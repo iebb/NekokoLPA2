@@ -41,9 +41,11 @@ const (
 type ProtocolID uint8
 
 const (
-	ProtoIKE ProtocolID = 1
-	ProtoAH  ProtocolID = 2
-	ProtoESP ProtocolID = 3
+	// ProtoNone is for status notifies that carry no SPI.
+	ProtoNone ProtocolID = 0
+	ProtoIKE  ProtocolID = 1
+	ProtoAH   ProtocolID = 2
+	ProtoESP  ProtocolID = 3
 )
 
 // 变换类型
@@ -192,8 +194,10 @@ const (
 	// IKE Fragmentation (RFC 7383)
 	IKEV2_FRAGMENTATION_SUPPORTED uint16 = 16430
 
-	DEVICE_IDENTITY      uint16 = 16432 // 3GPP TS 24.302: 设备身份
-	DEVICE_IDENTITY_3GPP uint16 = 41101 // 3GPP 私有: 设备身份（IMEI）
+	// RFC 7791. Not a device identity: earlier code sent the IMEI under it.
+	CLONE_IKE_SA_SUPPORTED uint16 = 16432
+	// 3GPP TS 24.302 §8.2.9.2: device identity (IMEI/IMEISV), private-use range.
+	DEVICE_IDENTITY_3GPP uint16 = 41101
 )
 
 // RFC 5685 Redirect Gateway Identity Type

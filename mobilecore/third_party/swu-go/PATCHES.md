@@ -39,6 +39,11 @@ implementation. These are local changes, not claims about upstream v0.0.1:
 - regression tests for strict defaults, the unchanged 3HK-style initial wire,
   wrong names/aliases/roots, mixed-purpose paths, tampered signatures/MSK and
   cancellation, plus a public offline certificate fixture.
+- the 3GPP DEVICE_IDENTITY notify (41101) encoded per TS 24.302 §8.2.9.2:
+  protocol ID 0, a 2-octet length, the identity type and the IMEI/IMEISV in
+  TBCD. It is sent once in the first IKE_AUTH request and again with the EAP
+  response when the ePDG asks for it. The IMEI is no longer also sent under
+  16432, which is CLONE_IKE_SA_SUPPORTED (RFC 7791).
 
 Upstream tag v0.0.1 resolves to
 `7cf4b63f44474f1be8b3e9f05c8ddaddc787c6d5`. Its original MIT LICENSE and

@@ -204,7 +204,13 @@ func (s *Session) processAuthEAPResponse(msgID uint32, payloads []ikev2.Payload)
 	}
 	for _, p := range payloads {
 		if ep, ok := p.(*ikev2.EncryptedPayloadEAP); ok {
-			return s.handleEAP(ep.EAPMessage)
+			response, err = s.handleEAP(ep.EAPMessage)
+			if err == nil && requestsDeviceIdentity(payloads) {
+				if notify := s.deviceIdentityNotify(); notify != nil {
+					response = append(response, notify)
+				}
+			}
+			return response, err
 		}
 	}
 	if !s.eapSuccessReceived {

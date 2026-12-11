@@ -70,7 +70,7 @@ func TestBuildIKEAuthInitPayloadsUsesIPStackProposalsAndDeviceGate(t *testing.T)
 		case *ikev2.EncryptedPayloadTS:
 			selectors = append(selectors, value)
 		case *ikev2.EncryptedPayloadNotify:
-			if value.NotifyType == ikev2.DEVICE_IDENTITY || value.NotifyType == ikev2.DEVICE_IDENTITY_3GPP {
+			if value.NotifyType == ikev2.CLONE_IKE_SA_SUPPORTED || value.NotifyType == ikev2.DEVICE_IDENTITY_3GPP {
 				t.Fatal("device identity notify present while disabled")
 			}
 		}
