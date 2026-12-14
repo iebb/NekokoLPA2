@@ -361,13 +361,14 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     await _authenticateDownloadSession();
   }
 
-  /// Rejects the previewed profile: releases the RSP session before leaving so
-  /// the order does not stay stuck server-side, then closes the page.
-  Future<void> _cancelPreview() async {
+  /// Close the preview and request the selected outcome from the SM-DP+.
+  /// A postponed session may be retryable, subject to the carrier's policy.
+  Future<void> _dismissPreview(CancelSessionReason reason) async {
+    if (_isLoading) return;
     setState(() => _isLoading = true);
     // Cleanup on the way out — bounded so a wedged SM-DP+ cannot trap the user
     // on a page they have already dismissed.
-    await _cancelRspSession().timeout(
+    await _cancelRspSession(reason: reason).timeout(
       const Duration(seconds: 20),
       onTimeout: () => _log.warning('CancelSession timed out; leaving anyway'),
     );
@@ -381,11 +382,9 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
   ///
   /// Best effort by design: this runs on the way out, so a failure is logged
   /// and swallowed rather than blocking the user behind a dead session.
-  /// Cancelling only the eUICC still leaves the order pending server-side, so
-  /// the ES9+ leg is attempted even when the ES10b leg fails.
-  Future<void> _cancelRspSession({
-    CancelSessionReason reason = CancelSessionReason.endUserRejection,
-  }) async {
+  /// The SM-DP+ needs the eUICC's signed response, so the ES9+ leg cannot
+  /// run when the card did not return one.
+  Future<void> _cancelRspSession({required CancelSessionReason reason}) async {
     final transactionIdHex = _pendingCancelTransactionIdHex;
     final smdpAddress = _pendingCancelSmdpAddress;
     if (transactionIdHex == null || smdpAddress == null) return;
@@ -1852,33 +1851,45 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
           ],
 
           const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: _buildInlineFilledButton(
+              context,
+              onPressed: () {
+                if (_isConfirmationCodeRequired) {
+                  final code = _confirmationCodeController.text.trim();
+                  if (code.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(AppLocalizations.of(context)!.confirmationCodeRequired)),
+                    );
+                    return;
+                  }
+                  _session?.setConfirmationCode(code);
+                }
+                _downloadProfile();
+              },
+              label: AppLocalizations.of(context)!.download,
+              isPrimary: true,
+            ),
+          ),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: _buildInlineFilledButton(
                   context,
-                  onPressed: _cancelPreview,
+                  onPressed: () => _dismissPreview(CancelSessionReason.endUserRejection),
                   label: AppLocalizations.of(context)!.cancel,
                   isGrey: true,
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 12),
               Expanded(
                 child: _buildInlineFilledButton(
                   context,
-                  onPressed: () {
-                     if (_isConfirmationCodeRequired) {
-                        final code = _confirmationCodeController.text.trim();
-                        if (code.isEmpty) {
-                           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.confirmationCodeRequired)));
-                           return;
-                        }
-                        _session?.setConfirmationCode(code);
-                     }
-                     _downloadProfile();
-                  }, 
-                  label: AppLocalizations.of(context)!.download,
-                  isPrimary: true,
+                  onPressed: () => _dismissPreview(CancelSessionReason.postponed),
+                  label: AppLocalizations.of(context)!.later,
+                  isGrey: true,
                 ),
               ),
             ],

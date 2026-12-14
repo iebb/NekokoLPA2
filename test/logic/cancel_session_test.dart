@@ -22,6 +22,21 @@ void main() {
     expect(CancelSessionReason.endUserRejection.value, 0);
   });
 
+  test('postponing a previewed profile sends reason 1 on the card', () {
+    final request = CancelSessionRequest(
+      transactionId: Uint8List.fromList([0x01, 0x02, 0x03, 0x04]),
+      reason: CancelSessionReason.postponed,
+    );
+
+    final encoded = request.encode();
+    expect(
+      HexUtils.bytesToHex(encoded).toUpperCase(),
+      'BF4109800401020304810101',
+    );
+    expect(CancelSessionRequest.decode(encoded).reason,
+        CancelSessionReason.postponed);
+  });
+
   test('CancelSessionRequest round-trips through the decoder', () {
     final transactionId = Uint8List.fromList([0xAA, 0xBB, 0xCC]);
     final encoded = CancelSessionRequest(
