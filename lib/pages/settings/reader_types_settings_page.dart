@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../adapter/qrtr/qrtr_reader_adapter.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/styled_header_scaffold.dart';
@@ -198,6 +199,7 @@ class ReaderTypesSettingsPage extends StatelessWidget {
     required Widget icon,
     required String title,
     String? subtitle,
+    Color? subtitleColor,
     required Widget child,
     VoidCallback? onTap,
     EdgeInsetsGeometry padding = const EdgeInsets.symmetric(
@@ -234,7 +236,9 @@ class ReaderTypesSettingsPage extends StatelessWidget {
                         subtitle,
                         style: TextStyle(
                           fontSize: 12,
-                          color: AppTheme.onSurfaceSubtle(context),
+                          color:
+                              subtitleColor ??
+                              AppTheme.onSurfaceSubtle(context),
                         ),
                       ),
                   ],
@@ -305,7 +309,8 @@ class ReaderTypesSettingsPage extends StatelessWidget {
         settings.enablePhoenixReader,
         (v) => settings.setEnablePhoenixReader(v),
       ),
-      onTap: () => settings.setEnablePhoenixReader(!settings.enablePhoenixReader),
+      onTap: () =>
+          settings.setEnablePhoenixReader(!settings.enablePhoenixReader),
     );
   }
 
@@ -313,25 +318,38 @@ class ReaderTypesSettingsPage extends StatelessWidget {
     final settings = AppSettings();
     final l10n = AppLocalizations.of(context)!;
 
-    return _buildResponsiveTile(
-      context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.teal.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.memory_rounded, size: 20, color: Colors.teal),
-      ),
-      title: l10n.qrtrReaderTitle,
-      subtitle: l10n.qrtrReaderSubtitle,
-      child: _buildCustomSwitch(
-        context,
-        settings.enableQrtrConnector,
-        (v) => settings.setEnableQrtrConnector(v),
-      ),
-      onTap: () =>
-          settings.setEnableQrtrConnector(!settings.enableQrtrConnector),
+    return ValueListenableBuilder<bool>(
+      valueListenable: QrtrReaderAdapter.socketDenied,
+      builder: (context, denied, _) {
+        final blocked = denied && settings.enableQrtrConnector;
+        return _buildResponsiveTile(
+          context,
+          icon: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.teal.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.memory_rounded,
+              size: 20,
+              color: Colors.teal,
+            ),
+          ),
+          title: l10n.qrtrReaderTitle,
+          subtitle: blocked
+              ? l10n.qrtrReaderSocketDenied
+              : l10n.qrtrReaderSubtitle,
+          subtitleColor: blocked ? Theme.of(context).colorScheme.error : null,
+          child: _buildCustomSwitch(
+            context,
+            settings.enableQrtrConnector,
+            (v) => settings.setEnableQrtrConnector(v),
+          ),
+          onTap: () =>
+              settings.setEnableQrtrConnector(!settings.enableQrtrConnector),
+        );
+      },
     );
   }
 

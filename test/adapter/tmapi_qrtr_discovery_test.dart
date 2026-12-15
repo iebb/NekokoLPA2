@@ -64,5 +64,36 @@ void main() {
       // modem that does not answer: no fallback reader may be offered.
       expect(await QrtrReaderAdapter().listReaders(), isEmpty);
     });
+
+    test('tells an SELinux socket denial from a silent modem', () {
+      PlatformException failure(String message) =>
+          PlatformException(code: 'SERVICE_ERROR', message: message);
+
+      expect(
+        QrtrReaderAdapter.isSocketDenial(failure('no QRTR socket: errno 13')),
+        isTrue,
+      );
+      expect(
+        QrtrReaderAdapter.isSocketDenial(failure('no QRTR socket: errno 1')),
+        isTrue,
+      );
+      for (final other in [
+        'no QRTR socket: errno 97', // EAFNOSUPPORT: no bus in this kernel
+        'no QRTR socket: errno 130',
+        'the QRTR user service is not available',
+      ]) {
+        expect(QrtrReaderAdapter.isSocketDenial(failure(other)), isFalse);
+      }
+      // The same failure, rethrown by a layer that wrapped it.
+      expect(
+        QrtrReaderAdapter.isSocketDenial(
+          Exception(
+            'PlatformException(SERVICE_ERROR, no QRTR socket: '
+            'errno 13, null, null)',
+          ),
+        ),
+        isTrue,
+      );
+    });
   });
 }

@@ -2364,6 +2364,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Qualcomm\'s low-level modem protocol (requires Shizuku)';
 
   @override
+  String get qrtrReaderSocketDenied =>
+      'Blocked by this firmware\'s SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.';
+
+  @override
   String get voWifiCallHistory => 'Call history';
 
   @override

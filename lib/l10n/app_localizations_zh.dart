@@ -2260,6 +2260,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get qrtrReaderSubtitle => '高通的低级调制解调器协议 (需要 Shizuku)';
 
   @override
+  String get qrtrReaderSocketDenied =>
+      'Blocked by this firmware\'s SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.';
+
+  @override
   String get voWifiCallHistory => '通话记录';
 
   @override
