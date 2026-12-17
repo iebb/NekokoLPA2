@@ -1,5 +1,8 @@
-import 'dart:typed_data';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
 import '../models/asn1/rsp_definitions.g.dart';
 import '../theme/app_theme.dart';
 import '../utils/hex_utils.dart';
@@ -23,8 +26,8 @@ class EuiccInfoDialog {
         final theme = Theme.of(context);
         final l10n = AppLocalizations.of(context)!;
 
-        String formatVer(Uint8List? data) {
-          if (data == null || data.isEmpty) return l10n.unavailable;
+        String? formatVer(Uint8List? data) {
+          if (data == null || data.isEmpty) return null;
           return data.map((b) => b.toString()).join('.');
         }
 
@@ -33,12 +36,16 @@ class EuiccInfoDialog {
           return l10n.keysCount(list.length);
         }
 
-        Widget row(String label, String value, {bool isMono = true}) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Row(
-              children: [
-                Text(
+        Widget row(String label, String? value, {bool isMono = true}) {
+          final style = TextStyle(
+            color: theme.colorScheme.onSurface,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+          );
+          return Row(
+            children: [
+              Expanded(
+                child: Text(
                   label,
                   style: TextStyle(
                     color: AppTheme.onSurfaceSubtle(context),
@@ -46,32 +53,17 @@ class EuiccInfoDialog {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                const Spacer(),
-                // Flexible, because a long value on a narrow dialog otherwise
-                // overflows the row rather than shortening.
-                Flexible(
-                  child: Text(
-                    value,
-                    textAlign: TextAlign.right,
-                    overflow: TextOverflow.ellipsis,
-                    style: isMono
-                        ? AppTheme.mono(
-                            TextStyle(
-                              color: theme.colorScheme.onSurface,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.5,
-                            ),
-                          )
-                        : TextStyle(
-                            color: theme.colorScheme.onSurface,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                  ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _InfoValue(
+                  value: value,
+                  style: isMono
+                      ? AppTheme.mono(style.copyWith(letterSpacing: 0.5))
+                      : style,
                 ),
-              ],
-            ),
+              ),
+            ],
           );
         }
 
@@ -122,15 +114,16 @@ class EuiccInfoDialog {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        Text(
-                          l10n.euiccInfo,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.5,
+                        Expanded(
+                          child: Text(
+                            l10n.euiccInfo,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -0.5,
+                            ),
                           ),
                         ),
-                        const Spacer(),
                         IconButton(
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.close),
@@ -165,8 +158,7 @@ class EuiccInfoDialog {
                             const SizedBox(height: 8),
                             row(
                               l10n.sasAccreditation,
-                              (info2.sasAcreditationNumber ?? l10n.unavailable)
-                                  .trim(),
+                              info2.sasAcreditationNumber,
                               isMono: false,
                             ),
                             row(
@@ -249,23 +241,11 @@ class EuiccInfoDialog {
                               // rootDsAddress is guaranteed.
                               _AddressRow(
                                 label: l10n.defaultSmdpAddress,
-                                value:
-                                    configured.defaultDpAddress
-                                            ?.trim()
-                                            .isNotEmpty ==
-                                        true
-                                    ? configured.defaultDpAddress!.trim()
-                                    : l10n.unavailable,
+                                value: configured.defaultDpAddress,
                               ),
                               _AddressRow(
                                 label: l10n.rootDsAddress,
-                                value:
-                                    configured.rootDsAddress
-                                            ?.trim()
-                                            .isNotEmpty ==
-                                        true
-                                    ? configured.rootDsAddress!.trim()
-                                    : l10n.unavailable,
+                                value: configured.rootDsAddress,
                               ),
                             ],
                           ],
@@ -305,16 +285,118 @@ class EuiccInfoDialog {
   }
 }
 
-/// A label with its value on the line below.
-///
-/// Addresses run to thirty-odd characters, which the single-line rows above
-/// would either overflow or squeeze into nothing on a narrow dialog. Selectable
-/// because the whole point of showing an address is being able to copy it.
+/// Short values share a trailing edge. Addresses and key IDs keep their
+/// selectable, full-width layout so a substring can still be selected.
+class _InfoValue extends StatefulWidget {
+  const _InfoValue({
+    required this.value,
+    required this.style,
+    this.selectable = false,
+  });
+
+  final String? value;
+  final TextStyle style;
+  final bool selectable;
+
+  @override
+  State<_InfoValue> createState() => _InfoValueState();
+}
+
+class _InfoValueState extends State<_InfoValue> {
+  Timer? _reset;
+  bool? _copied;
+
+  Future<void> _copy(String value) async {
+    bool success;
+    try {
+      await Clipboard.setData(ClipboardData(text: value));
+      success = true;
+    } on PlatformException {
+      success = false;
+    }
+    if (!mounted) return;
+    _reset?.cancel();
+    setState(() => _copied = success);
+    _reset = Timer(const Duration(seconds: 2), () {
+      setState(() => _copied = null);
+    });
+  }
+
+  @override
+  void dispose() {
+    _reset?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final value = widget.value?.trim() ?? '';
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
+    final padding = EdgeInsets.symmetric(vertical: widget.selectable ? 6 : 10);
+    if (value.isEmpty) {
+      return Padding(
+        padding: padding.add(const EdgeInsetsDirectional.only(end: 26)),
+        child: Text(
+          l10n.unavailable,
+          textAlign: widget.selectable ? TextAlign.start : TextAlign.end,
+          style: widget.style,
+        ),
+      );
+    }
+
+    void copy() => _copy(value);
+    final (icon, color, message) = switch (_copied) {
+      true => (Icons.check_rounded, colors.primary, l10n.voWifiCopied),
+      false => (Icons.error_outline, colors.error, l10n.failed),
+      null => (
+        Icons.copy_rounded,
+        AppTheme.onSurfaceSubtle(context),
+        MaterialLocalizations.of(context).copyButtonLabel,
+      ),
+    };
+    return Tooltip(
+      message: message,
+      child: InkWell(
+        onTap: copy,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: padding,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              if (widget.selectable)
+                Expanded(
+                  child: SelectableText(
+                    value,
+                    style: widget.style,
+                    onTap: copy,
+                  ),
+                )
+              else
+                Flexible(
+                  child: Text(
+                    value,
+                    textAlign: TextAlign.end,
+                    style: widget.style,
+                  ),
+                ),
+              const SizedBox(width: 8),
+              Icon(icon, size: 18, color: color),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Addresses can span several lines below the label on narrow screens.
 class _AddressRow extends StatelessWidget {
   const _AddressRow({required this.label, required this.value});
 
   final String label;
-  final String value;
+  final String? value;
 
   @override
   Widget build(BuildContext context) {
@@ -332,9 +414,9 @@ class _AddressRow extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(height: 4),
-          SelectableText(
-            value,
+          _InfoValue(
+            value: value,
+            selectable: true,
             style: AppTheme.mono(
               TextStyle(
                 color: theme.colorScheme.onSurface,
@@ -381,33 +463,39 @@ class _CiExpandableRowState extends State<_CiExpandableRow> {
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: Row(
               children: [
-                Text(
-                  widget.label,
-                  style: TextStyle(
-                    color: AppTheme.onSurfaceSubtle(context),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
+                Expanded(
+                  child: Text(
+                    widget.label,
+                    style: TextStyle(
+                      color: AppTheme.onSurfaceSubtle(context),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
-                const Spacer(),
-                Text(
-                  widget.countValue,
-                  style: TextStyle(
-                    color: theme.colorScheme.onSurface,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    widget.countValue,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      color: theme.colorScheme.onSurface,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
-                if (hasItems) ...[
-                  const SizedBox(width: 8),
+                const SizedBox(width: 8),
+                if (hasItems)
                   Icon(
                     _expanded
                         ? Icons.keyboard_arrow_up_rounded
                         : Icons.keyboard_arrow_down_rounded,
                     size: 18,
                     color: theme.colorScheme.primary.withValues(alpha: 0.7),
-                  ),
-                ],
+                  )
+                else
+                  const SizedBox(width: 18),
               ],
             ),
           ),
@@ -440,8 +528,9 @@ class _CiExpandableRowState extends State<_CiExpandableRow> {
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: SelectableText(
-                          HexUtils.bytesToHex(ski).toUpperCase(),
+                        child: _InfoValue(
+                          value: HexUtils.bytesToHex(ski).toUpperCase(),
+                          selectable: true,
                           style: AppTheme.mono(
                             TextStyle(
                               fontSize: 11,
