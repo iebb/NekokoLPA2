@@ -2,17 +2,22 @@
 
 # NekokoLPA 2
 
+[![GitHub downloads](https://img.shields.io/github/downloads/iebb/NekokoLPA2/total?logo=github&label=downloads&color=2563eb)](https://github.com/iebb/NekokoLPA2/releases)
+[![MIT license](https://img.shields.io/badge/license-MIT-16845b)](LICENSE)
+[![Translate on Crowdin](https://badges.crowdin.net/nekokolpa2/localized.svg)](https://crowdin.com/project/nekokolpa2)
+[![Sponsor @iebb on GitHub](https://img.shields.io/badge/Sponsor-@iebb-db2777?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/iebb)
+
 [日本語](README_ja-JP.md) · [简体中文](README_zh-CN.md)
 
 Manage eSIM profiles on a compatible eSIM card (eUICC) with a USB, Bluetooth,
 or remote reader. On supported Android devices, you can also use the phone’s SIM slots
 or built-in eSIM.
 
-[App Store](https://apps.apple.com/en/app/nekokolpa-2/id6757540723) ·
-[Google Play](https://play.google.com/store/apps/details?id=ee.nekoko.nlpa) ·
-[GitHub Releases](https://github.com/iebb/NekokoLPA2/releases) ·
-[TestFlight](https://testflight.apple.com/join/bP38fzC4) ·
-[Open the web app](https://web.lpa.ee)
+[![App Store](https://img.shields.io/badge/App_Store-0D76DB?style=for-the-badge&logo=appstore&logoColor=white)](https://apps.apple.com/en/app/nekokolpa-2/id6757540723)
+[![Google Play](https://img.shields.io/badge/Google_Play-137A45?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=ee.nekoko.nlpa)
+[![Latest GitHub release](https://img.shields.io/github/v/release/iebb/NekokoLPA2?style=for-the-badge&logo=github&label=Release&color=24292f)](https://github.com/iebb/NekokoLPA2/releases/latest)
+[![TestFlight](https://img.shields.io/badge/TestFlight-2463AB?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/bP38fzC4)
+[![Open the web app](https://img.shields.io/badge/Web_App-5B42BB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://web.lpa.ee)
 
 ## What you can do
 
