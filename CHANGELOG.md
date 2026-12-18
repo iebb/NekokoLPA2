@@ -4,6 +4,21 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+## [2.9.0+612] - 2026-12-19
+
+### Added
+- FOESIM/7eSIM eSIM-BLE Bluetooth readers (#72).
+
+### Changed
+- Profile preview: Download is the main button, with separate Cancel and Later buttons below it (#73). Cancel turns the download down; Later asks the carrier to keep the activation code for another try, which not every carrier honours.
+- eUICC information: values line up, and tapping one copies it.
+- eSIM transfer over OMAPI asks before enabling the source profile, since on some cards a profile's access rules block the app once it is enabled. If the switch fails, it explains how to switch back with SIM Toolkit (#71).
+- QRTR reader: when the firmware's SELinux policy refuses Shizuku started over ADB a QRTR socket, the QRTR setting says so instead of the reader silently going missing (#70).
+
+### Fixed
+- SE HAL: enabling or disabling a profile with a 19-digit ICCID, including the source profile of an eSIM transfer, no longer fails with "Invalid ICCID" (#71).
+- VoWiFi: send the device identity (IMEI) in the format 3GPP TS 24.302 specifies, and again when the ePDG asks for it. ePDGs that read it, such as One NZ's, rejected the connection with INVALID_SYNTAX (#69).
+
 ## [2.8.2+611] - 2026-11-29
 
 ### Fixed
