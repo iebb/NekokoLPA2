@@ -920,6 +920,7 @@
   "downloadBusyCannotLeave": "请等待当前操作完成。",
   "qrtrReaderTitle": "高通调制解调器（QRTR）",
   "qrtrReaderSubtitle": "高通的低级调制解调器协议 (需要 Shizuku)",
+  "qrtrReaderSocketDenied": "Blocked by this firmware's SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.",
   "voWifiCallHistory": "通话记录",
   "voWifiRefreshCallHistory": "刷新通话记录",
   "voWifiKeypad": "数字键盘",

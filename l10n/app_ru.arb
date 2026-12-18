@@ -920,6 +920,7 @@
   "downloadBusyCannotLeave": "Please wait for the current operation to finish.",
   "qrtrReaderTitle": "Qualcomm modem (QRTR)",
   "qrtrReaderSubtitle": "Qualcomm's low-level modem protocol (requires Shizuku)",
+  "qrtrReaderSocketDenied": "Blocked by this firmware's SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.",
   "voWifiCallHistory": "Call history",
   "voWifiRefreshCallHistory": "Refresh call history",
   "voWifiKeypad": "Keypad",
