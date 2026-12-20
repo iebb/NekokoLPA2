@@ -47,6 +47,27 @@ privileged app](docs/android-root.md) can provide Telephony API access.
 2. Plug in your reader, scan for a Bluetooth device, or configure a remote reader. Grant any requested device permissions.
 3. Select the reader or SIM slot to see its profiles. To install a new one, choose **Download Profile** and scan the carrier’s QR code or enter the activation code.
 
+### Supported Bluetooth readers
+
+Match your reader or Bluetooth eSIM card to the name shown in the scan.
+The letters and numbers at the end vary by device.
+
+| Brand and model | Bluetooth name examples |
+| --- | --- |
+| 9eSIM / SimLink (legacy) | `eSIM_Writer` |
+| 9eSIM | `9eSIM12AB34` (six hexadecimal digits) |
+| 9eSIM B0 Plus | `9eSIM12345678` (eight decimal digits) |
+| BeeSIM | `BeeSIM`, `BeeSIM-Reader` |
+| ESTKme RED | `ESTKme-RED` (first generation), `ESTKme RED` (second generation) |
+| FOESIM / 7eSIM (v2.9.0+) | `eSIM-BLE-12345678`, `eSIM-BLER-12345678` |
+| GlocalMe | `GlocalMe` |
+| Linklan / Linksfield (v2.7.0+) | `BLE-eSIM-12345678` |
+| Tianyu (TYBLE) | `SCT-BT-12345678`, `TES-BT-12345678` |
+| Xesim X7 (v2.8.0+) | `Xesim123456` (six hexadecimal digits) |
+
+Compatibility depends on the model and firmware. For GlocalMe, use the
+native app for Bluetooth discovery.
+
 ### Experimental Wi-Fi calling and SMS
 
 These features require an external reader and a carrier that supports Wi-Fi

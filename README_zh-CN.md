@@ -35,6 +35,25 @@ NekokoLPA2 是一款跨平台 eSIM 管理应用，可操作本机 eUICC、外置
 - `OTBridge` 适用于需要 Telephony 访问权限或绕过 OMAPI 策略的已 root Android 环境。
 - Chrome 支持指的是在具备所需浏览器 API 的 Chromium 浏览器中运行的 Web 版本。
 
+## 支持的蓝牙读卡器
+
+在蓝牙扫描结果中查找读卡器或蓝牙 eSIM 卡的名称。名称末尾的字母和数字因设备而异。
+
+| 品牌和型号 | 蓝牙名称示例 |
+| --- | --- |
+| 9eSIM / SimLink（旧款） | `eSIM_Writer` |
+| 9eSIM | `9eSIM12AB34`（6 位十六进制数） |
+| 9eSIM B0 Plus | `9eSIM12345678`（8 位十进制数） |
+| BeeSIM | `BeeSIM`、`BeeSIM-Reader` |
+| ESTKme RED | `ESTKme-RED`（第一代）、`ESTKme RED`（第二代） |
+| FOESIM / 7eSIM（v2.9.0 起） | `eSIM-BLE-12345678`、`eSIM-BLER-12345678` |
+| GlocalMe | `GlocalMe` |
+| Linklan / Linksfield（v2.7.0 起） | `BLE-eSIM-12345678` |
+| Tianyu（TYBLE） | `SCT-BT-12345678`、`TES-BT-12345678` |
+| Xesim X7（v2.8.0 起） | `Xesim123456`（6 位十六进制数） |
+
+兼容性取决于型号和固件版本。搜索 GlocalMe 设备时，请使用原生应用。
+
 ## 翻译
 
 翻译工作在 [Crowdin](https://crowdin.com/project/nekokolpa2) 上进行。
