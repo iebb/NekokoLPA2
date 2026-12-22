@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'notification_processing_queue.dart';
 import 'package:flutter/foundation.dart';
@@ -11,6 +12,7 @@ import 'database_service.dart';
 import 'package:logging/logging.dart';
 import '../services/smdp_client.dart';
 import '../pages/profiles_screen.dart';
+import '../vowifi/session_owner.dart';
 
 // Helper class for send result
 class SendResult {
@@ -18,6 +20,76 @@ class SendResult {
   final int statusCode;
   final String body;
   SendResult(this.success, this.statusCode, this.body);
+}
+
+/// What to do with each kind of notification.
+class _Rules {
+  const _Rules({
+    required this.sendInstall,
+    required this.removeInstall,
+    required this.sendEnable,
+    required this.removeEnable,
+    required this.dropEnable,
+    required this.sendDisable,
+    required this.removeDisable,
+    required this.dropDisable,
+    required this.sendDelete,
+    required this.removeDelete,
+  });
+
+  final bool sendInstall, removeInstall;
+  final bool sendEnable, removeEnable, dropEnable;
+  final bool sendDisable, removeDisable, dropDisable;
+  final bool sendDelete, removeDelete;
+
+  bool get anyEnabled =>
+      sendInstall ||
+      sendEnable ||
+      dropEnable ||
+      sendDisable ||
+      dropDisable ||
+      sendDelete;
+
+  bool get neverRemoves =>
+      !removeInstall &&
+      !removeEnable &&
+      !dropEnable &&
+      !removeDisable &&
+      !dropDisable &&
+      !removeDelete;
+
+  /// `drop` deletes the notification from the card without sending it.
+  ({bool send, bool remove, bool drop}) of(NotificationMetadata metadata) {
+    final event = metadata.profileManagementOperation?.value ?? 0;
+    if ((event & NotificationEvent.notificationInstall) != 0) {
+      return (send: sendInstall, remove: removeInstall, drop: false);
+    }
+    if ((event & NotificationEvent.notificationLocalEnable) != 0) {
+      return (send: sendEnable, remove: removeEnable, drop: dropEnable);
+    }
+    if ((event & NotificationEvent.notificationLocalDisable) != 0) {
+      return (send: sendDisable, remove: removeDisable, drop: dropDisable);
+    }
+    if ((event & NotificationEvent.notificationLocalDelete) != 0) {
+      return (send: sendDelete, remove: removeDelete, drop: false);
+    }
+    return (send: false, remove: false, drop: false);
+  }
+}
+
+/// The work one card needs, decided while its session was open.
+class _Plan {
+  _Plan(this.eid, this.readerId);
+
+  final String eid;
+  final String? readerId;
+
+  /// Notifications to send, by server address.
+  final sends = <String, List<PendingNotification>>{};
+
+  /// Card entries to remove: sequence number to ICCID.
+  final removals = <int, String>{};
+  final sent = <int>{};
 }
 
 class NotificationService {
@@ -39,9 +111,19 @@ class NotificationService {
   final Future<SendResult> Function(PendingNotification, String)? _sender;
   final _queue = NotificationProcessingQueue();
   int _activeRuns = 0;
+  int _cardUsers = 0;
+
+  // The card is free while a notification is sent, so another run or a manual
+  // send can reach the same notification. Both then share one delivery.
+  final _deliveries = <String, Future<SendResult>>{};
   String? currentEid;
 
+  /// True from the start of a run to its end, including sends.
   final ValueNotifier<bool> isProcessing = ValueNotifier<bool>(false);
+
+  /// True only while a run needs the card. Other card work must wait for this;
+  /// it need not wait for a server to answer.
+  final ValueNotifier<bool> isUsingCard = ValueNotifier<bool>(false);
 
   final ValueNotifier<bool> isPaused = ValueNotifier<bool>(false);
   bool _pauseRequestedByUser = false;
@@ -64,35 +146,84 @@ class NotificationService {
     final iccid = metadata?.iccid == null
         ? 'Unknown'
         : HexUtils.swapNibbles(HexUtils.bytesToHex(metadata!.iccid!));
-    final content = base64Encode(notification.encode());
-    if (eid != null &&
-        seq != null &&
-        await _database.isNotificationSent(eid, seq, iccid, content: content)) {
-      return true;
+    if (eid == null || seq == null) {
+      return (await sendNotificationRaw(notification, address)).success;
     }
-    final result = await sendNotificationRaw(notification, address);
-    if (eid != null && seq != null) {
-      await _database.saveNotification(
-        NotificationRecord(
-          eid: eid,
-          iccid: iccid,
-          seqNumber: seq,
-          content: content,
-          timestamp: DateTime.now().millisecondsSinceEpoch,
-          status: result.success ? 1 : 2,
-          responseCode: result.statusCode,
-          responseContent: result.body,
-          notificationServer: address,
-          notificationType: _getNotificationType(metadata),
-        ),
-      );
-      if (result.success) {
-        currentEid = eid;
-        sentSeq.value = null;
-        sentSeq.value = seq;
-      }
+    final result = await _deliver(
+      notification,
+      address,
+      eid: eid,
+      seq: seq,
+      iccid: iccid,
+    );
+    if (result.success) {
+      currentEid = eid;
+      sentSeq.value = null;
+      sentSeq.value = seq;
     }
     return result.success;
+  }
+
+  /// Sends one notification of a known card at most once, however many callers
+  /// ask for it at the same time.
+  Future<SendResult> _deliver(
+    PendingNotification notification,
+    String address, {
+    required String eid,
+    required int seq,
+    required String iccid,
+  }) {
+    final content = base64Encode(notification.encode());
+    final key = '${eid.toLowerCase()}|$seq|${iccid.toLowerCase()}|$content';
+    final running = _deliveries[key];
+    if (running != null) return running;
+
+    Future<SendResult> deliver() async {
+      try {
+        if (await _database.isNotificationSent(
+          eid,
+          seq,
+          iccid,
+          content: content,
+        )) {
+          return SendResult(true, 0, 'Already sent');
+        }
+        await _database.saveNotification(
+          NotificationRecord(
+            eid: eid,
+            iccid: iccid,
+            seqNumber: seq,
+            content: content,
+            timestamp: DateTime.now().millisecondsSinceEpoch,
+            status: 0,
+            notificationServer: address,
+            notificationType: _getNotificationType(
+              ProfileManager.extractMetadata(notification),
+            ),
+            deletePending: 0,
+          ),
+        );
+        final result = await sendNotificationRaw(notification, address);
+        await _database.updateNotificationStatus(
+          eid,
+          seq,
+          iccid,
+          result.success ? 1 : 2,
+          responseCode: result.statusCode,
+          responseContent: result.body,
+        );
+        if (result.success && currentEid == eid) {
+          sentSeq.value = seq;
+          if (pendingCount.value > 0) pendingCount.value--;
+        }
+        return result;
+      } finally {
+        // Only now does the database answer for this notification.
+        _deliveries.remove(key);
+      }
+    }
+
+    return _deliveries[key] = deliver();
   }
 
   Future<SendResult> sendNotificationRaw(
@@ -115,6 +246,11 @@ class NotificationService {
     }
   }
 
+  /// Sends and removes the card's notifications as the caller's settings ask.
+  ///
+  /// With a [channel], everything runs on it, inside the caller's reservation.
+  /// Without one, the card is reserved only to read it and to remove entries;
+  /// it is free while servers are contacted.
   Future<void> processPendingNotifications(
     ProfileManager manager,
     Channel? channel, {
@@ -131,113 +267,25 @@ class NotificationService {
     required bool autoSendDelete,
     required bool autoRemoveDelete,
   }) async {
-    if (channel == null) {
-      await _queue.run(
-        () => _processRequest(
-          manager,
-          null,
-          readerName: readerName,
-          eid: eid,
-          autoSendInstall: autoSendInstall,
-          autoRemoveInstall: autoRemoveInstall,
-          autoSendEnable: autoSendEnable,
-          autoRemoveEnable: autoRemoveEnable,
-          deleteWithoutSendingEnable: deleteWithoutSendingEnable,
-          autoSendDisable: autoSendDisable,
-          autoRemoveDisable: autoRemoveDisable,
-          deleteWithoutSendingDisable: deleteWithoutSendingDisable,
-          autoSendDelete: autoSendDelete,
-          autoRemoveDelete: autoRemoveDelete,
-        ),
-      );
-    } else {
-      await _processRequest(
-        manager,
-        channel,
-        readerName: readerName,
-        eid: eid,
-        autoSendInstall: autoSendInstall,
-        autoRemoveInstall: autoRemoveInstall,
-        autoSendEnable: autoSendEnable,
-        autoRemoveEnable: autoRemoveEnable,
-        deleteWithoutSendingEnable: deleteWithoutSendingEnable,
-        autoSendDisable: autoSendDisable,
-        autoRemoveDisable: autoRemoveDisable,
-        deleteWithoutSendingDisable: deleteWithoutSendingDisable,
-        autoSendDelete: autoSendDelete,
-        autoRemoveDelete: autoRemoveDelete,
-      );
-    }
-  }
-
-  Future<void> _processRequest(
-    ProfileManager manager,
-    Channel? channel, {
-    String? readerName,
-    String? eid,
-    required bool autoSendInstall,
-    required bool autoRemoveInstall,
-    required bool autoSendEnable,
-    required bool autoRemoveEnable,
-    required bool deleteWithoutSendingEnable,
-    required bool autoSendDisable,
-    required bool autoRemoveDisable,
-    required bool deleteWithoutSendingDisable,
-    required bool autoSendDelete,
-    required bool autoRemoveDelete,
-  }) async {
-    if (channel == null && ForegroundCardSession.isOpen) return;
+    final rules = _Rules(
+      sendInstall: autoSendInstall,
+      removeInstall: autoRemoveInstall,
+      sendEnable: autoSendEnable,
+      removeEnable: autoRemoveEnable,
+      dropEnable: deleteWithoutSendingEnable,
+      sendDisable: autoSendDisable,
+      removeDisable: autoRemoveDisable,
+      dropDisable: deleteWithoutSendingDisable,
+      sendDelete: autoSendDelete,
+      removeDelete: autoRemoveDelete,
+    );
     _activeRuns++;
     isProcessing.value = true;
     try {
-      // Use adapter.runExclusive (if Ccid) or just ensure single channel.
-      // We'll wrap the whole flow in a single session if channel is null.
       if (channel == null) {
-        await manager.adapter.runExclusive(() async {
-          if (readerName != null &&
-              manager.adapter.connectedReader?.id != readerName) {
-            return;
-          }
-          if (ForegroundCardSession.isOpen) return;
-          final ch = await manager.openSession();
-          try {
-            await _runProcess(
-              manager,
-              ch,
-              readerName: readerName,
-              eid: eid,
-              autoSendInstall: autoSendInstall,
-              autoRemoveInstall: autoRemoveInstall,
-              autoSendEnable: autoSendEnable,
-              autoRemoveEnable: autoRemoveEnable,
-              deleteWithoutSendingEnable: deleteWithoutSendingEnable,
-              autoSendDisable: autoSendDisable,
-              autoRemoveDisable: autoRemoveDisable,
-              deleteWithoutSendingDisable: deleteWithoutSendingDisable,
-              autoSendDelete: autoSendDelete,
-              autoRemoveDelete: autoRemoveDelete,
-            );
-          } finally {
-            await ch.close();
-          }
-        });
+        await _processWithOwnSessions(manager, rules, readerName, eid);
       } else {
-        await _runProcess(
-          manager,
-          channel,
-          readerName: readerName,
-          eid: eid,
-          autoSendInstall: autoSendInstall,
-          autoRemoveInstall: autoRemoveInstall,
-          autoSendEnable: autoSendEnable,
-          autoRemoveEnable: autoRemoveEnable,
-          deleteWithoutSendingEnable: deleteWithoutSendingEnable,
-          autoSendDisable: autoSendDisable,
-          autoRemoveDisable: autoRemoveDisable,
-          deleteWithoutSendingDisable: deleteWithoutSendingDisable,
-          autoSendDelete: autoSendDelete,
-          autoRemoveDelete: autoRemoveDelete,
-        );
+        await _usingCard(() => _processOn(manager, channel, rules, eid));
       }
     } catch (e) {
       final errStr = e.toString().toLowerCase();
@@ -252,396 +300,373 @@ class NotificationService {
 
       if (ProfilesScreen.isSwitchingGlobal && isConnectivity) {
         _log.info(
-          "Connectivity error while fetching notifications (switching profile): $e",
+          "Connectivity error while processing notifications (switching profile): $e",
         );
         return;
       }
-      _log.severe("Error fetching notifications: $e");
+      _log.severe("Error processing notifications: $e");
     } finally {
       _activeRuns--;
       isProcessing.value = _activeRuns != 0;
     }
   }
 
-  Future<void> _runProcess(
-    ProfileManager manager,
-    Channel channel, {
-    String? readerName,
-    String? eid,
-    required bool autoSendInstall,
-    required bool autoRemoveInstall,
-    required bool autoSendEnable,
-    required bool autoRemoveEnable,
-    required bool deleteWithoutSendingEnable,
-    required bool autoSendDisable,
-    required bool autoRemoveDisable,
-    required bool deleteWithoutSendingDisable,
-    required bool autoSendDelete,
-    required bool autoRemoveDelete,
-  }) async {
-    final anyEnabled =
-        autoSendInstall ||
-        autoSendEnable ||
-        deleteWithoutSendingEnable ||
-        autoSendDisable ||
-        deleteWithoutSendingDisable ||
-        autoSendDelete;
-
+  Future<T> _usingCard<T>(Future<T> Function() action) async {
+    _cardUsers++;
+    isUsingCard.value = true;
     try {
-      isFetching.value = true;
-      final currentEid = await manager.getEid(useChannel: channel);
-      if (eid != null &&
-          eid != 'Unknown' &&
-          currentEid.toLowerCase() != eid.toLowerCase()) {
-        _log.info('Skipping notification request for a card that has changed');
-        return;
-      }
-      final notifications = await manager.retrieveNotifications(
-        useChannel: channel,
-      );
-      isFetching.value = false;
-
-      // Perform sync and update pending count (Current Card only)
-      await syncAndGetCount(currentEid, notifications);
-
-      if (notifications.isEmpty) return;
-
-      if (anyEnabled) {
-        // Process notifications
-        await _backgroundProcess(
-          notifications,
-          manager,
-          readerName,
-          eid: currentEid,
-          channel: channel,
-          autoSendInstall: autoSendInstall,
-          autoRemoveInstall: autoRemoveInstall,
-          autoSendEnable: autoSendEnable,
-          autoRemoveEnable: autoRemoveEnable,
-          deleteWithoutSendingEnable: deleteWithoutSendingEnable,
-          autoSendDisable: autoSendDisable,
-          autoRemoveDisable: autoRemoveDisable,
-          deleteWithoutSendingDisable: deleteWithoutSendingDisable,
-          autoSendDelete: autoSendDelete,
-          autoRemoveDelete: autoRemoveDelete,
-        );
-      }
+      return await action();
     } finally {
-      // isFetching already set locally above if successful or here if failed
-      isFetching.value = false;
+      _cardUsers--;
+      isUsingCard.value = _cardUsers != 0;
     }
   }
 
-  Future<void> _backgroundProcess(
-    List<PendingNotification> notifications,
+  /// Runs [action] in a card session of its own. Returns false, without having
+  /// run it, when the card is not [readerId]'s or something else needs it.
+  Future<bool> _inOwnSession(
     ProfileManager manager,
-    String? readerName, {
+    String? readerId,
+    Future<void> Function(Channel channel) action,
+  ) async {
+    if (_cardTakenElsewhere) return false;
+    var ran = false;
+    (Object, StackTrace)? failure;
+    await _usingCard(
+      () => _queue.run(() async {
+        // The queue runs jobs in the root zone, and an error cannot leave it
+        // for a caller in another error zone. Carry it out as a value.
+        try {
+          await manager.adapter.runExclusive(() async {
+            if (_cardTakenElsewhere ||
+                (readerId != null &&
+                    manager.adapter.connectedReader?.id != readerId)) {
+              return;
+            }
+            final channel = await manager.openSession();
+            try {
+              ran = true;
+              await action(channel);
+            } finally {
+              await channel.close();
+            }
+          });
+        } catch (error, stack) {
+          failure = (error, stack);
+        }
+      }),
+    );
+    if (failure case (final error, final stack)) {
+      Error.throwWithStackTrace(error, stack);
+    }
+    return ran;
+  }
+
+  /// A download keeps its channel open between commands, and Wi-Fi calling
+  /// keeps the reader until the user stops it. Do not wait for either.
+  bool get _cardTakenElsewhere =>
+      ForegroundCardSession.isOpen ||
+      VoWifiSessionOwner.instance.activeService != null;
+
+  Future<void> _processWithOwnSessions(
+    ProfileManager manager,
+    _Rules rules,
+    String? readerName,
     String? eid,
-    Channel? channel,
-    required bool autoSendInstall,
-    required bool autoRemoveInstall,
-    required bool autoSendEnable,
-    required bool autoRemoveEnable,
-    required bool deleteWithoutSendingEnable,
-    required bool autoSendDisable,
-    required bool autoRemoveDisable,
-    required bool deleteWithoutSendingDisable,
-    required bool autoSendDelete,
-    required bool autoRemoveDelete,
-  }) async {
-    final currentEid = eid ?? "Unknown";
-    final seqsToRemove = <int>{};
-    final seqToIccid = <int, String>{};
-    final processedAsSent = <int>{};
+  ) async {
+    _Plan? prepared;
+    await _inOwnSession(manager, readerName, (channel) async {
+      final plan = await _prepare(manager, channel, rules, eid);
+      // Nothing to wait for: finish while the session is open.
+      if (plan != null && plan.sends.isEmpty && plan.removals.isNotEmpty) {
+        await _removeEntries(manager, channel, plan);
+        if (plan.removals.isEmpty) await _finalSync(manager, channel, plan);
+      }
+      prepared = plan;
+    });
+    final plan = prepared;
+    if (plan == null) return;
+
+    final hadSends = plan.sends.isNotEmpty;
+    await _sendAll(plan, rules);
 
     try {
-      // HAL automatic send-only flows must not remove historical pending deletes.
-      final halSendOnly =
-          (channel is HalDownloadChannel ||
-              manager.adapter.connectedReader?.source is SeHalAdapter) &&
-          !autoRemoveInstall &&
-          !autoRemoveEnable &&
-          !deleteWithoutSendingEnable &&
-          !autoRemoveDisable &&
-          !deleteWithoutSendingDisable &&
-          !autoRemoveDelete;
+      while (plan.removals.isNotEmpty) {
+        await _waitWhilePaused();
+        // The user may have started a switch, or moved to another card, since.
+        if (ProfilesScreen.isSwitchingGlobal) break;
+        var sameCard = false;
+        final ran = await _inOwnSession(manager, plan.readerId, (
+          channel,
+        ) async {
+          if (ProfilesScreen.isSwitchingGlobal) return;
+          final current = await manager.getEid(useChannel: channel);
+          if (current.toLowerCase() != plan.eid.toLowerCase()) return;
+          sameCard = true;
+          await _removeEntries(manager, channel, plan);
+          if (plan.removals.isEmpty) await _finalSync(manager, channel, plan);
+        });
+        if (!ran || !sameCard) break;
+      }
+    } finally {
+      await _deferRemovals(plan);
+    }
+    if (hadSends) await _recount(plan.eid);
+  }
+
+  Future<void> _processOn(
+    ProfileManager manager,
+    Channel channel,
+    _Rules rules,
+    String? eid,
+  ) async {
+    final plan = await _prepare(manager, channel, rules, eid);
+    if (plan == null) return;
+    await _sendAll(plan, rules);
+    while (plan.removals.isNotEmpty) {
+      await _waitWhilePaused();
+      await _removeEntries(manager, channel, plan);
+    }
+    await _finalSync(manager, channel, plan);
+  }
+
+  /// Reads the card and decides what to do with it. Null when there is nothing
+  /// to do or the card is not [expectedEid].
+  Future<_Plan?> _prepare(
+    ProfileManager manager,
+    Channel channel,
+    _Rules rules,
+    String? expectedEid,
+  ) async {
+    final String eid;
+    final List<PendingNotification> notifications;
+    try {
+      isFetching.value = true;
+      eid = await manager.getEid(useChannel: channel);
+      if (expectedEid != null &&
+          expectedEid != 'Unknown' &&
+          eid.toLowerCase() != expectedEid.toLowerCase()) {
+        _log.info('Skipping notification request for a card that has changed');
+        return null;
+      }
+      notifications = await manager.retrieveNotifications(useChannel: channel);
+    } finally {
+      isFetching.value = false;
+    }
+
+    // Perform sync and update pending count (Current Card only)
+    await syncAndGetCount(eid, notifications);
+    if (notifications.isEmpty || !rules.anyEnabled) return null;
+
+    final plan = _Plan(eid, manager.adapter.connectedReader?.id);
+    // HAL automatic send-only flows must not remove historical pending deletes.
+    final halSendOnly =
+        (channel is HalDownloadChannel ||
+            manager.adapter.connectedReader?.source is SeHalAdapter) &&
+        rules.neverRemoves;
+    if (!halSendOnly) {
       try {
-        final pendingDeletes = await _database.getDeletePendingNotifications(
-          currentEid,
-        );
-        for (final p in halSendOnly ? <NotificationRecord>[] : pendingDeletes) {
-          seqsToRemove.add(p.seqNumber);
-          seqToIccid[p.seqNumber] = p.iccid;
+        for (final p in await _database.getDeletePendingNotifications(eid)) {
+          plan.removals[p.seqNumber] = p.iccid;
         }
       } catch (e) {
         _log.warning("Error collecting pending deletes: $e");
       }
+    }
 
-      final jobsByRsp = <String, List<PendingNotification>>{};
+    for (final n in notifications) {
+      await _planNotification(manager, channel, rules, plan, n);
+    }
+    return plan;
+  }
 
-      for (var n in notifications) {
-        var metadata = ProfileManager.extractMetadata(n);
-        if (metadata == null) continue;
+  Future<void> _planNotification(
+    ProfileManager manager,
+    Channel channel,
+    _Rules rules,
+    _Plan plan,
+    PendingNotification n,
+  ) async {
+    final eid = plan.eid;
+    var metadata = ProfileManager.extractMetadata(n);
+    if (metadata == null) return;
+    var iccid = _iccidOf(metadata) ?? "Unknown";
+    var seq = metadata.seqNumber ?? -1;
 
-        var iccid = metadata.iccid != null
-            ? HexUtils.swapNibbles(HexUtils.bytesToHex(metadata.iccid!))
-            : "Unknown";
-        var seq = metadata.seqNumber ?? -1;
-
-        // Ensure resolution and backup
-        final existing = await _database.getNotification(
-          currentEid,
-          seq,
-          iccid,
-        );
-
-        if (existing == null) {
-          // No backup or skeleton in DB (shouldn't happen but for safety)
-          if (n.asn1 == null) {
-            // Skeleton from card -> Resolve
-            _log.info("Fetching full signed notification for backup: seq=$seq");
-            n = await manager.resolveNotification(n, useChannel: channel);
-          }
-          metadata = ProfileManager.extractMetadata(n) ?? metadata;
-          iccid = metadata.iccid != null
-              ? HexUtils.swapNibbles(HexUtils.bytesToHex(metadata.iccid!))
-              : iccid;
-          seq = metadata.seqNumber ?? seq;
-          if (await _database.isNotificationSent(
-            currentEid,
-            seq,
-            iccid,
-            content: base64Encode(n.encode()),
-          )) {
-            processedAsSent.add(seq);
-          }
-          // Backup only an unsent payload. Deleting history must stay deleted.
-          if (!processedAsSent.contains(seq)) {
-            _log.info("Backing up notification: seq=$seq iccid=$iccid");
-            await _database.saveNotification(
-              NotificationRecord(
-                eid: currentEid,
-                iccid: iccid,
-                seqNumber: seq,
-                content: base64Encode(n.encode()),
-                timestamp: DateTime.now().millisecondsSinceEpoch,
-                status: existing?.status ?? 0,
-                notificationServer: metadata.notificationAddress,
-                notificationType: _getNotificationType(metadata),
-                deletePending: 0,
-              ),
-            );
-          }
-        } else if (n.asn1 == null) {
-          // Skeleton from card but we HAVE backup in DB -> Resolve from DB
-          _log.info("Restoring notification from local backup: seq=$seq");
-          n = PendingNotification.decode(base64Decode(existing.content));
-          metadata = ProfileManager.extractMetadata(n) ?? metadata;
-          iccid = metadata.iccid != null
-              ? HexUtils.swapNibbles(HexUtils.bytesToHex(metadata.iccid!))
-              : iccid;
-          seq = metadata.seqNumber ?? seq;
-        }
-
-        final op = metadata.profileManagementOperation;
-        int dataByte = op?.value ?? 0;
-
-        bool shouldSend = false;
-        bool shouldRemove = false;
-        bool shouldDeleteWithoutSending = false;
-
-        if ((dataByte & NotificationEvent.notificationInstall) != 0) {
-          shouldSend = autoSendInstall;
-          shouldRemove = autoRemoveInstall;
-        } else if ((dataByte & NotificationEvent.notificationLocalEnable) !=
-            0) {
-          shouldSend = autoSendEnable;
-          shouldRemove = autoRemoveEnable;
-          shouldDeleteWithoutSending = deleteWithoutSendingEnable;
-        } else if ((dataByte & NotificationEvent.notificationLocalDisable) !=
-            0) {
-          shouldSend = autoSendDisable;
-          shouldRemove = autoRemoveDisable;
-          shouldDeleteWithoutSending = deleteWithoutSendingDisable;
-        } else if ((dataByte & NotificationEvent.notificationLocalDelete) !=
-            0) {
-          shouldSend = autoSendDelete;
-          shouldRemove = autoRemoveDelete;
-        }
-
-        if (shouldDeleteWithoutSending && seq != -1) {
-          _log.info(
-            "Deleting notification without sending: seq=$seq iccid=$iccid",
-          );
-          await _database.updateNotificationStatus(
-            currentEid,
-            seq,
-            iccid,
-            3, // status 3
-          );
-
-          seqsToRemove.add(seq);
-          seqToIccid[seq] = iccid;
-          continue;
-        }
-
-        if (shouldSend && metadata.notificationAddress != null) {
-          final isSent = await _database.isNotificationSent(
-            currentEid,
-            seq,
-            iccid,
-            content: base64Encode(n.encode()),
-          );
-          if (isSent) {
-            processedAsSent.add(seq);
-            if (shouldRemove && seq != -1) {
-              seqsToRemove.add(seq);
-              seqToIccid[seq] = iccid;
-            }
-          } else {
-            jobsByRsp
-                .putIfAbsent(metadata.notificationAddress!, () => [])
-                .add(n);
-          }
-        } else if (shouldRemove && seq != -1) {
-          // We should only remove if it doesn't need sending (or it's already sent)
-          seqsToRemove.add(seq);
-          seqToIccid[seq] = iccid;
-        }
+    // Ensure resolution and backup
+    final existing = await _database.getNotification(eid, seq, iccid);
+    if (existing == null) {
+      if (n.asn1 == null) {
+        // Skeleton from card -> Resolve
+        _log.info("Fetching full signed notification for backup: seq=$seq");
+        n = await manager.resolveNotification(n, useChannel: channel);
       }
+    } else if (n.asn1 == null) {
+      // Skeleton from card but we HAVE backup in DB -> Resolve from DB
+      _log.info("Restoring notification from local backup: seq=$seq");
+      n = PendingNotification.decode(base64Decode(existing.content));
+    }
+    metadata = ProfileManager.extractMetadata(n) ?? metadata;
+    iccid = _iccidOf(metadata) ?? iccid;
+    seq = metadata.seqNumber ?? seq;
 
-      if (jobsByRsp.isNotEmpty) {
-        _log.info(
-          "Processing sends for ${jobsByRsp.length} RSPs in parallel...",
-        );
-        await Future.wait(
-          jobsByRsp.entries.map((entry) async {
-            final address = entry.key;
-            final list = entry.value;
+    final content = base64Encode(n.encode());
+    final sent = await _database.isNotificationSent(
+      eid,
+      seq,
+      iccid,
+      content: content,
+    );
+    if (sent) plan.sent.add(seq);
+    // Backup only an unsent payload. Deleting history must stay deleted.
+    if (existing == null && !sent) {
+      _log.info("Backing up notification: seq=$seq iccid=$iccid");
+      await _database.saveNotification(
+        NotificationRecord(
+          eid: eid,
+          iccid: iccid,
+          seqNumber: seq,
+          content: content,
+          timestamp: DateTime.now().millisecondsSinceEpoch,
+          status: 0,
+          notificationServer: metadata.notificationAddress,
+          notificationType: _getNotificationType(metadata),
+          deletePending: 0,
+        ),
+      );
+    }
 
-            for (final n in list) {
-              await _waitWhilePaused();
-              final metadata = ProfileManager.extractMetadata(n);
-              if (metadata == null) continue;
+    final rule = rules.of(metadata);
+    if (rule.drop && seq != -1) {
+      _log.info("Deleting notification without sending: seq=$seq iccid=$iccid");
+      await _database.updateNotificationStatus(
+        eid,
+        seq,
+        iccid,
+        3, // status 3
+      );
+      plan.removals[seq] = iccid;
+      return;
+    }
 
-              String iccid = metadata.iccid != null
-                  ? HexUtils.swapNibbles(HexUtils.bytesToHex(metadata.iccid!))
-                  : "Unknown";
-              int seq = metadata.seqNumber ?? -1;
-
-              // Re-evaluate remove logic
-              final op = metadata.profileManagementOperation;
-              int dataByte = op?.value ?? 0;
-              bool shouldRemove = false;
-              if ((dataByte & NotificationEvent.notificationInstall) != 0) {
-                shouldRemove = autoRemoveInstall;
-              } else if ((dataByte &
-                      NotificationEvent.notificationLocalEnable) !=
-                  0) {
-                shouldRemove = autoRemoveEnable;
-              } else if ((dataByte &
-                      NotificationEvent.notificationLocalDisable) !=
-                  0) {
-                shouldRemove = autoRemoveDisable;
-              } else if ((dataByte &
-                      NotificationEvent.notificationLocalDelete) !=
-                  0) {
-                shouldRemove = autoRemoveDelete;
-              }
-
-              try {
-                await _database.saveNotification(
-                  NotificationRecord(
-                    eid: currentEid,
-                    iccid: iccid,
-                    seqNumber: seq,
-                    content: base64Encode(n.encode()),
-                    timestamp: DateTime.now().millisecondsSinceEpoch,
-                    status: 0,
-                    notificationServer: address,
-                    notificationType: _getNotificationType(metadata),
-                    deletePending: 0,
-                  ),
-                );
-
-                final result = await sendNotificationRaw(n, address);
-                await _database.updateNotificationStatus(
-                  currentEid,
-                  seq,
-                  iccid,
-                  result.success ? 1 : 2,
-                  responseCode: result.statusCode,
-                  responseContent: result.body,
-                );
-
-                if (result.success) {
-                  processedAsSent.add(seq);
-                  sentSeq.value = seq;
-                  if (pendingCount.value > 0) pendingCount.value--;
-
-                  if (shouldRemove && seq != -1) {
-                    seqsToRemove.add(seq);
-                    seqToIccid[seq] = iccid;
-                  }
-                }
-              } catch (e) {
-                _log.warning("Error in send for RSP $address seq $seq: $e");
-              }
-            }
-          }),
-        );
-      }
-
-      // 2. Perform Batch Removal
-      if (seqsToRemove.isNotEmpty) {
-        _log.info(
-          "Performing removal of ${seqsToRemove.length} notifications...",
-        );
-        final uniqueSeqs = seqsToRemove.toList();
-
-        for (final seq in uniqueSeqs) {
-          try {
-            await _waitWhilePaused();
-            processingSeq.value = seq;
-
-            final activeChannel = channel;
-            if (activeChannel == null) {
-              _log.warning("No channel for removal of $seq");
-              continue;
-            }
-
-            await _performRemoval(manager, activeChannel, seq);
-            final iccid = seqToIccid[seq] ?? "Unknown";
-            await _database.setDeletePending(currentEid, seq, iccid, false);
-
-            if (!processedAsSent.contains(seq)) {
-              if (pendingCount.value > 0) pendingCount.value--;
-            }
-            removedSeq.value = seq;
-          } catch (e) {
-            _log.severe("Failed to remove notification $seq: $e");
-            final iccid = seqToIccid[seq] ?? "Unknown";
-            await _database.setDeletePending(currentEid, seq, iccid, true);
-          } finally {
-            processingSeq.value = null;
-          }
-        }
-      }
-
-      // Final Sync
-      try {
-        _log.info("Process finished, performing final notification sync...");
-        final finalNotifications = await manager.retrieveNotifications(
-          useChannel: channel,
-        );
-        await syncAndGetCount(currentEid, finalNotifications);
-      } catch (e) {
-        _log.warning("Final notification sync failed: $e");
-      }
-    } catch (e) {
-      _log.severe("Error in background notification processing: $e");
+    final address = metadata.notificationAddress;
+    if (rule.send && address != null && !sent) {
+      plan.sends.putIfAbsent(address, () => []).add(n);
+    } else if (rule.remove && seq != -1) {
+      // We should only remove if it doesn't need sending (or it's already sent)
+      plan.removals[seq] = iccid;
     }
   }
+
+  /// Sends to all servers in parallel, and in order to each one.
+  Future<void> _sendAll(_Plan plan, _Rules rules) async {
+    if (plan.sends.isEmpty) return;
+    _log.info("Processing sends for ${plan.sends.length} RSPs in parallel...");
+    await Future.wait(
+      plan.sends.entries.map((entry) async {
+        final address = entry.key;
+        for (final n in entry.value) {
+          await _waitWhilePaused();
+          final metadata = ProfileManager.extractMetadata(n);
+          if (metadata == null) continue;
+          final iccid = _iccidOf(metadata) ?? "Unknown";
+          final seq = metadata.seqNumber ?? -1;
+          try {
+            final result = await _deliver(
+              n,
+              address,
+              eid: plan.eid,
+              seq: seq,
+              iccid: iccid,
+            );
+            if (result.success) {
+              plan.sent.add(seq);
+              if (rules.of(metadata).remove && seq != -1) {
+                plan.removals[seq] = iccid;
+              }
+            }
+          } catch (e) {
+            _log.warning("Error in send for RSP $address seq $seq: $e");
+          }
+        }
+      }),
+    );
+  }
+
+  /// Takes entries off [plan] as the card removes them, until none are left or
+  /// the user pauses. An entry the card keeps is retried on a later run.
+  Future<void> _removeEntries(
+    ProfileManager manager,
+    Channel channel,
+    _Plan plan,
+  ) async {
+    _log.info("Performing removal of ${plan.removals.length} notifications...");
+    while (plan.removals.isNotEmpty && !isPaused.value) {
+      final MapEntry(key: seq, value: iccid) = plan.removals.entries.first;
+      processingSeq.value = seq;
+      try {
+        await _performRemoval(manager, channel, seq);
+        await _database.setDeletePending(plan.eid, seq, iccid, false);
+        if (currentEid == plan.eid) {
+          if (!plan.sent.contains(seq) && pendingCount.value > 0) {
+            pendingCount.value--;
+          }
+          removedSeq.value = seq;
+        }
+      } catch (e) {
+        _log.severe("Failed to remove notification $seq: $e");
+        await _database.setDeletePending(plan.eid, seq, iccid, true);
+      } finally {
+        plan.removals.remove(seq);
+        processingSeq.value = null;
+      }
+    }
+  }
+
+  Future<void> _deferRemovals(_Plan plan) async {
+    if (plan.removals.isEmpty) return;
+    _log.info(
+      'The card is not available; ${plan.removals.length} removals are left '
+      'for the next run',
+    );
+    for (final MapEntry(key: seq, value: iccid) in plan.removals.entries) {
+      await _database.setDeletePending(plan.eid, seq, iccid, true);
+    }
+  }
+
+  Future<void> _finalSync(
+    ProfileManager manager,
+    Channel channel,
+    _Plan plan,
+  ) async {
+    try {
+      _log.info("Process finished, performing final notification sync...");
+      await syncAndGetCount(
+        plan.eid,
+        await manager.retrieveNotifications(useChannel: channel),
+      );
+    } catch (e) {
+      _log.warning("Final notification sync failed: $e");
+    }
+  }
+
+  /// Corrects the pending count after sends without reading the card. The user
+  /// may be looking at another card by now, which keeps its own count.
+  Future<void> _recount(String eid) async {
+    final sent = await _database.getSentNotificationSequences(eid);
+    final onCard = currentNotifications.value;
+    if (currentEid != eid || onCard.isEmpty) return;
+    pendingCount.value = onCard
+        .where(
+          (n) => !sent.contains(ProfileManager.extractMetadata(n)?.seqNumber),
+        )
+        .length;
+  }
+
+  static String? _iccidOf(NotificationMetadata metadata) =>
+      metadata.iccid == null
+      ? null
+      : HexUtils.swapNibbles(HexUtils.bytesToHex(metadata.iccid!));
 
   void togglePause() {
     isPaused.value = !isPaused.value;

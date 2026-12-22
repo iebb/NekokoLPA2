@@ -7,8 +7,10 @@ import 'package:logging/logging.dart';
 import 'package:nlpa2/adapter/euicc_adapter.dart';
 import 'package:nlpa2/logic/profile_manager.dart';
 import 'package:nlpa2/models/asn1/rsp_definitions.g.dart';
+import 'package:nlpa2/pages/profiles_screen.dart';
 import 'package:nlpa2/services/database_service.dart';
 import 'package:nlpa2/services/notification_service.dart';
+import 'package:nlpa2/utils/foreground_card_session.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const eid = '89049032000000000000000000000001';
@@ -295,6 +297,181 @@ void main() {
     expect(sends, 2);
   });
 
+  group('while a server is slow', () {
+    late Completer<SendResult> answer;
+    late Completer<void> sending;
+    setUp(() {
+      answer = Completer();
+      sending = Completer();
+      service = NotificationService.forTesting(
+        database: store,
+        sender: (n, address) {
+          sends++;
+          if (!sending.isCompleted) sending.complete();
+          return answer.future;
+        },
+      );
+      manager.card = [notification(NotificationEvent.notificationLocalDelete)];
+    });
+    final delivered = SendResult(true, 204, '');
+
+    Future<NotificationRecord> record() async =>
+        (await store.getAllNotifications()).single;
+
+    test('the card is free, and is reserved again to remove', () async {
+      final run = process(remove: true);
+      await sending.future;
+      expect(service.isProcessing.value, isTrue);
+      expect(service.isUsingCard.value, isFalse);
+      expect(manager.openSessions, 0);
+      expect(manager.adapter.isExclusivelyBusy, isFalse);
+      expect(await manager.adapter.runExclusiveNow(() async => 'free'), 'free');
+      expect(manager.removed, isEmpty);
+
+      answer.complete(delivered);
+      await run;
+      expect(manager.removed, [7]);
+      expect(manager.sessions, 2);
+      expect(manager.openSessions, 0);
+      expect(service.pendingCount.value, 0);
+      expect(service.isProcessing.value, isFalse);
+      expect(service.isUsingCard.value, isFalse);
+    });
+
+    test('a send-only run does not open the card again', () async {
+      final run = process();
+      await sending.future;
+      answer.complete(delivered);
+      await run;
+      expect(manager.sessions, 1);
+      expect(service.pendingCount.value, 0);
+    });
+
+    final interruptions = <String, (void Function(), void Function())>{
+      'another card is inserted': (
+        () => manager.eidValue = '89049032000000000000000000000002',
+        () => manager.eidValue = eid,
+      ),
+      'another reader is selected': (
+        () => manager.adapter.updateConnectedReader(
+          Reader(id: 'ble:other', name: 'Other', source: manager.adapter),
+        ),
+        () => manager.adapter.updateConnectedReader(
+          Reader(id: 'ble:test', name: 'Test', source: manager.adapter),
+        ),
+      ),
+      'a download starts': (
+        ForegroundCardSession.begin,
+        ForegroundCardSession.end,
+      ),
+      'a profile switch starts': (
+        () => ProfilesScreen.isSwitchingGlobal = true,
+        () => ProfilesScreen.isSwitchingGlobal = false,
+      ),
+    };
+    interruptions.forEach((what, steps) {
+      test('$what: removal waits for the next run', () async {
+        final (interrupt, restore) = steps;
+        final run = process(remove: true);
+        await sending.future;
+        interrupt();
+        addTearDown(restore);
+        answer.complete(delivered);
+        await run;
+        expect(manager.removed, isEmpty);
+        expect((await record()).status, 1);
+        expect((await record()).deletePending, 1);
+        expect(service.isUsingCard.value, isFalse);
+
+        restore();
+        await process(remove: true);
+        expect(manager.removed, [7]);
+        expect(sends, 1);
+        expect((await record()).deletePending, 0);
+      });
+    });
+
+    test('a card that cannot be opened again keeps the removal', () async {
+      final run = process(remove: true);
+      await sending.future;
+      manager.openError = StateError('Disconnected');
+      answer.complete(delivered);
+      await run;
+      expect((await record()).deletePending, 1);
+      expect(service.isProcessing.value, isFalse);
+    });
+
+    test('another card shown meanwhile keeps its own count', () async {
+      final run = process();
+      await sending.future;
+      final other = [
+        notification(NotificationEvent.notificationLocalEnable, seq: 1),
+        notification(NotificationEvent.notificationLocalEnable, seq: 2),
+      ];
+      await service.syncAndGetCount('other-card', other);
+      answer.complete(delivered);
+      await run;
+      expect(service.currentEid, 'other-card');
+      expect(service.pendingCount.value, 2);
+      expect(service.currentNotifications.value, hasLength(2));
+    });
+
+    test('overlapping runs and a manual send deliver once', () async {
+      final first = process(remove: true);
+      await sending.future;
+      final borrowed = process(channel: _Channel(manager.adapter));
+      final queued = process();
+      final manual = service.sendNotification(
+        manager.card.single,
+        'smdp.example.test',
+        eid: eid,
+      );
+      await pumpEventQueue();
+      answer.complete(delivered);
+      await Future.wait([first, borrowed, queued]);
+      expect(await manual, isTrue);
+      expect(sends, 1);
+      expect(manager.removed, [7]);
+      expect((await record()).status, 1);
+    });
+
+    test('a pause before removal leaves the card free', () async {
+      final run = process(remove: true);
+      await sending.future;
+      service.togglePause();
+      answer.complete(delivered);
+      await pumpEventQueue();
+      expect(manager.removed, isEmpty);
+      expect(service.isUsingCard.value, isFalse);
+      expect(manager.adapter.isExclusivelyBusy, isFalse);
+      service.togglePause();
+      await run;
+      expect(manager.removed, [7]);
+    });
+  });
+
+  test('a pause between removals closes the session until resumed', () async {
+    manager.card = [
+      notification(NotificationEvent.notificationLocalDelete),
+      notification(NotificationEvent.notificationLocalDelete, seq: 8),
+    ];
+    service.removedSeq.addListener(() {
+      if (service.removedSeq.value == 7) service.togglePause();
+    });
+    final run = process(remove: true);
+    while (!service.isPaused.value) {
+      await pumpEventQueue();
+    }
+    await pumpEventQueue();
+    expect(manager.removed, [7]);
+    expect(manager.openSessions, 0);
+    expect(service.isUsingCard.value, isFalse);
+    service.togglePause();
+    await run;
+    expect(manager.removed, [7, 8]);
+    expect(manager.openSessions, 0);
+  });
+
   test('migration preserves deduplication of existing sent history', () async {
     final n = notification(NotificationEvent.notificationLocalDelete);
     final record = NotificationRecord(
@@ -339,7 +516,15 @@ class _Manager extends ProfileManager {
   @override
   Future<String> getEid({Channel? useChannel}) async => eidValue;
   @override
-  Future<Channel> openSession({List<String>? aids}) async => _Channel(adapter);
+  Future<Channel> openSession({List<String>? aids}) async {
+    if (openError case final error?) throw error;
+    sessions++;
+    openSessions++;
+    return _Channel(adapter, onClose: () => openSessions--);
+  }
+
+  int sessions = 0, openSessions = 0;
+  Object? openError;
   @override
   Future<List<PendingNotification>> retrieveNotifications({
     Channel? useChannel,
@@ -397,7 +582,8 @@ class _Adapter extends BaseAdapter {
 }
 
 class _Channel implements Channel {
-  _Channel(this.adapter);
+  _Channel(this.adapter, {this.onClose});
+  final void Function()? onClose;
   @override
   final Adapter adapter;
   @override
@@ -405,7 +591,7 @@ class _Channel implements Channel {
   @override
   int get channelNumber => 1;
   @override
-  Future<void> close() async {}
+  Future<void> close() async => onClose?.call();
   @override
   Future<Uint8List> transmit(
     int cla,

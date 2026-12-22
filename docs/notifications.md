@@ -6,6 +6,10 @@ A successfully delivered notification stays visible in the card’s notification
 
 **Delete local history entry** removes the saved payload and response from this app’s history. It does not remove anything from the eUICC. The app retains only the EID, ICCID, sequence number and a SHA-256 hash as a delivery receipt, so later automatic processing does not resend the deleted history entry. Receipts are included in database exports; resetting the database clears them.
 
-Automatic processing runs in a serialized card session after the applicable profile operation or refresh. It does not require the notification page to be open. It still requires a connected reader, a running app and access to the notification’s server; iOS does not guarantee execution while the app is suspended.
+Automatic processing runs after the applicable profile operation or refresh. It reserves the card to read the notifications, releases it while they are sent, and reserves it again to remove entries. Profiles can be switched and downloads started while a server is slow to answer. Processing does not require the notification page to be open. It still requires a connected reader, a running app and access to the notification’s server; iOS does not guarantee execution while the app is suspended.
+
+Before removing entries, the app checks that the same eUICC is still in the same reader and that no profile switch, download or Wi-Fi calling session needs it. Otherwise the entries stay on the card, and the next automatic run removes them without sending them again. Pausing also releases the card.
+
+Notifications processed during a download, batch download or eSIM transfer use that operation's card session, which stays open while they are sent.
 
 The fixes for issues #42 and #43 are covered by automated card and network-failure simulations. Physical iOS/9eSIM V3 confirmation remains pending; these changes are newer than release 2.4.2+602.

@@ -404,82 +404,41 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               _loading = false; // UI is now interactive
             });
           }
-
-          // 2. Conditional Processing (Background-ish but on same channel)
-          if (settings.isAnyNotificationProcessingEnabled &&
-              !_isProcessing &&
-              !skipProcessing) {
-            _isProcessing = true;
-            try {
-              _log.info(
-                'Starting synchronized notification processing flow...',
-              );
-              await NotificationService().processPendingNotifications(
-                manager,
-                channel,
-                readerName: widget.reader.id,
-                eid: eid,
-                autoSendInstall: settings.notifAutoSendInstall,
-                autoRemoveInstall: settings.notifAutoRemoveInstall,
-                autoSendEnable: settings.notifAutoSendEnable,
-                autoRemoveEnable: settings.notifAutoRemoveEnable,
-                deleteWithoutSendingEnable:
-                    settings.notifDeleteWithoutSendingEnable,
-                autoSendDisable: settings.notifAutoSendDisable,
-                autoRemoveDisable: settings.notifAutoRemoveDisable,
-                deleteWithoutSendingDisable:
-                    settings.notifDeleteWithoutSendingDisable,
-                autoSendDelete: settings.notifAutoSendDelete,
-                autoRemoveDelete: settings.notifAutoRemoveDelete,
-              );
-              _log.info('Synchronized processing completed.');
-            } finally {
-              _isProcessing = false;
-            }
-
-            // 3. Final Re-sync after processing
-            final finalNotifs = await manager.retrieveNotifications(
-              useChannel: channel,
-            );
-            await NotificationService().syncAndGetCount(eid, finalNotifs);
-
-            // Re-fetch statuses
-            final updatedDbNotifs = await DatabaseService().getNotifications(
-              eid,
-            );
-            final finalSent = await DatabaseService()
-                .getSentNotificationSequences(eid);
-            final updatedDbStatusMap = {
-              for (var r in updatedDbNotifs) r.seqNumber: r.status,
-            };
-            final updatedStatusMap = <int, String>{};
-            final pendingFinalNotifs = <PendingNotification>[];
-            for (final n in finalNotifs) {
-              final seq = ProfileManager.extractMetadata(n)?.seqNumber ?? -1;
-              if (seq != -1) {
-                final dbStatus = updatedDbStatusMap[seq];
-                pendingFinalNotifs.add(n);
-                updatedStatusMap[seq] = finalSent.contains(seq)
-                    ? 'sent'
-                    : (dbStatus == 2 ? 'failed' : 'on-card');
-              }
-            }
-
-            // Sort final list
-            final finalList = _sortNotifications(pendingFinalNotifs);
-            unawaited(_preloadProfileMetadata(finalList));
-
-            if (mounted) {
-              setState(() {
-                _notifications = finalList;
-                _notificationStatus = updatedStatusMap;
-              });
-            }
-          }
         } finally {
           await channel.close();
         }
       });
+
+      // The service reserves the card itself, and not while it is sending.
+      if (settings.isAnyNotificationProcessingEnabled &&
+          !_isProcessing &&
+          !skipProcessing) {
+        _isProcessing = true;
+        try {
+          await NotificationService().processPendingNotifications(
+            manager,
+            null,
+            readerName: widget.reader.id,
+            eid: _eid,
+            autoSendInstall: settings.notifAutoSendInstall,
+            autoRemoveInstall: settings.notifAutoRemoveInstall,
+            autoSendEnable: settings.notifAutoSendEnable,
+            autoRemoveEnable: settings.notifAutoRemoveEnable,
+            deleteWithoutSendingEnable:
+                settings.notifDeleteWithoutSendingEnable,
+            autoSendDisable: settings.notifAutoSendDisable,
+            autoRemoveDisable: settings.notifAutoRemoveDisable,
+            deleteWithoutSendingDisable:
+                settings.notifDeleteWithoutSendingDisable,
+            autoSendDelete: settings.notifAutoSendDelete,
+            autoRemoveDelete: settings.notifAutoRemoveDelete,
+          );
+        } finally {
+          _isProcessing = false;
+        }
+        // Failed sends change no list, so their status is read here.
+        _onNotificationsChanged();
+      }
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -694,56 +653,64 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     try {
       final adapter = CompositeAdapter();
-      final success = await adapter.runExclusive(() async {
-        await adapter.connect(widget.reader);
-        final manager = ProfileManager(adapter);
-        final channel = await manager.openSession();
-        try {
-          final eid = await manager.getEid(useChannel: channel);
-          if (_eid != null && _eid != 'Unknown' && eid != _eid) {
-            throw StateError('The selected eUICC changed before sending');
-          }
-          final resolved = notification.asn1 == null
+      final manager = ProfileManager(adapter);
+      Future<T> onCard<T>(Future<T> Function(Channel channel) action) =>
+          adapter.runExclusive(() async {
+            await adapter.connect(widget.reader);
+            final channel = await manager.openSession();
+            try {
+              return await action(channel);
+            } finally {
+              await channel.close();
+            }
+          });
+
+      final (eid, resolved) = await onCard((channel) async {
+        final eid = await manager.getEid(useChannel: channel);
+        if (_eid != null && _eid != 'Unknown' && eid != _eid) {
+          throw StateError('The selected eUICC changed before sending');
+        }
+        return (
+          eid,
+          notification.asn1 == null
               ? await manager.resolveNotification(
                   notification,
                   useChannel: channel,
                 )
-              : notification;
-          final sent = await NotificationService().sendNotification(
-            resolved,
-            address,
-            eid: eid,
-          );
-          if (sent &&
-              _willDeleteNotification(
-                ProfileManager.extractMetadata(resolved)!,
-              )) {
-            try {
-              await NotificationService().removeFromCard(
-                manager,
-                channel,
-                ProfileManager.extractMetadata(resolved)!.seqNumber!,
-                expectedEid: eid,
-              );
-            } catch (error) {
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      AppLocalizations.of(
-                        context,
-                      )!.failedToRemove(error.toString()),
-                    ),
-                  ),
-                );
-              }
-            }
-          }
-          return sent;
-        } finally {
-          await channel.close();
-        }
+              : notification,
+        );
       });
+      // The card stays free for other work while the server answers.
+      final success = await NotificationService().sendNotification(
+        resolved,
+        address,
+        eid: eid,
+      );
+      final metadata = ProfileManager.extractMetadata(resolved)!;
+      if (success && _willDeleteNotification(metadata)) {
+        try {
+          await onCard(
+            (channel) => NotificationService().removeFromCard(
+              manager,
+              channel,
+              metadata.seqNumber!,
+              expectedEid: eid,
+            ),
+          );
+        } catch (error) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  AppLocalizations.of(
+                    context,
+                  )!.failedToRemove(error.toString()),
+                ),
+              ),
+            );
+          }
+        }
+      }
 
       // Close loading dialog
       if (mounted) Navigator.of(context).pop();
