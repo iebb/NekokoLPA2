@@ -1411,3 +1411,56 @@
   "redactionRandomIcon": "استخدام أيقونة عشوائية",
   "cloudSubtitle": "المساعدة في تحسين التوافق وتقدير الحجم",
   "cloudStatistics": "جمع الإحصائيات",
+  "cloudExplanation": "تجمع سحابة Nekoko إحصائيات تثبيت مجهولة الهوية للتنبؤ بشكل أفضل بأحجام الشرائح ومشكلات التوافق. يتم جمع بيانات التثبيت فقط، دون أي معلومات شخصية. لن يتوفر تقدير الحجم عند إيقاف تشغيل هذا الخيار.",
+  "cloudEnable": "تمكين سحابة Nekoko",
+  "cloudEnableSubtitle": "المساهمة في تحسين قاعدة البيانات",
+  "cloudEstimateSize": "تقدير حجم الشريحة",
+  "cloudEstimateSizeSubtitle": "التنبؤ باستخدام التخزين للشرائح المثبتة",
+  "clearIconCache": "مسح ذاكرة التخزين المؤقت للأيقونات",
+  "clearIconCacheSubtitle": "إزالة جميع أيقونات المشغلين المخزنة مؤقتًا",
+  "clearIconCacheConfirmation": "سيؤدي هذا إلى إزالة جميع أيقونات المشغلين المخزنة مؤقتًا، وسيتم تنزيلها مرة أخرى عند الحاجة.",
+  "clearAction": "مسح",
+  "iconCacheCleared": "تم مسح ذاكرة التخزين المؤقت للأيقونات",
+  "iconCacheClearFailed": "تعذر مسح ذاكرة التخزين المؤقت للأيقونات: {error}",
+  "@iconCacheClearFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationPermission": "إذن الإشعارات",
+  "defaultPasswordSaved": "تم حفظ كلمة المرور الافتراضية",
+  "databaseFileNotFound": "ملف قاعدة البيانات غير موجود.",
+  "databaseFolderNotFound": "مجلد قاعدة البيانات غير موجود.",
+  "databaseFolderOpenFailed": "تعذر فتح مجلد قاعدة البيانات: {error}",
+  "@databaseFolderOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsLoadFailed": "تعذر تحميل الوسوم: {error}",
+  "@tagsLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "toggleTorch": "تشغيل أو إيقاف الفلاش",
+  "resetToDefault": "إعادة التعيين إلى الافتراضي",
+  "clearSearch": "مسح البحث",
+  "deleteReminder": "حذف التذكير",
+  "readerWebBluetooth": "عبر متصفحك",
+  "readerBluetooth": "قارئ بطاقات لاسلكي",
+  "readerUsbConnect": "توصيل قارئ USB",
+  "readerUsbConnectSubtitle": "عبر متصفحك (قارئات SCRP)",
+  "readerExtensionSubtitle": "لقارئات البطاقات الذكية USB الأخرى",
+  "readerRemoteSubtitle": "قارئ بطاقات على جهاز آخر",
+  "errorBluetoothLost": "قارئ البطاقات عبر البلوتوث لا يستجيب. قم بتشغيله وأبقه قريبًا وحاول مرة أخرى.",
+  "copyAddress": "نسخ العنوان",
+  "showOrHidePassword": "إظهار أو إخفاء كلمة المرور",
+  "addAidTooltip": "إضافة AID"
+}
