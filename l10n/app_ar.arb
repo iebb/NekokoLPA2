@@ -1,0 +1,1479 @@
+{
+  "addBluetoothReader": "إضافة قارئ بلوتوث",
+  "bluetoothSetupFailed": "تعذر إعداد قارئ البلوتوث. تأكد من تفعيل البلوتوث وقرب القارئ منك، ثم حاول مرة أخرى.",
+  "settingsTitle": "الإعدادات",
+  "displaySettings": "إعدادات العرض",
+  "appearance": "المظهر",
+  "appearanceSubtitle": "تخصيص السمة والتخطيط وتفضيلات العرض",
+  "darkMode": "الوضع الداكن",
+  "themeStyle": "نمط السمة",
+  "themeStyleSubtitle": "الاختيار بين النمط المخصص ونمط MD3",
+  "customDesign": "نمط Nekoko",
+  "stockMD3": "نمط MD3 القياسي",
+  "waterfallLayout": "تخطيط متدرج (Waterfall)",
+  "waterfallLayoutSubtitle": "استخدام تخطيط Masonry على الشاشات العريضة",
+  "system": "النظام",
+  "light": "فاتح",
+  "dark": "داكن",
+  "language": "اللغة",
+  "systemLanguage": "لغة النظام",
+  "general": "عام",
+  "ui": "واجهة المستخدم",
+  "autoLoadProfiles": "تحميل الشرائح تلقائيًا",
+  "autoLoadProfilesSubtitle": "تحميل الشرائح عند اختيار القارئ",
+  "loadProfileIcons": "تحميل أيقونات الشرائح",
+  "loadProfileIconsSubtitle": "جلب أيقونات الشرائح من eUICC (أبطأ)",
+  "useNekokoIcons": "استخدام أيقونات المشغلين",
+  "useNekokoIconsSubtitle": "جلب شعارات شركات الاتصالات من operator-icons",
+  "forceDeviceDropdown": "فرض القائمة المنسدلة للأجهزة",
+  "forceDeviceDropdownSubtitle": "استخدام القائمة المنسدلة دائمًا لاختيار الجهاز",
+  "sizeDisplayUnit": "وحدة عرض الحجم",
+  "sizeDisplayUnitSubtitle": "تنسيق الوحدة لعرض مساحة التخزين",
+  "phoneFormat": "تنسيق رقم الهاتف",
+  "phoneFormatSubtitle": "تنسيق عرض أرقام الهواتف",
+  "notifications": "الإشعارات",
+  "notificationSettings": "إعدادات الإشعارات",
+  "notificationSettingsSubtitle": "تهيئة المعالجة التلقائية والحذف",
+  "notificationHistory": "سجل الإشعارات",
+  "notificationHistorySubtitle": "البحث عن الإشعارات المرسلة وإدارتها وإعادة إرسالها",
+  "tagsAndReminders": "الوسوم والتذكيرات",
+  "tagManager": "مدير الوسوم",
+  "tagManagerSubtitle": "إنشاء وتعديل وسوم الشرائح",
+  "tagReminders": "تذكيرات الوسوم",
+  "tagRemindersSubtitle": "إشعارات مجدولة بناءً على وسوم التاريخ",
+  "manageTagsAndReminders": "إدارة الوسوم والتذكيرات",
+  "manageTagsAndRemindersSubtitle": "تهيئة الوسوم والأذونات وتنبيهات الاختبار",
+  "viewScheduledReminders": "عرض التذكيرات المجدولة",
+  "viewScheduledRemindersSubtitle": "إدارة إشعارات الوسوم القادمة",
+  "connectivity": "الاتصال",
+  "remoteReaders": "القارئات البعيدة",
+  "remoteReadersSubtitle": "تهيئة تطبيقات RemoCard المصاحبة",
+  "enableBle": "موصل البلوتوث",
+  "enableBleSubtitle": "تمكين البحث عن قارئات البلوتوث والاتصال بها",
+  "enableCcid": "موصل USB CCID",
+  "enableCcidSubtitle": "تمكين قارئات البطاقات الذكية عبر USB (CCID)",
+  "enableOmapi": "موصل OMAPI",
+  "enableOmapiSubtitle": "تمكين وظيفة Open Mobile API لإدارة eUICC عبر OMAPI.",
+  "enableTmapi": "موصل Telephony API",
+  "enableTmapiSubtitle": "تمكين وظيفة Telephony API لإدارة eUICC عبر شريحة SIM.",
+  "readerTypes": "أنواع القارئات",
+  "readerTypesSubtitle": "إدارة أنواع القارئات المفعلة (CCID، بلوتوث، بعيد، إلخ)",
+  "enabledReaderTypes": "أنواع القارئات المفعلة",
+  "enabledReaderTypesSubtitle": "التحكم في أنواع القارئات المتاحة في التطبيق",
+  "remoteReaderSettings": "إعدادات القارئ البعيد",
+  "remoteReaderSettingsSubtitle": "تهيئة خوادم واتصالات القارئات البعيدة",
+  "ccidReaderTitle": "CCID (USB/PC/SC)",
+  "ccidReaderSubtitle": "قارئات البطاقات الذكية USB وأجهزة PC/SC",
+  "phoenixReaderTitle": "قارئ Phoenix التسلسلي",
+  "phoenixReaderSubtitle": "قارئات RS-232 Phoenix/Smartmouse على منفذ COM (PL2303, CH340)",
+  "bluetoothReaderTitle": "بلوتوث",
+  "bluetoothReaderSubtitle": "قارئات وكاتبات البطاقات الذكية Bluetooth LE",
+  "remoteReadersTitle": "القارئات البعيدة",
+  "remoteReadersConnectorSubtitle": "قارئات البطاقات الذكية البعيدة المتصلة بالشبكة",
+  "omapiReaderTitle": "OMAPI",
+  "omapiReaderSubtitle": "منافذ بطاقات SIM المدمجة عبر Open Mobile API",
+  "tmapiReaderTitle": "Telephony API",
+  "tmapiReaderSubtitle": "منافذ بطاقات SIM المدمجة عبر Telephony API",
+  "remoteServerConfiguration": "تهيئة الخادم البعيد",
+  "remoteServerConfigurationSubtitle": "إدارة خوادم القارئات البعيدة وإعدادات الاتصال",
+  "enableBrowser": "تمكين المتصفح",
+  "enableBrowserSubtitle": "إظهار علامات تبويب إضافية مثل المتجر أو الشراء أو المساعدة",
+  "transport": "النقل",
+  "disableRefreshFlags": "تعطيل علامات التحديث",
+  "disableRefreshFlagsSubtitle": "لن ينطبق هذا على القارئات الخارجية",
+  "apduMaxSegmentSize": "أقصى حجم لجزء APDU",
+  "apduMaxSegmentSizeSubtitle": "الحد الأقصى لحجم البيانات لكل حزمة APDU",
+  "ensureSingleChannel": "ضمان قناة واحدة",
+  "ensureSingleChannelSubtitle": "إغلاق القنوات المنطقية الأخرى قبل فتح قناة جديدة",
+  "analytics": "التحليلات والخدمات السحابية",
+  "nekokoCloud": "سحابة Nekoko",
+  "nekokoCloudSubtitle": "تحليل بيانات التثبيت لتحسين التنبؤ",
+  "developer": "المطور",
+  "developerMode": "وضع المطور",
+  "developerModeSubtitle": "تمكين ميزات التصحيح المتقدمة",
+  "exportDatabase": "تصدير قاعدة البيانات",
+  "exportDatabaseSubtitle": "حفظ نسخة من قاعدة بيانات التطبيق في التخزين الخارجي.",
+  "openDatabaseFolder": "فتح مجلد قاعدة البيانات",
+  "openDatabaseFolderSubtitle": "إظهار مجلد التخزين المحلي في مستكشف الملفات",
+  "decodeAsn1": "فك تشفير سجلات ASN.1 (بطيء)",
+  "decodeAsn1Subtitle": "يؤثر بشكل كبير على الأداء",
+  "viewAppLogs": "عرض سجلات التطبيق",
+  "viewAppLogsSubtitle": "عرض سجلات التطبيق المجمعة",
+  "about": "حول التطبيق",
+  "version": "الإصدار",
+  "build": "البناء",
+  "checkUpdates": "التحقق من التحديثات",
+  "checkUpdatesSubtitle": "التحقق تلقائيًا من وجود إصدارات جديدة عند بدء التشغيل",
+  "licenses": "تراخيص المصادر المفتوحة",
+  "licensesSubtitle": "معلومات الترخيص للمكتبات مفتوحة المصدر المستخدمة",
+  "noUpdatesFound": "لم يتم العثور على تحديثات",
+  "profilesTitle": "الشرائح",
+  "switchEstkSlot": "تبديل منفذ eSTK",
+  "notificationsButton": "الإشعارات",
+  "downloadProfile": "إضافة شريحة eSIM",
+  "reconnect": "إعادة الاتصال",
+  "bluetoothNotConnected": "البلوتوث غير متصل",
+  "bluetoothNotConnectedSubtitle": "تأكد من تفعيل البلوتوث وقرب الجهاز منك. اضغط على اتصال لبدء استخدام هذا الجهاز.",
+  "bluetoothConnectionFailed": "فشل الاتصال عبر البلوتوث",
+  "bluetoothConnectionFailedSubtitle": "تعذر الاتصال بجهاز البلوتوث.\n\n{error}",
+  "removeDevice": "إزالة الجهاز",
+  "retryConnection": "اتصال",
+  "remoteConnectionFailed": "فشل اتصال القارئ البعيد",
+  "remoteConnectionFailedMessage": "تأكد من أن الخادم البعيد يعمل ويمكن الوصول إليه.\n\n{error}",
+  "errorBluetoothTimeout": "انتهت مهلة عملية البلوتوث. يرجى المحاولة مرة أخرى.",
+  "errorOmapiSecurity": "تم رفض الوصول إلى البطاقة. قد لا تسمح البطاقة لهذا التطبيق بإدارتها.",
+  "errorApplicationNotFound": "لا تبدو هذه كبطاقة eSIM. بطاقات SIM العادية لا يمكنها تخزين شرائح eSIM.",
+  "changeSettings": "تغيير الإعدادات",
+  "connectCompatibleReader": "وصّل بطاقة eSIM الخاصة بك",
+  "connectReaderMessageBle": "يمكنك أيضًا البحث عن أجهزة بلوتوث متوافقة إذا كانت لديك بطاقة eUICC تدعم البلوتوث.",
+  "connectReaderMessageNoBle": "تأكد من توصيل قارئ CCID بجهاز الكمبيوتر الخاص بك.",
+  "downloadSmartCardExtension": "تنزيل إضافة البطاقة الذكية",
+  "smartCardExtensionMessage": "هذه الإضافة مطلوبة للوصول إلى قارئات USB CCID في هذا المتصفح.",
+  "scanForBluetooth": "البحث عن بلوتوث",
+  "connectRemote": "اتصال بعيد",
+  "noCardDetected": "لم يتم اكتشاف بطاقة",
+  "noCardDetectedMessage": "لم يتم العثور على بطاقة eUICC مدعومة أو نشطة في هذا المنفذ.",
+  "noDataLoaded": "غير متصل",
+  "loadProfiles": "اتصال",
+  "disconnect": "قطع الاتصال",
+  "disconnecting": "جارٍ قطع الاتصال...",
+  "profilesEmpty": "لا توجد شرائح على البطاقة",
+  "profilesEmptyMessage": "بطاقة eUICC هذه فارغة.",
+  "renameProfile": "إعادة تسمية الشريحة",
+  "nickname": "الاسم المستعار",
+  "enterProfileNickname": "أدخل الاسم المستعار للشريحة",
+  "profileNicknameNote": "ملاحظة: تتم إدارة الوسوم بشكل منفصل عبر قائمة 'إدارة الوسوم'.",
+  "useProfileIcon": "استخدام أيقونة الشريحة",
+  "useProfileIconSubtitle": "أيقونة من بطاقة eSIM",
+  "removeCustomIcon": "إزالة الأيقونة المخصصة",
+  "noRemoteIcon": "لا تتوفر أيقونة عن بُعد لهذا المشغل",
+  "cancel": "إلغاء",
+  "ok": "موافق",
+  "save": "حفظ",
+  "delete": "حذف",
+  "refresh": "تحديث",
+  "initializing": "جارٍ التهيئة...",
+  "refreshingProfiles": "جارٍ تحديث الشرائح...",
+  "retrievingEid": "جارٍ جلب رقم EID والمعلومات...",
+  "updatingProfile": "جارٍ تحديث الشريحة...",
+  "manageIsdR": "إدارة معرفات ISD-R AID",
+  "manageIsdRSubtitle": "تهيئة معرفات التطبيق الافتراضية لبطاقة eUICC",
+  "transportFailed": "فشل النقل",
+  "remoteTransportFailedMessage": "تم الاتصال بالخادم البعيد، ولكن فشل تنفيذ الأمر. يعني هذا عادةً أن الجهاز البعيد مشغول مؤقتًا أو مفصول عن البطاقة. هل ترغب في إعادة المحاولة؟",
+  "retry": "إعادة المحاولة",
+  "scanningForReaders": "جارٍ البحث عن قارئات...",
+  "switchedEstkSlot": "تم تبديل منفذ eSTK",
+  "scanningForUnresponsiveDevices": "جارٍ البحث عن الأجهزة غير المستجيبة...",
+  "resettingConnection": "جارٍ إعادة تعيين الاتصال...",
+  "connectingToReader": "جارٍ الاتصال بالقارئ...",
+  "waitingForBluetooth": "في انتظار تشغيل البلوتوث...",
+  "connectingOverBluetooth": "جارٍ الاتصال عبر البلوتوث...",
+  "connectingOverBluetoothAttempt": "جارٍ الاتصال عبر البلوتوث (المحاولة {attempt} من {total})...",
+  "@connectingOverBluetoothAttempt": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "discoveringReaderServices": "جارٍ اكتشاف خدمات القارئ...",
+  "settingUpBluetoothLink": "جارٍ إعداد رابط البلوتوث...",
+  "authenticatingWithReader": "جارٍ المصادقة مع القارئ...",
+  "initializingReader": "جارٍ تهيئة القارئ...",
+  "switchingReaderToEuiccMode": "جارٍ تحويل القارئ إلى وضع eUICC...",
+  "waitingForReaderRestart": "في انتظار إعادة تشغيل القارئ...",
+  "moreOptions": "المزيد من الخيارات",
+  "retrievingProfiles": "جارٍ جلب الشرائح...",
+  "savingProfileMetadata": "جارٍ حفظ البيانات الوصفية للشريحة...",
+  "enablingProfile": "جارٍ تفعيل الشريحة...",
+  "disablingProfile": "جارٍ تعطيل الشريحة...",
+  "deleteProfile": "حذف الشريحة",
+  "deleteProfileConfirmation": "هل أنت متأكد من حذف الشريحة {profileName}؟\nلا يمكن التراجع عن هذا الإجراء. معظم رموز QR تعمل مرة واحدة فقط، لذا قد تحتاج إلى رمز جديد من مزود الخدمة.",
+  "deletingProfile": "جارٍ حذف الشريحة...",
+  "deleting": "جارٍ الحذف...",
+  "dataUsage": "استخدام البيانات",
+  "details": "التفاصيل",
+  "rename": "إعادة التسمية",
+  "changeIcon": "تغيير الأيقونة",
+  "manageTags": "إدارة الوسوم",
+  "copyIccid": "نسخ ICCID",
+  "notificationProcessingError": "لا يمكن تنفيذ العمليات أثناء معالجة الإشعارات",
+  "operationInProgressError": "هناك عملية قيد التنفيذ، يرجى الانتظار",
+  "iccidCopied": "تم نسخ رقم ICCID: {iccid}",
+  "operationRestricted": "عملية مقيدة",
+  "notificationProcessingDownloadError": "لا تزال الإشعارات قيد المعالجة. يرجى الانتظار حتى تكتمل قبل تنزيل شرائح جديدة.",
+  "operational": "تشغيلي",
+  "test": "تجريبي",
+  "provisioning": "قيد التجهيز",
+  "profileDetails": "تفاصيل الشريحة",
+  "profileDetailsSubtitle": "معلومات من بطاقة eUICC لمنفذ الشريحة هذا.",
+  "enabled": "مفعّل",
+  "disabled": "معطّل",
+  "tagsManagedSeparately": "ملاحظة: تتم إدارة الوسوم بشكل منفصل عبر قائمة 'إدارة الوسوم'.",
+  "changeProfileIcon": "تغيير أيقونة الشريحة",
+  "selectFromGallery": "اختيار من المعرض",
+  "nekokoOperatorIcon": "أيقونة المشغل",
+  "iconFromEsim": "أيقونة من بطاقة eSIM",
+  "updateIconFailed": "فشل تحديث الأيقونة: {error}",
+  "failedToReadImage": "فشل قراءة ملف الصورة",
+  "failedToProcessImage": "فشل معالجة الصورة",
+  "customIconSet": "تم تعيين الأيقونة المخصصة بنجاح",
+  "noMccMnc": "لا يتوفر رمز MCC/MNC لهذه الشريحة",
+  "fetchingRemoteIcon": "جارٍ جلب الأيقونة عن بُعد...",
+  "remoteIconSaved": "تم حفظ الأيقونة البعيدة كأيقونة مخصصة",
+  "fetchRemoteIconFailed": "فشل جلب الأيقونة عن بُعد: {error}",
+  "noProfileIcon": "لا تتوفر أيقونة للشريحة",
+  "profileIconSaved": "تم حفظ أيقونة الشريحة كأيقونة مخصصة",
+  "customIconRemoved": "تمت إزالة الأيقونة المخصصة",
+  "failed": "فشل",
+  "euiccError": "أرجعت بطاقة eUICC خطأ أثناء محاولة {action} الشريحة.",
+  "dismiss": "تجاهل",
+  "dataPlan": "باقة البيانات",
+  "used": "مستخدم",
+  "total": "الإجمالي",
+  "expires": "تنتهي في: {date}",
+  "close": "إغلاق",
+  "server": "الخادم",
+  "switchFailed": "فشل التبديل",
+  "deviceRefreshFailed": "فشل تحديث الجهاز",
+  "euiccOptions": "خيارات eUICC",
+  "euiccInfo": "معلومات eUICC",
+  "hideEid": "إخفاء رقم EID",
+  "showEid": "إظهار رقم EID",
+  "copyEid": "نسخ رقم EID",
+  "eidCopied": "تم نسخ رقم EID إلى الحافظة",
+  "connectRemotes": "اتصال بالقارئات البعيدة",
+  "configureRemotes": "تهيئة القارئات البعيدة",
+  "connectingToRemoteReaders": "جارٍ الاتصال بالقارئات البعيدة في الخلفية...",
+  "noRemoteReadersFound": "لم يتم العثور على قارئات بعيدة",
+  "connectedRemoteReaders": "تم الاتصال بـ {count} قارئ (قارئات) بعيدة",
+  "failedToConnectRemoteReaders": "فشل الاتصال بالقارئات البعيدة: {error}",
+  "remoteReaderPassword": "كلمة مرور القارئ البعيد",
+  "remoteReaderPasswordSubtitle": "يتطلب هذا القارئ البعيد كلمة مرور.",
+  "password": "كلمة المرور",
+  "deleteConnection": "حذف الاتصال",
+  "connect": "اتصال",
+  "remoteReaderConnectionFailed": "فشل اتصال القارئ البعيد",
+  "remoteReaderConnectionFailedSubtitle": "تأكد من أن الخادم البعيد يعمل ويمكن الوصول إليه.\n\n{error}",
+  "connectReader": "وصّل قارئًا متوافقًا للبدء.",
+  "connectReaderSubtitleBle": "هل تستخدم قارئ بطاقات بلوتوث؟ قم بتشغيله وأبقه قريبًا وابحث عنه. هل تستخدم قارئ USB؟ ضع البطاقة فيه وقم بتوصيله.",
+  "connectReaderSubtitleCcid": "ضع بطاقة eSIM في قارئ بطاقات USB، ثم وصّل القارئ.",
+  "connectReaderSubtitlePhoenix": "تأكد من توصيل قارئ Phoenix (التسلسلي)، وقم بتفعيله من الإعدادات ← أنواع القارئات.",
+  "connectReaderSubtitleDesktop": "تأكد من توصيل قارئ CCID. هل تستخدم قارئ Phoenix تسلسلي؟ قم بتمكينه من الإعدادات ← أنواع القارئات.",
+  "downloadExtension": "تنزيل إضافة البطاقة الذكية",
+  "downloadExtensionSubtitle": "هذه الإضافة مطلوبة للوصول إلى قارئات USB CCID في هذا المتصفح.",
+  "cardUnsupported": "البطاقة غير مدعومة",
+  "cardUnsupportedSubtitle": "قد تكون هذه بطاقة SIM عادية لا يمكنها تخزين شرائح eSIM، أو بطاقة لا يمكن لهذا القارئ استخدامها. إذا كان هناك تطبيق آخر يستخدم البطاقة، فأغلقه وحاول مرة أخرى.",
+  "omapiWelcome": "أمر رائع — جهازك يدعم تقنية OMAPI ومن المرجح جدًا أن يكون متوافقًا مع البطاقات القابلة للإزالة!",
+  "supportedDevices": "الأجهزة المدعومة",
+  "aboutAram": "حول ARA-M",
+  "accessDenied": "تم رفض الوصول",
+  "accessDeniedSubtitle": "الشركة المصنعة للبطاقة هي التي تحدد التطبيقات المسموح لها بإدارتها، وهذا التطبيق ليس ضمن قائمة البطاقة. قد تظل البطاقة تعمل في قارئ بطاقات خارجي.",
+  "noCardDetectedSubtitle": "أدخل بطاقة eSIM الخاصة بك، ثم اضغط على تحديث.",
+  "noProfilesInstalled": "لا توجد شرائح eSIM على هذه البطاقة بعد",
+  "noProfilesInstalledSubtitle": "بطاقتك تعمل. أضف شريحة eSIM التي قدمها لك مشغل شبكة الجوال كرمز QR أو رمز تفعيل.",
+  "cardRefreshingTitle": "جارٍ تحديث البطاقة",
+  "cardRefreshingMessage": "تقوم البطاقة حاليًا بتحديث حالتها. لا يمكن جلب قائمة الشرائح في هذه اللحظة. يرجى الانتظار بضع ثوانٍ ثم المحاولة مرة أخرى.",
+  "useRemoteIcon": "استخدام الأيقونة البعيدة",
+  "bleDisconnectedTitle": "فُقد الاتصال عبر البلوتوث",
+  "bleDisconnectedMessage": "فُقد الاتصال بقارئ البطاقات فجأة. يرجى التأكد من أنه قريب ومشغّل.",
+  "cardStuckRefreshingMessage": "جارٍ تغيير حالة الشريحة - حاول إعادة إدخال بطاقة SIM يدويًا إذا توقفت عن الاستجابة.",
+  "cardNeedsReplugTitle": "أعد إدخال بطاقة SIM",
+  "cardNeedsReplugMessage": "لا يمكن إدارة البطاقة الآن. أخرجها، ثم أعد إدخالها وحاول مرة أخرى.",
+  "activationCodeTitle": "رمز التفعيل الخاص بك",
+  "activationCodeSubtitle": "يزودك مشغل شبكة الجوال برمز QR أو رمز تفعيل. استخدم أيهما لديك.",
+  "fullActivationCodeLabel": "رمز التفعيل",
+  "fullActivationCodeHint": "LPA:1$smdp.io$MATCHING-ID",
+  "pasteFromClipboardTooltip": "لصق من الحافظة",
+  "selectFromGalleryTooltip": "اختيار من المعرض",
+  "scanQrCodeTooltip": "مسح رمز QR",
+  "smdpAddressLabel": "عنوان SM-DP+",
+  "smdpAddressHint": "smdp.io",
+  "matchingIdLabel": "معرّف المطابقة (Matching ID)",
+  "matchingIdHint": "ABC-123",
+  "smdpOidLabel": "معرّف SM-DP+ OID",
+  "confirmationCodeLabel": "رمز التأكيد",
+  "confirmationCodeHint": "أدخل الرمز السري",
+  "continueButton": "متابعة",
+  "invalidLpaClipboard": "النص المنسوخ لا يحتوي على رمز تفعيل. تبدأ رموز التفعيل بـ LPA:1$.",
+  "invalidFqdnFormat": "أدخل اسم خادم، مثل smdp.io",
+  "invalidMatchingIdChars": "أحرف غير صالحة في معرّف المطابقة",
+  "invalidOidFormat": "تنسيق OID غير صالح (مثل 1.2.840...)",
+  "activationCodeRequired": "أدخل رمز التفعيل أولاً",
+  "invalidLpaFormatGeneric": "هذا ليس رمز تفعيل eSIM. تبدأ الرموز بـ LPA:1$.",
+  "smdpAddressRequired": "عنوان SM-DP+ مطلوب",
+  "loadingNotifications": "جارٍ تحميل الإشعارات...",
+  "vowifi": "مكالمات الواي فاي (VoWiFi)",
+  "vowifiSubtitle": "تجريبي؛ يتطلب قارئًا خارجيًا متوافقًا",
+  "vowifiDisclaimerTitle": "تمكين مكالمات الواي فاي (VoWiFi) التجريبية؟",
+  "vowifiDisclaimerBody": "ميزة VoWiFi تجريبية. تتواصل مباشرة مع مشغل شبكة الجوال وتعمل فقط مع قارئ SIM/eSIM خارجي متوافق يدعم أوامر APDU الخام. قد يختلف التوافق حسب المشغل والقارئ.",
+  "vowifiAutoRenewTitle": "تجديد الجلسات تلقائيًا",
+  "vowifiAutoRenewSubtitle": "تجديد الجلسات التي يتبقى فيها أقل من 10% من الوقت، مع تبديل الشرائح والمصادقة عند الحاجة.",
+  "vowifiAutoRenewEnabled": "التجديد التلقائي مفعّل",
+  "vowifiAutoRenewDue": "التجديد مستحق (أقل من 10% متبقية)",
+  "processing": "جارٍ المعالجة...",
+  "analyzingImage": "جارٍ تحليل الصورة...",
+  "noQrFoundInImage": "لم يتم العثور على رمز QR في الصورة",
+  "invalidAcInImage": "تم العثور على رمز تفعيل غير صالح في الصورة",
+  "invalidAcFormatDetailed": "تنسيق رمز التفعيل غير صالح. يجب أن يبدأ بـ LPA:1$...",
+  "downloadProfileTitle": "إضافة شريحة eSIM",
+  "connectingToEuicc": "جارٍ الاتصال بالبطاقة...",
+  "gettingChallenge": "جارٍ قراءة البطاقة...",
+  "authenticatingWithSmdp": "جارٍ التواصل مع مزود الخدمة...",
+  "verifyingSignatures": "جارٍ التحقق من هوية مزود الخدمة...",
+  "retrievingMetadata": "جارٍ البحث عن شريحة eSIM الخاصة بك...",
+  "preparingDownload": "جارٍ التحضير للتنزيل...",
+  "preparingEuicc": "جارٍ تحضير البطاقة...",
+  "fetchingProfilePackage": "جارٍ تنزيل شريحة eSIM...",
+  "installing": "جارٍ التثبيت. أبقِ البطاقة متصلة.\n{sent} / {total} بايت",
+  "finalizing": "جارٍ الإنهاء...",
+  "profileInstalledSuccessfully": "تم تثبيت الشريحة بنجاح!",
+  "provider": "مزود الخدمة",
+  "iccid": "ICCID",
+  "plmn": "PLMN",
+  "storage": "التخزين",
+  "free": "متاح",
+  "nvram": "NVRAM",
+  "exportCertificates": "تصدير الشهادات",
+  "euiccCert": "شهادة eUICC",
+  "eumCert": "شهادة EUM",
+  "enterConfirmationCode": "أدخل الرمز المطلوب من قِبل شركة الاتصالات",
+  "confirmationCodeRequired": "رمز التأكيد مطلوب",
+  "download": "تنزيل",
+  "installationSuccessful": "تمت إضافة شريحة eSIM",
+  "installationSuccessMessage": "أصبحت الآن على بطاقتك. قم بتفعيلها لبدء استخدامها.",
+  "consumed": "مستهلك",
+  "enableProfileNow": "تفعيلها الآن",
+  "done": "تم",
+  "profileEnabledSuccessfully": "تم تفعيل الشريحة بنجاح",
+  "enterNewProfileName": "أدخل اسمًا جديدًا لهذه الشريحة لمساعدتك في التعرف عليها بسهولة أكبر.",
+  "profileName": "اسم الشريحة",
+  "profileNameHint": "مثل: سفر عمل",
+  "profileRenamedSuccessfully": "تمت إعادة تسمية الشريحة بنجاح",
+  "downloadFailed": "لم تتم إضافة شريحة eSIM",
+  "tryAgain": "إعادة المحاولة",
+  "savedSuccessfully": "تم الحفظ بنجاح",
+  "saveCertificate": "حفظ الشهادة",
+  "searchingForReaders": "جارٍ البحث عن قارئات...",
+  "initializationError": "خطأ في التهيئة",
+  "noReadersFound": "لم يتم العثور على قارئات",
+  "noReadersFoundMessage": "أدخل قارئًا متوافقًا أو ابحث عن أجهزة BLE لإدارة شرائح eSIM الخاصة بك.",
+  "scanBle": "بحث BLE",
+  "reminderDetails": "تفاصيل التذكير",
+  "profileNotFound": "لم يتم العثور على الشريحة",
+  "resending": "جارٍ إعادة الإرسال...",
+  "noAddressInNotification": "لا يوجد عنوان في بيانات الإشعار",
+  "sentSuccessfully": "تم الإرسال بنجاح",
+  "sendFailed": "فشل الإرسال",
+  "copiedCurl": "تم نسخ أمر cURL إلى الحافظة",
+  "noAddressToExport": "لا يوجد عنوان للتصدير",
+  "noHistoryAvailable": "لا يتوفر سجل",
+  "searchByIccid": "البحث برقم ICCID...",
+  "resendNotification": "إعادة إرسال الإشعار",
+  "exportAsCurl": "تصدير كـ cURL",
+  "viewDetails": "عرض التفاصيل",
+  "deleteEntry": "حذف الإدخال",
+  "activeReminders": "{count} تذكيرات نشطة",
+  "@activeReminders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noScheduledReminders": "لا توجد تذكيرات مجدولة",
+  "remindersAppearWhen": "تظهر التذكيرات عند إضافة وسوم تاريخ إلى الشرائح.",
+  "activeTagsCount": "{count} وسوم نشطة عبر جميع الشرائح",
+  "@activeTagsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchTagsOrProfiles": "البحث في الوسوم أو الشرائح...",
+  "noTagsFound": "لم يتم العثور على وسوم",
+  "addTagsFromProfileMenu": "أضف وسومًا إلى شرائحك من قائمة تعديل الشريحة لرؤيتها هنا.",
+  "expired": "منتهي الصلاحية",
+  "daysLeft": "متبقي {count} يوم",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursLeft": "متبقي {count} ساعة",
+  "@hoursLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expiresSoon": "تنتهي صلاحيته قريبًا",
+  "soon": "قريبًا",
+  "activeTags": "الوسوم النشطة",
+  "addNewTag": "إضافة وسم جديد",
+  "noTagsAssigned": "لا توجد وسوم معينة لهذه الشريحة",
+  "textTagHint": "وسم نصي (مثل: عمل، سفر)",
+  "addDateExpiryTag": "إضافة وسم تاريخ/انتهاء صلاحية",
+  "addNoteOptional": "إضافة ملاحظة (اختياري)",
+  "add": "إضافة",
+  "noteHint": "مثل: تاريخ الانتهاء، 10 جيجابايت، إلخ.",
+  "invalidHexString": "سلسلة سداسية عشرية (Hex) غير صالحة",
+  "resetToDefaults": "إعادة التعيين إلى الافتراضي",
+  "resetToDefaultsSuccess": "تمت إعادة التعيين إلى الافتراضي",
+  "addAidHex": "إضافة AID (Hex)",
+  "manageAutoNotif": "إدارة المعالجة التلقائية للإشعارات",
+  "automaticProcessing": "المعالجة التلقائية",
+  "notifProcessingInfo": "تساعد معالجة الإشعارات في المزامنة بين بطاقة eUICC وخادم SM-DP+ (شركة الاتصالات). وتحافظ إزالة الإشعارات المرسلة على نظافة مساحة تخزين البطاقة.",
+  "enabling": "التفعيل",
+  "afterEnabling": "بعد تفعيل الشريحة",
+  "disabling": "التعطيل",
+  "afterDisabling": "بعد تعطيل الشريحة",
+  "installation": "التثبيت",
+  "afterDownload": "بعد تنزيل الشريحة",
+  "deletion": "الحذف",
+  "afterDeletion": "بعد حذف الشريحة",
+  "autoSend": "إرسال تلقائي",
+  "autoSendSubtitle": "الإرسال إلى الخادم تلقائيًا",
+  "autoRemove": "إزالة تلقائية",
+  "autoRemoveSubtitle": "الحذف من البطاقة بعد الإرسال",
+  "removeWithoutSending": "إزالة دون إرسال",
+  "removeWithoutSendingSubtitle": "استخدم بحذر: لن يتم إخطار الخادم",
+  "permissionsActive": "الأذونات نشطة",
+  "permissionsRequired": "الأذونات مطلوبة",
+  "appCanSendNotif": "يمكن للتطبيق إرسال إشعارات النظام",
+  "requiredForReminders": "مطلوب لتنبيهات التذكير",
+  "unsupportedPlatformCheck": "التحقق من الأذونات غير مدعوم على هذه المنصة. يرجى إجراء اختبار يدوي.",
+  "couldNotVerifyStatus": "تعذر التحقق من الحالة. يرجى التحقق من الإعدادات يدويًا.",
+  "testNotificationTitle": "إشعار تجريبي",
+  "seconds": "ثوانٍ",
+  "startTest": "بدء الاختبار",
+  "sendingNotif": "جارٍ الإرسال...",
+  "hostIpLabel": "اسم المضيف / IP",
+  "portLabel": "المنفذ",
+  "passwordOptionalLabel": "كلمة المرور (اختياري)",
+  "configuredServers": "الخوادم المهيأة",
+  "secureHttps": "آمن (HTTPS)",
+  "insecureHttp": "غير آمن (HTTP)",
+  "urlCopied": "تم نسخ الرابط",
+  "serverAddedSuccessfully": "تمت إضافة الخادم بنجاح",
+  "authFailedCheckPassword": "فشلت المصادقة. تحقق من كلمة المرور.",
+  "addNewServer": "إضافة خادم جديد",
+  "autoLoadRemotes": "تحميل الأجهزة البعيدة تلقائيًا",
+  "autoLoadRemotesSubtitle": "الاتصال تلقائيًا بالخوادم المهيأة عند بدء تشغيل التطبيق",
+  "getRemoCardGitHub": "الحصول على RemoCard من GitHub",
+  "instructions": "التعليمات:",
+  "instruction1": "1. ثبّت تطبيق RemoCard على أجهزة أندرويد الخاصة بك.",
+  "instruction2": "2. شغّل الخادم في كل تطبيق RemoCard.",
+  "instruction3": "3. أدخل عناوين IP هنا.",
+  "instruction4": "4. ستظهر جميع منافذ SIM البعيدة في قائمة الأجهزة.",
+  "appLogsCopied": "تم نسخ السجلات إلى الحافظة",
+  "aramInfoTitle": "معلومات ARA-M",
+  "aramInfoSubtitle": "تفاصيل تطبيق قواعد الوصول (Access Rule Applet)",
+  "whatIsAram": "ما هو ARA-M؟",
+  "aramDescription": "تطبيق قواعد الوصول (ARA-M) هو آلية في بطاقات eUICC (eSIM) وبطاقات SIM تحدد التطبيقات المسموح لها بإدارة الشرائح أو تنفيذ عمليات منخفضة المستوى. إذا لم يكن تجزئة (Hash) التطبيق موجودًا في قائمة السماح ARA-M الخاصة بالبطاقة، فسيحظر نظام أندرويد الوصول، مما يؤدي إلى ظهور خطأ 'تم رفض الوصول'.",
+  "appCertHashes": "تجزئات شهادة التطبيق",
+  "aramHashInstruction": "لمنح هذا التطبيق حق الوصول، قد تحتاج إلى إضافة تجزئة شهادة SHA-1 التالية إلى قواعد ARA-M الخاصة ببطاقتك. هذه التجزئة فريدة لشهادة بناء التطبيق الحالي.",
+  "aramSigningHistoryInstruction": "لضمان التوافق عبر إصدارات أندرويد، أضف جميع تجزئات شهادات SHA-1 أدناه إلى قواعد ARA-M الخاصة ببطاقتك. بعد ترقية مفتاح توقيع التطبيق، قد تتحقق إصدارات أندرويد المختلفة من شهادات مختلفة من سجل التوقيع المعتمد.",
+  "certSha1Hash": "تجزئة شهادة SHA-1",
+  "unavailable": "غير متوفر",
+  "troubleshooting": "استكشاف الأخطاء وإصلاحها",
+  "troubleStep1": "تأكد من استخدام قارئ البطاقات الصحيح.",
+  "troubleStep2": "إذا كنت تستخدم بطاقة فعلية، فتحقق مما إذا كانت بطاقة اختبار أم بطاقة إنتاج (غالبًا ما تقفل بطاقات الإنتاج ARA-M).",
+  "troubleStep3": "تعتمد التجزئات أعلاه على ما إذا كنت تستخدم إصدار التصحيح (Debug) أو العادي (Regular) أو ذو الصلاحيات (Magisk) من التطبيق.",
+  "troubleStep4": "فكر في استخدام الإصدار ذو الصلاحيات (Magisk) الذي يمكنه تجاوز بعض قيود واجهة برمجة تطبيقات أندرويد.",
+  "hashCopied": "تم نسخ التجزئة إلى الحافظة",
+  "aidCopied": "تم نسخ AID إلى الحافظة",
+  "lastSeen": "آخر ظهور",
+  "unknownProvider": "مزود خدمة غير معروف",
+  "unknownProfile": "شريحة غير معروفة",
+  "tags": "الوسوم",
+  "noTags": "لا توجد وسوم",
+  "records": "{count} سجلات",
+  "@records": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bytes": "بايت",
+  "responseCode": "رمز الاستجابة",
+  "responseBody": "محتوى الاستجابة",
+  "type": "النوع",
+  "profileCount": "{count, plural, =1{شريحة واحدة} =2{شريحتان} few{{count} شرائح} other{{count} شريحة}}",
+  "@profileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "isdrAids": "معرفات ISD-R AID",
+  "configureDefaultAids": "تهيئة معرفات التطبيق الافتراضية",
+  "addAidHexHint": "إضافة AID (Hex)",
+  "notificationProcessing": "الإشعارات",
+  "manageAutoNotification": "إدارة المعالجة التلقائية للإشعارات",
+  "notificationProcessingHelp": "تساعد معالجة الإشعارات في المزامنة بين بطاقة eUICC وخادم SM-DP+ (شركة الاتصالات). وتحافظ إزالة الإشعارات المرسلة على نظافة مساحة تخزين البطاقة.",
+  "notificationProcessingTimings": "أوقات المعالجة",
+  "notificationProcessingTimingsHelp": "اختر متى يتم تشغيل المعالجة التلقائية للإشعارات. لا يمكن تعطيل بعض الأوقات الحرجة للأمان إلا أثناء تمكين وضع المطور.",
+  "afterEnablingProfile": "بعد تفعيل الشريحة",
+  "afterDisablingProfile": "بعد تعطيل الشريحة",
+  "afterProfileDownload": "بعد تنزيل الشريحة",
+  "afterProfileDeletion": "بعد حذف الشريحة",
+  "initialLoad": "التحميل الأولي",
+  "processNotificationsOnInitialLoad": "معالجة الإشعارات بعد انتهاء تحميل الشرائح",
+  "afterSwitchingProfile": "بعد تبديل الشريحة",
+  "processNotificationsAfterSwitchingProfile": "معالجة الإشعارات بعد تفعيل أو تعطيل شريحة",
+  "beforeProfileDownload": "قبل تنزيل الشريحة",
+  "processNotificationsBeforeProfileDownload": "معالجة الإشعارات قبل بدء تنزيل شريحة",
+  "afterProfileInstalled": "بعد تثبيت الشريحة",
+  "processNotificationsAfterProfileInstalled": "معالجة الإشعارات بعد تثبيت شريحة",
+  "processNotificationsAfterProfileDeletion": "معالجة الإشعارات بعد حذف شريحة",
+  "developerModeRequiredToDisableTiming": "قم بتمكين وضع المطور لتعطيل هذا التوقيت.",
+  "sendToServerAutomatically": "الإرسال إلى الخادم تلقائيًا",
+  "removeFromCardAfterSending": "الحذف من البطاقة بعد الإرسال",
+  "removeWithoutSendingCaution": "استخدم بحذر: لن يتم إخطار الخادم",
+  "reminderSettings": "إعدادات التذكير",
+  "appCanSendNotifications": "يمكن للتطبيق إرسال إشعارات النظام",
+  "requiredForReminderAlerts": "مطلوب لتنبيهات التذكير",
+  "enable": "تمكين",
+  "permissionCheckNotSupported": "التحقق من الأذونات غير مدعوم على هذه المنصة. يرجى إجراء اختبار يدوي.",
+  "testNotification": "إشعار تجريبي",
+  "notificationsDisabledMessage": "الإشعارات معطلة. يرجى تمكينها في إعدادات النظام لتلقي التذكيرات.",
+  "openSettings": "فتح الإعدادات",
+  "applicationLogs": "سجلات التطبيق",
+  "refreshReload": "تحديث/إعادة تحميل",
+  "toggleAutoScroll": "تبديل التمرير التلقائي",
+  "refreshDevices": "تحديث الأجهزة",
+  "scanBluetooth": "البحث عن بلوتوث",
+  "lessThan1Kb": "< 1 كيلوبايت",
+  "connectionFailed": "فشل الاتصال",
+  "downloadRemoCard": "تنزيل RemoCard",
+  "remoCardAndroidApp": "تطبيق أندرويد لوحدات التحكم البعيدة",
+  "resentSuccessfully": "تمت إعادة الإرسال بنجاح",
+  "resendFailed": "فشلت إعادة الإرسال",
+  "eid": "EID",
+  "seq": "التسلسل",
+  "date": "التاريخ",
+  "errorWithDetails": "خطأ: {error}",
+  "@errorWithDetails": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "فشل تصدير قاعدة البيانات: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sasAccreditation": "اعتماد SAS",
+  "firmwareVersion": "إصدار البرنامج الثابت",
+  "beeSimFirmwareAction": "تحديث البرنامج الثابت لـ BeeSIM",
+  "beeSimFirmwareTitle": "تحديث البرنامج الثابت لـ BeeSIM",
+  "beeSimFirmwareWarning": "يتوفر تحديث للبرنامج الثابت لبطاقة BeeSIM. أبقِ البطاقة متصلة بالطاقة، والبلوتوث متصلاً، والتطبيق مفتوحًا حتى يكتمل التحديث. قد يؤدي قطع التحديث إلى تعطل البطاقة مؤقتًا.",
+  "beeSimFirmwareConfirm": "تحديث البرنامج الثابت",
+  "platformSupport": "دعم المنصة",
+  "rspVersion": "إصدار RSP",
+  "bppVersion": "إصدار BPP",
+  "gpVersion": "إصدار GlobalPlatform",
+  "certInfrastructure": "البنية التحتية للشهادات",
+  "configuredAddresses": "العناوين المهيأة",
+  "defaultSmdpAddress": "خادم SM-DP+ الافتراضي",
+  "rootDsAddress": "خادم Root SM-DS",
+  "euiccSignCi": "شهادة توقيع eUICC CI",
+  "euiccVerifyCi": "شهادة تحقق eUICC CI",
+  "none": "لا يوجد",
+  "keysCount": "{count} مفتاح (مفاتيح)",
+  "@keysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "state": "الحالة",
+  "profileClass": "الفئة",
+  "aid": "AID",
+  "euiccSpecifications": "مواصفات eUICC",
+  "sending": "جارٍ الإرسال...",
+  "failedToSaveTags": "فشل حفظ الوسوم",
+  "note": "ملاحظة",
+  "notificationDetails": "تفاصيل الإشعار",
+  "unknown": "غير معروف",
+  "status": "الحالة",
+  "sent": "مُرسل",
+  "pending": "قيد الانتظار",
+  "notifTypeInstall": "تثبيت",
+  "notifTypeDelete": "حذف",
+  "notifTypeEnable": "تفعيل",
+  "notifTypeDisable": "تعطيل",
+  "notifTypeRpmEnable": "تفعيل RPM",
+  "notifTypeRpmDisable": "تعطيل RPM",
+  "notifTypeRpmDelete": "حذف RPM",
+  "notifTypeLoadRpm": "تحميل RPM",
+  "confirmDeleteNotification": "هل أنت متأكد من رغبتك في حذف الإشعار رقم #{seq}؟",
+  "@confirmDeleteNotification": {
+    "placeholders": {
+      "seq": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationRemoved": "تمت إزالة الإشعار",
+  "failedToRemove": "فشلت الإزالة: {error}",
+  "@failedToRemove": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "curlCopied": "تم استخراج أمر cURL إلى الحافظة",
+  "failedToGenerateCurl": "فشل إنشاء أمر cURL: {error}",
+  "@failedToGenerateCurl": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noNotificationAddress": "لا يتوفر عنوان للإشعار",
+  "sendingNotification": "جارٍ إرسال الإشعار...",
+  "notifSentSuccessfully": "تم إرسال الإشعار بنجاح",
+  "failedToSendNotification": "فشل إرسال الإشعار",
+  "errorSendingNotification": "خطأ أثناء إرسال الإشعار: {error}",
+  "@errorSendingNotification": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingCount": "{count} قيد الانتظار",
+  "@pendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "currentReader": "القارئ الحالي",
+  "errorLoadingNotifications": "خطأ في تحميل الإشعارات",
+  "allCaughtUp": "تم إنجاز كل شيء",
+  "sequence": "التسلسل",
+  "operation": "العملية",
+  "profileNameLabel": "اسم الشريحة",
+  "failedToSend": "فشل الإرسال",
+  "onCard": "على البطاقة",
+  "sendNotification": "إرسال الإشعار",
+  "deleteNotification": "حذف الإشعار",
+  "noNotifications": "لا توجد إشعارات",
+  "batchDownloadTitle": "التنزيل الجماعي",
+  "batchDownloadHint": "ألصق رموز LPA متعددة هنا (رمز واحد في كل سطر، بحد أقصى 20)",
+  "foundLpaCodes": "تم العثور على {count} رموز LPA",
+  "@foundLpaCodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startBatch": "بدء التنزيل الجماعي",
+  "noLpaCodesFound": "لم يتم العثور على رموز LPA صالحة",
+  "insufficientSpaceStoppingBatch": "مساحة التخزين غير كافية. جارٍ إيقاف التنزيل الجماعي.",
+  "exportCsv": "تصدير إلى CSV",
+  "exportedSuccessfully": "تم التصدير بنجاح",
+  "exportResults": "تصدير النتائج",
+  "lpa": "LPA",
+  "smdp": "SM-DP+",
+  "confirmationCode": "رمز التأكيد",
+  "size": "الحجم",
+  "message": "الرسالة",
+  "remainingSpace": "المساحة المتبقية",
+  "stopBatch": "إيقاف التنزيل الجماعي",
+  "stopping": "جارٍ الإيقاف...",
+  "remove": "إزالة",
+  "updateAvailable": "يتوفر تحديث",
+  "updateAvailableSubtitle": "يتوفر إصدار جديد من {appName} (v{version} b{build}). هل ترغب في التحديث الآن؟",
+  "@updateAvailableSubtitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAction": "تحديث",
+  "later": "لاحقًا",
+  "changelog": "سجل التغييرات",
+  "sortBy": "ترتيب حسب",
+  "sortIccid": "ICCID",
+  "sortCountry": "الدولة",
+  "sortAscending": "تصاعدي",
+  "sortDescending": "تنازلي",
+  "searchProfiles": "البحث في الشرائح...",
+  "noProfilesMatch": "لا توجد شرائح تطابق بحثك.",
+  "sortDefault": "الافتراضي",
+  "sortNickname": "الاسم المستعار",
+  "showProfileSearch": "إظهار البحث في الشرائح",
+  "showProfileSearchSubtitle": "إظهار شريط البحث والترتيب في قائمة الشرائح",
+  "noReaderFound": "لم يتم العثور على قارئ. يرجى توصيل محول eUICC الخاص بك.",
+  "readyToInstallProfile": "جاهز لتثبيت الشريحة.",
+  "downloadHere": "التنزيل هنا",
+  "manage": "إدارة",
+  "buyCard": "البطاقة",
+  "buyData": "البيانات",
+  "selectDevice": "اختر الجهاز",
+  "selectReaderTitle": "اختر البطاقة",
+  "authorizeSigning": "تفويض التوقيع",
+  "signingDescription": "يطلب موقع ويب توقيعًا آمنًا من بطاقة eUICC الخاصة بك.",
+  "smdpAddress": "عنوان SM-DP+",
+  "sign": "توقيع",
+  "profilesInstalled": "{count, plural, =1{تم تثبيت شريحة واحدة} =2{تم تثبيت شريحتين} few{تم تثبيت {count} شرائح} other{تم تثبيت {count} شريحة}}",
+  "@profilesInstalled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimatedDownloadSize": "حجم التنزيل المقدر",
+  "phoneFormatInternationalOnly": "تنسيق E.164 الدولي فقط",
+  "phoneFormatInternationalAndMobile": "الدولي والجوال",
+  "phoneFormatInternationalAndAll": "الدولي والمحلي",
+  "phoneFormatOff": "إيقاف",
+  "settings_item_unit_b": "بايت (Bytes)",
+  "settings_item_unit_kb": "كيلوبايت kB (1,000 بايت)",
+  "settings_item_unit_kib": "كيبيبايت kiB (1,024 بايت)",
+  "settings_item_unit_adaptive_si": "تكيفي B / kB",
+  "settings_item_unit_adaptive_bi": "تكيفي B / kiB",
+  "insufficientStorageWarning": "مساحة التخزين غير كافية للتثبيت. قد يفشل التثبيت.",
+  "estimateProfileSize": "تقدير حجم الشريحة",
+  "estimateProfileSizeSubtitle": "تقدير حجم البيانات الوصفية للشريحة قبل التنزيل",
+  "customize": "تخصيص",
+  "customizeDescription": "حدد اسمًا سداسي عشريًا جديدًا مكونًا من 6 أحرف وكلمة مرور لجهاز الكتابة الخاص بك.",
+  "customizeSuccess": "تم تخصيص جهاز الكتابة. يرجى إعادة إقران الجهاز.",
+  "customizeFailed": "فشل تخصيص جهاز الكتابة: {error}",
+  "@customizeFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultPasswordWillChangeTitle": "ستتغير كلمة المرور الافتراضية",
+  "defaultPasswordWillChangeMessage": "هذا الجهاز متصل بكلمة المرور الافتراضية. ستؤدي إعادة تسميته إلى تعيين كلمة المرور إلى {password}. احفظ كلمة المرور هذه قبل إعادة الاتصال.",
+  "@defaultPasswordWillChangeMessage": {
+    "placeholders": {
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "savedBleDevices": "أجهزة BLE المتصلة سابقًا",
+  "savedBleDevicesSubtitle": "عرض أسماء الأجهزة وكلمات المرور المحفوظة على هذا الجهاز",
+  "savedBleDevicesDescription": "يمثل كل إدخال كلمة مرور NBLESim محفوظة محليًا، بما في ذلك كلمات المرور الافتراضية.",
+  "noSavedBleDevices": "لا توجد أجهزة BLE متصلة سابقًا.",
+  "deviceName": "اسم الجهاز",
+  "success": "نجاح",
+  "devicePasswordHint": "6 أحرف سداسية عشرية أو نص كلمة مرور",
+  "sixHexChars": "6 أحرف سداسية عشرية",
+  "database": "قاعدة البيانات",
+  "exportSuccess": "تم تصدير قاعدة البيانات إلى {path}",
+  "@exportSuccess": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "importDatabase": "استيراد قاعدة البيانات",
+  "importDatabaseSubtitle": "دمج الصفوف من ملف قاعدة بيانات آخر",
+  "importDatabaseDialogTitle": "اختر ملف قاعدة البيانات للاستيراد",
+  "importDatabaseTitle": "استيراد قاعدة البيانات",
+  "importDatabaseContent": "سيؤدي هذا إلى دمج الصفوف من قاعدة البيانات المحددة في قاعدة بياناتك الحالية، واستبدال الصفوف الموجودة ذات المفاتيح المتطابقة. هل تريد المتابعة؟",
+  "import": "استيراد",
+  "importSuccess": "تم استيراد قاعدة البيانات بنجاح",
+  "importFailed": "فشل استيراد قاعدة البيانات: {error}",
+  "@importFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "resetDatabase": "إعادة تعيين قاعدة البيانات",
+  "resetDatabaseSubtitle": "مسح جميع بيانات التطبيق وإعادة التشغيل",
+  "resetDatabaseTitle": "إعادة تعيين قاعدة بيانات التطبيق",
+  "resetDatabaseContent": "سيؤدي هذا إلى حذف جميع البيانات والتكوينات والسجلات المخزنة محليًا نهائيًا، وسيتم إغلاق التطبيق. هل تريد المتابعة؟",
+  "deleteDatabase": "حذف قاعدة البيانات",
+  "resetFailed": "فشلت إعادة تعيين قاعدة البيانات: {error}",
+  "@resetFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceImei": "رمز TAC للجهاز",
+  "deviceImeiSubtitle": "يُستخدم لتنزيل الشرائح",
+  "editDeviceImei": "تعديل رمز TAC للجهاز",
+  "editDeviceImeiInfo": "أدخل رمز TAC مكونًا من 8 أرقام، أو رقم IMEI مكونًا من 15 رقمًا. رمز TAC الافتراضي: 35383741.",
+  "imeiDigits": "أرقام TAC أو IMEI",
+  "importAction": "استيراد",
+  "transferTitle": "نقل شريحة eSIM",
+  "transferAction": "نقل إلى هذا الجهاز",
+  "transferCheckingEligibility": "جارٍ التحقق من الأهلية…",
+  "transferReadingSource": "جارٍ قراءة الشريحة المصدر…",
+  "transferContactingCarrier": "جارٍ التواصل مع شركة الاتصالات…",
+  "transferIneligibleReader": "لا يمكن نقل هذه الشريحة عبر هذا القارئ. تعذر الوصول إلى مصادقة الشريحة المصدر (EAP-AKA) هنا.",
+  "transferNoEntitlement": "لم يتم العثور على إعدادات نقل لشركة الاتصالات لهذه الشريحة. يمكنك إدخال خادم التفويض (Entitlement) يدويًا.",
+  "transferSourceCarrier": "شركة الاتصالات المصدر: {carrier}",
+  "@transferSourceCarrier": {
+    "placeholders": {
+      "carrier": {
+        "type": "String"
+      }
+    }
+  },
+  "transferConfirmTitle": "نقل هذا الاشتراك؟",
+  "transferConfirmBody": "ستعيد شركة الاتصالات إصدار هذا الاشتراك على بطاقة eUICC هذه. قد يتم حذف الشريحة المصدر كجزء من عملية النقل.",
+  "transferStart": "بدء النقل",
+  "transferDownloadingProfile": "جارٍ تنزيل الشريحة المنقولة…",
+  "transferDeleteSourceTitle": "حذف الشريحة المصدر",
+  "transferDeleteSourceBody": "تتطلب شركة الاتصالات حذف الشريحة المصدر {iccid} قبل التفعيل. هل تريد حذفها الآن؟",
+  "@transferDeleteSourceBody": {
+    "placeholders": {
+      "iccid": {
+        "type": "String"
+      }
+    }
+  },
+  "transferDeleteSourceConfirm": "حذف ومتابعة",
+  "transferUserInputSubmit": "إرسال",
+  "transferAccept": "قبول",
+  "transferReject": "رفض",
+  "transferPendingActivation": "لا تزال شركة الاتصالات تقوم بتفعيل هذا الاشتراك. سيكتمل قريبًا؛ يمكنك إغلاق هذه النافذة والتحقق مرة أخرى لاحقًا.",
+  "transferDismissed": "رفضت شركة الاتصالات عملية النقل.",
+  "transferDelayedDownload": "ستقوم شركة الاتصالات بتسليم الشريحة قريبًا. بمجرد تثبيتها، أدخل رقم ICCID المثبت للإنهاء.",
+  "transferInstalledIccid": "رقم ICCID المثبت",
+  "transferSuccess": "اكتمل النقل",
+  "transferFailed": "فشل النقل: {error}",
+  "@transferFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "transferManualServerTitle": "خادم التفويض (متقدم)",
+  "transferManualServerHint": "https://example.com",
+  "transferEnablingSource": "جارٍ تحضير الشريحة المصدر…",
+  "transferSwitchSourceTitle": "تفعيل هذه الشريحة أولاً؟",
+  "transferSwitchSourceBody": "يتطلب النقل تفعيل هذه الشريحة أولاً. في بعض البطاقات، تحظر قواعد الوصول الخاصة بالشريحة هذا التطبيق بمجرد تفعيلها. إذا حدث ذلك، ارجع إلى شريحتك السابقة عبر تطبيق SIM Toolkit لاستعادة الوصول.",
+  "transferSwitchSourceConfirm": "تفعيل ومتابعة",
+  "transferSwitchSourceLostAccess": "ربما فقد التطبيق الوصول إلى البطاقة بعد تفعيل هذه الشريحة، لأن قواعد الوصول الخاصة بها قد تحظر هذا التطبيق. ارجع إلى شريحتك السابقة عبر SIM Toolkit، ثم أعد فتح التطبيق.\n\n{error}",
+  "@transferSwitchSourceLostAccess": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "transferClose": "إغلاق",
+  "transferContinue": "متابعة",
+  "transferSmdsDiscovering": "جارٍ اكتشاف الشرائح عبر SM-DS…",
+  "transferSmdsNoProfiles": "لم يتم العثور على شرائح معلقة عبر اكتشاف SM-DS.",
+  "transferSelectProfile": "اختر شريحة لتنزيلها",
+  "discoverProfiles": "البحث عن شرائح eSIM بانتظار هذه البطاقة (SM-DS)",
+  "discoveringProfiles": "جارٍ اكتشاف الشرائح…",
+  "discoveryNoProfiles": "لا توجد شريحة eSIM بانتظار هذه البطاقة. ربما زودك مزود الخدمة برمز QR أو رمز تفعيل بدلاً من ذلك.",
+  "transferSmdsServerTitle": "خادم SM-DS",
+  "transferProfileOnServer": "{eventId} على {address}",
+  "@transferProfileOnServer": {
+    "placeholders": {
+      "eventId": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadBusyCannotLeave": "يرجى الانتظار حتى تكتمل العملية الحالية.",
+  "qrtrReaderTitle": "مودم كوالكوم (QRTR)",
+  "qrtrReaderSubtitle": "بروتوكول مودم كوالكوم منخفض المستوى (يتطلب Shizuku)",
+  "qrtrReaderSocketDenied": "محظور بموجب سياسة SELinux لهذا النظام: قد لا يتمكن Shizuku الذي تم تشغيله عبر ADB من فتح ناقل المودم. يتطلب QRTR تشغيل Shizuku بصلاحيات الروت على هذا الجهاز.",
+  "voWifiCallHistory": "سجل المكالمات",
+  "voWifiRefreshCallHistory": "تحديث سجل المكالمات",
+  "voWifiKeypad": "لوحة المفاتيح",
+  "voWifiAllCalls": "جميع المكالمات",
+  "voWifiMissed": "فائتة",
+  "voWifiCouldNotLoadCallHistoryPullDownToRetry": "تعذر تحميل سجل المكالمات. اسحب للأسفل لإعادة المحاولة.",
+  "voWifiNoCallHistoryYet": "لا يوجد سجل مكالمات بعد",
+  "voWifiCompleted": "مكتملة",
+  "voWifiInCall": "في مكالمة",
+  "voWifiFailed": "فشلت",
+  "voWifiDeclinedBusy": "مرفوضة / مشغول",
+  "voWifiNotAnswered": "لم يتم الرد",
+  "voWifiInterruptedFinalStateUnknown": "مقطوعة · الحالة النهائية غير معروفة",
+  "voWifiConnecting": "جارٍ الاتصال",
+  "voWifiIncoming": "واردة",
+  "voWifiOutgoing": "صادرة",
+  "voWifiUnknownCaller": "متصل غير معروف",
+  "voWifiDuration": "المدة",
+  "voWifiUseNumberInDialer": "استخدام الرقم في لوحة الاتصال",
+  "voWifiFilterMessages": "تصفية الرسائل",
+  "voWifiAll": "الكل",
+  "voWifiInbox": "الوارد",
+  "voWifiSent": "المرسل",
+  "voWifiUnhideToSearch": "إلغاء الإخفاء للبحث",
+  "voWifiSearch": "بحث",
+  "voWifiNewMessage": "رسالة جديدة",
+  "voWifiMessages": "الرسائل",
+  "voWifiCouldNotLoadMessagesPullDownToRetry": "تعذر تحميل الرسائل. اسحب للأسفل لإعادة المحاولة.",
+  "voWifiNoConversations": "لا توجد محادثات",
+  "voWifiNoReceivedMessagesYet": "لا توجد رسائل واردة بعد",
+  "voWifiNoSentMessagesYet": "لا توجد رسائل مرسلة بعد",
+  "voWifiConnectWiFiCallingAndKeepTheAppIn": "اتصل بمكالمات الواي فاي وأبقِ التطبيق في المقدمة لاستقبال المكالمات والرسائل النصية.",
+  "voWifiMessageHidden": "الرسالة مخفية",
+  "voWifiYesterday": "أمس",
+  "voWifiConversations": "المحادثات",
+  "voWifiReply": "رد",
+  "voWifiReceived": "مُستلمة",
+  "voWifiSubmittedDeliveryUnconfirmed": "تم الإرسال، التسليم غير مؤكد",
+  "voWifiSubmitting": "جارٍ الإرسال",
+  "voWifiRecents": "الأخيرة",
+  "voWifiCall": "اتصال",
+  "voWifiDeleteDigit": "حذف رقم",
+  "voWifiIdle": "خامل",
+  "voWifiCalling": "جارٍ الاتصال",
+  "voWifiRinging": "يرن",
+  "voWifiIncomingCall": "مكالمة واردة",
+  "voWifiEndingCall": "جارٍ إنهاء المكالمة",
+  "voWifiCallEnded": "انتهت المكالمة",
+  "voWifiDeclined": "مرفوضة",
+  "voWifiBusy": "مشغول",
+  "voWifiSubmitted": "تم الإرسال",
+  "voWifiWiFiCalling": "مكالمات الواي فاي",
+  "voWifiDial": "طلب",
+  "voWifiBack": "رجوع",
+  "voWifiConnectionSettings": "إعدادات الاتصال",
+  "voWifiConnectionOverview": "نظرة عامة على الاتصال",
+  "voWifiOverview": "نظرة عامة",
+  "voWifiRecentCalls": "المكالمات الأخيرة",
+  "voWifiIncomingOutgoingAndMissed": "الواردة والصادرة والفائتة",
+  "voWifiGroupedBySIMAndNumber": "مجمعة حسب الشريحة والرقم",
+  "voWifiUSBCCIDSmartCardReader": "قارئ البطاقات الذكية USB CCID",
+  "voWifiBluetoothSIMReader": "قارئ شرائح SIM عبر البلوتوث",
+  "voWifiMyNumber": "رقمي",
+  "voWifiCopied": "تم النسخ",
+  "voWifiCopyMyNumber": "نسخ رقمي",
+  "voWifiTheCarrierHasNotSuppliedAPhoneNumber": "لم تزود شركة الاتصالات برقم هاتف",
+  "voWifiConnectionDetails": "تفاصيل الاتصال",
+  "voWifiStoppingWiFiCalling": "جارٍ إيقاف مكالمات الواي فاي…",
+  "voWifiPleaseWait": "يرجى الانتظار…",
+  "voWifiStopWiFiCalling": "إيقاف مكالمات الواي فاي",
+  "voWifiConnect": "اتصال",
+  "voWifiCarrierSettingsAreDetectedFromTheActiveSIM": "يتم اكتشاف إعدادات شركة الاتصالات من الشريحة النشطة",
+  "voWifiEPDGHostOptional": "مضيف ePDG (اختياري)",
+  "voWifiProxyURLOptional": "رابط الوكيل (اختياري)",
+  "voWifi127001RefersToThisIPhoneNot": "يشير 127.0.0.1 إلى جهاز iPhone هذا، وليس إلى جهاز Mac الخاص بك. لاستخدام وكيل على جهاز Mac، أدخل عنوانه على الشبكة المحلية (LAN).",
+  "voWifiIMEIOptional": "رقم IMEI (اختياري)",
+  "voWifiSipBridge": "جسر SIP",
+  "voWifiSipBridgeDescription": "إجراء واستقبال مكالمات هذه الشريحة من خادم SIP الخاص بك",
+  "voWifiSipServer": "خادم SIP",
+  "voWifiSipTransport": "بروتوكول النقل",
+  "voWifiSipUserName": "اسم المستخدم",
+  "voWifiSipAuthUserOptional": "اسم المصادقة (اختياري)",
+  "voWifiSipPassword": "كلمة المرور",
+  "voWifiSipForwardTo": "التحويلة المطلوب رنينها للمكالمات الواردة (اختياري)",
+  "voWifiSipAllowOutgoing": "السماح لخادم SIP بإجراء مكالمات صادرة عبر هذه الشريحة",
+  "voWifiSipAllowOutgoingWarning": "سيتمكن أي شخص يمكنه إجراء مكالمات على خادم SIP الخاص بك من الاتصال على نفقة هذه الشريحة. مكالمات الطوارئ غير مدعومة.",
+  "voWifiSipBridgeNote": "أبقِ التطبيق مفتوحًا مع توصيل القارئ. ستبقى الشاشة قيد التشغيل، ويوقف نظام iOS الجسر عند وضع التطبيق في الخلفية. صوت المكالمات بين جهاز iPhone هذا وخادم SIP غير مشفر.",
+  "voWifiSipConnecting": "جارٍ الاتصال بخادم SIP…",
+  "voWifiSipRegistered": "متصل بخادم SIP",
+  "voWifiSipCallBridged": "هذه المكالمة على خادم SIP الخاص بك",
+  "voWifiSipServerInvalid": "يجب أن يكون خادم SIP اسم مضيف أو مضيف:منفذ",
+  "voWifiSipUserNameInvalid": "اسم مستخدم SIP مفقود أو غير صالح",
+  "voWifiSipForwardToInvalid": "تحويلة SIP المطلوب رنينها غير صالحة",
+  "voWifiSipCredentialsRefused": "رفض خادم SIP اسم المستخدم أو كلمة المرور",
+  "voWifiSipServerNotResolved": "تعذر حل اسم خادم SIP",
+  "voWifiSipCertificateNotTrusted": "شهادة خادم SIP غير موثوقة",
+  "voWifiSipServerDidNotAnswer": "لم يستجب خادم SIP",
+  "voWifiSipCouldNotSavePassword": "تعذر حفظ كلمة مرور SIP",
+  "voWifiStopWiFiCallingBeforeManagingProfilesOrChanging": "أوقف مكالمات الواي فاي قبل إدارة الشرائح أو تغيير القارئات.",
+  "voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS": "تستخدم المكالمات شاشة اتصال نظام iPhone، وتُخزن رسائل القارئ بشكل منفصل عن رسائل Apple. قد يوقف نظام iOS الاتصال الخامل مؤقتًا بعد الانتقال للخلفية أو قفل الشاشة؛ وتؤدي العودة للتطبيق أو تغيير الشبكة إلى فحص الاتصال وإعادة وصله عند الحاجة، بينما تنتظر المكالمات والرسائل الجديدة التحقق. يؤدي الإغلاق الإجباري للتطبيق إلى إنهاء الجلسة، لذا أعد الاتصال يدويًا بعد إعادة فتحه.",
+  "voWifiPhoneNumber": "رقم الهاتف",
+  "voWifiCountryCodeAndNumber": "+ رمز الدولة والرقم",
+  "voWifiHideKeyboard": "إخفاء لوحة المفاتيح",
+  "voWifiCalls": "المكالمات",
+  "voWifiReadyForIncomingCallsSystemAnswerDecline": "جاهز للمكالمات الواردة · رد / رفض عبر النظام",
+  "voWifiConnectWiFiCallingToReceiveCalls": "اتصل بمكالمات الواي فاي لاستقبال المكالمات",
+  "voWifiCallHistoryCouldNotBeSavedOnThisDevice": "تعذر حفظ سجل المكالمات على هذا الجهاز",
+  "voWifiIncomingOutgoingAndMissedCalls": "المكالمات الواردة والصادرة والفائتة",
+  "voWifiAllMessages": "جميع الرسائل",
+  "voWifiYourRecentReaderMessagesWillAppearHere": "ستظهر رسائل القارئ الأخيرة هنا.",
+  "voWifiStoredOnThisDeviceSubmittedMessagesAreNotConfirmed": "مخزنة على هذا الجهاز. الرسائل المرسلة غير مؤكدة التسليم.",
+  "voWifiMessage": "الرسالة",
+  "voWifiWriteAMessage": "اكتب رسالة…",
+  "voWifiSending": "جارٍ الإرسال…",
+  "voWifiSendSMS": "إرسال رسالة نصية (SMS)",
+  "voWifiTo": "إلى",
+  "voWifiFrom": "من",
+  "voWifiAudioConnected": "تم توصيل الصوت",
+  "voWifiAnswer": "رد",
+  "voWifiDecline": "رفض",
+  "voWifiHangUp": "إنهاء المكالمة",
+  "voWifiReader": "القارئ",
+  "voWifiReady": "جاهز",
+  "voWifiComplete": "مكتمل",
+  "voWifiFailed2": "فشل",
+  "voWifiInProgress": "قيد التنفيذ",
+  "voWifiWaiting": "في الانتظار",
+  "voWifiWiFiCallingConnectionProgress": "تقدم اتصال مكالمات الواي فاي",
+  "voWifiCheckingConnection": "جارٍ فحص الاتصال…",
+  "voWifiReadingTheActiveSIM": "جارٍ قراءة الشريحة النشطة…",
+  "voWifiPreparingEPDGNetworkPath": "جارٍ تحضير مسار شبكة ePDG…",
+  "voWifiWaitingForTheFirstEPDGResponse": "في انتظار استجابة ePDG الأولى…",
+  "voWifiWaitingForCarrierAuthentication": "في انتظار مصادقة شركة الاتصالات…",
+  "voWifiRespondingToCarrierIdentityRequest": "جارٍ الاستجابة لطلب هوية شركة الاتصالات…",
+  "voWifiProcessingSIMAKAAuthentication": "جارٍ معالجة مصادقة SIM AKA…",
+  "voWifiWaitingForCarrierAuthenticationResult": "في انتظار نتيجة مصادقة شركة الاتصالات…",
+  "voWifiConfirmingTheAuthenticatedTunnel": "جارٍ تأكيد النفق المصادق عليه…",
+  "voWifiPreparingTheEncryptedTunnel": "جارٍ تحضير النفق المشفر…",
+  "voWifiConnectingToTheCarrierEPDG": "جارٍ الاتصال بخادم ePDG لشركة الاتصالات…",
+  "voWifiRegisteringWithIMS": "جارٍ التسجيل في IMS…",
+  "voWifiIMSRegistered": "تم التسجيل في IMS",
+  "voWifiWaitingForIMSRegistration": "في انتظار التسجيل في IMS…",
+  "voWifiConnectionInterruptedRetrying": "انقطع الاتصال؛ جارٍ إعادة المحاولة…",
+  "voWifiConnectionFailed": "فشل الاتصال",
+  "voWifiSessionStoppedWhileTheAppWasInTheBackground": "توقفت الجلسة أثناء وجود التطبيق في الخلفية",
+  "voWifiDisconnected": "غير متصل",
+  "voWifiReadyToConnectWithTheActiveSIM": "جاهز للاتصال بالشريحة النشطة",
+  "voWifiShowSensitiveInformation": "إظهار المعلومات الحساسة",
+  "voWifiHideSensitiveInformation": "إخفاء المعلومات الحساسة",
+  "voWifiTheActionCouldNotBeCompletedTryAgain": "تعذر إكمال الإجراء. حاول مرة أخرى.",
+  "voWifiSpeaker": "مكبر الصوت",
+  "voWifiMute": "كتم الصوت",
+  "voWifiHideKeypad": "إخفاء لوحة المفاتيح",
+  "voWifiEndCall": "إنهاء المكالمة",
+  "voWifiDeleteRecords": "حذف السجلات؟",
+  "voWifiCancel": "إلغاء",
+  "voWifiDelete": "حذف",
+  "voWifiCouldNotUpdateRecordsTryAgain": "تعذر تحديث السجلات. حاول مرة أخرى.",
+  "voWifiDone": "تم",
+  "voWifiEdit": "تعديل",
+  "voWifiDeselectAll": "إلغاء تحديد الكل",
+  "voWifiSelectAll": "تحديد الكل",
+  "voWifiDeleteSelected": "حذف المحدد",
+  "voWifiRead": "مقروء",
+  "voWifiDeleteRecordCount": "حذف السجلات الـ {count} المحددة من هذا الجهاز؟ لا يمكن التراجع عن هذا الإجراء.",
+  "@voWifiDeleteRecordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voWifiSelectedRecordCount": "تم تحديد {count} سجل (سجلات)",
+  "@voWifiSelectedRecordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voWifiIMEIMustContain15Digits": "يجب أن يحتوي رقم IMEI على 15 رقمًا",
+  "voWifiIMEIMustHave15DigitsAndAValidCheck": "يجب أن يتكون رقم IMEI من 15 رقمًا وأن يحتوي على رقم تحقق صالح",
+  "voWifiCouldNotSaveWiFiCallingSettings": "تعذر حفظ إعدادات مكالمات الواي فاي",
+  "voWifiTheNativeWiFiCallingEngineIsUnavailableIn": "محرك مكالمات الواي فاي الأصلي غير متوفر في هذا الإصدار",
+  "voWifiCallKitRejectedTheTransactionBecauseTheAppNeedsThe": "رفض CallKit العملية لأن التطبيق يحتاج إلى وضع VoIP في الخلفية.",
+  "voWifiAWiFiCallingSessionIsAlreadyActive": "توجد جلسة مكالمات واي فاي نشطة بالفعل",
+  "voWifiThisReaderDoesNotSupportWiFiCalling": "هذا القارئ لا يدعم مكالمات الواي فاي",
+  "voWifiConnectThisReaderInManageBeforeStartingWiFi": "وصّل هذا القارئ في قسم الإدارة قبل بدء مكالمات الواي فاي",
+  "voWifiTheSIMReaderDisconnected": "انقطع اتصال قارئ شريحة SIM",
+  "voWifiTheActiveSIMDidNotProvideAnIMSI": "لم توفر الشريحة النشطة رقم IMSI",
+  "voWifiWiFiCallingIsNotReady": "مكالمات الواي فاي غير جاهزة",
+  "voWifiIMSMessagingIsNotRegistered": "رسائل IMS غير مسجلة",
+  "voWifiSIMSessionChanged": "تغيرت جلسة شريحة SIM",
+  "voWifiSIMSessionHasEnded": "انتهت جلسة شريحة SIM",
+  "voWifiSIMSessionWasCancelled": "تم إلغاء جلسة شريحة SIM.",
+  "voWifiIncomingSMSCouldNotBeSavedOnThisDevice": "تعذر حفظ الرسالة النصية الواردة على هذا الجهاز",
+  "voWifiMicrophonePermissionIsRequiredToMakeACall": "مطلوب إذن الميكروفون لإجراء مكالمة.",
+  "voWifiOpenTheAppToConnectVoWiFi": "افتح التطبيق للاتصال بمكالمات الواي فاي (VoWiFi).",
+  "voWifiStopTheCurrentVoWiFiSessionBeforeConnecting": "أوقف جلسة VoWiFi الحالية قبل الاتصال.",
+  "voWifiConnectionCancelled": "تم إلغاء الاتصال.",
+  "voWifiTheSIMReaderDidNotAnswerWithin30Seconds": "لم يستجب قارئ شريحة SIM خلال 30 ثانية.",
+  "voWifiNewWiFiSMS": "رسالة SMS جديدة عبر الواي فاي",
+  "voWifiOpenToReadYourMessage": "افتح التطبيق لقراءة رسالتك.",
+  "voWifiReaderInUse": "مكالمات الواي فاي تستخدم القارئ حاليًا. أوقفها قبل إدارة الشرائح.",
+  "voWifiCouldNotConfirmConnectionState": "تعذر تأكيد حالة الاتصال الحالية",
+  "voWifiCannotCorrectSIMCommandLength": "تعذر تصحيح طول أمر شريحة SIM",
+  "voWifiIncompleteSIMResponse": "استجابة شريحة SIM غير مكتملة",
+  "voWifiInvalidSIMCommandBatch": "مجموعة أوامر شريحة SIM غير صالحة",
+  "voWifiInvalidSIMCommandBatchSize": "حجم مجموعة أوامر شريحة SIM غير صالح",
+  "voWifiInvalidSIMCommandEncoding": "ترميز أمر شريحة SIM غير صالح",
+  "voWifiInvalidWiFiCallingResponse": "استجابة مكالمات واي فاي غير صالحة",
+  "voWifiInvalidIncomingSMSSegments": "أجزاء الرسائل النصية الواردة غير صالحة",
+  "voWifiSIMResponseExceedsSizeLimit": "تتجاوز استجابة شريحة SIM الحد الأقصى للحجم",
+  "voWifiTheSIMReaderDidNotReconnectPleaseRetry": "لم يُعد قارئ شريحة SIM الاتصال. يرجى إعادة المحاولة.",
+  "voWifiTheSIMReaderDisconnectedReconnectItAndTryWi": "انقطع اتصال قارئ شريحة SIM. أعد توصيله وحاول تشغيل مكالمات الواي فاي مرة أخرى.",
+  "voWifiTheNativeEngineReportedAnError": "أبلغ المحرك الأصلي عن وجود خطأ",
+  "voWifiTooManySIMResponseContinuations": "عدد كبير جدًا من استكمالات استجابة شريحة SIM",
+  "voWifiUnknownWiFiCallingCallback": "استدعاء مكالمات واي فاي غير معروف",
+  "voWifiActiveSessions": "{count, plural, =0{لا توجد جلسات نشطة} =1{جلسة واحدة نشطة} =2{جلستان نشطتان} few{{count} جلسات نشطة} other{{count} جلسة نشطة}}",
+  "@voWifiActiveSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voWifiDisconnectAll": "قطع اتصال الكل",
+  "voWifiNoActiveSessions": "لا توجد جلسات VoWiFi نشطة",
+  "voWifiLoadSimFromDevicePage": "حمّل شريحة SIM إلى VoWiFi من صفحة الجهاز.",
+  "voWifiLoadCurrentSim": "تحميل الشريحة الحالية إلى VoWiFi",
+  "voWifiSessions": "الجلسات",
+  "voWifiMessagesSubtitle": "الرسائل الموجودة على هذه الشريحة، مع تحديثات التسليم من الشبكة.",
+  "voWifiNoMessagesFor": "لا توجد رسائل للرقم {number}",
+  "@voWifiNoMessagesFor": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiIdentityCount": "{count, plural, =1{رقم واحد} =2{رقمان} few{{count} أرقام} other{{count} رقم}}",
+  "@voWifiIdentityCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voWifiCarrierServiceSms": "رسالة خدمة من شركة الاتصالات",
+  "voWifiBinaryPayloadHidden": "المحتوى الثنائي مخفي",
+  "voWifiTapSenderToReply": "اضغط على المرسل للرد",
+  "voWifiRecipient": "المستلم",
+  "voWifiRecipientFormat": "استخدم الرقم الكامل مع علامة + ورمز الدولة، مثل {example}.",
+  "@voWifiRecipientFormat": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiRecipientInvalid": "أدخل الرقم الكامل مع علامة + ورمز الدولة، مثل {example}",
+  "@voWifiRecipientInvalid": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiSelectSendingNumber": "اختر الرقم المراد الإرسال منه",
+  "voWifiSelectSendingNumberHint": "تُعرض أرقام الهواتف أولاً.",
+  "voWifiConnected": "متصل",
+  "voWifiRegistered": "مسجل",
+  "voWifiError": "خطأ",
+  "voWifiSessionSummary": "جاهز للرسائل النصية عبر {reader} · رقم ICCID {iccid}",
+  "@voWifiSessionSummary": {
+    "placeholders": {
+      "reader": {
+        "type": "String"
+      },
+      "iccid": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiAcceptedByNetwork": "تم قبول الرسالة من قِبل الشبكة.",
+  "voWifiSubmissionFailed": "تعذر إرسال الرسالة.",
+  "voWifiSubmitReportReceived": "تم استلام تقرير الإرسال من شركة الاتصالات.",
+  "voWifiUpdate": "تحديث",
+  "voWifiDeliveryUpdate": "تحديث التسليم",
+  "voWifiToRecipient": "إلى {number}",
+  "@voWifiToRecipient": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiSimStatus": "حالة الشريحة {status}",
+  "@voWifiSimStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adbBridgeTitle": "الاتصال باستخدام الكمبيوتر",
+  "adbBridgeSubtitle": "الوصول إلى البطاقة عبر جلسة ADB لمرة واحدة — بدون روت، وبدون Shizuku",
+  "adbBridgeDescription": "يتطلب فتح قناة للبطاقة جهة اتصال يثق بها النظام، وهو ما لا يتوفر للتطبيق مباشرة. لكن مستخدم shell يملك هذه الثقة، ويمكن للكمبيوتر تشغيل أداة مساعدة بصلاحية shell عبر ADB.\n\nأثناء توصيل الهاتف وتفعيل تصحيح أخطاء USB، افتح الاتصال وانسخ الأمر وشغّله على الكمبيوتر قبل انتهاء المؤقت. أبقِ نافذة الأوامر مفتوحة — فإغلاقها ينهي الجلسة. أعد الاتصال بعد إعادة تشغيل الهاتف أو تحديث التطبيق.",
+  "adbBridgeStart": "بدء الاتصال",
+  "adbBridgeRestart": "إعادة بدء الاتصال",
+  "adbBridgeDisconnect": "قطع الاتصال",
+  "adbBridgeCopy": "نسخ أمر ADB",
+  "adbBridgeCopied": "تم نسخ الأمر",
+  "adbBridgeConnected": "متصل",
+  "adbBridgeWaiting": "في انتظار الكمبيوتر…",
+  "adbBridgeDisconnected": "غير متصل",
+  "adbBridgeWindow": "شغّل الأمر خلال {seconds} ثانية.",
+  "@adbBridgeWindow": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "seHalReaderTitle": "واجهة SE HAL (وصول مباشر)",
+  "seHalReaderSubtitle": "بطاقات SIM وشرائح eSIM المدمجة عبر واجهة Secure Element HAL (يتطلب Shizuku)",
+  "seHalAdvancedSettings": "إعدادات SE HAL المتقدمة",
+  "seHalBorrowSlot": "SIM{slot}: استعارة القناة 1",
+  "@seHalBorrowSlot": {
+    "placeholders": {
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "seHalBorrowHint": "إيقاف التشغيل يفتح قناة جديدة. فعّل هذا الخيار فقط إذا كانت القناة 1 قد اختارت ISD-R بالفعل.",
+  "seHalBorrowTitle": "استعارة القناة 1؟",
+  "seHalBorrowWarning": "فعّل هذا الخيار فقط إذا كانت القناة 1 في SIM{slot} قد اختارت ISD-R الآن؛ إرسال أوامر إلى تطبيق آخر قد يسبب آثارًا غير متوقعة. أوقف تشغيله مرة أخرى بعد تغيير البطاقة.",
+  "@seHalBorrowWarning": {
+    "placeholders": {
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "seHalBorrowConfirm": "استعارة",
+  "seHalDownloadTitle": "SE HAL: تنزيل تجريبي",
+  "seHalInstallWarning": "سيؤدي هذا إلى تثبيت الشريحة مع الاحتفاظ بالشرائح الحالية. لا تستخدم تطبيق LPA آخر ولا تُخرج شريحة SIM حتى يكتمل التثبيت. إذا فشل، تحقق من قائمة الشرائح قبل استخدام رمز التفعيل مرة أخرى.",
+  "seHalPreviewWarning": "تتواصل المعاينة مع الخادم والبطاقة دون تثبيت أي شيء؛ وستؤكد مرة أخرى قبل التثبيت. لا تستخدم تطبيق LPA آخر في هذه الأثناء.",
+  "seHalAcceptInstall": "تثبيت",
+  "seHalContinuePreview": "متابعة إلى المعاينة",
+  "seHalDownloadUnusedQr": "تنزيل (لرموز QR غير المستخدمة فقط)",
+  "seHalReturnToEnable": "العودة إلى الشرائح للتفعيل",
+  "seHalSwitchTitle": "SE HAL: تفعيل الشريحة",
+  "seHalDisableTitle": "SE HAL: تعطيل الشريحة",
+  "seHalEnableWarning": "سيتم تعطيل الشريحة المفعلة حاليًا، وقد ينقطع الاتصال للحظة. إذا كانت النتيجة غير واضحة، أعد تشغيل الجهاز وتحقق قبل المحاولة مرة أخرى.",
+  "seHalDisableWarning": "ستتوقف المكالمات والبيانات عبر هذه الشريحة. إذا كانت النتيجة غير واضحة، أعد تشغيل الجهاز وتحقق قبل المحاولة مرة أخرى.",
+  "seHalAcceptSwitch": "تفعيل",
+  "seHalAcceptDisable": "تعطيل",
+  "seHalStateChanged": "تغيرت حالة الشريحة. أعد تشغيل الجهاز إذا لم يعد الاتصال.",
+  "seHalStateUnknown": "SE HAL: {error}\nالنتيجة غير معروفة. حدّث للتحقق من حالة الشريحة قبل المحاولة مرة أخرى.",
+  "@seHalStateUnknown": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "seHalInstallNotVerified": "SE HAL: تعذر تأكيد التثبيت. تحقق من قائمة الشرائح قبل استخدام رمز التفعيل مرة أخرى.",
+  "seHalDeleteUnknown": "تعذر تأكيد الحذف: {error}\nحدّث قائمة الشرائح للتحقق.",
+  "@seHalDeleteUnknown": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginEsimCcRewards": "مكافآت eSIM.cc",
+  "pluginEsimCcPortal": "بوابة eSIM.cc",
+  "pluginEsimGgProfile": "شريحة eSIM.gg",
+  "pluginEsimGgPortal": "بوابة eSIM.gg",
+  "pluginEsimGgWelcome": "مرحبًا بك في بوابة eSIM.gg",
+  "pluginVisitWebsite": "زيارة الموقع الإلكتروني",
+  "omapiEuiccDetectedTitle": "أبقِ بطاقة eUICC هذه متاحة",
+  "omapiEuiccSystemDisableWarning": "قد يؤدي تعطيل منفذ SIM/eSIM هذا في إعدادات نظام أندرويد إلى منع OMAPI من اكتشافه. قم بتفعيل الشرائح أو تبديلها في هذا التطبيق بدلاً من ذلك. إذا كان المنفذ معطلاً بالفعل، فأعد تمكينه في إعدادات النظام وحدّث قائمة القارئات.",
+  "deleteNotificationHistoryEntry": "حذف إدخال السجل المحلي",
+  "@deleteNotificationHistoryEntry": {
+    "description": "Deletes the local notification history payload, without removing the notification from the eUICC or sending it again."
+  },
+  "sendErrorReport": "إرسال تقرير",
+  "@sendErrorReport": {
+    "description": "Button on an error screen that sends the error to the developers for review."
+  },
+  "sendErrorReportTitle": "إرسال تقرير بالخطأ؟",
+  "sendErrorReportMessage": "يرسل هذا التقرير الخطأ وطراز جهازك وسجل التطبيق الأخير إلى المطورين للمراجعة. قد يتضمن السجل رقم EID لبطاقة eSIM وأرقام ICCID للشرائح.",
+  "errorReportSent": "تم إرسال التقرير. المرجع: {reference}",
+  "@errorReportSent": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "errorReportFailed": "تعذر إرسال التقرير. تحقق من اتصالك وحاول مرة أخرى.",
+  "linklanPasswordHint": "كلمة مرور البطاقة المكونة من 6 أرقام (الافتراضية: آخر ستة أرقام من EID)",
+  "omapiSwitchOutcomeUnknown": "أعادت الشريحة التحميل أثناء تبديل الملف التعريفي وتعذرت قراءة النتيجة. ربما تم التبديل بالفعل؛ حدّث قائمة الشرائح قبل المحاولة مرة أخرى.",
+  "scanQrCodeButton": "مسح رمز QR",
+  "chooseQrPicture": "اختيار صورة",
+  "pasteActivationCode": "لصق الرمز",
+  "enterServerDetails": "إدخال التفاصيل يدويًا",
+  "notAnEsimCode": "رمز QR هذا ليس مخصصًا لشريحة eSIM. ابحث عن الرمز الذي قدمه لك مشغل شبكة الجوال.",
+  "clearServerOid": "إزالة معرّف الخادم (OID)",
+  "usePresetServer": "أخبرني مزود الخدمة أنه لا حاجة لرمز",
+  "usePresetServerSubtitle": "البحث عن شريحة eSIM على {server}، الخادم المخزن على هذه البطاقة.",
+  "@usePresetServerSubtitle": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "restrictionsTitle": "القيود التي وضعها مزود الخدمة هذا",
+  "restrictionCannotDisable": "بمجرد تفعيل شريحة eSIM هذه، لا يمكن إيقاف تشغيلها. لن تتمكن من التبديل إلى شريحة eSIM أخرى على هذه البطاقة.",
+  "restrictionCannotDelete": "لا يمكن حذف شريحة eSIM هذه من البطاقة.",
+  "restrictionsAccept": "أفهم ذلك وما زلت أريد شريحة eSIM هذه",
+  "restrictionsAcceptFirst": "اقبل قيود مزود الخدمة أولاً",
+  "restrictionsNotAllowed": "تأتي شريحة eSIM هذه بقيود لا تسمح بطاقتك لمزود الخدمة هذا بفرضها، لذا لا يمكن تثبيتها. اطلب من مزود الخدمة شريحة eSIM بدون هذه القيود.",
+  "serverIdentityMismatch": "الخادم الذي استجاب ليس الخادم المذكور في رمز التفعيل الخاص بك. لم يتم تنزيل أي شيء. تحقق من الرمز مع مزود الخدمة.",
+  "downloadDeclined": "لم تقبل قيود مزود الخدمة، لذا لم تتم إضافة شريحة eSIM.",
+  "technicalDetails": "التفاصيل التقنية",
+  "copyDetails": "نسخ التفاصيل",
+  "copiedToClipboardShort": "تم النسخ",
+  "errorCodeRefused": "لم يقبل مزود الخدمة هذا الرمز. ربما تم استخدامه بالفعل أو انتهت صلاحيته أو أُدخل بشكل خاطئ. اطلب رمزًا جديدًا من مزود الخدمة.",
+  "errorNothingWaiting": "لا توجد شريحة eSIM بانتظار هذه البطاقة على ذلك الخادم. اطلب من مزود الخدمة رمز QR أو رمز تفعيل.",
+  "errorWrongCard": "شريحة eSIM هذه محجوزة لبطاقة مختلفة. اطلب من مزود الخدمة إصدارها لهذه البطاقة.",
+  "errorConfirmationCodeWrong": "رمز التأكيد غير صحيح. تحقق منه مع مزود الخدمة وحاول مرة أخرى.",
+  "errorTooManyTries": "تمت تجربة هذا الرمز مرات عديدة جدًا ولم يعد يعمل. اطلب رمزًا جديدًا من مزود الخدمة.",
+  "errorCodeExpired": "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا من مزود الخدمة.",
+  "errorNotReleased": "لم يُصدر مزود الخدمة شريحة eSIM هذه بعد. حاول مرة أخرى لاحقًا، أو تواصل معهم.",
+  "errorCardNotAccepted": "لا يقبل مزود الخدمة هذا النوع من البطاقات. اسألهم عما إذا كانوا يدعمون بطاقات eSIM القابلة للإزالة.",
+  "errorProviderRefused": "رفض خادم مزود الخدمة الطلب. حاول مرة أخرى لاحقًا، أو تواصل مع مزود الخدمة.",
+  "errorProviderUnreachable": "تعذر الوصول إلى خادم مزود الخدمة. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+  "errorCardFull": "لا توجد مساحة كافية على البطاقة. احذف شريحة eSIM لم تعد بحاجة إليها، ثم حاول مرة أخرى.",
+  "errorAlreadyInstalled": "شريحة eSIM هذه مثبتة بالفعل على البطاقة.",
+  "errorInstallInterrupted": "انقطع التثبيت. أبقِ البطاقة متصلة وحاول مرة أخرى.",
+  "errorSomethingWrong": "حدث خطأ ما. حاول مرة أخرى.",
+  "networkCode": "رمز الشبكة",
+  "cardInformation": "معلومات البطاقة",
+  "noCardReplugHint": "إذا قمت بتغيير البطاقة ولم يتم العثور عليها، فافصل القارئ وأعد توصيله مرة أخرى.",
+  "profileSwitchLabel": "{name}، تشغيل أو إيقاف",
+  "@profileSwitchLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "identifiersShowAll": "إظهار الكل",
+  "identifiersMask": "إخفاء جزئي حسب الإعدادات",
+  "identifiersHideAll": "إخفاء الكل",
+  "redactionTitle": "التعتيم (إخفاء البيانات)",
+  "redactionSubtitle": "التحكم فيما يعرضه التطبيق على الشاشة",
+  "redactionIdentifiers": "المعرّفات",
+  "redactionFirst": "أول {count}",
+  "@redactionFirst": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redactionMiddle": "وسط {count}",
+  "@redactionMiddle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redactionLast": "آخر {count}",
+  "@redactionLast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redactionProfileContent": "محتوى الشريحة",
+  "redactionFakeProfile": "شريحة وهمية",
+  "redactionUseFakeProfile": "استخدام شريحة محلية وهمية",
+  "redactionNone": "بدون تعتيم",
+  "redactionNickname": "الاسم المستعار",
+  "redactionPhoneNumbers": "إخفاء أرقام الهواتف",
+  "redactionHideNickname": "عدم إظهار الاسم المستعار",
+  "redactionCarrier": "إخفاء شركة الاتصالات",
+  "redactionCountryOnly": "عرض الدولة فقط",
+  "redactionTags": "الوسوم",
+  "redactionHideTags": "إخفاء الوسوم",
+  "redactionIcon": "الأيقونة",
+  "redactionHideIcon": "إخفاء الأيقونة",
+  "redactionRandomIcon": "استخدام أيقونة عشوائية",
+  "cloudSubtitle": "المساعدة في تحسين التوافق وتقدير الحجم",
+  "cloudStatistics": "جمع الإحصائيات",
+  "cloudExplanation": "تجمع سحابة Nekoko إحصائيات تثبيت مجهولة الهوية للتنبؤ بشكل أفضل بأحجام الشرائح ومشكلات التوافق. يتم جمع بيانات التثبيت فقط، دون أي معلومات شخصية. لن يتوفر تقدير الحجم عند إيقاف تشغيل هذا الخيار.",
+  "cloudEnable": "تمكين سحابة Nekoko",
+  "cloudEnableSubtitle": "المساهمة في تحسين قاعدة البيانات",
+  "cloudEstimateSize": "تقدير حجم الشريحة",
+  "cloudEstimateSizeSubtitle": "التنبؤ باستخدام التخزين للشرائح المثبتة",
+  "clearIconCache": "مسح ذاكرة التخزين المؤقت للأيقونات",
+  "clearIconCacheSubtitle": "إزالة جميع أيقونات المشغلين المخزنة مؤقتًا",
+  "clearIconCacheConfirmation": "سيؤدي هذا إلى إزالة جميع أيقونات المشغلين المخزنة مؤقتًا، وسيتم تنزيلها مرة أخرى عند الحاجة.",
+  "clearAction": "مسح",
+  "iconCacheCleared": "تم مسح ذاكرة التخزين المؤقت للأيقونات",
+  "iconCacheClearFailed": "تعذر مسح ذاكرة التخزين المؤقت للأيقونات: {error}",
+  "@iconCacheClearFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationPermission": "إذن الإشعارات",
+  "defaultPasswordSaved": "تم حفظ كلمة المرور الافتراضية",
+  "databaseFileNotFound": "ملف قاعدة البيانات غير موجود.",
+  "databaseFolderNotFound": "مجلد قاعدة البيانات غير موجود.",
+  "databaseFolderOpenFailed": "تعذر فتح مجلد قاعدة البيانات: {error}",
+  "@databaseFolderOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsLoadFailed": "تعذر تحميل الوسوم: {error}",
+  "@tagsLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "toggleTorch": "تشغيل أو إيقاف الفلاش",
+  "resetToDefault": "إعادة التعيين إلى الافتراضي",
+  "clearSearch": "مسح البحث",
+  "deleteReminder": "حذف التذكير",
+  "readerWebBluetooth": "عبر متصفحك",
+  "readerBluetooth": "قارئ بطاقات لاسلكي",
+  "readerUsbConnect": "توصيل قارئ USB",
+  "readerUsbConnectSubtitle": "عبر متصفحك (قارئات SCRP)",
+  "readerExtensionSubtitle": "لقارئات البطاقات الذكية USB الأخرى",
+  "readerRemoteSubtitle": "قارئ بطاقات على جهاز آخر",
+  "errorBluetoothLost": "قارئ البطاقات عبر البلوتوث لا يستجيب. قم بتشغيله وأبقه قريبًا وحاول مرة أخرى.",
+  "copyAddress": "نسخ العنوان",
+  "showOrHidePassword": "إظهار أو إخفاء كلمة المرور",
+  "addAidTooltip": "إضافة AID"
+}
