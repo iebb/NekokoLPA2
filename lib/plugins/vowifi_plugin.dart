@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/euicc_profile.dart';
@@ -10,8 +9,10 @@ import '../services/vowifi_sms_service.dart';
 import '../widgets/profiles_screen/action_button.dart';
 import '../settings/app_settings.dart';
 import '../utils/vowifi_reader_support.dart';
+import '../vowifi/l10n.dart';
 import '../vowifi/privacy_redaction.dart';
 import 'plugin_base.dart';
+import '../theme/app_theme.dart';
 
 class VowifiPlugin extends ProfilePlugin {
   @override
@@ -103,7 +104,7 @@ class VowifiPlugin extends ProfilePlugin {
         onPressed: !supportedReader
             ? null
             : () => _loadCurrentSimToVowifi(context, actionContext),
-        label: 'Load current SIM to VoWiFi',
+        label: voWifiL10n(context).voWifiLoadCurrentSim,
       ),
     ];
   }
@@ -140,10 +141,7 @@ class VowifiPlugin extends ProfilePlugin {
     void appendLog(String line) {
       // Display-only: identifiers in the log lines (ICCID, IMSI, SMSC)
       // are masked here so the dialog never shows them raw.
-      logs.value = <String>[
-        ...logs.value,
-        VoWifiPrivacy.identifiers(line),
-      ];
+      logs.value = <String>[...logs.value, VoWifiPrivacy.identifiers(line)];
     }
 
     void scrollToBottom() {
@@ -187,8 +185,8 @@ class VowifiPlugin extends ProfilePlugin {
                           controller: scrollController,
                           child: SelectableText(
                             value.isEmpty ? 'Starting...' : value.join('\n'),
-                            style: GoogleFonts.ibmPlexMono(
-                              textStyle: Theme.of(context).textTheme.bodySmall,
+                            style: AppTheme.mono(
+                              Theme.of(context).textTheme.bodySmall,
                             ),
                           ),
                         );
