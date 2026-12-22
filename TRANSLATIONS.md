@@ -27,6 +27,14 @@ Use the Crowdin editor, choose your language and open `l10n/app.arb`. Preserve
 placeholders such as `{count}` and identifiers such as ICCID, EID and SM-DP+.
 Translations are downloaded on the next sync; do not hand-edit locale ARBs.
 
+## Uploading drafts
+
+To upload many translations at once, commit them as `l10n/drafts/<locale>.json`.
+Crowdin Sync runs `scripts/crowdin_drafts.py`, which fills only strings that are
+untranslated on Crowdin or still have the outdated text named in `replaces`, and
+then removes the drafts. The script's header describes the format. Upload English
+changes first: a draft is skipped when its English differs from Crowdin's.
+
 ## Local sync
 
 Set `CROWDIN_TOKEN` in the environment, then run:

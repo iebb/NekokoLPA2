@@ -1,0 +1,1790 @@
+{
+ "addBluetoothReader": {
+  "source": "Add Bluetooth reader",
+  "text": "Bluetooth-Lesegerät hinzufügen"
+ },
+ "bluetoothSetupFailed": {
+  "source": "Unable to set up the Bluetooth reader. Check that Bluetooth is on and the reader is nearby, then try again.",
+  "text": "Das Bluetooth-Lesegerät konnte nicht eingerichtet werden. Prüfen Sie, ob Bluetooth eingeschaltet und das Lesegerät in der Nähe ist, und versuchen Sie es erneut."
+ },
+ "phoenixReaderTitle": {
+  "source": "Phoenix serial reader",
+  "text": "Serielles Phoenix-Lesegerät"
+ },
+ "phoenixReaderSubtitle": {
+  "source": "RS-232 Phoenix/Smartmouse readers on a COM port (PL2303, CH340)",
+  "text": "RS-232-Lesegeräte (Phoenix/Smartmouse) an einem COM-Port (PL2303, CH340)"
+ },
+ "downloadProfile": {
+  "source": "Add an eSIM",
+  "text": "eSIM hinzufügen",
+  "replaces": "Profil herunterladen"
+ },
+ "errorOmapiSecurity": {
+  "source": "Access to the card was refused. The card may not allow this app to manage it.",
+  "text": "Der Zugriff auf die Karte wurde verweigert. Möglicherweise erlaubt die Karte dieser App keine Verwaltung.",
+  "replaces": "Sicherheitsfehler: Eine Regel im Betriebssystem oder der ARA-M hat einen Zugriff auf die Karte blockiert."
+ },
+ "errorApplicationNotFound": {
+  "source": "This doesn't look like an eSIM card. Ordinary SIM cards can't hold eSIMs.",
+  "text": "Das scheint keine eSIM-Karte zu sein. Gewöhnliche SIM-Karten können keine eSIMs speichern.",
+  "replaces": "eUICC Management Application (ISD-R) nicht gefunden. Diese Karte ist möglicherweise keine gültige eUICC."
+ },
+ "connectCompatibleReader": {
+  "source": "Connect your eSIM card",
+  "text": "Verbinden Sie Ihre eSIM-Karte",
+  "replaces": "Verbinden Sie ein kompatibles Lesegerät, um zu beginnen."
+ },
+ "waitingForBluetooth": {
+  "source": "Waiting for Bluetooth to turn on...",
+  "text": "Warten, bis Bluetooth eingeschaltet wird..."
+ },
+ "connectingOverBluetooth": {
+  "source": "Connecting over Bluetooth...",
+  "text": "Verbindung über Bluetooth..."
+ },
+ "connectingOverBluetoothAttempt": {
+  "source": "Connecting over Bluetooth (attempt {attempt} of {total})...",
+  "text": "Verbindung über Bluetooth (Versuch {attempt} von {total})..."
+ },
+ "discoveringReaderServices": {
+  "source": "Discovering reader services...",
+  "text": "Dienste des Lesegeräts werden gesucht..."
+ },
+ "settingUpBluetoothLink": {
+  "source": "Setting up the Bluetooth link...",
+  "text": "Bluetooth-Verbindung wird eingerichtet..."
+ },
+ "authenticatingWithReader": {
+  "source": "Authenticating with the reader...",
+  "text": "Authentifizierung beim Lesegerät..."
+ },
+ "initializingReader": {
+  "source": "Initializing the reader...",
+  "text": "Lesegerät wird initialisiert..."
+ },
+ "switchingReaderToEuiccMode": {
+  "source": "Switching the reader to eUICC mode...",
+  "text": "Lesegerät wird in den eUICC-Modus geschaltet..."
+ },
+ "waitingForReaderRestart": {
+  "source": "Waiting for the reader to restart...",
+  "text": "Warten auf den Neustart des Lesegeräts..."
+ },
+ "deleteProfileConfirmation": {
+  "source": "Are you sure you want to delete profile {profileName}?\nThis action cannot be undone. Most QR codes work only once, so you may need a new one from your provider.",
+  "text": "Möchten Sie das Profil {profileName} wirklich löschen?\nDies kann nicht rückgängig gemacht werden. Die meisten QR-Codes funktionieren nur einmal, daher benötigen Sie eventuell einen neuen von Ihrem Anbieter.",
+  "replaces": "Sind Sie sicher, dass Sie das Profil {profileName} löschen möchten?\nDiese Aktion kann nicht rückgängig gemacht werden."
+ },
+ "connectReaderSubtitleBle": {
+  "source": "Using a Bluetooth card reader? Turn it on, keep it close and scan for it. Using a USB reader? Put the card in it and plug it in.",
+  "text": "Sie verwenden ein Bluetooth-Kartenlesegerät? Schalten Sie es ein, halten Sie es in der Nähe und suchen Sie danach. Sie verwenden ein USB-Lesegerät? Legen Sie die Karte ein und schließen Sie es an.",
+  "replaces": "Sie können auch nach kompatiblen Bluetooth-Geräten suchen, wenn Sie eine eUICC mit Bluetooth-Unterstützung haben."
+ },
+ "connectReaderSubtitleCcid": {
+  "source": "Put your eSIM card in a USB card reader, then plug the reader in.",
+  "text": "Legen Sie Ihre eSIM-Karte in ein USB-Kartenlesegerät und schließen Sie es an.",
+  "replaces": "Stellen Sie sicher, dass Ihr CCID-Leser an Ihren Computer angeschlossen ist."
+ },
+ "connectReaderSubtitlePhoenix": {
+  "source": "Make sure your Phoenix (serial) reader is plugged in, and turn it on under Settings → Reader types.",
+  "text": "Prüfen Sie, ob Ihr serielles Phoenix-Lesegerät angeschlossen ist, und aktivieren Sie es unter Einstellungen → Lesertypen."
+ },
+ "connectReaderSubtitleDesktop": {
+  "source": "Ensure your CCID reader is connected. Using a Phoenix serial reader? Enable it under Settings → Reader types.",
+  "text": "Prüfen Sie, ob Ihr CCID-Lesegerät angeschlossen ist. Sie verwenden ein serielles Phoenix-Lesegerät? Aktivieren Sie es unter Einstellungen → Lesertypen."
+ },
+ "cardUnsupportedSubtitle": {
+  "source": "This may be an ordinary SIM card, which can't hold eSIMs, or a card this reader can't use. If another app is using the card, close that app and try again.",
+  "text": "Das ist möglicherweise eine gewöhnliche SIM-Karte, die keine eSIMs speichern kann, oder eine Karte, die dieses Lesegerät nicht nutzen kann. Falls eine andere App die Karte verwendet, schließen Sie diese und versuchen Sie es erneut.",
+  "replaces": "Diese Karte ist wahrscheinlich keine eUICC, wird von diesem Leser nicht unterstützt oder von anderen verwendet."
+ },
+ "accessDeniedSubtitle": {
+  "source": "The card's maker chooses which apps may manage it, and this app is not on the card's list. The card may still work in an external card reader.",
+  "text": "Der Hersteller der Karte legt fest, welche Apps sie verwalten dürfen, und diese App steht nicht auf der Liste. In einem externen Kartenlesegerät funktioniert die Karte eventuell trotzdem.",
+  "replaces": "Anbieterprivilegien sind erforderlich, um auf diese eUICC zuzugreifen. Die ARA-M-Erlaubnisliste der Karte stimmt nicht mit der Signatur der App überein."
+ },
+ "noCardDetectedSubtitle": {
+  "source": "Put your eSIM card in, then tap Refresh.",
+  "text": "Legen Sie Ihre eSIM-Karte ein und tippen Sie auf „Aktualisieren“.",
+  "replaces": "Keine nicht unterstützte oder aktive eUICC in diesem Slot gefunden."
+ },
+ "noProfilesInstalled": {
+  "source": "No eSIMs on this card yet",
+  "text": "Noch keine eSIMs auf dieser Karte",
+  "replaces": "Keine Profile installiert"
+ },
+ "noProfilesInstalledSubtitle": {
+  "source": "Your card is working. Add the eSIM your mobile provider gave you as a QR code or an activation code.",
+  "text": "Ihre Karte funktioniert. Fügen Sie die eSIM hinzu, die Sie von Ihrem Mobilfunkanbieter als QR-Code oder Aktivierungscode erhalten haben.",
+  "replaces": "Diese eUICC-Karte ist leer."
+ },
+ "cardNeedsReplugMessage": {
+  "source": "The card can't be managed right now. Take it out, put it back in, then try again.",
+  "text": "Die Karte kann derzeit nicht verwaltet werden. Nehmen Sie sie heraus, legen Sie sie wieder ein und versuchen Sie es erneut.",
+  "replaces": "Die Karte gibt ihr eUICC-Applet nicht frei und kann daher derzeit nicht verwaltet werden. Entfernen Sie die SIM-Karte, stecken Sie sie erneut ein und versuchen Sie es noch einmal."
+ },
+ "activationCodeTitle": {
+  "source": "Your activation code",
+  "text": "Ihr Aktivierungscode",
+  "replaces": "Aktivierungscode"
+ },
+ "activationCodeSubtitle": {
+  "source": "Your mobile provider gives you a QR code or an activation code. Use whichever you have.",
+  "text": "Ihr Mobilfunkanbieter gibt Ihnen einen QR-Code oder einen Aktivierungscode. Verwenden Sie, was Sie haben.",
+  "replaces": "Scannen Sie einen QR-Code, ziehen Sie ein Bild hinein oder geben Sie den LPA-String manuell ein."
+ },
+ "fullActivationCodeLabel": {
+  "source": "Activation code",
+  "text": "Aktivierungscode",
+  "replaces": "Vollständiger Aktivierungscode"
+ },
+ "invalidLpaClipboard": {
+  "source": "The copied text has no activation code in it. Activation codes start with LPA:1$.",
+  "text": "Der kopierte Text enthält keinen Aktivierungscode. Aktivierungscodes beginnen mit LPA:1$.",
+  "replaces": "Zwischenablage enthält keinen gültigen LPA-String."
+ },
+ "invalidFqdnFormat": {
+  "source": "Enter a server name, such as smdp.io",
+  "text": "Geben Sie einen Servernamen ein, z. B. smdp.io",
+  "replaces": "Ungültiges FQDN-Format"
+ },
+ "activationCodeRequired": {
+  "source": "Enter your activation code first",
+  "text": "Geben Sie zuerst Ihren Aktivierungscode ein",
+  "replaces": "Aktivierungscode ist erforderlich"
+ },
+ "invalidLpaFormatGeneric": {
+  "source": "This isn't an eSIM activation code. They start with LPA:1$.",
+  "text": "Das ist kein eSIM-Aktivierungscode. Diese beginnen mit LPA:1$.",
+  "replaces": "Ungültiges LPA-Format"
+ },
+ "vowifiAutoRenewTitle": {
+  "source": "Auto-renew sessions",
+  "text": "Sitzungen automatisch verlängern"
+ },
+ "vowifiAutoRenewSubtitle": {
+  "source": "Renew sessions with less than 10% time remaining, switching profiles and authenticating when needed.",
+  "text": "Sitzungen mit weniger als 10 % Restzeit verlängern; bei Bedarf wird das Profil gewechselt und neu authentifiziert."
+ },
+ "vowifiAutoRenewEnabled": {
+  "source": "Auto-renew enabled",
+  "text": "Automatische Verlängerung aktiviert"
+ },
+ "vowifiAutoRenewDue": {
+  "source": "Renewal due (<10% remaining)",
+  "text": "Verlängerung fällig (<10 % verbleibend)"
+ },
+ "downloadProfileTitle": {
+  "source": "Add an eSIM",
+  "text": "eSIM hinzufügen",
+  "replaces": "Profil herunterladen"
+ },
+ "connectingToEuicc": {
+  "source": "Connecting to the card...",
+  "text": "Verbindung zur Karte wird hergestellt...",
+  "replaces": "Verbindung zur eUICC herstellen..."
+ },
+ "gettingChallenge": {
+  "source": "Reading the card...",
+  "text": "Karte wird gelesen...",
+  "replaces": "eUICC-Challenge wird abgerufen..."
+ },
+ "authenticatingWithSmdp": {
+  "source": "Contacting your provider...",
+  "text": "Ihr Anbieter wird kontaktiert...",
+  "replaces": "Authentifizierung bei SM-DP+..."
+ },
+ "verifyingSignatures": {
+  "source": "Checking the provider's identity...",
+  "text": "Identität des Anbieters wird geprüft...",
+  "replaces": "SM-DP+-Signaturen werden verifiziert..."
+ },
+ "retrievingMetadata": {
+  "source": "Looking up your eSIM...",
+  "text": "Ihre eSIM wird gesucht...",
+  "replaces": "Profil-Metadaten werden abgerufen..."
+ },
+ "preparingEuicc": {
+  "source": "Preparing the card...",
+  "text": "Karte wird vorbereitet...",
+  "replaces": "eUICC wird vorbereitet..."
+ },
+ "fetchingProfilePackage": {
+  "source": "Downloading the eSIM...",
+  "text": "eSIM wird heruntergeladen...",
+  "replaces": "Profilpaket wird abgerufen..."
+ },
+ "installing": {
+  "source": "Installing. Keep the card connected.\n{sent} / {total} bytes",
+  "text": "Installation läuft. Lassen Sie die Karte verbunden.\n{sent} / {total} Bytes",
+  "replaces": "Installation ({sent} / {total} Bytes)..."
+ },
+ "finalizing": {
+  "source": "Finishing...",
+  "text": "Wird abgeschlossen...",
+  "replaces": "Abschluss (Speicherinfos werden aktualisiert)..."
+ },
+ "installationSuccessful": {
+  "source": "eSIM added",
+  "text": "eSIM hinzugefügt",
+  "replaces": "Installation erfolgreich"
+ },
+ "installationSuccessMessage": {
+  "source": "It is on your card. Turn it on to start using it.",
+  "text": "Sie ist auf Ihrer Karte. Schalten Sie sie ein, um sie zu nutzen.",
+  "replaces": "Das Profil wurde erfolgreich auf Ihrer eUICC installiert."
+ },
+ "enableProfileNow": {
+  "source": "Turn it on now",
+  "text": "Jetzt einschalten",
+  "replaces": "Profil jetzt aktivieren"
+ },
+ "downloadFailed": {
+  "source": "The eSIM was not added",
+  "text": "Die eSIM wurde nicht hinzugefügt",
+  "replaces": "Download fehlgeschlagen"
+ },
+ "transferSwitchSourceTitle": {
+  "source": "Enable this profile first?",
+  "text": "Dieses Profil zuerst aktivieren?"
+ },
+ "transferSwitchSourceBody": {
+  "source": "The transfer has to enable this profile first. On some cards, a profile's access rules block this app once it is enabled. If that happens, switch back to your previous profile with SIM Toolkit to regain access.",
+  "text": "Für die Übertragung muss dieses Profil zuerst aktiviert werden. Bei manchen Karten sperren die Zugriffsregeln eines Profils diese App, sobald es aktiv ist. Wechseln Sie in diesem Fall mit dem SIM-Toolkit zurück zum vorherigen Profil, um wieder Zugriff zu erhalten."
+ },
+ "transferSwitchSourceConfirm": {
+  "source": "Enable and continue",
+  "text": "Aktivieren und fortfahren"
+ },
+ "transferSwitchSourceLostAccess": {
+  "source": "The app may have lost access to the card after enabling this profile, because its access rules can block this app. Switch back to your previous profile with SIM Toolkit, then reopen the app.\n\n{error}",
+  "text": "Möglicherweise hat die App nach dem Aktivieren dieses Profils den Zugriff auf die Karte verloren, da dessen Zugriffsregeln diese App sperren können. Wechseln Sie mit dem SIM-Toolkit zurück zum vorherigen Profil und öffnen Sie die App erneut.\n\n{error}"
+ },
+ "discoverProfiles": {
+  "source": "Find eSIMs waiting for this card (SM-DS)",
+  "text": "eSIMs suchen, die für diese Karte bereitliegen (SM-DS)",
+  "replaces": "Profile suchen (SM-DS)"
+ },
+ "discoveryNoProfiles": {
+  "source": "No eSIM is waiting for this card. Your provider may have given you a QR code or an activation code instead.",
+  "text": "Für diese Karte liegt keine eSIM bereit. Vielleicht haben Sie von Ihrem Anbieter stattdessen einen QR-Code oder einen Aktivierungscode erhalten.",
+  "replaces": "Über die SM-DS-Suche wurden keine ausstehenden Profile gefunden."
+ },
+ "downloadBusyCannotLeave": {
+  "source": "Please wait for the current operation to finish.",
+  "text": "Bitte warten Sie, bis der aktuelle Vorgang abgeschlossen ist."
+ },
+ "qrtrReaderTitle": {
+  "source": "Qualcomm modem (QRTR)",
+  "text": "Qualcomm-Modem (QRTR)"
+ },
+ "qrtrReaderSubtitle": {
+  "source": "Qualcomm's low-level modem protocol (requires Shizuku)",
+  "text": "Hardwarenahes Modemprotokoll von Qualcomm (erfordert Shizuku)"
+ },
+ "qrtrReaderSocketDenied": {
+  "source": "Blocked by this firmware's SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.",
+  "text": "Durch die SELinux-Richtlinie dieser Firmware blockiert: Über ADB gestartetes Shizuku darf den Modembus nicht öffnen. Für QRTR muss Shizuku auf diesem Gerät mit Root gestartet werden."
+ },
+ "voWifiCallHistory": {
+  "source": "Call history",
+  "text": "Anrufliste"
+ },
+ "voWifiRefreshCallHistory": {
+  "source": "Refresh call history",
+  "text": "Anrufliste aktualisieren"
+ },
+ "voWifiKeypad": {
+  "source": "Keypad",
+  "text": "Ziffernblock"
+ },
+ "voWifiAllCalls": {
+  "source": "All calls",
+  "text": "Alle Anrufe"
+ },
+ "voWifiMissed": {
+  "source": "Missed",
+  "text": "Verpasst"
+ },
+ "voWifiCouldNotLoadCallHistoryPullDownToRetry": {
+  "source": "Could not load call history. Pull down to retry.",
+  "text": "Anrufliste konnte nicht geladen werden. Zum Wiederholen nach unten ziehen."
+ },
+ "voWifiNoCallHistoryYet": {
+  "source": "No call history yet",
+  "text": "Noch keine Anrufe"
+ },
+ "voWifiCompleted": {
+  "source": "Completed",
+  "text": "Abgeschlossen"
+ },
+ "voWifiInCall": {
+  "source": "In call",
+  "text": "Im Gespräch"
+ },
+ "voWifiFailed": {
+  "source": "Failed",
+  "text": "Fehlgeschlagen"
+ },
+ "voWifiDeclinedBusy": {
+  "source": "Declined / busy",
+  "text": "Abgelehnt / besetzt"
+ },
+ "voWifiNotAnswered": {
+  "source": "Not answered",
+  "text": "Nicht angenommen"
+ },
+ "voWifiInterruptedFinalStateUnknown": {
+  "source": "Interrupted · final state unknown",
+  "text": "Unterbrochen · Endstatus unbekannt"
+ },
+ "voWifiConnecting": {
+  "source": "Connecting",
+  "text": "Verbindung wird hergestellt"
+ },
+ "voWifiIncoming": {
+  "source": "Incoming",
+  "text": "Eingehend"
+ },
+ "voWifiOutgoing": {
+  "source": "Outgoing",
+  "text": "Ausgehend"
+ },
+ "voWifiUnknownCaller": {
+  "source": "Unknown caller",
+  "text": "Unbekannter Anrufer"
+ },
+ "voWifiDuration": {
+  "source": "Duration",
+  "text": "Dauer"
+ },
+ "voWifiUseNumberInDialer": {
+  "source": "Use number in dialer",
+  "text": "Nummer im Wählfeld verwenden"
+ },
+ "voWifiFilterMessages": {
+  "source": "Filter messages",
+  "text": "Nachrichten filtern"
+ },
+ "voWifiAll": {
+  "source": "All",
+  "text": "Alle"
+ },
+ "voWifiInbox": {
+  "source": "Inbox",
+  "text": "Eingang"
+ },
+ "voWifiSent": {
+  "source": "Sent",
+  "text": "Gesendet"
+ },
+ "voWifiUnhideToSearch": {
+  "source": "Unhide to search",
+  "text": "Zum Suchen einblenden"
+ },
+ "voWifiSearch": {
+  "source": "Search",
+  "text": "Suchen"
+ },
+ "voWifiNewMessage": {
+  "source": "New message",
+  "text": "Neue Nachricht"
+ },
+ "voWifiMessages": {
+  "source": "Messages",
+  "text": "Nachrichten"
+ },
+ "voWifiCouldNotLoadMessagesPullDownToRetry": {
+  "source": "Could not load messages. Pull down to retry.",
+  "text": "Nachrichten konnten nicht geladen werden. Zum Wiederholen nach unten ziehen."
+ },
+ "voWifiNoConversations": {
+  "source": "No conversations",
+  "text": "Keine Unterhaltungen"
+ },
+ "voWifiNoReceivedMessagesYet": {
+  "source": "No received messages yet",
+  "text": "Noch keine empfangenen Nachrichten"
+ },
+ "voWifiNoSentMessagesYet": {
+  "source": "No sent messages yet",
+  "text": "Noch keine gesendeten Nachrichten"
+ },
+ "voWifiConnectWiFiCallingAndKeepTheAppIn": {
+  "source": "Connect Wi-Fi calling and keep the app in the foreground to receive calls and SMS.",
+  "text": "Verbinden Sie WLAN-Anrufe und lassen Sie die App im Vordergrund, um Anrufe und SMS zu empfangen."
+ },
+ "voWifiMessageHidden": {
+  "source": "Message hidden",
+  "text": "Nachricht ausgeblendet"
+ },
+ "voWifiYesterday": {
+  "source": "Yesterday",
+  "text": "Gestern"
+ },
+ "voWifiConversations": {
+  "source": "Conversations",
+  "text": "Unterhaltungen"
+ },
+ "voWifiReply": {
+  "source": "Reply",
+  "text": "Antworten"
+ },
+ "voWifiReceived": {
+  "source": "Received",
+  "text": "Empfangen"
+ },
+ "voWifiSubmittedDeliveryUnconfirmed": {
+  "source": "Submitted, delivery unconfirmed",
+  "text": "Übermittelt, Zustellung unbestätigt"
+ },
+ "voWifiSubmitting": {
+  "source": "Submitting",
+  "text": "Wird übermittelt"
+ },
+ "voWifiRecents": {
+  "source": "Recents",
+  "text": "Letzte"
+ },
+ "voWifiCall": {
+  "source": "Call",
+  "text": "Anrufen"
+ },
+ "voWifiDeleteDigit": {
+  "source": "Delete digit",
+  "text": "Ziffer löschen"
+ },
+ "voWifiIdle": {
+  "source": "Idle",
+  "text": "Inaktiv"
+ },
+ "voWifiCalling": {
+  "source": "Calling",
+  "text": "Anruf läuft"
+ },
+ "voWifiRinging": {
+  "source": "Ringing",
+  "text": "Klingelt"
+ },
+ "voWifiIncomingCall": {
+  "source": "Incoming call",
+  "text": "Eingehender Anruf"
+ },
+ "voWifiEndingCall": {
+  "source": "Ending call",
+  "text": "Anruf wird beendet"
+ },
+ "voWifiCallEnded": {
+  "source": "Call ended",
+  "text": "Anruf beendet"
+ },
+ "voWifiDeclined": {
+  "source": "Declined",
+  "text": "Abgelehnt"
+ },
+ "voWifiBusy": {
+  "source": "Busy",
+  "text": "Besetzt"
+ },
+ "voWifiSubmitted": {
+  "source": "Submitted",
+  "text": "Übermittelt"
+ },
+ "voWifiWiFiCalling": {
+  "source": "Wi-Fi calling",
+  "text": "WLAN-Anrufe"
+ },
+ "voWifiDial": {
+  "source": "Dial",
+  "text": "Wählen"
+ },
+ "voWifiBack": {
+  "source": "Back",
+  "text": "Zurück"
+ },
+ "voWifiConnectionSettings": {
+  "source": "Connection settings",
+  "text": "Verbindungseinstellungen"
+ },
+ "voWifiConnectionOverview": {
+  "source": "Connection overview",
+  "text": "Verbindungsübersicht"
+ },
+ "voWifiOverview": {
+  "source": "Overview",
+  "text": "Übersicht"
+ },
+ "voWifiRecentCalls": {
+  "source": "Recent calls",
+  "text": "Letzte Anrufe"
+ },
+ "voWifiIncomingOutgoingAndMissed": {
+  "source": "Incoming, outgoing and missed",
+  "text": "Eingehend, ausgehend und verpasst"
+ },
+ "voWifiGroupedBySIMAndNumber": {
+  "source": "Grouped by SIM and number",
+  "text": "Nach SIM und Nummer gruppiert"
+ },
+ "voWifiUSBCCIDSmartCardReader": {
+  "source": "USB CCID smart-card reader",
+  "text": "USB-CCID-Smartcard-Lesegerät"
+ },
+ "voWifiBluetoothSIMReader": {
+  "source": "Bluetooth SIM reader",
+  "text": "Bluetooth-SIM-Lesegerät"
+ },
+ "voWifiMyNumber": {
+  "source": "My number",
+  "text": "Meine Nummer"
+ },
+ "voWifiCopied": {
+  "source": "Copied",
+  "text": "Kopiert"
+ },
+ "voWifiCopyMyNumber": {
+  "source": "Copy my number",
+  "text": "Meine Nummer kopieren"
+ },
+ "voWifiTheCarrierHasNotSuppliedAPhoneNumber": {
+  "source": "The carrier has not supplied a phone number",
+  "text": "Der Netzbetreiber hat keine Telefonnummer übermittelt"
+ },
+ "voWifiConnectionDetails": {
+  "source": "Connection details",
+  "text": "Verbindungsdetails"
+ },
+ "voWifiStoppingWiFiCalling": {
+  "source": "Stopping Wi-Fi calling…",
+  "text": "WLAN-Anrufe werden beendet…"
+ },
+ "voWifiPleaseWait": {
+  "source": "Please wait…",
+  "text": "Bitte warten…"
+ },
+ "voWifiStopWiFiCalling": {
+  "source": "Stop Wi-Fi calling",
+  "text": "WLAN-Anrufe beenden"
+ },
+ "voWifiConnect": {
+  "source": "Connect",
+  "text": "Verbinden"
+ },
+ "voWifiCarrierSettingsAreDetectedFromTheActiveSIM": {
+  "source": "Carrier settings are detected from the active SIM",
+  "text": "Netzbetreibereinstellungen werden von der aktiven SIM ermittelt"
+ },
+ "voWifiEPDGHostOptional": {
+  "source": "ePDG host (optional)",
+  "text": "ePDG-Host (optional)"
+ },
+ "voWifiProxyURLOptional": {
+  "source": "Proxy URL (optional)",
+  "text": "Proxy-URL (optional)"
+ },
+ "voWifi127001RefersToThisIPhoneNot": {
+  "source": "127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.",
+  "text": "127.0.0.1 bezeichnet dieses iPhone, nicht Ihren Mac. Um einen Proxy auf Ihrem Mac zu nutzen, geben Sie dessen LAN-Adresse ein."
+ },
+ "voWifiSipBridge": {
+  "source": "SIP bridge",
+  "text": "SIP-Brücke"
+ },
+ "voWifiSipBridgeDescription": {
+  "source": "Make and receive this SIM's calls from your own SIP server",
+  "text": "Anrufe dieser SIM über Ihren eigenen SIP-Server tätigen und annehmen"
+ },
+ "voWifiSipServer": {
+  "source": "SIP server",
+  "text": "SIP-Server"
+ },
+ "voWifiSipTransport": {
+  "source": "Transport",
+  "text": "Übertragung"
+ },
+ "voWifiSipUserName": {
+  "source": "User name",
+  "text": "Benutzername"
+ },
+ "voWifiSipAuthUserOptional": {
+  "source": "Authentication name (optional)",
+  "text": "Authentifizierungsname (optional)"
+ },
+ "voWifiSipPassword": {
+  "source": "Password",
+  "text": "Passwort"
+ },
+ "voWifiSipForwardTo": {
+  "source": "Extension to ring for incoming calls (optional)",
+  "text": "Nebenstelle, die bei eingehenden Anrufen klingelt (optional)"
+ },
+ "voWifiSipAllowOutgoing": {
+  "source": "Let the SIP server call out on this SIM",
+  "text": "SIP-Server darf über diese SIM anrufen"
+ },
+ "voWifiSipAllowOutgoingWarning": {
+  "source": "Anyone who can place calls on your SIP server can then call at this SIM's cost. Emergency calls are not supported.",
+  "text": "Jeder, der über Ihren SIP-Server telefonieren kann, kann dann auf Kosten dieser SIM anrufen. Notrufe werden nicht unterstützt."
+ },
+ "voWifiSipBridgeNote": {
+  "source": "Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.",
+  "text": "Lassen Sie die App geöffnet und das Lesegerät verbunden. Der Bildschirm bleibt an, und iOS beendet die Brücke, wenn die App im Hintergrund ist. Der Gesprächston zwischen diesem iPhone und dem SIP-Server ist nicht verschlüsselt."
+ },
+ "voWifiSipConnecting": {
+  "source": "Connecting to the SIP server…",
+  "text": "Verbindung zum SIP-Server wird hergestellt…"
+ },
+ "voWifiSipRegistered": {
+  "source": "Connected to the SIP server",
+  "text": "Mit dem SIP-Server verbunden"
+ },
+ "voWifiSipCallBridged": {
+  "source": "This call is on your SIP server",
+  "text": "Dieser Anruf läuft über Ihren SIP-Server"
+ },
+ "voWifiSipServerInvalid": {
+  "source": "SIP server must be a host name or host:port",
+  "text": "SIP-Server muss ein Hostname oder Host:Port sein"
+ },
+ "voWifiSipUserNameInvalid": {
+  "source": "SIP user name is missing or invalid",
+  "text": "SIP-Benutzername fehlt oder ist ungültig"
+ },
+ "voWifiSipForwardToInvalid": {
+  "source": "SIP extension to ring is invalid",
+  "text": "Die SIP-Nebenstelle ist ungültig"
+ },
+ "voWifiSipCredentialsRefused": {
+  "source": "The SIP server refused the user name or password",
+  "text": "Der SIP-Server hat Benutzername oder Passwort abgelehnt"
+ },
+ "voWifiSipServerNotResolved": {
+  "source": "The SIP server name could not be resolved",
+  "text": "Der Name des SIP-Servers konnte nicht aufgelöst werden"
+ },
+ "voWifiSipCertificateNotTrusted": {
+  "source": "The SIP server's certificate is not trusted",
+  "text": "Das Zertifikat des SIP-Servers ist nicht vertrauenswürdig"
+ },
+ "voWifiSipServerDidNotAnswer": {
+  "source": "The SIP server did not answer",
+  "text": "Der SIP-Server hat nicht geantwortet"
+ },
+ "voWifiSipCouldNotSavePassword": {
+  "source": "Could not save the SIP password",
+  "text": "Das SIP-Passwort konnte nicht gespeichert werden"
+ },
+ "voWifiStopWiFiCallingBeforeManagingProfilesOrChanging": {
+  "source": "Stop Wi-Fi calling before managing profiles or changing readers.",
+  "text": "Beenden Sie WLAN-Anrufe, bevor Sie Profile verwalten oder das Lesegerät wechseln."
+ },
+ "voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS": {
+  "source": "Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.",
+  "text": "Anrufe verwenden die Anrufanzeige des iPhone. SMS über das Lesegerät werden getrennt von Apple Nachrichten gespeichert. iOS kann eine inaktive Verbindung im Hintergrund oder bei gesperrtem Gerät anhalten. Beim Zurückkehren in den Vordergrund oder bei einem Netzwechsel wird die Verbindung geprüft und bei Bedarf neu aufgebaut; neue Anrufe und SMS warten so lange. Wenn Sie die App erzwungen beenden, endet die Sitzung. Verbinden Sie sich danach manuell neu."
+ },
+ "voWifiPhoneNumber": {
+  "source": "Phone number",
+  "text": "Telefonnummer"
+ },
+ "voWifiCountryCodeAndNumber": {
+  "source": "+ country code and number",
+  "text": "+ Landesvorwahl und Nummer"
+ },
+ "voWifiHideKeyboard": {
+  "source": "Hide keyboard",
+  "text": "Tastatur ausblenden"
+ },
+ "voWifiCalls": {
+  "source": "Calls",
+  "text": "Anrufe"
+ },
+ "voWifiReadyForIncomingCallsSystemAnswerDecline": {
+  "source": "Ready for incoming calls · system Answer / Decline",
+  "text": "Bereit für eingehende Anrufe · Annehmen/Ablehnen über das System"
+ },
+ "voWifiConnectWiFiCallingToReceiveCalls": {
+  "source": "Connect Wi-Fi calling to receive calls",
+  "text": "WLAN-Anrufe verbinden, um Anrufe zu empfangen"
+ },
+ "voWifiCallHistoryCouldNotBeSavedOnThisDevice": {
+  "source": "Call history could not be saved on this device",
+  "text": "Anrufliste konnte auf diesem Gerät nicht gespeichert werden"
+ },
+ "voWifiIncomingOutgoingAndMissedCalls": {
+  "source": "Incoming, outgoing and missed calls",
+  "text": "Eingehende, ausgehende und verpasste Anrufe"
+ },
+ "voWifiAllMessages": {
+  "source": "All messages",
+  "text": "Alle Nachrichten"
+ },
+ "voWifiYourRecentReaderMessagesWillAppearHere": {
+  "source": "Your recent reader messages will appear here.",
+  "text": "Ihre letzten Nachrichten über das Lesegerät erscheinen hier."
+ },
+ "voWifiStoredOnThisDeviceSubmittedMessagesAreNotConfirmed": {
+  "source": "Stored on this device. Submitted messages are not confirmed delivered.",
+  "text": "Auf diesem Gerät gespeichert. Bei übermittelten Nachrichten ist die Zustellung nicht bestätigt."
+ },
+ "voWifiMessage": {
+  "source": "Message",
+  "text": "Nachricht"
+ },
+ "voWifiWriteAMessage": {
+  "source": "Write a message…",
+  "text": "Nachricht schreiben…"
+ },
+ "voWifiSending": {
+  "source": "Sending…",
+  "text": "Wird gesendet…"
+ },
+ "voWifiSendSMS": {
+  "source": "Send SMS",
+  "text": "SMS senden"
+ },
+ "voWifiTo": {
+  "source": "To",
+  "text": "An"
+ },
+ "voWifiFrom": {
+  "source": "From",
+  "text": "Von"
+ },
+ "voWifiAudioConnected": {
+  "source": "Audio connected",
+  "text": "Audio verbunden"
+ },
+ "voWifiAnswer": {
+  "source": "Answer",
+  "text": "Annehmen"
+ },
+ "voWifiDecline": {
+  "source": "Decline",
+  "text": "Ablehnen"
+ },
+ "voWifiHangUp": {
+  "source": "Hang up",
+  "text": "Auflegen"
+ },
+ "voWifiReader": {
+  "source": "Reader",
+  "text": "Lesegerät"
+ },
+ "voWifiReady": {
+  "source": "Ready",
+  "text": "Bereit"
+ },
+ "voWifiComplete": {
+  "source": "complete",
+  "text": "abgeschlossen"
+ },
+ "voWifiFailed2": {
+  "source": "failed",
+  "text": "fehlgeschlagen"
+ },
+ "voWifiInProgress": {
+  "source": "in progress",
+  "text": "läuft"
+ },
+ "voWifiWaiting": {
+  "source": "waiting",
+  "text": "wartet"
+ },
+ "voWifiWiFiCallingConnectionProgress": {
+  "source": "Wi-Fi calling connection progress",
+  "text": "Verbindungsfortschritt der WLAN-Anrufe"
+ },
+ "voWifiCheckingConnection": {
+  "source": "Checking connection…",
+  "text": "Verbindung wird geprüft…"
+ },
+ "voWifiReadingTheActiveSIM": {
+  "source": "Reading the active SIM…",
+  "text": "Aktive SIM wird gelesen…"
+ },
+ "voWifiPreparingEPDGNetworkPath": {
+  "source": "Preparing ePDG network path…",
+  "text": "ePDG-Netzwerkpfad wird vorbereitet…"
+ },
+ "voWifiWaitingForTheFirstEPDGResponse": {
+  "source": "Waiting for the first ePDG response…",
+  "text": "Warten auf die erste ePDG-Antwort…"
+ },
+ "voWifiWaitingForCarrierAuthentication": {
+  "source": "Waiting for carrier authentication…",
+  "text": "Warten auf die Authentifizierung durch den Netzbetreiber…"
+ },
+ "voWifiRespondingToCarrierIdentityRequest": {
+  "source": "Responding to carrier identity request…",
+  "text": "Identitätsanfrage des Netzbetreibers wird beantwortet…"
+ },
+ "voWifiProcessingSIMAKAAuthentication": {
+  "source": "Processing SIM AKA authentication…",
+  "text": "SIM-AKA-Authentifizierung wird verarbeitet…"
+ },
+ "voWifiWaitingForCarrierAuthenticationResult": {
+  "source": "Waiting for carrier authentication result…",
+  "text": "Warten auf das Authentifizierungsergebnis des Netzbetreibers…"
+ },
+ "voWifiConfirmingTheAuthenticatedTunnel": {
+  "source": "Confirming the authenticated tunnel…",
+  "text": "Authentifizierter Tunnel wird bestätigt…"
+ },
+ "voWifiPreparingTheEncryptedTunnel": {
+  "source": "Preparing the encrypted tunnel…",
+  "text": "Verschlüsselter Tunnel wird vorbereitet…"
+ },
+ "voWifiConnectingToTheCarrierEPDG": {
+  "source": "Connecting to the carrier ePDG…",
+  "text": "Verbindung zum ePDG des Netzbetreibers wird hergestellt…"
+ },
+ "voWifiRegisteringWithIMS": {
+  "source": "Registering with IMS…",
+  "text": "Registrierung bei IMS…"
+ },
+ "voWifiIMSRegistered": {
+  "source": "IMS registered",
+  "text": "Bei IMS registriert"
+ },
+ "voWifiWaitingForIMSRegistration": {
+  "source": "Waiting for IMS registration…",
+  "text": "Warten auf die IMS-Registrierung…"
+ },
+ "voWifiConnectionInterruptedRetrying": {
+  "source": "Connection interrupted; retrying…",
+  "text": "Verbindung unterbrochen; neuer Versuch…"
+ },
+ "voWifiConnectionFailed": {
+  "source": "Connection failed",
+  "text": "Verbindung fehlgeschlagen"
+ },
+ "voWifiSessionStoppedWhileTheAppWasInTheBackground": {
+  "source": "Session stopped while the app was in the background",
+  "text": "Sitzung beendet, während die App im Hintergrund war"
+ },
+ "voWifiDisconnected": {
+  "source": "Disconnected",
+  "text": "Getrennt"
+ },
+ "voWifiReadyToConnectWithTheActiveSIM": {
+  "source": "Ready to connect with the active SIM",
+  "text": "Bereit zum Verbinden mit der aktiven SIM"
+ },
+ "voWifiShowSensitiveInformation": {
+  "source": "Show sensitive information",
+  "text": "Vertrauliche Informationen anzeigen"
+ },
+ "voWifiHideSensitiveInformation": {
+  "source": "Hide sensitive information",
+  "text": "Vertrauliche Informationen ausblenden"
+ },
+ "voWifiTheActionCouldNotBeCompletedTryAgain": {
+  "source": "The action could not be completed. Try again.",
+  "text": "Die Aktion konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
+ },
+ "voWifiSpeaker": {
+  "source": "Speaker",
+  "text": "Lautsprecher"
+ },
+ "voWifiMute": {
+  "source": "Mute",
+  "text": "Stumm"
+ },
+ "voWifiHideKeypad": {
+  "source": "Hide keypad",
+  "text": "Ziffernblock ausblenden"
+ },
+ "voWifiEndCall": {
+  "source": "End call",
+  "text": "Anruf beenden"
+ },
+ "voWifiDeleteRecords": {
+  "source": "Delete records?",
+  "text": "Einträge löschen?"
+ },
+ "voWifiCancel": {
+  "source": "Cancel",
+  "text": "Abbrechen"
+ },
+ "voWifiDelete": {
+  "source": "Delete",
+  "text": "Löschen"
+ },
+ "voWifiCouldNotUpdateRecordsTryAgain": {
+  "source": "Could not update records. Try again.",
+  "text": "Einträge konnten nicht aktualisiert werden. Versuchen Sie es erneut."
+ },
+ "voWifiDone": {
+  "source": "Done",
+  "text": "Fertig"
+ },
+ "voWifiEdit": {
+  "source": "Edit",
+  "text": "Bearbeiten"
+ },
+ "voWifiDeselectAll": {
+  "source": "Deselect all",
+  "text": "Auswahl aufheben"
+ },
+ "voWifiSelectAll": {
+  "source": "Select all",
+  "text": "Alle auswählen"
+ },
+ "voWifiDeleteSelected": {
+  "source": "Delete selected",
+  "text": "Ausgewählte löschen"
+ },
+ "voWifiRead": {
+  "source": "Read",
+  "text": "Gelesen"
+ },
+ "voWifiDeleteRecordCount": {
+  "source": "Delete the {count} selected records from this device? This cannot be undone.",
+  "text": "Die {count} ausgewählten Einträge von diesem Gerät löschen? Dies kann nicht rückgängig gemacht werden."
+ },
+ "voWifiSelectedRecordCount": {
+  "source": "{count} records selected",
+  "text": "{count} Einträge ausgewählt"
+ },
+ "voWifiIMEIMustContain15Digits": {
+  "source": "IMEI must contain 15 digits",
+  "text": "Die IMEI muss 15 Ziffern enthalten"
+ },
+ "voWifiIMEIMustHave15DigitsAndAValidCheck": {
+  "source": "IMEI must have 15 digits and a valid check digit",
+  "text": "Die IMEI muss 15 Ziffern und eine gültige Prüfziffer haben"
+ },
+ "voWifiCouldNotSaveWiFiCallingSettings": {
+  "source": "Could not save Wi-Fi calling settings",
+  "text": "Einstellungen für WLAN-Anrufe konnten nicht gespeichert werden"
+ },
+ "voWifiTheNativeWiFiCallingEngineIsUnavailableIn": {
+  "source": "The native Wi-Fi calling engine is unavailable in this build",
+  "text": "Das native Modul für WLAN-Anrufe ist in diesem Build nicht verfügbar"
+ },
+ "voWifiCallKitRejectedTheTransactionBecauseTheAppNeedsThe": {
+  "source": "CallKit rejected the transaction because the app needs the VoIP background mode.",
+  "text": "CallKit hat die Transaktion abgelehnt, da die App den VoIP-Hintergrundmodus benötigt."
+ },
+ "voWifiAWiFiCallingSessionIsAlreadyActive": {
+  "source": "A Wi-Fi calling session is already active",
+  "text": "Eine Sitzung für WLAN-Anrufe ist bereits aktiv"
+ },
+ "voWifiThisReaderDoesNotSupportWiFiCalling": {
+  "source": "This reader does not support Wi-Fi calling",
+  "text": "Dieses Lesegerät unterstützt keine WLAN-Anrufe"
+ },
+ "voWifiConnectThisReaderInManageBeforeStartingWiFi": {
+  "source": "Connect this reader in Manage before starting Wi-Fi calling",
+  "text": "Verbinden Sie dieses Lesegerät unter „Verwalten“, bevor Sie WLAN-Anrufe starten"
+ },
+ "voWifiTheSIMReaderDisconnected": {
+  "source": "The SIM reader disconnected",
+  "text": "Die Verbindung zum SIM-Lesegerät wurde getrennt"
+ },
+ "voWifiTheActiveSIMDidNotProvideAnIMSI": {
+  "source": "The active SIM did not provide an IMSI",
+  "text": "Die aktive SIM hat keine IMSI geliefert"
+ },
+ "voWifiWiFiCallingIsNotReady": {
+  "source": "Wi-Fi calling is not ready",
+  "text": "WLAN-Anrufe sind nicht bereit"
+ },
+ "voWifiIMSMessagingIsNotRegistered": {
+  "source": "IMS messaging is not registered",
+  "text": "IMS-Nachrichten sind nicht registriert"
+ },
+ "voWifiSIMSessionChanged": {
+  "source": "SIM session changed",
+  "text": "SIM-Sitzung geändert"
+ },
+ "voWifiSIMSessionHasEnded": {
+  "source": "SIM session has ended",
+  "text": "SIM-Sitzung beendet"
+ },
+ "voWifiSIMSessionWasCancelled": {
+  "source": "SIM session was cancelled.",
+  "text": "SIM-Sitzung wurde abgebrochen."
+ },
+ "voWifiIncomingSMSCouldNotBeSavedOnThisDevice": {
+  "source": "Incoming SMS could not be saved on this device",
+  "text": "Eingehende SMS konnte auf diesem Gerät nicht gespeichert werden"
+ },
+ "voWifiMicrophonePermissionIsRequiredToMakeACall": {
+  "source": "Microphone permission is required to make a call.",
+  "text": "Zum Telefonieren ist die Mikrofonberechtigung erforderlich."
+ },
+ "voWifiOpenTheAppToConnectVoWiFi": {
+  "source": "Open the app to connect VoWiFi.",
+  "text": "Öffnen Sie die App, um VoWiFi zu verbinden."
+ },
+ "voWifiStopTheCurrentVoWiFiSessionBeforeConnecting": {
+  "source": "Stop the current VoWiFi session before connecting.",
+  "text": "Beenden Sie die aktuelle VoWiFi-Sitzung, bevor Sie eine Verbindung herstellen."
+ },
+ "voWifiConnectionCancelled": {
+  "source": "Connection cancelled.",
+  "text": "Verbindung abgebrochen."
+ },
+ "voWifiTheSIMReaderDidNotAnswerWithin30Seconds": {
+  "source": "The SIM reader did not answer within 30 seconds.",
+  "text": "Das SIM-Lesegerät hat nicht innerhalb von 30 Sekunden geantwortet."
+ },
+ "voWifiNewWiFiSMS": {
+  "source": "New Wi-Fi SMS",
+  "text": "Neue SMS über WLAN"
+ },
+ "voWifiOpenToReadYourMessage": {
+  "source": "Open the app to read your message.",
+  "text": "Öffnen Sie die App, um Ihre Nachricht zu lesen."
+ },
+ "voWifiReaderInUse": {
+  "source": "Wi-Fi calling is using the reader. Stop it before managing profiles.",
+  "text": "WLAN-Anrufe verwenden das Lesegerät. Beenden Sie sie, bevor Sie Profile verwalten."
+ },
+ "voWifiCouldNotConfirmConnectionState": {
+  "source": "Could not confirm the current connection state",
+  "text": "Der aktuelle Verbindungsstatus konnte nicht bestätigt werden"
+ },
+ "voWifiCannotCorrectSIMCommandLength": {
+  "source": "Cannot correct SIM command length",
+  "text": "SIM-Befehlslänge kann nicht korrigiert werden"
+ },
+ "voWifiIncompleteSIMResponse": {
+  "source": "Incomplete SIM response",
+  "text": "Unvollständige SIM-Antwort"
+ },
+ "voWifiInvalidSIMCommandBatch": {
+  "source": "Invalid SIM command batch",
+  "text": "Ungültiger SIM-Befehlsstapel"
+ },
+ "voWifiInvalidSIMCommandBatchSize": {
+  "source": "Invalid SIM command batch size",
+  "text": "Ungültige Größe des SIM-Befehlsstapels"
+ },
+ "voWifiInvalidSIMCommandEncoding": {
+  "source": "Invalid SIM command encoding",
+  "text": "Ungültige Kodierung des SIM-Befehls"
+ },
+ "voWifiInvalidWiFiCallingResponse": {
+  "source": "Invalid Wi-Fi calling response",
+  "text": "Ungültige Antwort der WLAN-Anrufe"
+ },
+ "voWifiInvalidIncomingSMSSegments": {
+  "source": "Invalid incoming SMS segments",
+  "text": "Ungültige Segmente der eingehenden SMS"
+ },
+ "voWifiSIMResponseExceedsSizeLimit": {
+  "source": "SIM response exceeds size limit",
+  "text": "SIM-Antwort überschreitet die Größenbegrenzung"
+ },
+ "voWifiTheSIMReaderDidNotReconnectPleaseRetry": {
+  "source": "The SIM reader did not reconnect. Please retry.",
+  "text": "Das SIM-Lesegerät hat sich nicht wieder verbunden. Bitte versuchen Sie es erneut."
+ },
+ "voWifiTheSIMReaderDisconnectedReconnectItAndTryWi": {
+  "source": "The SIM reader disconnected. Reconnect it and try Wi-Fi calling again.",
+  "text": "Die Verbindung zum SIM-Lesegerät wurde getrennt. Verbinden Sie es erneut und versuchen Sie WLAN-Anrufe noch einmal."
+ },
+ "voWifiTheNativeEngineReportedAnError": {
+  "source": "The native engine reported an error",
+  "text": "Das native Modul hat einen Fehler gemeldet"
+ },
+ "voWifiTooManySIMResponseContinuations": {
+  "source": "Too many SIM response continuations",
+  "text": "Zu viele Fortsetzungen der SIM-Antwort"
+ },
+ "voWifiUnknownWiFiCallingCallback": {
+  "source": "Unknown Wi-Fi calling callback",
+  "text": "Unbekannter Rückruf der WLAN-Anrufe"
+ },
+ "voWifiActiveSessions": {
+  "source": "{count, plural, =0{No active sessions} =1{1 active session} other{{count} active sessions}}",
+  "text": "{count, plural, =0{Keine aktiven Sitzungen} =1{1 aktive Sitzung} other{{count} aktive Sitzungen}}"
+ },
+ "voWifiDisconnectAll": {
+  "source": "Disconnect all",
+  "text": "Alle trennen"
+ },
+ "voWifiNoActiveSessions": {
+  "source": "No active VoWiFi sessions",
+  "text": "Keine aktiven VoWiFi-Sitzungen"
+ },
+ "voWifiLoadSimFromDevicePage": {
+  "source": "Load a SIM into VoWiFi from the device page.",
+  "text": "Laden Sie eine SIM über die Geräteseite in VoWiFi."
+ },
+ "voWifiLoadCurrentSim": {
+  "source": "Load current SIM to VoWiFi",
+  "text": "Aktuelle SIM in VoWiFi laden"
+ },
+ "voWifiSessions": {
+  "source": "Sessions",
+  "text": "Sitzungen"
+ },
+ "voWifiMessagesSubtitle": {
+  "source": "Messages on this SIM, with delivery updates from the network.",
+  "text": "Nachrichten dieser SIM mit Zustellmeldungen vom Netz."
+ },
+ "voWifiNoMessagesFor": {
+  "source": "No messages for {number}",
+  "text": "Keine Nachrichten für {number}"
+ },
+ "voWifiIdentityCount": {
+  "source": "{count, plural, =1{1 number} other{{count} numbers}}",
+  "text": "{count, plural, =1{1 Nummer} other{{count} Nummern}}"
+ },
+ "voWifiCarrierServiceSms": {
+  "source": "Carrier service SMS",
+  "text": "Dienst-SMS des Netzbetreibers"
+ },
+ "voWifiBinaryPayloadHidden": {
+  "source": "Binary content hidden",
+  "text": "Binärinhalt ausgeblendet"
+ },
+ "voWifiTapSenderToReply": {
+  "source": "Tap a sender to reply",
+  "text": "Zum Antworten auf einen Absender tippen"
+ },
+ "voWifiRecipient": {
+  "source": "Recipient",
+  "text": "Empfänger"
+ },
+ "voWifiRecipientFormat": {
+  "source": "Use the full number with + and country code, like {example}.",
+  "text": "Verwenden Sie die vollständige Nummer mit + und Landesvorwahl, z. B. {example}."
+ },
+ "voWifiRecipientInvalid": {
+  "source": "Enter the full number with + and country code, like {example}",
+  "text": "Geben Sie die vollständige Nummer mit + und Landesvorwahl ein, z. B. {example}"
+ },
+ "voWifiSelectSendingNumber": {
+  "source": "Choose the number to send from",
+  "text": "Absendernummer auswählen"
+ },
+ "voWifiSelectSendingNumberHint": {
+  "source": "Phone numbers are listed first.",
+  "text": "Telefonnummern stehen zuerst."
+ },
+ "voWifiConnected": {
+  "source": "Connected",
+  "text": "Verbunden"
+ },
+ "voWifiRegistered": {
+  "source": "Registered",
+  "text": "Registriert"
+ },
+ "voWifiError": {
+  "source": "Error",
+  "text": "Fehler"
+ },
+ "voWifiSessionSummary": {
+  "source": "Ready for SMS over {reader} · ICCID {iccid}",
+  "text": "Bereit für SMS über {reader} · ICCID {iccid}"
+ },
+ "voWifiAcceptedByNetwork": {
+  "source": "Message accepted by the network.",
+  "text": "Nachricht vom Netz angenommen."
+ },
+ "voWifiSubmissionFailed": {
+  "source": "The message could not be sent.",
+  "text": "Die Nachricht konnte nicht gesendet werden."
+ },
+ "voWifiSubmitReportReceived": {
+  "source": "Carrier submit report received.",
+  "text": "Übermittlungsbericht des Netzbetreibers erhalten."
+ },
+ "voWifiUpdate": {
+  "source": "Update",
+  "text": "Aktualisierung"
+ },
+ "voWifiDeliveryUpdate": {
+  "source": "Delivery update",
+  "text": "Zustellmeldung"
+ },
+ "voWifiToRecipient": {
+  "source": "To {number}",
+  "text": "An {number}"
+ },
+ "voWifiSimStatus": {
+  "source": "SIM status {status}",
+  "text": "SIM-Status {status}"
+ },
+ "adbBridgeTitle": {
+  "source": "Connect using computer",
+  "text": "Über den Computer verbinden"
+ },
+ "adbBridgeSubtitle": {
+  "source": "Reach the card over a one-time ADB session — no root, no Shizuku",
+  "text": "Zugriff auf die Karte über eine einmalige ADB-Sitzung – ohne Root, ohne Shizuku"
+ },
+ "adbBridgeDescription": {
+  "source": "Opening a channel to the card needs a caller the system trusts, which the app is not. The shell user is, and a computer can start a helper as shell over ADB.\n\nWith the phone plugged in and USB debugging on, open the connection, copy the command, and run it on the computer while the timer is going. Keep that terminal open — closing it ends the session. Reconnect after a reboot or an app update.",
+  "text": "Um einen Kanal zur Karte zu öffnen, ist ein Aufrufer nötig, dem das System vertraut. Das ist diese App nicht, der Shell-Benutzer aber schon, und ein Computer kann über ADB ein Hilfsprogramm als Shell starten.\n\nSchließen Sie das Telefon an, aktivieren Sie USB-Debugging, öffnen Sie die Verbindung, kopieren Sie den Befehl und führen Sie ihn auf dem Computer aus, solange der Timer läuft. Lassen Sie das Terminal geöffnet – beim Schließen endet die Sitzung. Verbinden Sie sich nach einem Neustart oder App-Update erneut."
+ },
+ "adbBridgeStart": {
+  "source": "Start connection",
+  "text": "Verbindung starten"
+ },
+ "adbBridgeRestart": {
+  "source": "Start connection again",
+  "text": "Verbindung erneut starten"
+ },
+ "adbBridgeDisconnect": {
+  "source": "Disconnect",
+  "text": "Trennen"
+ },
+ "adbBridgeCopy": {
+  "source": "Copy ADB command",
+  "text": "ADB-Befehl kopieren"
+ },
+ "adbBridgeCopied": {
+  "source": "Command copied",
+  "text": "Befehl kopiert"
+ },
+ "adbBridgeConnected": {
+  "source": "Connected",
+  "text": "Verbunden"
+ },
+ "adbBridgeWaiting": {
+  "source": "Waiting for the computer…",
+  "text": "Warten auf den Computer…"
+ },
+ "adbBridgeDisconnected": {
+  "source": "Not connected",
+  "text": "Nicht verbunden"
+ },
+ "adbBridgeWindow": {
+  "source": "Run the command within {seconds}s.",
+  "text": "Führen Sie den Befehl innerhalb von {seconds} s aus."
+ },
+ "seHalReaderTitle": {
+  "source": "SE HAL (direct access)",
+  "text": "SE HAL (Direktzugriff)"
+ },
+ "seHalReaderSubtitle": {
+  "source": "SIM cards and built-in eSIMs through the Secure Element HAL (requires Shizuku)",
+  "text": "SIM-Karten und integrierte eSIMs über die Secure Element HAL (erfordert Shizuku)"
+ },
+ "seHalAdvancedSettings": {
+  "source": "SE HAL advanced settings",
+  "text": "Erweiterte SE-HAL-Einstellungen"
+ },
+ "seHalBorrowSlot": {
+  "source": "SIM{slot}: borrow channel 1",
+  "text": "SIM{slot}: Kanal 1 ausleihen"
+ },
+ "seHalBorrowHint": {
+  "source": "Off opens a new channel. Turn on only if channel 1 already has ISD-R selected.",
+  "text": "Aus: Es wird ein neuer Kanal geöffnet. Nur einschalten, wenn auf Kanal 1 bereits ISD-R ausgewählt ist."
+ },
+ "seHalBorrowTitle": {
+  "source": "Borrow channel 1?",
+  "text": "Kanal 1 ausleihen?"
+ },
+ "seHalBorrowWarning": {
+  "source": "Turn this on only if channel 1 on SIM{slot} has ISD-R selected right now; commands sent to another application can have unpredictable effects. Turn it off again after changing the card.",
+  "text": "Nur einschalten, wenn auf Kanal 1 von SIM{slot} gerade ISD-R ausgewählt ist; Befehle an eine andere Anwendung können unvorhersehbare Folgen haben. Schalten Sie dies nach einem Kartenwechsel wieder aus."
+ },
+ "seHalBorrowConfirm": {
+  "source": "Borrow",
+  "text": "Ausleihen"
+ },
+ "seHalDownloadTitle": {
+  "source": "SE HAL: experimental download",
+  "text": "SE HAL: experimenteller Download"
+ },
+ "seHalInstallWarning": {
+  "source": "This installs the profile and keeps the existing ones. Do not use another LPA or remove the SIM until it finishes. If it fails, check the profile list before using the activation code again.",
+  "text": "Das Profil wird installiert, vorhandene bleiben erhalten. Verwenden Sie keine andere LPA und entfernen Sie die SIM nicht, bis der Vorgang abgeschlossen ist. Falls er fehlschlägt, prüfen Sie die Profilliste, bevor Sie den Aktivierungscode erneut verwenden."
+ },
+ "seHalPreviewWarning": {
+  "source": "The preview talks to the server and the card but installs nothing; you confirm again before installing. Do not use another LPA meanwhile.",
+  "text": "Die Vorschau kommuniziert mit dem Server und der Karte, installiert aber nichts; vor der Installation werden Sie erneut gefragt. Verwenden Sie währenddessen keine andere LPA."
+ },
+ "seHalAcceptInstall": {
+  "source": "Install",
+  "text": "Installieren"
+ },
+ "seHalContinuePreview": {
+  "source": "Continue to preview",
+  "text": "Weiter zur Vorschau"
+ },
+ "seHalDownloadUnusedQr": {
+  "source": "Download (unused QR only)",
+  "text": "Herunterladen (nur unbenutzter QR-Code)"
+ },
+ "seHalReturnToEnable": {
+  "source": "Return to profiles to enable",
+  "text": "Zum Aktivieren zu den Profilen zurückkehren"
+ },
+ "seHalSwitchTitle": {
+  "source": "SE HAL: enable profile",
+  "text": "SE HAL: Profil aktivieren"
+ },
+ "seHalDisableTitle": {
+  "source": "SE HAL: disable profile",
+  "text": "SE HAL: Profil deaktivieren"
+ },
+ "seHalEnableWarning": {
+  "source": "The currently enabled profile will be disabled, and the connection may drop for a moment. If the result is unclear, restart the device and check before trying again.",
+  "text": "Das derzeit aktive Profil wird deaktiviert, und die Verbindung kann kurz abbrechen. Ist das Ergebnis unklar, starten Sie das Gerät neu und prüfen Sie es, bevor Sie es erneut versuchen."
+ },
+ "seHalDisableWarning": {
+  "source": "Calls and data through this profile will stop. If the result is unclear, restart the device and check before trying again.",
+  "text": "Anrufe und Daten über dieses Profil werden beendet. Ist das Ergebnis unklar, starten Sie das Gerät neu und prüfen Sie es, bevor Sie es erneut versuchen."
+ },
+ "seHalAcceptSwitch": {
+  "source": "Enable",
+  "text": "Aktivieren"
+ },
+ "seHalAcceptDisable": {
+  "source": "Disable",
+  "text": "Deaktivieren"
+ },
+ "seHalStateChanged": {
+  "source": "Profile state changed. Restart the device if the connection does not come back.",
+  "text": "Profilstatus geändert. Starten Sie das Gerät neu, falls die Verbindung nicht wiederhergestellt wird."
+ },
+ "seHalStateUnknown": {
+  "source": "SE HAL: {error}\nThe result is unknown. Refresh to check the profile state before trying again.",
+  "text": "SE HAL: {error}\nDas Ergebnis ist unbekannt. Aktualisieren Sie, um den Profilstatus zu prüfen, bevor Sie es erneut versuchen."
+ },
+ "seHalInstallNotVerified": {
+  "source": "SE HAL: the installation could not be confirmed. Check the profile list before using the activation code again.",
+  "text": "SE HAL: Die Installation konnte nicht bestätigt werden. Prüfen Sie die Profilliste, bevor Sie den Aktivierungscode erneut verwenden."
+ },
+ "seHalDeleteUnknown": {
+  "source": "The deletion could not be confirmed: {error}\nRefresh the profile list to check.",
+  "text": "Das Löschen konnte nicht bestätigt werden: {error}\nAktualisieren Sie die Profilliste, um dies zu prüfen."
+ },
+ "pluginEsimCcRewards": {
+  "source": "eSIM.cc Rewards",
+  "text": "eSIM.cc-Prämien"
+ },
+ "pluginEsimCcPortal": {
+  "source": "eSIM.cc Portal",
+  "text": "eSIM.cc-Portal"
+ },
+ "pluginEsimGgProfile": {
+  "source": "eSIM.gg Profile",
+  "text": "eSIM.gg-Profil"
+ },
+ "pluginEsimGgPortal": {
+  "source": "eSIM.gg Portal",
+  "text": "eSIM.gg-Portal"
+ },
+ "pluginEsimGgWelcome": {
+  "source": "Welcome to eSIM.gg Portal",
+  "text": "Willkommen im eSIM.gg-Portal"
+ },
+ "pluginVisitWebsite": {
+  "source": "Visit Website",
+  "text": "Website besuchen"
+ },
+ "omapiEuiccDetectedTitle": {
+  "source": "Keep this eUICC available",
+  "text": "Diese eUICC verfügbar halten"
+ },
+ "omapiEuiccSystemDisableWarning": {
+  "source": "Disabling this SIM/eSIM slot in Android system settings may stop OMAPI from detecting it. Enable or switch profiles in this app instead. If the slot is already disabled, re-enable it in system settings and refresh the reader list.",
+  "text": "Wenn Sie diesen SIM-/eSIM-Slot in den Android-Systemeinstellungen deaktivieren, erkennt OMAPI ihn möglicherweise nicht mehr. Aktivieren oder wechseln Sie Profile stattdessen in dieser App. Ist der Slot bereits deaktiviert, aktivieren Sie ihn in den Systemeinstellungen wieder und aktualisieren Sie die Leserliste."
+ },
+ "deleteNotificationHistoryEntry": {
+  "source": "Delete local history entry",
+  "text": "Lokalen Verlaufseintrag löschen"
+ },
+ "sendErrorReport": {
+  "source": "Send report",
+  "text": "Bericht senden"
+ },
+ "sendErrorReportTitle": {
+  "source": "Send error report?",
+  "text": "Fehlerbericht senden?"
+ },
+ "sendErrorReportMessage": {
+  "source": "This sends the error, your device model and the app's recent log to the developers for review. The log can include your eSIM's EID and profile ICCIDs.",
+  "text": "Der Fehler, Ihr Gerätemodell und das aktuelle Protokoll der App werden zur Prüfung an die Entwickler gesendet. Das Protokoll kann die EID Ihrer eSIM und die ICCIDs der Profile enthalten."
+ },
+ "errorReportSent": {
+  "source": "Report sent. Reference: {reference}",
+  "text": "Bericht gesendet. Referenz: {reference}"
+ },
+ "errorReportFailed": {
+  "source": "Couldn't send the report. Check your connection and try again.",
+  "text": "Der Bericht konnte nicht gesendet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+ },
+ "linklanPasswordHint": {
+  "source": "6-digit card password (default: last six digits of the EID)",
+  "text": "6-stelliges Kartenpasswort (Standard: die letzten sechs Ziffern der EID)"
+ },
+ "omapiSwitchOutcomeUnknown": {
+  "source": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.",
+  "text": "Die SIM wurde beim Profilwechsel neu geladen, und das Ergebnis konnte nicht ausgelesen werden. Der Wechsel ist möglicherweise bereits erfolgt; aktualisieren Sie die Profilliste, bevor Sie es erneut versuchen."
+ },
+ "scanQrCodeButton": {
+  "source": "Scan QR code",
+  "text": "QR-Code scannen"
+ },
+ "chooseQrPicture": {
+  "source": "Choose a picture",
+  "text": "Bild auswählen"
+ },
+ "pasteActivationCode": {
+  "source": "Paste code",
+  "text": "Code einfügen"
+ },
+ "enterServerDetails": {
+  "source": "Enter the details by hand",
+  "text": "Angaben manuell eingeben"
+ },
+ "notAnEsimCode": {
+  "source": "That QR code isn't for an eSIM. Look for the one from your mobile provider.",
+  "text": "Dieser QR-Code gehört nicht zu einer eSIM. Suchen Sie den Code Ihres Mobilfunkanbieters."
+ },
+ "clearServerOid": {
+  "source": "Remove the server ID",
+  "text": "Server-ID entfernen"
+ },
+ "usePresetServer": {
+  "source": "My provider said no code is needed",
+  "text": "Laut meinem Anbieter ist kein Code nötig"
+ },
+ "usePresetServerSubtitle": {
+  "source": "Look for an eSIM on {server}, the server stored on this card.",
+  "text": "Auf {server}, dem auf dieser Karte gespeicherten Server, nach einer eSIM suchen."
+ },
+ "restrictionsTitle": {
+  "source": "Limits set by this provider",
+  "text": "Einschränkungen dieses Anbieters"
+ },
+ "restrictionCannotDisable": {
+  "source": "Once turned on, this eSIM can't be turned off. You won't be able to switch to another eSIM on this card.",
+  "text": "Einmal eingeschaltet, kann diese eSIM nicht mehr ausgeschaltet werden. Sie können dann auf dieser Karte nicht zu einer anderen eSIM wechseln."
+ },
+ "restrictionCannotDelete": {
+  "source": "This eSIM can't be deleted from the card.",
+  "text": "Diese eSIM kann nicht von der Karte gelöscht werden."
+ },
+ "restrictionsAccept": {
+  "source": "I understand and still want this eSIM",
+  "text": "Ich verstehe das und möchte diese eSIM trotzdem"
+ },
+ "restrictionsAcceptFirst": {
+  "source": "Accept the provider's limits first",
+  "text": "Akzeptieren Sie zuerst die Einschränkungen des Anbieters"
+ },
+ "restrictionsNotAllowed": {
+  "source": "This eSIM comes with limits that your card doesn't allow this provider to set, so it can't be installed. Ask your provider for an eSIM without them.",
+  "text": "Diese eSIM hat Einschränkungen, die Ihre Karte diesem Anbieter nicht erlaubt. Sie kann daher nicht installiert werden. Bitten Sie Ihren Anbieter um eine eSIM ohne diese Einschränkungen."
+ },
+ "serverIdentityMismatch": {
+  "source": "The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.",
+  "text": "Der antwortende Server ist nicht der in Ihrem Aktivierungscode genannte. Es wurde nichts heruntergeladen. Klären Sie den Code mit Ihrem Anbieter."
+ },
+ "downloadDeclined": {
+  "source": "You didn't accept the provider's limits, so the eSIM was not added.",
+  "text": "Sie haben die Einschränkungen des Anbieters nicht akzeptiert, daher wurde die eSIM nicht hinzugefügt."
+ },
+ "technicalDetails": {
+  "source": "Technical details",
+  "text": "Technische Details"
+ },
+ "copyDetails": {
+  "source": "Copy details",
+  "text": "Details kopieren"
+ },
+ "copiedToClipboardShort": {
+  "source": "Copied",
+  "text": "Kopiert"
+ },
+ "errorCodeRefused": {
+  "source": "Your provider didn't accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.",
+  "text": "Ihr Anbieter hat diesen Code nicht akzeptiert. Er wurde möglicherweise bereits verwendet, ist abgelaufen oder falsch eingegeben. Bitten Sie Ihren Anbieter um einen neuen."
+ },
+ "errorNothingWaiting": {
+  "source": "That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.",
+  "text": "Auf diesem Server liegt keine eSIM für diese Karte bereit. Bitten Sie Ihren Anbieter um einen QR-Code oder einen Aktivierungscode."
+ },
+ "errorWrongCard": {
+  "source": "This eSIM is reserved for a different card. Ask your provider to issue it for this one.",
+  "text": "Diese eSIM ist für eine andere Karte reserviert. Bitten Sie Ihren Anbieter, sie für diese Karte auszustellen."
+ },
+ "errorConfirmationCodeWrong": {
+  "source": "The confirmation code is wrong. Check it with your provider and try again.",
+  "text": "Der Bestätigungscode ist falsch. Klären Sie ihn mit Ihrem Anbieter und versuchen Sie es erneut."
+ },
+ "errorTooManyTries": {
+  "source": "This code has been tried too many times and no longer works. Ask your provider for a new one.",
+  "text": "Dieser Code wurde zu oft versucht und funktioniert nicht mehr. Bitten Sie Ihren Anbieter um einen neuen."
+ },
+ "errorCodeExpired": {
+  "source": "This code has expired. Ask your provider for a new one.",
+  "text": "Dieser Code ist abgelaufen. Bitten Sie Ihren Anbieter um einen neuen."
+ },
+ "errorNotReleased": {
+  "source": "Your provider hasn't released this eSIM yet. Try again later, or contact them.",
+  "text": "Ihr Anbieter hat diese eSIM noch nicht freigegeben. Versuchen Sie es später erneut oder wenden Sie sich an ihn."
+ },
+ "errorCardNotAccepted": {
+  "source": "Your provider doesn't accept this kind of card. Ask them whether they support removable eSIM cards.",
+  "text": "Ihr Anbieter akzeptiert diese Art von Karte nicht. Fragen Sie ihn, ob er herausnehmbare eSIM-Karten unterstützt."
+ },
+ "errorProviderRefused": {
+  "source": "Your provider's server refused the request. Try again later, or contact your provider.",
+  "text": "Der Server Ihres Anbieters hat die Anfrage abgelehnt. Versuchen Sie es später erneut oder wenden Sie sich an Ihren Anbieter."
+ },
+ "errorProviderUnreachable": {
+  "source": "Couldn't reach your provider's server. Check your internet connection and try again.",
+  "text": "Der Server Ihres Anbieters ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+ },
+ "errorCardFull": {
+  "source": "There isn't enough space on the card. Delete an eSIM you no longer need, then try again.",
+  "text": "Auf der Karte ist nicht genug Speicherplatz. Löschen Sie eine eSIM, die Sie nicht mehr benötigen, und versuchen Sie es erneut."
+ },
+ "errorAlreadyInstalled": {
+  "source": "This eSIM is already on the card.",
+  "text": "Diese eSIM ist bereits auf der Karte."
+ },
+ "errorInstallInterrupted": {
+  "source": "The installation was interrupted. Keep the card connected and try again.",
+  "text": "Die Installation wurde unterbrochen. Lassen Sie die Karte verbunden und versuchen Sie es erneut."
+ },
+ "errorSomethingWrong": {
+  "source": "Something went wrong. Try again.",
+  "text": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+ },
+ "networkCode": {
+  "source": "Network code",
+  "text": "Netzcode"
+ },
+ "cardInformation": {
+  "source": "Card information",
+  "text": "Karteninformationen"
+ },
+ "noCardReplugHint": {
+  "source": "If you changed the card and it isn't found, unplug the reader and plug it in again.",
+  "text": "Falls Sie die Karte gewechselt haben und sie nicht gefunden wird, ziehen Sie das Lesegerät ab und schließen Sie es wieder an."
+ },
+ "profileSwitchLabel": {
+  "source": "{name}, turn on or off",
+  "text": "{name}, ein- oder ausschalten"
+ },
+ "identifiersShowAll": {
+  "source": "Show all",
+  "text": "Alle anzeigen"
+ },
+ "identifiersMask": {
+  "source": "Mask as configured",
+  "text": "Wie konfiguriert maskieren"
+ },
+ "identifiersHideAll": {
+  "source": "Hide all",
+  "text": "Alle ausblenden"
+ },
+ "redactionTitle": {
+  "source": "Redaction",
+  "text": "Schwärzung"
+ },
+ "redactionSubtitle": {
+  "source": "Control what the app shows on screen",
+  "text": "Festlegen, was die App auf dem Bildschirm zeigt"
+ },
+ "redactionIdentifiers": {
+  "source": "Identifiers",
+  "text": "Kennungen"
+ },
+ "redactionFirst": {
+  "source": "First {count}",
+  "text": "Erste {count}"
+ },
+ "redactionMiddle": {
+  "source": "Mid {count}",
+  "text": "Mittlere {count}"
+ },
+ "redactionLast": {
+  "source": "Last {count}",
+  "text": "Letzte {count}"
+ },
+ "redactionProfileContent": {
+  "source": "Profile content",
+  "text": "Profilinhalt"
+ },
+ "redactionFakeProfile": {
+  "source": "Fake profile",
+  "text": "Falsches Profil"
+ },
+ "redactionUseFakeProfile": {
+  "source": "Use fake local profile",
+  "text": "Falsches lokales Profil verwenden"
+ },
+ "redactionNone": {
+  "source": "No redaction",
+  "text": "Keine Schwärzung"
+ },
+ "redactionNickname": {
+  "source": "Nickname",
+  "text": "Spitzname"
+ },
+ "redactionPhoneNumbers": {
+  "source": "Redact phone numbers",
+  "text": "Telefonnummern schwärzen"
+ },
+ "redactionHideNickname": {
+  "source": "Don't show nickname",
+  "text": "Spitznamen nicht anzeigen"
+ },
+ "redactionCarrier": {
+  "source": "Redact carrier",
+  "text": "Anbieter schwärzen"
+ },
+ "redactionCountryOnly": {
+  "source": "Display country only",
+  "text": "Nur Land anzeigen"
+ },
+ "redactionHideTags": {
+  "source": "Hide tags",
+  "text": "Tags ausblenden"
+ },
+ "redactionHideIcon": {
+  "source": "Hide icon",
+  "text": "Icon ausblenden"
+ },
+ "redactionRandomIcon": {
+  "source": "Use random icon",
+  "text": "Zufälliges Icon verwenden"
+ },
+ "cloudSubtitle": {
+  "source": "Help improve compatibility and size prediction",
+  "text": "Helfen Sie, Kompatibilität und Größenvorhersage zu verbessern"
+ },
+ "cloudStatistics": {
+  "source": "Statistics collection",
+  "text": "Erfassung von Statistiken"
+ },
+ "cloudExplanation": {
+  "source": "Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.",
+  "text": "Nekoko Cloud erfasst anonymisierte Installationsstatistiken, um Profilgrößen und Kompatibilitätsprobleme besser vorherzusagen. Es werden nur Installationsdaten ohne persönliche Informationen erfasst. Ist dies ausgeschaltet, steht die Größenvorhersage nicht zur Verfügung."
+ },
+ "cloudEnable": {
+  "source": "Enable Nekoko Cloud",
+  "text": "Nekoko Cloud aktivieren"
+ },
+ "cloudEnableSubtitle": {
+  "source": "Contribute to database improvement",
+  "text": "Zur Verbesserung der Datenbank beitragen"
+ },
+ "cloudEstimateSize": {
+  "source": "Estimate profile size",
+  "text": "Profilgröße schätzen"
+ },
+ "cloudEstimateSizeSubtitle": {
+  "source": "Predict storage usage for installed profiles",
+  "text": "Speicherbedarf installierter Profile vorhersagen"
+ },
+ "clearIconCache": {
+  "source": "Clear icon cache",
+  "text": "Icon-Cache leeren"
+ },
+ "clearIconCacheSubtitle": {
+  "source": "Remove all cached operator icons",
+  "text": "Alle zwischengespeicherten Anbieter-Icons entfernen"
+ },
+ "clearIconCacheConfirmation": {
+  "source": "This removes all cached operator icons. They are downloaded again when needed.",
+  "text": "Alle zwischengespeicherten Anbieter-Icons werden entfernt. Bei Bedarf werden sie erneut heruntergeladen."
+ },
+ "clearAction": {
+  "source": "Clear",
+  "text": "Leeren"
+ },
+ "iconCacheCleared": {
+  "source": "Icon cache cleared",
+  "text": "Icon-Cache geleert"
+ },
+ "iconCacheClearFailed": {
+  "source": "Couldn't clear the icon cache: {error}",
+  "text": "Icon-Cache konnte nicht geleert werden: {error}"
+ },
+ "notificationPermission": {
+  "source": "Notification permission",
+  "text": "Benachrichtigungsberechtigung"
+ },
+ "defaultPasswordSaved": {
+  "source": "Default password saved",
+  "text": "Standardpasswort gespeichert"
+ },
+ "databaseFileNotFound": {
+  "source": "Database file not found.",
+  "text": "Datenbankdatei nicht gefunden."
+ },
+ "databaseFolderNotFound": {
+  "source": "Database folder not found.",
+  "text": "Datenbankordner nicht gefunden."
+ },
+ "databaseFolderOpenFailed": {
+  "source": "Couldn't open the database folder: {error}",
+  "text": "Datenbankordner konnte nicht geöffnet werden: {error}"
+ },
+ "tagsLoadFailed": {
+  "source": "Couldn't load tags: {error}",
+  "text": "Tags konnten nicht geladen werden: {error}"
+ },
+ "toggleTorch": {
+  "source": "Turn the light on or off",
+  "text": "Licht ein- oder ausschalten"
+ },
+ "resetToDefault": {
+  "source": "Reset to default",
+  "text": "Auf Standard zurücksetzen"
+ },
+ "clearSearch": {
+  "source": "Clear search",
+  "text": "Suche löschen"
+ },
+ "deleteReminder": {
+  "source": "Delete reminder",
+  "text": "Erinnerung löschen"
+ },
+ "readerWebBluetooth": {
+  "source": "Through your browser",
+  "text": "Über Ihren Browser"
+ },
+ "readerBluetooth": {
+  "source": "Wireless card reader",
+  "text": "Kabelloses Kartenlesegerät"
+ },
+ "readerUsbConnect": {
+  "source": "Connect USB reader",
+  "text": "USB-Lesegerät verbinden"
+ },
+ "readerUsbConnectSubtitle": {
+  "source": "Through your browser (SCRP readers)",
+  "text": "Über Ihren Browser (SCRP-Lesegeräte)"
+ },
+ "readerExtensionSubtitle": {
+  "source": "For other USB card readers",
+  "text": "Für andere USB-Kartenlesegeräte"
+ },
+ "readerRemoteSubtitle": {
+  "source": "A card reader on another device",
+  "text": "Ein Kartenlesegerät an einem anderen Gerät"
+ },
+ "errorBluetoothLost": {
+  "source": "The Bluetooth card reader isn't responding. Turn it on, keep it close and try again.",
+  "text": "Das Bluetooth-Kartenlesegerät antwortet nicht. Schalten Sie es ein, halten Sie es in der Nähe und versuchen Sie es erneut."
+ },
+ "copyAddress": {
+  "source": "Copy address",
+  "text": "Adresse kopieren"
+ },
+ "showOrHidePassword": {
+  "source": "Show or hide password",
+  "text": "Passwort ein- oder ausblenden"
+ },
+ "addAidTooltip": {
+  "source": "Add AID",
+  "text": "AID hinzufügen"
+ }
+}

@@ -1,0 +1,1797 @@
+{
+ "addBluetoothReader": {
+  "source": "Add Bluetooth reader",
+  "text": "Bluetooth リーダーを追加"
+ },
+ "bluetoothSetupFailed": {
+  "source": "Unable to set up the Bluetooth reader. Check that Bluetooth is on and the reader is nearby, then try again.",
+  "text": "Bluetooth リーダーを設定できませんでした。Bluetooth がオンで、リーダーが近くにあることを確認してから、もう一度お試しください。"
+ },
+ "phoenixReaderTitle": {
+  "source": "Phoenix serial reader",
+  "text": "Phoenix シリアルリーダー"
+ },
+ "phoenixReaderSubtitle": {
+  "source": "RS-232 Phoenix/Smartmouse readers on a COM port (PL2303, CH340)",
+  "text": "COM ポート接続の RS-232 Phoenix/Smartmouse リーダー (PL2303、CH340)"
+ },
+ "downloadProfile": {
+  "source": "Add an eSIM",
+  "text": "eSIM を追加",
+  "replaces": "プロファイルをダウンロード"
+ },
+ "errorOmapiSecurity": {
+  "source": "Access to the card was refused. The card may not allow this app to manage it.",
+  "text": "カードへのアクセスが拒否されました。このカードは、このアプリによる管理を許可していない可能性があります。",
+  "replaces": "セキュリティエラー: カードへのアクセスは、OS または ARA-M のルールによって拒否されました。"
+ },
+ "errorApplicationNotFound": {
+  "source": "This doesn't look like an eSIM card. Ordinary SIM cards can't hold eSIMs.",
+  "text": "eSIM カードではないようです。通常の SIM カードには eSIM を保存できません。",
+  "replaces": "eUICC 管理アプリ (ISD-R) が見つかりません。このカードは有効な eUICC ではない可能性があります。"
+ },
+ "connectCompatibleReader": {
+  "source": "Connect your eSIM card",
+  "text": "eSIM カードを接続してください",
+  "replaces": "開始するには互換性のあるリーダーを接続してください。"
+ },
+ "waitingForBluetooth": {
+  "source": "Waiting for Bluetooth to turn on...",
+  "text": "Bluetooth がオンになるのを待っています..."
+ },
+ "connectingOverBluetooth": {
+  "source": "Connecting over Bluetooth...",
+  "text": "Bluetooth で接続中..."
+ },
+ "connectingOverBluetoothAttempt": {
+  "source": "Connecting over Bluetooth (attempt {attempt} of {total})...",
+  "text": "Bluetooth で接続中 ({attempt}/{total} 回目)..."
+ },
+ "discoveringReaderServices": {
+  "source": "Discovering reader services...",
+  "text": "リーダーのサービスを検索中..."
+ },
+ "settingUpBluetoothLink": {
+  "source": "Setting up the Bluetooth link...",
+  "text": "Bluetooth リンクを設定中..."
+ },
+ "authenticatingWithReader": {
+  "source": "Authenticating with the reader...",
+  "text": "リーダーを認証中..."
+ },
+ "initializingReader": {
+  "source": "Initializing the reader...",
+  "text": "リーダーを初期化中..."
+ },
+ "switchingReaderToEuiccMode": {
+  "source": "Switching the reader to eUICC mode...",
+  "text": "リーダーを eUICC モードに切り替え中..."
+ },
+ "waitingForReaderRestart": {
+  "source": "Waiting for the reader to restart...",
+  "text": "リーダーの再起動を待っています..."
+ },
+ "deleteProfileConfirmation": {
+  "source": "Are you sure you want to delete profile {profileName}?\nThis action cannot be undone. Most QR codes work only once, so you may need a new one from your provider.",
+  "text": "プロファイル {profileName} を削除しますか？\nこの操作は元に戻せません。ほとんどの QR コードは 1 回しか使えないため、通信事業者から新しいコードをもらう必要がある場合があります。",
+  "replaces": "「{profileName}」のプロファイルを削除してもよろしいですか？\nこの操作は元に戻せません。"
+ },
+ "connectReaderSubtitleBle": {
+  "source": "Using a Bluetooth card reader? Turn it on, keep it close and scan for it. Using a USB reader? Put the card in it and plug it in.",
+  "text": "Bluetooth カードリーダーの場合は、電源を入れて近くに置き、スキャンしてください。USB リーダーの場合は、カードを入れてから接続してください。",
+  "replaces": "Bluetooth 対応の eUICC を持っている場合は、互換性のある Bluetooth デバイスをスキャンすることもできます。"
+ },
+ "connectReaderSubtitleCcid": {
+  "source": "Put your eSIM card in a USB card reader, then plug the reader in.",
+  "text": "eSIM カードを USB カードリーダーに入れてから、リーダーを接続してください。",
+  "replaces": "CCID リーダーがコンピューターに接続されていることを確認してください。"
+ },
+ "connectReaderSubtitlePhoenix": {
+  "source": "Make sure your Phoenix (serial) reader is plugged in, and turn it on under Settings → Reader types.",
+  "text": "Phoenix (シリアル) リーダーが接続されていることを確認し、「設定」→「リーダーの種類」で有効にしてください。"
+ },
+ "connectReaderSubtitleDesktop": {
+  "source": "Ensure your CCID reader is connected. Using a Phoenix serial reader? Enable it under Settings → Reader types.",
+  "text": "CCID リーダーが接続されていることを確認してください。Phoenix シリアルリーダーの場合は、「設定」→「リーダーの種類」で有効にしてください。"
+ },
+ "cardUnsupportedSubtitle": {
+  "source": "This may be an ordinary SIM card, which can't hold eSIMs, or a card this reader can't use. If another app is using the card, close that app and try again.",
+  "text": "eSIM を保存できない通常の SIM カードか、このリーダーでは使えないカードの可能性があります。別のアプリがカードを使用している場合は、そのアプリを閉じてからもう一度お試しください。",
+  "replaces": "このカードは eUICC ではないかリーダーに非対応または、他のリーダー使用されていない可能性があります。"
+ },
+ "accessDeniedSubtitle": {
+  "source": "The card's maker chooses which apps may manage it, and this app is not on the card's list. The card may still work in an external card reader.",
+  "text": "カードを管理できるアプリはカードのメーカーが決めており、このアプリはリストに含まれていません。外付けのカードリーダーでは使える場合があります。",
+  "replaces": "この eUICC にアクセスするには、キャリアの権限が必要です。カードの ARA-M 許可リストがアプリの署名と一致しません。"
+ },
+ "noCardDetectedSubtitle": {
+  "source": "Put your eSIM card in, then tap Refresh.",
+  "text": "eSIM カードを入れてから、「更新」をタップしてください。",
+  "replaces": "このスロットは非対応、または有効な eUICC が見つかりません。"
+ },
+ "noProfilesInstalled": {
+  "source": "No eSIMs on this card yet",
+  "text": "このカードにはまだ eSIM がありません",
+  "replaces": "インストール済みのプロファイルはありません"
+ },
+ "noProfilesInstalledSubtitle": {
+  "source": "Your card is working. Add the eSIM your mobile provider gave you as a QR code or an activation code.",
+  "text": "カードは正常に動作しています。通信事業者から QR コードまたはアクティベーションコードで受け取った eSIM を追加してください。",
+  "replaces": "この eUICC カードは空です。"
+ },
+ "cardNeedsReplugMessage": {
+  "source": "The card can't be managed right now. Take it out, put it back in, then try again.",
+  "text": "現在このカードを管理できません。カードを取り出して入れ直してから、もう一度お試しください。",
+  "replaces": "カードが eUICC アプレットを引き渡さないため、現在は管理できません。SIM カードを取り外してから挿し直し、もう一度お試しください。"
+ },
+ "activationCodeSubtitle": {
+  "source": "Your mobile provider gives you a QR code or an activation code. Use whichever you have.",
+  "text": "通信事業者から QR コードまたはアクティベーションコードが提供されます。お持ちのほうを使ってください。",
+  "replaces": "QR コードをスキャン、または画像を読み込むか LPA の文字列を手動で入力してください。"
+ },
+ "fullActivationCodeLabel": {
+  "source": "Activation code",
+  "text": "アクティベーションコード",
+  "replaces": "完全なアクティベーションコード"
+ },
+ "invalidLpaClipboard": {
+  "source": "The copied text has no activation code in it. Activation codes start with LPA:1$.",
+  "text": "コピーしたテキストにアクティベーションコードが含まれていません。アクティベーションコードは LPA:1$ で始まります。",
+  "replaces": "クリップボードに有効な LPA の文字列が含まれていません。"
+ },
+ "invalidFqdnFormat": {
+  "source": "Enter a server name, such as smdp.io",
+  "text": "サーバー名を入力してください (例: smdp.io)",
+  "replaces": "無効な FQDN 形式"
+ },
+ "activationCodeRequired": {
+  "source": "Enter your activation code first",
+  "text": "先にアクティベーションコードを入力してください",
+  "replaces": "アクティベーションコードが必要です"
+ },
+ "invalidLpaFormatGeneric": {
+  "source": "This isn't an eSIM activation code. They start with LPA:1$.",
+  "text": "これは eSIM のアクティベーションコードではありません。コードは LPA:1$ で始まります。",
+  "replaces": "無効な LPA 形式"
+ },
+ "vowifiAutoRenewTitle": {
+  "source": "Auto-renew sessions",
+  "text": "セッションを自動更新"
+ },
+ "vowifiAutoRenewSubtitle": {
+  "source": "Renew sessions with less than 10% time remaining, switching profiles and authenticating when needed.",
+  "text": "残り時間が 10% 未満のセッションを更新します。必要に応じてプロファイルの切り替えと認証を行います。"
+ },
+ "vowifiAutoRenewEnabled": {
+  "source": "Auto-renew enabled",
+  "text": "自動更新が有効"
+ },
+ "vowifiAutoRenewDue": {
+  "source": "Renewal due (<10% remaining)",
+  "text": "更新時期です (残り 10% 未満)"
+ },
+ "downloadProfileTitle": {
+  "source": "Add an eSIM",
+  "text": "eSIM を追加",
+  "replaces": "プロファイルをダウンロード"
+ },
+ "connectingToEuicc": {
+  "source": "Connecting to the card...",
+  "text": "カードに接続中...",
+  "replaces": "eUICC に接続中..."
+ },
+ "gettingChallenge": {
+  "source": "Reading the card...",
+  "text": "カードを読み取り中...",
+  "replaces": "eUICC チャレンジを取得中..."
+ },
+ "authenticatingWithSmdp": {
+  "source": "Contacting your provider...",
+  "text": "通信事業者に接続中...",
+  "replaces": "SM-DP+ を認証中..."
+ },
+ "verifyingSignatures": {
+  "source": "Checking the provider's identity...",
+  "text": "通信事業者を確認中...",
+  "replaces": "SM-DP+ の署名を検証中..."
+ },
+ "retrievingMetadata": {
+  "source": "Looking up your eSIM...",
+  "text": "eSIM を検索中...",
+  "replaces": "プロファイルメタデータを取得中..."
+ },
+ "preparingEuicc": {
+  "source": "Preparing the card...",
+  "text": "カードを準備中...",
+  "replaces": "eUICC を準備中..."
+ },
+ "fetchingProfilePackage": {
+  "source": "Downloading the eSIM...",
+  "text": "eSIM をダウンロード中...",
+  "replaces": "プロファイルパッケージを取得中..."
+ },
+ "installing": {
+  "source": "Installing. Keep the card connected.\n{sent} / {total} bytes",
+  "text": "インストール中です。カードを外さないでください。\n{sent} / {total} バイト",
+  "replaces": "インストール中 ({sent} / {total} バイト)..."
+ },
+ "finalizing": {
+  "source": "Finishing...",
+  "text": "完了処理中...",
+  "replaces": "完了中 (ストレージ情報を更新中)..."
+ },
+ "installationSuccessful": {
+  "source": "eSIM added",
+  "text": "eSIM を追加しました",
+  "replaces": "インストールが成功しました"
+ },
+ "installationSuccessMessage": {
+  "source": "It is on your card. Turn it on to start using it.",
+  "text": "カードに保存されました。オンにすると使用できます。",
+  "replaces": "プロファイルが eUICC にインストールされました。"
+ },
+ "enableProfileNow": {
+  "source": "Turn it on now",
+  "text": "今すぐオンにする",
+  "replaces": "今すぐにプロファイル有効化"
+ },
+ "downloadFailed": {
+  "source": "The eSIM was not added",
+  "text": "eSIM は追加されませんでした",
+  "replaces": "ダウンロードが失敗しました"
+ },
+ "transferSwitchSourceTitle": {
+  "source": "Enable this profile first?",
+  "text": "先にこのプロファイルを有効化しますか？"
+ },
+ "transferSwitchSourceBody": {
+  "source": "The transfer has to enable this profile first. On some cards, a profile's access rules block this app once it is enabled. If that happens, switch back to your previous profile with SIM Toolkit to regain access.",
+  "text": "転送するには、先にこのプロファイルを有効化する必要があります。カードによっては、有効化したプロファイルのアクセスルールによってこのアプリがブロックされることがあります。その場合は、SIM Toolkit で前のプロファイルに戻すとアクセスできるようになります。"
+ },
+ "transferSwitchSourceConfirm": {
+  "source": "Enable and continue",
+  "text": "有効化して続行"
+ },
+ "transferSwitchSourceLostAccess": {
+  "source": "The app may have lost access to the card after enabling this profile, because its access rules can block this app. Switch back to your previous profile with SIM Toolkit, then reopen the app.\n\n{error}",
+  "text": "このプロファイルのアクセスルールがこのアプリをブロックするため、有効化後にカードへアクセスできなくなった可能性があります。SIM Toolkit で前のプロファイルに戻してから、アプリを開き直してください。\n\n{error}"
+ },
+ "discoverProfiles": {
+  "source": "Find eSIMs waiting for this card (SM-DS)",
+  "text": "このカード宛ての eSIM を検索 (SM-DS)",
+  "replaces": "プロファイルを探す (SM-DS)"
+ },
+ "discoveryNoProfiles": {
+  "source": "No eSIM is waiting for this card. Your provider may have given you a QR code or an activation code instead.",
+  "text": "このカード宛ての eSIM はありません。通信事業者から QR コードまたはアクティベーションコードを受け取っている可能性があります。",
+  "replaces": "SM-DS による検出では、保留中のプロファイルは見つかりませんでした。"
+ },
+ "downloadBusyCannotLeave": {
+  "source": "Please wait for the current operation to finish.",
+  "text": "現在の処理が終わるまでお待ちください。"
+ },
+ "qrtrReaderTitle": {
+  "source": "Qualcomm modem (QRTR)",
+  "text": "Qualcomm モデム (QRTR)"
+ },
+ "qrtrReaderSubtitle": {
+  "source": "Qualcomm's low-level modem protocol (requires Shizuku)",
+  "text": "Qualcomm の低レベルモデムプロトコル (Shizuku が必要)"
+ },
+ "qrtrReaderSocketDenied": {
+  "source": "Blocked by this firmware's SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.",
+  "text": "このファームウェアの SELinux ポリシーでブロックされました。ADB で起動した Shizuku はモデムバスを開けません。このデバイスで QRTR を使うには、root で Shizuku を起動する必要があります。"
+ },
+ "voWifiCallHistory": {
+  "source": "Call history",
+  "text": "通話履歴"
+ },
+ "voWifiRefreshCallHistory": {
+  "source": "Refresh call history",
+  "text": "通話履歴を更新"
+ },
+ "voWifiKeypad": {
+  "source": "Keypad",
+  "text": "キーパッド"
+ },
+ "voWifiAllCalls": {
+  "source": "All calls",
+  "text": "すべての通話"
+ },
+ "voWifiMissed": {
+  "source": "Missed",
+  "text": "不在着信"
+ },
+ "voWifiCouldNotLoadCallHistoryPullDownToRetry": {
+  "source": "Could not load call history. Pull down to retry.",
+  "text": "通話履歴を読み込めませんでした。下に引いて再試行してください。"
+ },
+ "voWifiNoCallHistoryYet": {
+  "source": "No call history yet",
+  "text": "通話履歴はまだありません"
+ },
+ "voWifiCompleted": {
+  "source": "Completed",
+  "text": "完了"
+ },
+ "voWifiInCall": {
+  "source": "In call",
+  "text": "通話中"
+ },
+ "voWifiFailed": {
+  "source": "Failed",
+  "text": "失敗"
+ },
+ "voWifiDeclinedBusy": {
+  "source": "Declined / busy",
+  "text": "拒否 / 話し中"
+ },
+ "voWifiNotAnswered": {
+  "source": "Not answered",
+  "text": "応答なし"
+ },
+ "voWifiInterruptedFinalStateUnknown": {
+  "source": "Interrupted · final state unknown",
+  "text": "中断 · 最終状態は不明"
+ },
+ "voWifiConnecting": {
+  "source": "Connecting",
+  "text": "接続中"
+ },
+ "voWifiIncoming": {
+  "source": "Incoming",
+  "text": "着信"
+ },
+ "voWifiOutgoing": {
+  "source": "Outgoing",
+  "text": "発信"
+ },
+ "voWifiUnknownCaller": {
+  "source": "Unknown caller",
+  "text": "不明な発信者"
+ },
+ "voWifiDuration": {
+  "source": "Duration",
+  "text": "通話時間"
+ },
+ "voWifiUseNumberInDialer": {
+  "source": "Use number in dialer",
+  "text": "ダイヤラーで番号を使う"
+ },
+ "voWifiFilterMessages": {
+  "source": "Filter messages",
+  "text": "メッセージを絞り込む"
+ },
+ "voWifiAll": {
+  "source": "All",
+  "text": "すべて"
+ },
+ "voWifiInbox": {
+  "source": "Inbox",
+  "text": "受信箱"
+ },
+ "voWifiSent": {
+  "source": "Sent",
+  "text": "送信済み"
+ },
+ "voWifiUnhideToSearch": {
+  "source": "Unhide to search",
+  "text": "検索するには表示してください"
+ },
+ "voWifiSearch": {
+  "source": "Search",
+  "text": "検索"
+ },
+ "voWifiNewMessage": {
+  "source": "New message",
+  "text": "新規メッセージ"
+ },
+ "voWifiMessages": {
+  "source": "Messages",
+  "text": "メッセージ"
+ },
+ "voWifiCouldNotLoadMessagesPullDownToRetry": {
+  "source": "Could not load messages. Pull down to retry.",
+  "text": "メッセージを読み込めませんでした。下に引いて再試行してください。"
+ },
+ "voWifiNoConversations": {
+  "source": "No conversations",
+  "text": "会話はありません"
+ },
+ "voWifiNoReceivedMessagesYet": {
+  "source": "No received messages yet",
+  "text": "受信メッセージはまだありません"
+ },
+ "voWifiNoSentMessagesYet": {
+  "source": "No sent messages yet",
+  "text": "送信メッセージはまだありません"
+ },
+ "voWifiConnectWiFiCallingAndKeepTheAppIn": {
+  "source": "Connect Wi-Fi calling and keep the app in the foreground to receive calls and SMS.",
+  "text": "通話や SMS を受けるには、Wi-Fi 通話を接続し、アプリを前面に表示したままにしてください。"
+ },
+ "voWifiMessageHidden": {
+  "source": "Message hidden",
+  "text": "メッセージは非表示です"
+ },
+ "voWifiYesterday": {
+  "source": "Yesterday",
+  "text": "昨日"
+ },
+ "voWifiConversations": {
+  "source": "Conversations",
+  "text": "会話"
+ },
+ "voWifiReply": {
+  "source": "Reply",
+  "text": "返信"
+ },
+ "voWifiReceived": {
+  "source": "Received",
+  "text": "受信済み"
+ },
+ "voWifiSubmittedDeliveryUnconfirmed": {
+  "source": "Submitted, delivery unconfirmed",
+  "text": "送信済み (配信未確認)"
+ },
+ "voWifiSubmitting": {
+  "source": "Submitting",
+  "text": "送信処理中"
+ },
+ "voWifiRecents": {
+  "source": "Recents",
+  "text": "履歴"
+ },
+ "voWifiCall": {
+  "source": "Call",
+  "text": "発信"
+ },
+ "voWifiDeleteDigit": {
+  "source": "Delete digit",
+  "text": "1 桁削除"
+ },
+ "voWifiIdle": {
+  "source": "Idle",
+  "text": "待機中"
+ },
+ "voWifiCalling": {
+  "source": "Calling",
+  "text": "発信中"
+ },
+ "voWifiRinging": {
+  "source": "Ringing",
+  "text": "呼び出し中"
+ },
+ "voWifiIncomingCall": {
+  "source": "Incoming call",
+  "text": "着信"
+ },
+ "voWifiEndingCall": {
+  "source": "Ending call",
+  "text": "通話を終了中"
+ },
+ "voWifiCallEnded": {
+  "source": "Call ended",
+  "text": "通話終了"
+ },
+ "voWifiDeclined": {
+  "source": "Declined",
+  "text": "拒否しました"
+ },
+ "voWifiBusy": {
+  "source": "Busy",
+  "text": "話し中"
+ },
+ "voWifiSubmitted": {
+  "source": "Submitted",
+  "text": "送信処理済み"
+ },
+ "voWifiWiFiCalling": {
+  "source": "Wi-Fi calling",
+  "text": "Wi-Fi 通話"
+ },
+ "voWifiDial": {
+  "source": "Dial",
+  "text": "ダイヤル"
+ },
+ "voWifiBack": {
+  "source": "Back",
+  "text": "戻る"
+ },
+ "voWifiConnectionSettings": {
+  "source": "Connection settings",
+  "text": "接続設定"
+ },
+ "voWifiConnectionOverview": {
+  "source": "Connection overview",
+  "text": "接続の概要"
+ },
+ "voWifiOverview": {
+  "source": "Overview",
+  "text": "概要"
+ },
+ "voWifiRecentCalls": {
+  "source": "Recent calls",
+  "text": "最近の通話"
+ },
+ "voWifiIncomingOutgoingAndMissed": {
+  "source": "Incoming, outgoing and missed",
+  "text": "着信、発信、不在着信"
+ },
+ "voWifiGroupedBySIMAndNumber": {
+  "source": "Grouped by SIM and number",
+  "text": "SIM と番号ごとに表示"
+ },
+ "voWifiUSBCCIDSmartCardReader": {
+  "source": "USB CCID smart-card reader",
+  "text": "USB CCID スマートカードリーダー"
+ },
+ "voWifiBluetoothSIMReader": {
+  "source": "Bluetooth SIM reader",
+  "text": "Bluetooth SIM リーダー"
+ },
+ "voWifiMyNumber": {
+  "source": "My number",
+  "text": "自分の番号"
+ },
+ "voWifiCopied": {
+  "source": "Copied",
+  "text": "コピーしました"
+ },
+ "voWifiCopyMyNumber": {
+  "source": "Copy my number",
+  "text": "自分の番号をコピー"
+ },
+ "voWifiTheCarrierHasNotSuppliedAPhoneNumber": {
+  "source": "The carrier has not supplied a phone number",
+  "text": "通信事業者から電話番号が提供されていません"
+ },
+ "voWifiConnectionDetails": {
+  "source": "Connection details",
+  "text": "接続の詳細"
+ },
+ "voWifiStoppingWiFiCalling": {
+  "source": "Stopping Wi-Fi calling…",
+  "text": "Wi-Fi 通話を停止中…"
+ },
+ "voWifiPleaseWait": {
+  "source": "Please wait…",
+  "text": "お待ちください…"
+ },
+ "voWifiStopWiFiCalling": {
+  "source": "Stop Wi-Fi calling",
+  "text": "Wi-Fi 通話を停止"
+ },
+ "voWifiConnect": {
+  "source": "Connect",
+  "text": "接続"
+ },
+ "voWifiCarrierSettingsAreDetectedFromTheActiveSIM": {
+  "source": "Carrier settings are detected from the active SIM",
+  "text": "通信事業者の設定は、有効な SIM から検出されます"
+ },
+ "voWifiEPDGHostOptional": {
+  "source": "ePDG host (optional)",
+  "text": "ePDG ホスト (任意)"
+ },
+ "voWifiProxyURLOptional": {
+  "source": "Proxy URL (optional)",
+  "text": "プロキシ URL (任意)"
+ },
+ "voWifi127001RefersToThisIPhoneNot": {
+  "source": "127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.",
+  "text": "127.0.0.1 は Mac ではなくこの iPhone を指します。Mac のプロキシを使うには、Mac の LAN アドレスを入力してください。"
+ },
+ "voWifiIMEIOptional": {
+  "source": "IMEI (optional)",
+  "text": "IMEI (任意)"
+ },
+ "voWifiSipBridge": {
+  "source": "SIP bridge",
+  "text": "SIP ブリッジ"
+ },
+ "voWifiSipBridgeDescription": {
+  "source": "Make and receive this SIM's calls from your own SIP server",
+  "text": "自分の SIP サーバーからこの SIM で発着信します"
+ },
+ "voWifiSipServer": {
+  "source": "SIP server",
+  "text": "SIP サーバー"
+ },
+ "voWifiSipTransport": {
+  "source": "Transport",
+  "text": "トランスポート"
+ },
+ "voWifiSipUserName": {
+  "source": "User name",
+  "text": "ユーザー名"
+ },
+ "voWifiSipAuthUserOptional": {
+  "source": "Authentication name (optional)",
+  "text": "認証名 (任意)"
+ },
+ "voWifiSipPassword": {
+  "source": "Password",
+  "text": "パスワード"
+ },
+ "voWifiSipForwardTo": {
+  "source": "Extension to ring for incoming calls (optional)",
+  "text": "着信時に呼び出す内線 (任意)"
+ },
+ "voWifiSipAllowOutgoing": {
+  "source": "Let the SIP server call out on this SIM",
+  "text": "SIP サーバーからこの SIM での発信を許可"
+ },
+ "voWifiSipAllowOutgoingWarning": {
+  "source": "Anyone who can place calls on your SIP server can then call at this SIM's cost. Emergency calls are not supported.",
+  "text": "SIP サーバーで発信できる人は誰でも、この SIM の料金負担で発信できるようになります。緊急通報には対応していません。"
+ },
+ "voWifiSipBridgeNote": {
+  "source": "Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.",
+  "text": "リーダーを接続し、アプリを開いたままにしてください。画面は点灯したままになり、アプリがバックグラウンドになると iOS がブリッジを停止します。この iPhone と SIP サーバー間の通話音声は暗号化されません。"
+ },
+ "voWifiSipConnecting": {
+  "source": "Connecting to the SIP server…",
+  "text": "SIP サーバーに接続中…"
+ },
+ "voWifiSipRegistered": {
+  "source": "Connected to the SIP server",
+  "text": "SIP サーバーに接続済み"
+ },
+ "voWifiSipCallBridged": {
+  "source": "This call is on your SIP server",
+  "text": "この通話は SIP サーバー上にあります"
+ },
+ "voWifiSipServerInvalid": {
+  "source": "SIP server must be a host name or host:port",
+  "text": "SIP サーバーはホスト名または host:port で指定してください"
+ },
+ "voWifiSipUserNameInvalid": {
+  "source": "SIP user name is missing or invalid",
+  "text": "SIP ユーザー名が未入力か無効です"
+ },
+ "voWifiSipForwardToInvalid": {
+  "source": "SIP extension to ring is invalid",
+  "text": "呼び出す SIP 内線が無効です"
+ },
+ "voWifiSipCredentialsRefused": {
+  "source": "The SIP server refused the user name or password",
+  "text": "SIP サーバーがユーザー名またはパスワードを拒否しました"
+ },
+ "voWifiSipServerNotResolved": {
+  "source": "The SIP server name could not be resolved",
+  "text": "SIP サーバー名を解決できませんでした"
+ },
+ "voWifiSipCertificateNotTrusted": {
+  "source": "The SIP server's certificate is not trusted",
+  "text": "SIP サーバーの証明書は信頼されていません"
+ },
+ "voWifiSipServerDidNotAnswer": {
+  "source": "The SIP server did not answer",
+  "text": "SIP サーバーが応答しませんでした"
+ },
+ "voWifiSipCouldNotSavePassword": {
+  "source": "Could not save the SIP password",
+  "text": "SIP パスワードを保存できませんでした"
+ },
+ "voWifiStopWiFiCallingBeforeManagingProfilesOrChanging": {
+  "source": "Stop Wi-Fi calling before managing profiles or changing readers.",
+  "text": "プロファイルの管理やリーダーの変更の前に、Wi-Fi 通話を停止してください。"
+ },
+ "voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS": {
+  "source": "Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.",
+  "text": "通話には iPhone のシステム通話画面を使用します。リーダーの SMS は Apple の「メッセージ」とは別に保存されます。バックグラウンドやロック中は、iOS が待機中の接続を一時停止することがあります。前面に戻すかネットワークが変わると接続を確認し、必要に応じて再接続します。その間、新しい通話と SMS は確認を待ちます。アプリを強制終了するとセッションが終了するため、開き直してから手動で再接続してください。"
+ },
+ "voWifiPhoneNumber": {
+  "source": "Phone number",
+  "text": "電話番号"
+ },
+ "voWifiCountryCodeAndNumber": {
+  "source": "+ country code and number",
+  "text": "+ 国番号と電話番号"
+ },
+ "voWifiHideKeyboard": {
+  "source": "Hide keyboard",
+  "text": "キーボードを隠す"
+ },
+ "voWifiCalls": {
+  "source": "Calls",
+  "text": "通話"
+ },
+ "voWifiReadyForIncomingCallsSystemAnswerDecline": {
+  "source": "Ready for incoming calls · system Answer / Decline",
+  "text": "着信の準備完了 · システム画面で応答 / 拒否"
+ },
+ "voWifiConnectWiFiCallingToReceiveCalls": {
+  "source": "Connect Wi-Fi calling to receive calls",
+  "text": "着信を受けるには Wi-Fi 通話を接続してください"
+ },
+ "voWifiCallHistoryCouldNotBeSavedOnThisDevice": {
+  "source": "Call history could not be saved on this device",
+  "text": "このデバイスに通話履歴を保存できませんでした"
+ },
+ "voWifiIncomingOutgoingAndMissedCalls": {
+  "source": "Incoming, outgoing and missed calls",
+  "text": "着信、発信、不在着信"
+ },
+ "voWifiAllMessages": {
+  "source": "All messages",
+  "text": "すべてのメッセージ"
+ },
+ "voWifiYourRecentReaderMessagesWillAppearHere": {
+  "source": "Your recent reader messages will appear here.",
+  "text": "リーダーの最近のメッセージがここに表示されます。"
+ },
+ "voWifiStoredOnThisDeviceSubmittedMessagesAreNotConfirmed": {
+  "source": "Stored on this device. Submitted messages are not confirmed delivered.",
+  "text": "このデバイスに保存されています。送信したメッセージの配信は確認されていません。"
+ },
+ "voWifiMessage": {
+  "source": "Message",
+  "text": "メッセージ"
+ },
+ "voWifiWriteAMessage": {
+  "source": "Write a message…",
+  "text": "メッセージを入力…"
+ },
+ "voWifiSending": {
+  "source": "Sending…",
+  "text": "送信中…"
+ },
+ "voWifiSendSMS": {
+  "source": "Send SMS",
+  "text": "SMS を送信"
+ },
+ "voWifiTo": {
+  "source": "To",
+  "text": "宛先"
+ },
+ "voWifiFrom": {
+  "source": "From",
+  "text": "差出人"
+ },
+ "voWifiAudioConnected": {
+  "source": "Audio connected",
+  "text": "音声接続済み"
+ },
+ "voWifiAnswer": {
+  "source": "Answer",
+  "text": "応答"
+ },
+ "voWifiDecline": {
+  "source": "Decline",
+  "text": "拒否"
+ },
+ "voWifiHangUp": {
+  "source": "Hang up",
+  "text": "電話を切る"
+ },
+ "voWifiReader": {
+  "source": "Reader",
+  "text": "リーダー"
+ },
+ "voWifiReady": {
+  "source": "Ready",
+  "text": "準備完了"
+ },
+ "voWifiComplete": {
+  "source": "complete",
+  "text": "完了"
+ },
+ "voWifiFailed2": {
+  "source": "failed",
+  "text": "失敗"
+ },
+ "voWifiInProgress": {
+  "source": "in progress",
+  "text": "進行中"
+ },
+ "voWifiWaiting": {
+  "source": "waiting",
+  "text": "待機中"
+ },
+ "voWifiWiFiCallingConnectionProgress": {
+  "source": "Wi-Fi calling connection progress",
+  "text": "Wi-Fi 通話の接続状況"
+ },
+ "voWifiCheckingConnection": {
+  "source": "Checking connection…",
+  "text": "接続を確認中…"
+ },
+ "voWifiReadingTheActiveSIM": {
+  "source": "Reading the active SIM…",
+  "text": "有効な SIM を読み取り中…"
+ },
+ "voWifiPreparingEPDGNetworkPath": {
+  "source": "Preparing ePDG network path…",
+  "text": "ePDG のネットワーク経路を準備中…"
+ },
+ "voWifiWaitingForTheFirstEPDGResponse": {
+  "source": "Waiting for the first ePDG response…",
+  "text": "ePDG の最初の応答を待っています…"
+ },
+ "voWifiWaitingForCarrierAuthentication": {
+  "source": "Waiting for carrier authentication…",
+  "text": "通信事業者の認証を待っています…"
+ },
+ "voWifiRespondingToCarrierIdentityRequest": {
+  "source": "Responding to carrier identity request…",
+  "text": "通信事業者の ID 要求に応答中…"
+ },
+ "voWifiProcessingSIMAKAAuthentication": {
+  "source": "Processing SIM AKA authentication…",
+  "text": "SIM AKA 認証を処理中…"
+ },
+ "voWifiWaitingForCarrierAuthenticationResult": {
+  "source": "Waiting for carrier authentication result…",
+  "text": "通信事業者の認証結果を待っています…"
+ },
+ "voWifiConfirmingTheAuthenticatedTunnel": {
+  "source": "Confirming the authenticated tunnel…",
+  "text": "認証済みトンネルを確認中…"
+ },
+ "voWifiPreparingTheEncryptedTunnel": {
+  "source": "Preparing the encrypted tunnel…",
+  "text": "暗号化トンネルを準備中…"
+ },
+ "voWifiConnectingToTheCarrierEPDG": {
+  "source": "Connecting to the carrier ePDG…",
+  "text": "通信事業者の ePDG に接続中…"
+ },
+ "voWifiRegisteringWithIMS": {
+  "source": "Registering with IMS…",
+  "text": "IMS に登録中…"
+ },
+ "voWifiIMSRegistered": {
+  "source": "IMS registered",
+  "text": "IMS 登録済み"
+ },
+ "voWifiWaitingForIMSRegistration": {
+  "source": "Waiting for IMS registration…",
+  "text": "IMS 登録を待っています…"
+ },
+ "voWifiConnectionInterruptedRetrying": {
+  "source": "Connection interrupted; retrying…",
+  "text": "接続が中断されました。再試行中…"
+ },
+ "voWifiConnectionFailed": {
+  "source": "Connection failed",
+  "text": "接続に失敗しました"
+ },
+ "voWifiSessionStoppedWhileTheAppWasInTheBackground": {
+  "source": "Session stopped while the app was in the background",
+  "text": "アプリがバックグラウンドの間にセッションが停止しました"
+ },
+ "voWifiDisconnected": {
+  "source": "Disconnected",
+  "text": "切断済み"
+ },
+ "voWifiReadyToConnectWithTheActiveSIM": {
+  "source": "Ready to connect with the active SIM",
+  "text": "有効な SIM で接続できます"
+ },
+ "voWifiShowSensitiveInformation": {
+  "source": "Show sensitive information",
+  "text": "機密情報を表示"
+ },
+ "voWifiHideSensitiveInformation": {
+  "source": "Hide sensitive information",
+  "text": "機密情報を隠す"
+ },
+ "voWifiTheActionCouldNotBeCompletedTryAgain": {
+  "source": "The action could not be completed. Try again.",
+  "text": "操作を完了できませんでした。もう一度お試しください。"
+ },
+ "voWifiSpeaker": {
+  "source": "Speaker",
+  "text": "スピーカー"
+ },
+ "voWifiMute": {
+  "source": "Mute",
+  "text": "ミュート"
+ },
+ "voWifiHideKeypad": {
+  "source": "Hide keypad",
+  "text": "キーパッドを隠す"
+ },
+ "voWifiEndCall": {
+  "source": "End call",
+  "text": "通話を終了"
+ },
+ "voWifiDeleteRecords": {
+  "source": "Delete records?",
+  "text": "履歴を削除しますか？"
+ },
+ "voWifiCancel": {
+  "source": "Cancel",
+  "text": "キャンセル"
+ },
+ "voWifiDelete": {
+  "source": "Delete",
+  "text": "削除"
+ },
+ "voWifiCouldNotUpdateRecordsTryAgain": {
+  "source": "Could not update records. Try again.",
+  "text": "履歴を更新できませんでした。もう一度お試しください。"
+ },
+ "voWifiDone": {
+  "source": "Done",
+  "text": "完了"
+ },
+ "voWifiEdit": {
+  "source": "Edit",
+  "text": "編集"
+ },
+ "voWifiDeselectAll": {
+  "source": "Deselect all",
+  "text": "選択をすべて解除"
+ },
+ "voWifiSelectAll": {
+  "source": "Select all",
+  "text": "すべて選択"
+ },
+ "voWifiDeleteSelected": {
+  "source": "Delete selected",
+  "text": "選択項目を削除"
+ },
+ "voWifiRead": {
+  "source": "Read",
+  "text": "既読"
+ },
+ "voWifiDeleteRecordCount": {
+  "source": "Delete the {count} selected records from this device? This cannot be undone.",
+  "text": "選択した {count} 件をこのデバイスから削除しますか？この操作は元に戻せません。"
+ },
+ "voWifiSelectedRecordCount": {
+  "source": "{count} records selected",
+  "text": "{count} 件を選択中"
+ },
+ "voWifiIMEIMustContain15Digits": {
+  "source": "IMEI must contain 15 digits",
+  "text": "IMEI は 15 桁で入力してください"
+ },
+ "voWifiIMEIMustHave15DigitsAndAValidCheck": {
+  "source": "IMEI must have 15 digits and a valid check digit",
+  "text": "IMEI は 15 桁で、チェックディジットが正しい必要があります"
+ },
+ "voWifiCouldNotSaveWiFiCallingSettings": {
+  "source": "Could not save Wi-Fi calling settings",
+  "text": "Wi-Fi 通話の設定を保存できませんでした"
+ },
+ "voWifiTheNativeWiFiCallingEngineIsUnavailableIn": {
+  "source": "The native Wi-Fi calling engine is unavailable in this build",
+  "text": "このビルドではネイティブの Wi-Fi 通話エンジンを利用できません"
+ },
+ "voWifiCallKitRejectedTheTransactionBecauseTheAppNeedsThe": {
+  "source": "CallKit rejected the transaction because the app needs the VoIP background mode.",
+  "text": "アプリに VoIP バックグラウンドモードが必要なため、CallKit がトランザクションを拒否しました。"
+ },
+ "voWifiAWiFiCallingSessionIsAlreadyActive": {
+  "source": "A Wi-Fi calling session is already active",
+  "text": "Wi-Fi 通話のセッションはすでに有効です"
+ },
+ "voWifiThisReaderDoesNotSupportWiFiCalling": {
+  "source": "This reader does not support Wi-Fi calling",
+  "text": "このリーダーは Wi-Fi 通話に対応していません"
+ },
+ "voWifiConnectThisReaderInManageBeforeStartingWiFi": {
+  "source": "Connect this reader in Manage before starting Wi-Fi calling",
+  "text": "Wi-Fi 通話を開始する前に、「管理」でこのリーダーを接続してください"
+ },
+ "voWifiTheSIMReaderDisconnected": {
+  "source": "The SIM reader disconnected",
+  "text": "SIM リーダーが切断されました"
+ },
+ "voWifiTheActiveSIMDidNotProvideAnIMSI": {
+  "source": "The active SIM did not provide an IMSI",
+  "text": "有効な SIM から IMSI を取得できませんでした"
+ },
+ "voWifiWiFiCallingIsNotReady": {
+  "source": "Wi-Fi calling is not ready",
+  "text": "Wi-Fi 通話の準備ができていません"
+ },
+ "voWifiIMSMessagingIsNotRegistered": {
+  "source": "IMS messaging is not registered",
+  "text": "IMS メッセージングが登録されていません"
+ },
+ "voWifiSIMSessionChanged": {
+  "source": "SIM session changed",
+  "text": "SIM セッションが変わりました"
+ },
+ "voWifiSIMSessionHasEnded": {
+  "source": "SIM session has ended",
+  "text": "SIM セッションが終了しました"
+ },
+ "voWifiSIMSessionWasCancelled": {
+  "source": "SIM session was cancelled.",
+  "text": "SIM セッションはキャンセルされました。"
+ },
+ "voWifiIncomingSMSCouldNotBeSavedOnThisDevice": {
+  "source": "Incoming SMS could not be saved on this device",
+  "text": "受信した SMS をこのデバイスに保存できませんでした"
+ },
+ "voWifiMicrophonePermissionIsRequiredToMakeACall": {
+  "source": "Microphone permission is required to make a call.",
+  "text": "発信するにはマイクの許可が必要です。"
+ },
+ "voWifiOpenTheAppToConnectVoWiFi": {
+  "source": "Open the app to connect VoWiFi.",
+  "text": "VoWiFi を接続するにはアプリを開いてください。"
+ },
+ "voWifiStopTheCurrentVoWiFiSessionBeforeConnecting": {
+  "source": "Stop the current VoWiFi session before connecting.",
+  "text": "接続する前に、現在の VoWiFi セッションを停止してください。"
+ },
+ "voWifiConnectionCancelled": {
+  "source": "Connection cancelled.",
+  "text": "接続をキャンセルしました。"
+ },
+ "voWifiTheSIMReaderDidNotAnswerWithin30Seconds": {
+  "source": "The SIM reader did not answer within 30 seconds.",
+  "text": "SIM リーダーが 30 秒以内に応答しませんでした。"
+ },
+ "voWifiNewWiFiSMS": {
+  "source": "New Wi-Fi SMS",
+  "text": "新しい Wi-Fi SMS"
+ },
+ "voWifiOpenToReadYourMessage": {
+  "source": "Open the app to read your message.",
+  "text": "メッセージを読むにはアプリを開いてください。"
+ },
+ "voWifiReaderInUse": {
+  "source": "Wi-Fi calling is using the reader. Stop it before managing profiles.",
+  "text": "Wi-Fi 通話がリーダーを使用しています。プロファイルを管理する前に停止してください。"
+ },
+ "voWifiCouldNotConfirmConnectionState": {
+  "source": "Could not confirm the current connection state",
+  "text": "現在の接続状態を確認できませんでした"
+ },
+ "voWifiCannotCorrectSIMCommandLength": {
+  "source": "Cannot correct SIM command length",
+  "text": "SIM コマンドの長さを修正できません"
+ },
+ "voWifiIncompleteSIMResponse": {
+  "source": "Incomplete SIM response",
+  "text": "SIM の応答が不完全です"
+ },
+ "voWifiInvalidSIMCommandBatch": {
+  "source": "Invalid SIM command batch",
+  "text": "SIM コマンドのバッチが無効です"
+ },
+ "voWifiInvalidSIMCommandBatchSize": {
+  "source": "Invalid SIM command batch size",
+  "text": "SIM コマンドのバッチサイズが無効です"
+ },
+ "voWifiInvalidSIMCommandEncoding": {
+  "source": "Invalid SIM command encoding",
+  "text": "SIM コマンドのエンコードが無効です"
+ },
+ "voWifiInvalidWiFiCallingResponse": {
+  "source": "Invalid Wi-Fi calling response",
+  "text": "Wi-Fi 通話の応答が無効です"
+ },
+ "voWifiInvalidIncomingSMSSegments": {
+  "source": "Invalid incoming SMS segments",
+  "text": "受信 SMS のセグメントが無効です"
+ },
+ "voWifiSIMResponseExceedsSizeLimit": {
+  "source": "SIM response exceeds size limit",
+  "text": "SIM の応答がサイズ上限を超えています"
+ },
+ "voWifiTheSIMReaderDidNotReconnectPleaseRetry": {
+  "source": "The SIM reader did not reconnect. Please retry.",
+  "text": "SIM リーダーが再接続されませんでした。もう一度お試しください。"
+ },
+ "voWifiTheSIMReaderDisconnectedReconnectItAndTryWi": {
+  "source": "The SIM reader disconnected. Reconnect it and try Wi-Fi calling again.",
+  "text": "SIM リーダーが切断されました。再接続してから、もう一度 Wi-Fi 通話をお試しください。"
+ },
+ "voWifiTheNativeEngineReportedAnError": {
+  "source": "The native engine reported an error",
+  "text": "ネイティブエンジンがエラーを報告しました"
+ },
+ "voWifiTooManySIMResponseContinuations": {
+  "source": "Too many SIM response continuations",
+  "text": "SIM 応答の継続回数が多すぎます"
+ },
+ "voWifiUnknownWiFiCallingCallback": {
+  "source": "Unknown Wi-Fi calling callback",
+  "text": "不明な Wi-Fi 通話コールバック"
+ },
+ "voWifiActiveSessions": {
+  "source": "{count, plural, =0{No active sessions} =1{1 active session} other{{count} active sessions}}",
+  "text": "{count, plural, =0{有効なセッションはありません} =1{1 件の有効なセッション} other{{count} 件の有効なセッション}}"
+ },
+ "voWifiDisconnectAll": {
+  "source": "Disconnect all",
+  "text": "すべて切断"
+ },
+ "voWifiNoActiveSessions": {
+  "source": "No active VoWiFi sessions",
+  "text": "有効な VoWiFi セッションはありません"
+ },
+ "voWifiLoadSimFromDevicePage": {
+  "source": "Load a SIM into VoWiFi from the device page.",
+  "text": "デバイスページから SIM を VoWiFi に読み込んでください。"
+ },
+ "voWifiLoadCurrentSim": {
+  "source": "Load current SIM to VoWiFi",
+  "text": "現在の SIM を VoWiFi に読み込む"
+ },
+ "voWifiSessions": {
+  "source": "Sessions",
+  "text": "セッション"
+ },
+ "voWifiMessagesSubtitle": {
+  "source": "Messages on this SIM, with delivery updates from the network.",
+  "text": "この SIM のメッセージと、ネットワークからの配信状況です。"
+ },
+ "voWifiNoMessagesFor": {
+  "source": "No messages for {number}",
+  "text": "{number} のメッセージはありません"
+ },
+ "voWifiIdentityCount": {
+  "source": "{count, plural, =1{1 number} other{{count} numbers}}",
+  "text": "{count, plural, =1{1 個の番号} other{{count} 個の番号}}"
+ },
+ "voWifiCarrierServiceSms": {
+  "source": "Carrier service SMS",
+  "text": "通信事業者のサービス SMS"
+ },
+ "voWifiBinaryPayloadHidden": {
+  "source": "Binary content hidden",
+  "text": "バイナリの内容は非表示です"
+ },
+ "voWifiTapSenderToReply": {
+  "source": "Tap a sender to reply",
+  "text": "送信者をタップして返信"
+ },
+ "voWifiRecipient": {
+  "source": "Recipient",
+  "text": "宛先"
+ },
+ "voWifiRecipientFormat": {
+  "source": "Use the full number with + and country code, like {example}.",
+  "text": "{example} のように、+ と国番号を含む番号を入力してください。"
+ },
+ "voWifiRecipientInvalid": {
+  "source": "Enter the full number with + and country code, like {example}",
+  "text": "{example} のように、+ と国番号を含む番号を入力してください"
+ },
+ "voWifiSelectSendingNumber": {
+  "source": "Choose the number to send from",
+  "text": "送信に使う番号を選択"
+ },
+ "voWifiSelectSendingNumberHint": {
+  "source": "Phone numbers are listed first.",
+  "text": "電話番号が先に表示されます。"
+ },
+ "voWifiConnected": {
+  "source": "Connected",
+  "text": "接続済み"
+ },
+ "voWifiRegistered": {
+  "source": "Registered",
+  "text": "登録済み"
+ },
+ "voWifiError": {
+  "source": "Error",
+  "text": "エラー"
+ },
+ "voWifiSessionSummary": {
+  "source": "Ready for SMS over {reader} · ICCID {iccid}",
+  "text": "{reader} で SMS を利用できます · ICCID {iccid}"
+ },
+ "voWifiAcceptedByNetwork": {
+  "source": "Message accepted by the network.",
+  "text": "ネットワークがメッセージを受け付けました。"
+ },
+ "voWifiSubmissionFailed": {
+  "source": "The message could not be sent.",
+  "text": "メッセージを送信できませんでした。"
+ },
+ "voWifiSubmitReportReceived": {
+  "source": "Carrier submit report received.",
+  "text": "通信事業者の送信レポートを受信しました。"
+ },
+ "voWifiUpdate": {
+  "source": "Update",
+  "text": "更新情報"
+ },
+ "voWifiDeliveryUpdate": {
+  "source": "Delivery update",
+  "text": "配信状況"
+ },
+ "voWifiToRecipient": {
+  "source": "To {number}",
+  "text": "{number} 宛て"
+ },
+ "voWifiSimStatus": {
+  "source": "SIM status {status}",
+  "text": "SIM ステータス {status}"
+ },
+ "adbBridgeTitle": {
+  "source": "Connect using computer",
+  "text": "パソコンを使って接続"
+ },
+ "adbBridgeSubtitle": {
+  "source": "Reach the card over a one-time ADB session — no root, no Shizuku",
+  "text": "1 回限りの ADB セッションでカードにアクセスします (root も Shizuku も不要)"
+ },
+ "adbBridgeDescription": {
+  "source": "Opening a channel to the card needs a caller the system trusts, which the app is not. The shell user is, and a computer can start a helper as shell over ADB.\n\nWith the phone plugged in and USB debugging on, open the connection, copy the command, and run it on the computer while the timer is going. Keep that terminal open — closing it ends the session. Reconnect after a reboot or an app update.",
+  "text": "カードへのチャネルを開くには、システムが信頼する呼び出し元が必要ですが、このアプリは該当しません。shell ユーザーは該当し、パソコンから ADB で補助プログラムを shell として起動できます。\n\nスマートフォンを接続して USB デバッグをオンにし、接続を開いてコマンドをコピーし、タイマーが動いている間にパソコンで実行してください。ターミナルは開いたままにしてください。閉じるとセッションが終了します。再起動やアプリの更新後は、もう一度接続してください。"
+ },
+ "adbBridgeStart": {
+  "source": "Start connection",
+  "text": "接続を開始"
+ },
+ "adbBridgeRestart": {
+  "source": "Start connection again",
+  "text": "もう一度接続を開始"
+ },
+ "adbBridgeDisconnect": {
+  "source": "Disconnect",
+  "text": "切断"
+ },
+ "adbBridgeCopy": {
+  "source": "Copy ADB command",
+  "text": "ADB コマンドをコピー"
+ },
+ "adbBridgeCopied": {
+  "source": "Command copied",
+  "text": "コマンドをコピーしました"
+ },
+ "adbBridgeConnected": {
+  "source": "Connected",
+  "text": "接続済み"
+ },
+ "adbBridgeWaiting": {
+  "source": "Waiting for the computer…",
+  "text": "パソコンを待っています…"
+ },
+ "adbBridgeDisconnected": {
+  "source": "Not connected",
+  "text": "未接続"
+ },
+ "adbBridgeWindow": {
+  "source": "Run the command within {seconds}s.",
+  "text": "{seconds} 秒以内にコマンドを実行してください。"
+ },
+ "seHalReaderTitle": {
+  "source": "SE HAL (direct access)",
+  "text": "SE HAL (直接アクセス)"
+ },
+ "seHalReaderSubtitle": {
+  "source": "SIM cards and built-in eSIMs through the Secure Element HAL (requires Shizuku)",
+  "text": "Secure Element HAL 経由の SIM カードと内蔵 eSIM (Shizuku が必要)"
+ },
+ "seHalAdvancedSettings": {
+  "source": "SE HAL advanced settings",
+  "text": "SE HAL の詳細設定"
+ },
+ "seHalBorrowSlot": {
+  "source": "SIM{slot}: borrow channel 1",
+  "text": "SIM{slot}: チャネル 1 を借用"
+ },
+ "seHalBorrowHint": {
+  "source": "Off opens a new channel. Turn on only if channel 1 already has ISD-R selected.",
+  "text": "オフの場合は新しいチャネルを開きます。チャネル 1 で ISD-R がすでに選択されている場合のみオンにしてください。"
+ },
+ "seHalBorrowTitle": {
+  "source": "Borrow channel 1?",
+  "text": "チャネル 1 を借用しますか？"
+ },
+ "seHalBorrowWarning": {
+  "source": "Turn this on only if channel 1 on SIM{slot} has ISD-R selected right now; commands sent to another application can have unpredictable effects. Turn it off again after changing the card.",
+  "text": "SIM{slot} のチャネル 1 で現在 ISD-R が選択されている場合のみオンにしてください。別のアプリケーションにコマンドを送ると、予期しない影響が出ることがあります。カードを交換したらオフに戻してください。"
+ },
+ "seHalBorrowConfirm": {
+  "source": "Borrow",
+  "text": "借用"
+ },
+ "seHalDownloadTitle": {
+  "source": "SE HAL: experimental download",
+  "text": "SE HAL: 試験的なダウンロード"
+ },
+ "seHalInstallWarning": {
+  "source": "This installs the profile and keeps the existing ones. Do not use another LPA or remove the SIM until it finishes. If it fails, check the profile list before using the activation code again.",
+  "text": "プロファイルをインストールし、既存のものは残します。終わるまで、ほかの LPA を使ったり SIM を取り外したりしないでください。失敗した場合は、アクティベーションコードを再使用する前にプロファイルの一覧を確認してください。"
+ },
+ "seHalPreviewWarning": {
+  "source": "The preview talks to the server and the card but installs nothing; you confirm again before installing. Do not use another LPA meanwhile.",
+  "text": "プレビューではサーバーとカードに通信しますが、何もインストールしません。インストール前にもう一度確認します。その間、ほかの LPA を使わないでください。"
+ },
+ "seHalAcceptInstall": {
+  "source": "Install",
+  "text": "インストール"
+ },
+ "seHalContinuePreview": {
+  "source": "Continue to preview",
+  "text": "プレビューに進む"
+ },
+ "seHalDownloadUnusedQr": {
+  "source": "Download (unused QR only)",
+  "text": "ダウンロード (未使用の QR のみ)"
+ },
+ "seHalReturnToEnable": {
+  "source": "Return to profiles to enable",
+  "text": "プロファイルに戻って有効化"
+ },
+ "seHalSwitchTitle": {
+  "source": "SE HAL: enable profile",
+  "text": "SE HAL: プロファイルを有効化"
+ },
+ "seHalDisableTitle": {
+  "source": "SE HAL: disable profile",
+  "text": "SE HAL: プロファイルを無効化"
+ },
+ "seHalEnableWarning": {
+  "source": "The currently enabled profile will be disabled, and the connection may drop for a moment. If the result is unclear, restart the device and check before trying again.",
+  "text": "現在有効なプロファイルは無効になり、一時的に接続が切れることがあります。結果がはっきりしない場合は、デバイスを再起動して確認してから、もう一度お試しください。"
+ },
+ "seHalDisableWarning": {
+  "source": "Calls and data through this profile will stop. If the result is unclear, restart the device and check before trying again.",
+  "text": "このプロファイルでの通話とデータ通信は停止します。結果がはっきりしない場合は、デバイスを再起動して確認してから、もう一度お試しください。"
+ },
+ "seHalAcceptSwitch": {
+  "source": "Enable",
+  "text": "有効化"
+ },
+ "seHalAcceptDisable": {
+  "source": "Disable",
+  "text": "無効化"
+ },
+ "seHalStateChanged": {
+  "source": "Profile state changed. Restart the device if the connection does not come back.",
+  "text": "プロファイルの状態が変わりました。接続が戻らない場合は、デバイスを再起動してください。"
+ },
+ "seHalStateUnknown": {
+  "source": "SE HAL: {error}\nThe result is unknown. Refresh to check the profile state before trying again.",
+  "text": "SE HAL: {error}\n結果は不明です。もう一度試す前に、更新してプロファイルの状態を確認してください。"
+ },
+ "seHalInstallNotVerified": {
+  "source": "SE HAL: the installation could not be confirmed. Check the profile list before using the activation code again.",
+  "text": "SE HAL: インストールを確認できませんでした。アクティベーションコードを再使用する前に、プロファイルの一覧を確認してください。"
+ },
+ "seHalDeleteUnknown": {
+  "source": "The deletion could not be confirmed: {error}\nRefresh the profile list to check.",
+  "text": "削除を確認できませんでした: {error}\nプロファイルの一覧を更新して確認してください。"
+ },
+ "pluginEsimCcRewards": {
+  "source": "eSIM.cc Rewards",
+  "text": "eSIM.cc リワード"
+ },
+ "pluginEsimCcPortal": {
+  "source": "eSIM.cc Portal",
+  "text": "eSIM.cc ポータル"
+ },
+ "pluginEsimGgProfile": {
+  "source": "eSIM.gg Profile",
+  "text": "eSIM.gg プロファイル"
+ },
+ "pluginEsimGgPortal": {
+  "source": "eSIM.gg Portal",
+  "text": "eSIM.gg ポータル"
+ },
+ "pluginEsimGgWelcome": {
+  "source": "Welcome to eSIM.gg Portal",
+  "text": "eSIM.gg ポータルへようこそ"
+ },
+ "pluginVisitWebsite": {
+  "source": "Visit Website",
+  "text": "ウェブサイトを見る"
+ },
+ "omapiEuiccDetectedTitle": {
+  "source": "Keep this eUICC available",
+  "text": "この eUICC を利用可能なままにする"
+ },
+ "omapiEuiccSystemDisableWarning": {
+  "source": "Disabling this SIM/eSIM slot in Android system settings may stop OMAPI from detecting it. Enable or switch profiles in this app instead. If the slot is already disabled, re-enable it in system settings and refresh the reader list.",
+  "text": "Android のシステム設定でこの SIM/eSIM スロットを無効にすると、OMAPI で検出できなくなることがあります。代わりに、このアプリでプロファイルを有効化または切り替えてください。すでに無効になっている場合は、システム設定で有効に戻し、リーダーの一覧を更新してください。"
+ },
+ "deleteNotificationHistoryEntry": {
+  "source": "Delete local history entry",
+  "text": "ローカル履歴の項目を削除"
+ },
+ "sendErrorReport": {
+  "source": "Send report",
+  "text": "レポートを送信"
+ },
+ "sendErrorReportTitle": {
+  "source": "Send error report?",
+  "text": "エラーレポートを送信しますか？"
+ },
+ "sendErrorReportMessage": {
+  "source": "This sends the error, your device model and the app's recent log to the developers for review. The log can include your eSIM's EID and profile ICCIDs.",
+  "text": "エラー内容、デバイスの機種、アプリの最近のログを開発者に送信します。ログには eSIM の EID とプロファイルの ICCID が含まれる場合があります。"
+ },
+ "errorReportSent": {
+  "source": "Report sent. Reference: {reference}",
+  "text": "レポートを送信しました。参照番号: {reference}"
+ },
+ "errorReportFailed": {
+  "source": "Couldn't send the report. Check your connection and try again.",
+  "text": "レポートを送信できませんでした。接続を確認して、もう一度お試しください。"
+ },
+ "linklanPasswordHint": {
+  "source": "6-digit card password (default: last six digits of the EID)",
+  "text": "6 桁のカードパスワード (初期値: EID の下 6 桁)"
+ },
+ "omapiSwitchOutcomeUnknown": {
+  "source": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.",
+  "text": "プロファイルの切り替え中に SIM が再読み込みされ、結果を確認できませんでした。切り替えはすでに完了している可能性があります。もう一度試す前に、プロファイルの一覧を更新してください。"
+ },
+ "scanQrCodeButton": {
+  "source": "Scan QR code",
+  "text": "QR コードをスキャン"
+ },
+ "chooseQrPicture": {
+  "source": "Choose a picture",
+  "text": "画像を選択"
+ },
+ "pasteActivationCode": {
+  "source": "Paste code",
+  "text": "コードを貼り付け"
+ },
+ "enterServerDetails": {
+  "source": "Enter the details by hand",
+  "text": "手動で入力"
+ },
+ "notAnEsimCode": {
+  "source": "That QR code isn't for an eSIM. Look for the one from your mobile provider.",
+  "text": "この QR コードは eSIM のものではありません。通信事業者の QR コードを探してください。"
+ },
+ "clearServerOid": {
+  "source": "Remove the server ID",
+  "text": "サーバー ID を削除"
+ },
+ "usePresetServer": {
+  "source": "My provider said no code is needed",
+  "text": "コードは不要と案内された"
+ },
+ "usePresetServerSubtitle": {
+  "source": "Look for an eSIM on {server}, the server stored on this card.",
+  "text": "このカードに保存されているサーバー {server} で eSIM を探します。"
+ },
+ "restrictionsTitle": {
+  "source": "Limits set by this provider",
+  "text": "この通信事業者による制限"
+ },
+ "restrictionCannotDisable": {
+  "source": "Once turned on, this eSIM can't be turned off. You won't be able to switch to another eSIM on this card.",
+  "text": "この eSIM は一度オンにするとオフにできません。このカードで別の eSIM に切り替えられなくなります。"
+ },
+ "restrictionCannotDelete": {
+  "source": "This eSIM can't be deleted from the card.",
+  "text": "この eSIM はカードから削除できません。"
+ },
+ "restrictionsAccept": {
+  "source": "I understand and still want this eSIM",
+  "text": "理解したうえで、この eSIM を追加します"
+ },
+ "restrictionsAcceptFirst": {
+  "source": "Accept the provider's limits first",
+  "text": "先に通信事業者の制限に同意してください"
+ },
+ "restrictionsNotAllowed": {
+  "source": "This eSIM comes with limits that your card doesn't allow this provider to set, so it can't be installed. Ask your provider for an eSIM without them.",
+  "text": "この eSIM には、このカードがこの通信事業者に許可していない制限が付いているため、インストールできません。制限のない eSIM を通信事業者に依頼してください。"
+ },
+ "serverIdentityMismatch": {
+  "source": "The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.",
+  "text": "応答したサーバーが、アクティベーションコードに記載されたサーバーと異なります。何もダウンロードしていません。コードを通信事業者に確認してください。"
+ },
+ "downloadDeclined": {
+  "source": "You didn't accept the provider's limits, so the eSIM was not added.",
+  "text": "通信事業者の制限に同意しなかったため、eSIM は追加されませんでした。"
+ },
+ "technicalDetails": {
+  "source": "Technical details",
+  "text": "技術的な詳細"
+ },
+ "copyDetails": {
+  "source": "Copy details",
+  "text": "詳細をコピー"
+ },
+ "copiedToClipboardShort": {
+  "source": "Copied",
+  "text": "コピーしました"
+ },
+ "errorCodeRefused": {
+  "source": "Your provider didn't accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.",
+  "text": "通信事業者がこのコードを受け付けませんでした。使用済み、期限切れ、または入力ミスの可能性があります。新しいコードを通信事業者に依頼してください。"
+ },
+ "errorNothingWaiting": {
+  "source": "That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.",
+  "text": "このサーバーには、このカード宛ての eSIM がありません。QR コードまたはアクティベーションコードを通信事業者に依頼してください。"
+ },
+ "errorWrongCard": {
+  "source": "This eSIM is reserved for a different card. Ask your provider to issue it for this one.",
+  "text": "この eSIM は別のカード用に予約されています。このカード用に発行するよう通信事業者に依頼してください。"
+ },
+ "errorConfirmationCodeWrong": {
+  "source": "The confirmation code is wrong. Check it with your provider and try again.",
+  "text": "確認コードが正しくありません。通信事業者に確認して、もう一度お試しください。"
+ },
+ "errorTooManyTries": {
+  "source": "This code has been tried too many times and no longer works. Ask your provider for a new one.",
+  "text": "このコードは試行回数が上限を超えたため使えません。新しいコードを通信事業者に依頼してください。"
+ },
+ "errorCodeExpired": {
+  "source": "This code has expired. Ask your provider for a new one.",
+  "text": "このコードは期限切れです。新しいコードを通信事業者に依頼してください。"
+ },
+ "errorNotReleased": {
+  "source": "Your provider hasn't released this eSIM yet. Try again later, or contact them.",
+  "text": "この eSIM はまだ通信事業者から提供されていません。後でもう一度試すか、通信事業者にお問い合わせください。"
+ },
+ "errorCardNotAccepted": {
+  "source": "Your provider doesn't accept this kind of card. Ask them whether they support removable eSIM cards.",
+  "text": "通信事業者はこの種類のカードに対応していません。取り外し可能な eSIM カードに対応しているか、通信事業者にご確認ください。"
+ },
+ "errorProviderRefused": {
+  "source": "Your provider's server refused the request. Try again later, or contact your provider.",
+  "text": "通信事業者のサーバーが要求を拒否しました。後でもう一度試すか、通信事業者にお問い合わせください。"
+ },
+ "errorProviderUnreachable": {
+  "source": "Couldn't reach your provider's server. Check your internet connection and try again.",
+  "text": "通信事業者のサーバーに接続できませんでした。インターネット接続を確認して、もう一度お試しください。"
+ },
+ "errorCardFull": {
+  "source": "There isn't enough space on the card. Delete an eSIM you no longer need, then try again.",
+  "text": "カードの空き容量が足りません。不要な eSIM を削除してから、もう一度お試しください。"
+ },
+ "errorAlreadyInstalled": {
+  "source": "This eSIM is already on the card.",
+  "text": "この eSIM はすでにカードにあります。"
+ },
+ "errorInstallInterrupted": {
+  "source": "The installation was interrupted. Keep the card connected and try again.",
+  "text": "インストールが中断されました。カードを接続したまま、もう一度お試しください。"
+ },
+ "errorSomethingWrong": {
+  "source": "Something went wrong. Try again.",
+  "text": "問題が発生しました。もう一度お試しください。"
+ },
+ "networkCode": {
+  "source": "Network code",
+  "text": "ネットワークコード"
+ },
+ "cardInformation": {
+  "source": "Card information",
+  "text": "カード情報"
+ },
+ "noCardReplugHint": {
+  "source": "If you changed the card and it isn't found, unplug the reader and plug it in again.",
+  "text": "カードを交換して検出されない場合は、リーダーを抜いてもう一度接続してください。"
+ },
+ "profileSwitchLabel": {
+  "source": "{name}, turn on or off",
+  "text": "{name}、オン / オフの切り替え"
+ },
+ "identifiersShowAll": {
+  "source": "Show all",
+  "text": "すべて表示"
+ },
+ "identifiersMask": {
+  "source": "Mask as configured",
+  "text": "設定に従って隠す"
+ },
+ "identifiersHideAll": {
+  "source": "Hide all",
+  "text": "すべて隠す"
+ },
+ "redactionTitle": {
+  "source": "Redaction",
+  "text": "情報の秘匿"
+ },
+ "redactionSubtitle": {
+  "source": "Control what the app shows on screen",
+  "text": "画面に表示する内容を設定します"
+ },
+ "redactionIdentifiers": {
+  "source": "Identifiers",
+  "text": "識別子"
+ },
+ "redactionFirst": {
+  "source": "First {count}",
+  "text": "先頭 {count} 桁"
+ },
+ "redactionMiddle": {
+  "source": "Mid {count}",
+  "text": "中央 {count} 桁"
+ },
+ "redactionLast": {
+  "source": "Last {count}",
+  "text": "末尾 {count} 桁"
+ },
+ "redactionProfileContent": {
+  "source": "Profile content",
+  "text": "プロファイルの内容"
+ },
+ "redactionFakeProfile": {
+  "source": "Fake profile",
+  "text": "ダミープロファイル"
+ },
+ "redactionUseFakeProfile": {
+  "source": "Use fake local profile",
+  "text": "ダミーのローカルプロファイルを使用"
+ },
+ "redactionNone": {
+  "source": "No redaction",
+  "text": "秘匿しない"
+ },
+ "redactionNickname": {
+  "source": "Nickname",
+  "text": "ニックネーム"
+ },
+ "redactionPhoneNumbers": {
+  "source": "Redact phone numbers",
+  "text": "電話番号を隠す"
+ },
+ "redactionHideNickname": {
+  "source": "Don't show nickname",
+  "text": "ニックネームを表示しない"
+ },
+ "redactionCarrier": {
+  "source": "Redact carrier",
+  "text": "通信事業者を隠す"
+ },
+ "redactionCountryOnly": {
+  "source": "Display country only",
+  "text": "国のみ表示"
+ },
+ "redactionTags": {
+  "source": "Tags",
+  "text": "タグ"
+ },
+ "redactionHideTags": {
+  "source": "Hide tags",
+  "text": "タグを隠す"
+ },
+ "redactionIcon": {
+  "source": "Icon",
+  "text": "アイコン"
+ },
+ "redactionHideIcon": {
+  "source": "Hide icon",
+  "text": "アイコンを隠す"
+ },
+ "redactionRandomIcon": {
+  "source": "Use random icon",
+  "text": "ランダムなアイコンを使用"
+ },
+ "cloudSubtitle": {
+  "source": "Help improve compatibility and size prediction",
+  "text": "互換性とサイズ予測の改善に協力します"
+ },
+ "cloudStatistics": {
+  "source": "Statistics collection",
+  "text": "統計情報の収集"
+ },
+ "cloudExplanation": {
+  "source": "Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.",
+  "text": "Nekoko Cloud は、プロファイルのサイズと互換性の問題をより正確に予測するため、匿名化されたインストール統計を収集します。収集するのはインストールデータのみで、個人情報は含まれません。オフにすると、サイズ予測は利用できません。"
+ },
+ "cloudEnable": {
+  "source": "Enable Nekoko Cloud",
+  "text": "Nekoko Cloud を有効化"
+ },
+ "cloudEnableSubtitle": {
+  "source": "Contribute to database improvement",
+  "text": "データベースの改善に協力します"
+ },
+ "cloudEstimateSize": {
+  "source": "Estimate profile size",
+  "text": "プロファイルサイズを推定"
+ },
+ "cloudEstimateSizeSubtitle": {
+  "source": "Predict storage usage for installed profiles",
+  "text": "インストール済みプロファイルの使用容量を予測します"
+ },
+ "clearIconCache": {
+  "source": "Clear icon cache",
+  "text": "アイコンのキャッシュを消去"
+ },
+ "clearIconCacheSubtitle": {
+  "source": "Remove all cached operator icons",
+  "text": "キャッシュされた通信事業者アイコンをすべて削除します"
+ },
+ "clearIconCacheConfirmation": {
+  "source": "This removes all cached operator icons. They are downloaded again when needed.",
+  "text": "キャッシュされた通信事業者アイコンをすべて削除します。必要になると再度ダウンロードされます。"
+ },
+ "clearAction": {
+  "source": "Clear",
+  "text": "消去"
+ },
+ "iconCacheCleared": {
+  "source": "Icon cache cleared",
+  "text": "アイコンのキャッシュを消去しました"
+ },
+ "iconCacheClearFailed": {
+  "source": "Couldn't clear the icon cache: {error}",
+  "text": "アイコンのキャッシュを消去できませんでした: {error}"
+ },
+ "notificationPermission": {
+  "source": "Notification permission",
+  "text": "通知の許可"
+ },
+ "defaultPasswordSaved": {
+  "source": "Default password saved",
+  "text": "既定のパスワードを保存しました"
+ },
+ "databaseFileNotFound": {
+  "source": "Database file not found.",
+  "text": "データベースファイルが見つかりません。"
+ },
+ "databaseFolderNotFound": {
+  "source": "Database folder not found.",
+  "text": "データベースフォルダーが見つかりません。"
+ },
+ "databaseFolderOpenFailed": {
+  "source": "Couldn't open the database folder: {error}",
+  "text": "データベースフォルダーを開けませんでした: {error}"
+ },
+ "tagsLoadFailed": {
+  "source": "Couldn't load tags: {error}",
+  "text": "タグを読み込めませんでした: {error}"
+ },
+ "toggleTorch": {
+  "source": "Turn the light on or off",
+  "text": "ライトのオン / オフを切り替え"
+ },
+ "resetToDefault": {
+  "source": "Reset to default",
+  "text": "既定値に戻す"
+ },
+ "clearSearch": {
+  "source": "Clear search",
+  "text": "検索をクリア"
+ },
+ "deleteReminder": {
+  "source": "Delete reminder",
+  "text": "リマインダーを削除"
+ },
+ "readerWebBluetooth": {
+  "source": "Through your browser",
+  "text": "ブラウザ経由"
+ },
+ "readerBluetooth": {
+  "source": "Wireless card reader",
+  "text": "ワイヤレスカードリーダー"
+ },
+ "readerUsbConnect": {
+  "source": "Connect USB reader",
+  "text": "USB リーダーを接続"
+ },
+ "readerUsbConnectSubtitle": {
+  "source": "Through your browser (SCRP readers)",
+  "text": "ブラウザ経由 (SCRP リーダー)"
+ },
+ "readerExtensionSubtitle": {
+  "source": "For other USB card readers",
+  "text": "その他の USB カードリーダー用"
+ },
+ "readerRemoteSubtitle": {
+  "source": "A card reader on another device",
+  "text": "別のデバイスのカードリーダー"
+ },
+ "errorBluetoothLost": {
+  "source": "The Bluetooth card reader isn't responding. Turn it on, keep it close and try again.",
+  "text": "Bluetooth カードリーダーが応答しません。電源を入れて近くに置き、もう一度お試しください。"
+ },
+ "copyAddress": {
+  "source": "Copy address",
+  "text": "アドレスをコピー"
+ },
+ "showOrHidePassword": {
+  "source": "Show or hide password",
+  "text": "パスワードの表示 / 非表示"
+ },
+ "addAidTooltip": {
+  "source": "Add AID",
+  "text": "AID を追加"
+ }
+}

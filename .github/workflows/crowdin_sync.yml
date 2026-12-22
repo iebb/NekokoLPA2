@@ -4,6 +4,8 @@ on:
     branches: [master]
     paths:
       - l10n/app_en.arb
+      - l10n/drafts/**
+      - scripts/crowdin_drafts.py
       - scripts/crowdin_sync.py
       - scripts/check_l10n.py
       - .github/workflows/crowdin_sync.yml
@@ -58,6 +60,12 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
+      - name: Upload draft translations
+        env:
+          CROWDIN_TOKEN: ${{ secrets.CROWDIN_TOKEN }}
+        run: |
+          python3 scripts/crowdin_drafts.py
+          rm -rf l10n/drafts
       - name: Sync Crowdin
         env:
           CROWDIN_TOKEN: ${{ secrets.CROWDIN_TOKEN }}
@@ -73,13 +81,14 @@ jobs:
           files=(l10n/app_de.arb l10n/app_es.arb l10n/app_fr.arb l10n/app_it.arb
                  l10n/app_ja.arb l10n/app_ko.arb l10n/app_ru.arb l10n/app_zh.arb
                  l10n/app_zh-TW.arb lib/l10n/app_localizations*.dart untranslated.json)
+          if [[ -n "$(git ls-files l10n/drafts)" ]]; then files+=(l10n/drafts); fi
           if [[ -z "$(git status --porcelain -- "${files[@]}")" ]]; then
             echo 'No translation changes.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "${files[@]}"
+          git add -A -- "${files[@]}"
           git commit -m 'chore(l10n): sync Crowdin translations'
           # A concurrent source change must be re-synced rather than overwritten.
           git push origin HEAD:master
