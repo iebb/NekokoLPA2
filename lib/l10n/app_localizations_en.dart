@@ -373,7 +373,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsButton => 'Notifications';
 
   @override
-  String get downloadProfile => 'Download Profile';
+  String get downloadProfile => 'Add an eSIM';
 
   @override
   String get reconnect => 'Reconnect';
@@ -413,17 +413,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorOmapiSecurity =>
-      'Security error: Access to the card was denied by the OS or ARA-M rules.';
+      'Access to the card was refused. The card may not allow this app to manage it.';
 
   @override
   String get errorApplicationNotFound =>
-      'eUICC management application (ISD-R) not found. This card may not be a valid eUICC.';
+      'This doesn\'t look like an eSIM card. Ordinary SIM cards can\'t hold eSIMs.';
 
   @override
   String get changeSettings => 'Change Settings';
 
   @override
-  String get connectCompatibleReader => 'Connect a compatible reader to start.';
+  String get connectCompatibleReader => 'Connect your eSIM card';
 
   @override
   String get connectReaderMessageBle =>
@@ -606,7 +606,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteProfileConfirmation(Object profileName) {
-    return 'Are you sure you want to delete profile $profileName?\nThis action cannot be undone.';
+    return 'Are you sure you want to delete profile $profileName?\nThis action cannot be undone. Most QR codes work only once, so you may need a new one from your provider.';
   }
 
   @override
@@ -834,11 +834,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectReaderSubtitleBle =>
-      'You can also scan for compatible Bluetooth devices if you have a Bluetooth-enabled eUICC.';
+      'Using a Bluetooth card reader? Turn it on, keep it close and scan for it. Using a USB reader? Put the card in it and plug it in.';
 
   @override
   String get connectReaderSubtitleCcid =>
-      'Ensure your CCID reader is connected to your computer.';
+      'Put your eSIM card in a USB card reader, then plug the reader in.';
 
   @override
   String get connectReaderSubtitlePhoenix =>
@@ -860,7 +860,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardUnsupportedSubtitle =>
-      'This card is likely not an eUICC, or it is not supported by this reader, or being used by others.';
+      'This may be an ordinary SIM card, which can\'t hold eSIMs, or a card this reader can\'t use. If another app is using the card, close that app and try again.';
 
   @override
   String get omapiWelcome =>
@@ -877,17 +877,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accessDeniedSubtitle =>
-      'Carrier privileges are required to access this eUICC. The card\'s ARA-M allowlist does not match the app\'s signature.';
+      'The card\'s maker chooses which apps may manage it, and this app is not on the card\'s list. The card may still work in an external card reader.';
 
   @override
   String get noCardDetectedSubtitle =>
-      'No unsupported or active eUICC found in this slot.';
+      'Put your eSIM card in, then tap Refresh.';
 
   @override
-  String get noProfilesInstalled => 'No profiles installed';
+  String get noProfilesInstalled => 'No eSIMs on this card yet';
 
   @override
-  String get noProfilesInstalledSubtitle => 'This eUICC card is empty.';
+  String get noProfilesInstalledSubtitle =>
+      'Your card is working. Add the eSIM your mobile provider gave you as a QR code or an activation code.';
 
   @override
   String get cardRefreshingTitle => 'Card is Refreshing';
@@ -915,17 +916,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardNeedsReplugMessage =>
-      'The card will not hand over its eUICC applet, so it cannot be managed right now. Remove the SIM card and insert it again, then try once more.';
+      'The card can\'t be managed right now. Take it out, put it back in, then try again.';
 
   @override
-  String get activationCodeTitle => 'Activation Code';
+  String get activationCodeTitle => 'Your activation code';
 
   @override
   String get activationCodeSubtitle =>
-      'Scan a QR code, drop an image, or enter the LPA string manually.';
+      'Your mobile provider gives you a QR code or an activation code. Use whichever you have.';
 
   @override
-  String get fullActivationCodeLabel => 'Full Activation Code';
+  String get fullActivationCodeLabel => 'Activation code';
 
   @override
   String get fullActivationCodeHint => 'LPA:1\$smdp.io\$MATCHING-ID';
@@ -965,10 +966,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidLpaClipboard =>
-      'Clipboard does not contain a valid LPA string.';
+      'The copied text has no activation code in it. Activation codes start with LPA:1\$.';
 
   @override
-  String get invalidFqdnFormat => 'Invalid FQDN format';
+  String get invalidFqdnFormat => 'Enter a server name, such as smdp.io';
 
   @override
   String get invalidMatchingIdChars => 'Invalid characters in Matching ID';
@@ -977,10 +978,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidOidFormat => 'Invalid OID format (e.g. 1.2.840...)';
 
   @override
-  String get activationCodeRequired => 'Activation code is required';
+  String get activationCodeRequired => 'Enter your activation code first';
 
   @override
-  String get invalidLpaFormatGeneric => 'Invalid LPA format';
+  String get invalidLpaFormatGeneric =>
+      'This isn\'t an eSIM activation code. They start with LPA:1\$.';
 
   @override
   String get smdpAddressRequired => 'SM-DP+ address is required';
@@ -1032,39 +1034,39 @@ class AppLocalizationsEn extends AppLocalizations {
       'Invalid Activation Code format. Must start with LPA:1\$...';
 
   @override
-  String get downloadProfileTitle => 'Download Profile';
+  String get downloadProfileTitle => 'Add an eSIM';
 
   @override
-  String get connectingToEuicc => 'Connecting to eUICC...';
+  String get connectingToEuicc => 'Connecting to the card...';
 
   @override
-  String get gettingChallenge => 'Getting eUICC Challenge...';
+  String get gettingChallenge => 'Reading the card...';
 
   @override
-  String get authenticatingWithSmdp => 'Authenticating with SM-DP+...';
+  String get authenticatingWithSmdp => 'Contacting your provider...';
 
   @override
-  String get verifyingSignatures => 'Verifying SM-DP+ Signatures...';
+  String get verifyingSignatures => 'Checking the provider\'s identity...';
 
   @override
-  String get retrievingMetadata => 'Retrieving Profile Metadata...';
+  String get retrievingMetadata => 'Looking up your eSIM...';
 
   @override
   String get preparingDownload => 'Preparing download...';
 
   @override
-  String get preparingEuicc => 'Preparing eUICC...';
+  String get preparingEuicc => 'Preparing the card...';
 
   @override
-  String get fetchingProfilePackage => 'Fetching Profile Package...';
+  String get fetchingProfilePackage => 'Downloading the eSIM...';
 
   @override
   String installing(Object sent, Object total) {
-    return 'Installing ($sent / $total bytes)...';
+    return 'Installing. Keep the card connected.\n$sent / $total bytes';
   }
 
   @override
-  String get finalizing => 'Finalizing (Updating storage info)...';
+  String get finalizing => 'Finishing...';
 
   @override
   String get profileInstalledSuccessfully => 'Profile installed successfully!';
@@ -1106,17 +1108,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get download => 'Download';
 
   @override
-  String get installationSuccessful => 'Installation Successful';
+  String get installationSuccessful => 'eSIM added';
 
   @override
   String get installationSuccessMessage =>
-      'The profile has been successfully installed on your eUICC.';
+      'It is on your card. Turn it on to start using it.';
 
   @override
   String get consumed => 'Consumed';
 
   @override
-  String get enableProfileNow => 'Enable Profile Now';
+  String get enableProfileNow => 'Turn it on now';
 
   @override
   String get done => 'Done';
@@ -1138,7 +1140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileRenamedSuccessfully => 'Profile renamed successfully';
 
   @override
-  String get downloadFailed => 'Download Failed';
+  String get downloadFailed => 'The eSIM was not added';
 
   @override
   String get tryAgain => 'Try Again';
@@ -2335,14 +2337,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transferSelectProfile => 'Select a profile to download';
 
   @override
-  String get discoverProfiles => 'Discover profiles (SM-DS)';
+  String get discoverProfiles => 'Find eSIMs waiting for this card (SM-DS)';
 
   @override
   String get discoveringProfiles => 'Discovering profiles…';
 
   @override
   String get discoveryNoProfiles =>
-      'No pending profiles were found via SM-DS discovery.';
+      'No eSIM is waiting for this card. Your provider may have given you a QR code or an activation code instead.';
 
   @override
   String get transferSmdsServerTitle => 'SM-DS server';
@@ -2602,6 +2604,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voWifiIMEIOptional => 'IMEI (optional)';
+
+  @override
+  String get voWifiSipBridge => 'SIP bridge';
+
+  @override
+  String get voWifiSipBridgeDescription =>
+      'Make and receive this SIM\'s calls from your own SIP server';
+
+  @override
+  String get voWifiSipServer => 'SIP server';
+
+  @override
+  String get voWifiSipTransport => 'Transport';
+
+  @override
+  String get voWifiSipUserName => 'User name';
+
+  @override
+  String get voWifiSipAuthUserOptional => 'Authentication name (optional)';
+
+  @override
+  String get voWifiSipPassword => 'Password';
+
+  @override
+  String get voWifiSipForwardTo =>
+      'Extension to ring for incoming calls (optional)';
+
+  @override
+  String get voWifiSipAllowOutgoing =>
+      'Let the SIP server call out on this SIM';
+
+  @override
+  String get voWifiSipAllowOutgoingWarning =>
+      'Anyone who can place calls on your SIP server can then call at this SIM\'s cost. Emergency calls are not supported.';
+
+  @override
+  String get voWifiSipBridgeNote =>
+      'Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.';
+
+  @override
+  String get voWifiSipConnecting => 'Connecting to the SIP server…';
+
+  @override
+  String get voWifiSipRegistered => 'Connected to the SIP server';
+
+  @override
+  String get voWifiSipCallBridged => 'This call is on your SIP server';
+
+  @override
+  String get voWifiSipServerInvalid =>
+      'SIP server must be a host name or host:port';
+
+  @override
+  String get voWifiSipUserNameInvalid => 'SIP user name is missing or invalid';
+
+  @override
+  String get voWifiSipForwardToInvalid => 'SIP extension to ring is invalid';
+
+  @override
+  String get voWifiSipCredentialsRefused =>
+      'The SIP server refused the user name or password';
+
+  @override
+  String get voWifiSipServerNotResolved =>
+      'The SIP server name could not be resolved';
+
+  @override
+  String get voWifiSipCertificateNotTrusted =>
+      'The SIP server\'s certificate is not trusted';
+
+  @override
+  String get voWifiSipServerDidNotAnswer => 'The SIP server did not answer';
+
+  @override
+  String get voWifiSipCouldNotSavePassword => 'Could not save the SIP password';
 
   @override
   String get voWifiStopWiFiCallingBeforeManagingProfilesOrChanging =>
@@ -2975,6 +3052,116 @@ class AppLocalizationsEn extends AppLocalizations {
       'Unknown Wi-Fi calling callback';
 
   @override
+  String voWifiActiveSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active sessions',
+      one: '1 active session',
+      zero: 'No active sessions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voWifiDisconnectAll => 'Disconnect all';
+
+  @override
+  String get voWifiNoActiveSessions => 'No active VoWiFi sessions';
+
+  @override
+  String get voWifiLoadSimFromDevicePage =>
+      'Load a SIM into VoWiFi from the device page.';
+
+  @override
+  String get voWifiLoadCurrentSim => 'Load current SIM to VoWiFi';
+
+  @override
+  String get voWifiSessions => 'Sessions';
+
+  @override
+  String get voWifiMessagesSubtitle =>
+      'Messages on this SIM, with delivery updates from the network.';
+
+  @override
+  String voWifiNoMessagesFor(String number) {
+    return 'No messages for $number';
+  }
+
+  @override
+  String voWifiIdentityCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count numbers',
+      one: '1 number',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voWifiCarrierServiceSms => 'Carrier service SMS';
+
+  @override
+  String get voWifiBinaryPayloadHidden => 'Binary content hidden';
+
+  @override
+  String get voWifiTapSenderToReply => 'Tap a sender to reply';
+
+  @override
+  String get voWifiRecipient => 'Recipient';
+
+  @override
+  String voWifiRecipientFormat(String example) {
+    return 'Use the full number with + and country code, like $example.';
+  }
+
+  @override
+  String voWifiRecipientInvalid(String example) {
+    return 'Enter the full number with + and country code, like $example';
+  }
+
+  @override
+  String get voWifiSelectSendingNumber => 'Choose the number to send from';
+
+  @override
+  String get voWifiSelectSendingNumberHint => 'Phone numbers are listed first.';
+
+  @override
+  String get voWifiConnected => 'Connected';
+
+  @override
+  String get voWifiRegistered => 'Registered';
+
+  @override
+  String get voWifiError => 'Error';
+
+  @override
+  String voWifiSessionSummary(String reader, String iccid) {
+    return 'Ready for SMS over $reader · ICCID $iccid';
+  }
+
+  @override
+  String get voWifiAcceptedByNetwork => 'Message accepted by the network.';
+
+  @override
+  String get voWifiSubmissionFailed => 'The message could not be sent.';
+
+  @override
+  String get voWifiSubmitReportReceived => 'Carrier submit report received.';
+
+  @override
+  String get voWifiUpdate => 'Update';
+
+  @override
+  String get voWifiDeliveryUpdate => 'Delivery update';
+
+  @override
+  String voWifiToRecipient(String number) {
+    return 'To $number';
+  }
+
+  @override
   String voWifiSimStatus(String status) {
     return 'SIM status $status';
   }
@@ -3164,4 +3351,322 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get omapiSwitchOutcomeUnknown =>
       'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+
+  @override
+  String get scanQrCodeButton => 'Scan QR code';
+
+  @override
+  String get chooseQrPicture => 'Choose a picture';
+
+  @override
+  String get pasteActivationCode => 'Paste code';
+
+  @override
+  String get enterServerDetails => 'Enter the details by hand';
+
+  @override
+  String get notAnEsimCode =>
+      'That QR code isn\'t for an eSIM. Look for the one from your mobile provider.';
+
+  @override
+  String get clearServerOid => 'Remove the server ID';
+
+  @override
+  String get usePresetServer => 'My provider said no code is needed';
+
+  @override
+  String usePresetServerSubtitle(String server) {
+    return 'Look for an eSIM on $server, the server stored on this card.';
+  }
+
+  @override
+  String get restrictionsTitle => 'Limits set by this provider';
+
+  @override
+  String get restrictionCannotDisable =>
+      'Once turned on, this eSIM can\'t be turned off. You won\'t be able to switch to another eSIM on this card.';
+
+  @override
+  String get restrictionCannotDelete =>
+      'This eSIM can\'t be deleted from the card.';
+
+  @override
+  String get restrictionsAccept => 'I understand and still want this eSIM';
+
+  @override
+  String get restrictionsAcceptFirst => 'Accept the provider\'s limits first';
+
+  @override
+  String get restrictionsNotAllowed =>
+      'This eSIM comes with limits that your card doesn\'t allow this provider to set, so it can\'t be installed. Ask your provider for an eSIM without them.';
+
+  @override
+  String get serverIdentityMismatch =>
+      'The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.';
+
+  @override
+  String get downloadDeclined =>
+      'You didn\'t accept the provider\'s limits, so the eSIM was not added.';
+
+  @override
+  String get technicalDetails => 'Technical details';
+
+  @override
+  String get copyDetails => 'Copy details';
+
+  @override
+  String get copiedToClipboardShort => 'Copied';
+
+  @override
+  String get errorCodeRefused =>
+      'Your provider didn\'t accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.';
+
+  @override
+  String get errorNothingWaiting =>
+      'That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.';
+
+  @override
+  String get errorWrongCard =>
+      'This eSIM is reserved for a different card. Ask your provider to issue it for this one.';
+
+  @override
+  String get errorConfirmationCodeWrong =>
+      'The confirmation code is wrong. Check it with your provider and try again.';
+
+  @override
+  String get errorTooManyTries =>
+      'This code has been tried too many times and no longer works. Ask your provider for a new one.';
+
+  @override
+  String get errorCodeExpired =>
+      'This code has expired. Ask your provider for a new one.';
+
+  @override
+  String get errorNotReleased =>
+      'Your provider hasn\'t released this eSIM yet. Try again later, or contact them.';
+
+  @override
+  String get errorCardNotAccepted =>
+      'Your provider doesn\'t accept this kind of card. Ask them whether they support removable eSIM cards.';
+
+  @override
+  String get errorProviderRefused =>
+      'Your provider\'s server refused the request. Try again later, or contact your provider.';
+
+  @override
+  String get errorProviderUnreachable =>
+      'Couldn\'t reach your provider\'s server. Check your internet connection and try again.';
+
+  @override
+  String get errorCardFull =>
+      'There isn\'t enough space on the card. Delete an eSIM you no longer need, then try again.';
+
+  @override
+  String get errorAlreadyInstalled => 'This eSIM is already on the card.';
+
+  @override
+  String get errorInstallInterrupted =>
+      'The installation was interrupted. Keep the card connected and try again.';
+
+  @override
+  String get errorSomethingWrong => 'Something went wrong. Try again.';
+
+  @override
+  String get networkCode => 'Network code';
+
+  @override
+  String get cardInformation => 'Card information';
+
+  @override
+  String get noCardReplugHint =>
+      'If you changed the card and it isn\'t found, unplug the reader and plug it in again.';
+
+  @override
+  String profileSwitchLabel(String name) {
+    return '$name, turn on or off';
+  }
+
+  @override
+  String get identifiersShowAll => 'Show all';
+
+  @override
+  String get identifiersMask => 'Mask as configured';
+
+  @override
+  String get identifiersHideAll => 'Hide all';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control what the app shows on screen';
+
+  @override
+  String get redactionIdentifiers => 'Identifiers';
+
+  @override
+  String redactionFirst(int count) {
+    return 'First $count';
+  }
+
+  @override
+  String redactionMiddle(int count) {
+    return 'Mid $count';
+  }
+
+  @override
+  String redactionLast(int count) {
+    return 'Last $count';
+  }
+
+  @override
+  String get redactionProfileContent => 'Profile content';
+
+  @override
+  String get redactionFakeProfile => 'Fake profile';
+
+  @override
+  String get redactionUseFakeProfile => 'Use fake local profile';
+
+  @override
+  String get redactionNone => 'No redaction';
+
+  @override
+  String get redactionNickname => 'Nickname';
+
+  @override
+  String get redactionPhoneNumbers => 'Redact phone numbers';
+
+  @override
+  String get redactionHideNickname => 'Don\'t show nickname';
+
+  @override
+  String get redactionCarrier => 'Redact carrier';
+
+  @override
+  String get redactionCountryOnly => 'Display country only';
+
+  @override
+  String get redactionTags => 'Tags';
+
+  @override
+  String get redactionHideTags => 'Hide tags';
+
+  @override
+  String get redactionIcon => 'Icon';
+
+  @override
+  String get redactionHideIcon => 'Hide icon';
+
+  @override
+  String get redactionRandomIcon => 'Use random icon';
+
+  @override
+  String get cloudSubtitle => 'Help improve compatibility and size prediction';
+
+  @override
+  String get cloudStatistics => 'Statistics collection';
+
+  @override
+  String get cloudExplanation =>
+      'Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.';
+
+  @override
+  String get cloudEnable => 'Enable Nekoko Cloud';
+
+  @override
+  String get cloudEnableSubtitle => 'Contribute to database improvement';
+
+  @override
+  String get cloudEstimateSize => 'Estimate profile size';
+
+  @override
+  String get cloudEstimateSizeSubtitle =>
+      'Predict storage usage for installed profiles';
+
+  @override
+  String get clearIconCache => 'Clear icon cache';
+
+  @override
+  String get clearIconCacheSubtitle => 'Remove all cached operator icons';
+
+  @override
+  String get clearIconCacheConfirmation =>
+      'This removes all cached operator icons. They are downloaded again when needed.';
+
+  @override
+  String get clearAction => 'Clear';
+
+  @override
+  String get iconCacheCleared => 'Icon cache cleared';
+
+  @override
+  String iconCacheClearFailed(String error) {
+    return 'Couldn\'t clear the icon cache: $error';
+  }
+
+  @override
+  String get notificationPermission => 'Notification permission';
+
+  @override
+  String get defaultPasswordSaved => 'Default password saved';
+
+  @override
+  String get databaseFileNotFound => 'Database file not found.';
+
+  @override
+  String get databaseFolderNotFound => 'Database folder not found.';
+
+  @override
+  String databaseFolderOpenFailed(String error) {
+    return 'Couldn\'t open the database folder: $error';
+  }
+
+  @override
+  String tagsLoadFailed(String error) {
+    return 'Couldn\'t load tags: $error';
+  }
+
+  @override
+  String get toggleTorch => 'Turn the light on or off';
+
+  @override
+  String get resetToDefault => 'Reset to default';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get deleteReminder => 'Delete reminder';
+
+  @override
+  String get readerWebBluetooth => 'Through your browser';
+
+  @override
+  String get readerBluetooth => 'Wireless card reader';
+
+  @override
+  String get readerUsbConnect => 'Connect USB reader';
+
+  @override
+  String get readerUsbConnectSubtitle => 'Through your browser (SCRP readers)';
+
+  @override
+  String get readerExtensionSubtitle => 'For other USB card readers';
+
+  @override
+  String get readerRemoteSubtitle => 'A card reader on another device';
+
+  @override
+  String get errorBluetoothLost =>
+      'The Bluetooth card reader isn\'t responding. Turn it on, keep it close and try again.';
+
+  @override
+  String get copyAddress => 'Copy address';
+
+  @override
+  String get showOrHidePassword => 'Show or hide password';
+
+  @override
+  String get addAidTooltip => 'Add AID';
 }

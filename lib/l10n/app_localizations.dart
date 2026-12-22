@@ -782,7 +782,7 @@ abstract class AppLocalizations {
   /// No description provided for @downloadProfile.
   ///
   /// In en, this message translates to:
-  /// **'Download Profile'**
+  /// **'Add an eSIM'**
   String get downloadProfile;
 
   /// No description provided for @reconnect.
@@ -848,13 +848,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorOmapiSecurity.
   ///
   /// In en, this message translates to:
-  /// **'Security error: Access to the card was denied by the OS or ARA-M rules.'**
+  /// **'Access to the card was refused. The card may not allow this app to manage it.'**
   String get errorOmapiSecurity;
 
   /// No description provided for @errorApplicationNotFound.
   ///
   /// In en, this message translates to:
-  /// **'eUICC management application (ISD-R) not found. This card may not be a valid eUICC.'**
+  /// **'This doesn\'t look like an eSIM card. Ordinary SIM cards can\'t hold eSIMs.'**
   String get errorApplicationNotFound;
 
   /// No description provided for @changeSettings.
@@ -866,7 +866,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectCompatibleReader.
   ///
   /// In en, this message translates to:
-  /// **'Connect a compatible reader to start.'**
+  /// **'Connect your eSIM card'**
   String get connectCompatibleReader;
 
   /// No description provided for @connectReaderMessageBle.
@@ -1208,7 +1208,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteProfileConfirmation.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete profile {profileName}?\nThis action cannot be undone.'**
+  /// **'Are you sure you want to delete profile {profileName}?\nThis action cannot be undone. Most QR codes work only once, so you may need a new one from your provider.'**
   String deleteProfileConfirmation(Object profileName);
 
   /// No description provided for @deletingProfile.
@@ -1616,13 +1616,13 @@ abstract class AppLocalizations {
   /// No description provided for @connectReaderSubtitleBle.
   ///
   /// In en, this message translates to:
-  /// **'You can also scan for compatible Bluetooth devices if you have a Bluetooth-enabled eUICC.'**
+  /// **'Using a Bluetooth card reader? Turn it on, keep it close and scan for it. Using a USB reader? Put the card in it and plug it in.'**
   String get connectReaderSubtitleBle;
 
   /// No description provided for @connectReaderSubtitleCcid.
   ///
   /// In en, this message translates to:
-  /// **'Ensure your CCID reader is connected to your computer.'**
+  /// **'Put your eSIM card in a USB card reader, then plug the reader in.'**
   String get connectReaderSubtitleCcid;
 
   /// No description provided for @connectReaderSubtitlePhoenix.
@@ -1658,7 +1658,7 @@ abstract class AppLocalizations {
   /// No description provided for @cardUnsupportedSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'This card is likely not an eUICC, or it is not supported by this reader, or being used by others.'**
+  /// **'This may be an ordinary SIM card, which can\'t hold eSIMs, or a card this reader can\'t use. If another app is using the card, close that app and try again.'**
   String get cardUnsupportedSubtitle;
 
   /// No description provided for @omapiWelcome.
@@ -1688,25 +1688,25 @@ abstract class AppLocalizations {
   /// No description provided for @accessDeniedSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Carrier privileges are required to access this eUICC. The card\'s ARA-M allowlist does not match the app\'s signature.'**
+  /// **'The card\'s maker chooses which apps may manage it, and this app is not on the card\'s list. The card may still work in an external card reader.'**
   String get accessDeniedSubtitle;
 
   /// No description provided for @noCardDetectedSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'No unsupported or active eUICC found in this slot.'**
+  /// **'Put your eSIM card in, then tap Refresh.'**
   String get noCardDetectedSubtitle;
 
   /// No description provided for @noProfilesInstalled.
   ///
   /// In en, this message translates to:
-  /// **'No profiles installed'**
+  /// **'No eSIMs on this card yet'**
   String get noProfilesInstalled;
 
   /// No description provided for @noProfilesInstalledSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'This eUICC card is empty.'**
+  /// **'Your card is working. Add the eSIM your mobile provider gave you as a QR code or an activation code.'**
   String get noProfilesInstalledSubtitle;
 
   /// No description provided for @cardRefreshingTitle.
@@ -1754,25 +1754,25 @@ abstract class AppLocalizations {
   /// No description provided for @cardNeedsReplugMessage.
   ///
   /// In en, this message translates to:
-  /// **'The card will not hand over its eUICC applet, so it cannot be managed right now. Remove the SIM card and insert it again, then try once more.'**
+  /// **'The card can\'t be managed right now. Take it out, put it back in, then try again.'**
   String get cardNeedsReplugMessage;
 
   /// No description provided for @activationCodeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Activation Code'**
+  /// **'Your activation code'**
   String get activationCodeTitle;
 
   /// No description provided for @activationCodeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Scan a QR code, drop an image, or enter the LPA string manually.'**
+  /// **'Your mobile provider gives you a QR code or an activation code. Use whichever you have.'**
   String get activationCodeSubtitle;
 
   /// No description provided for @fullActivationCodeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Full Activation Code'**
+  /// **'Activation code'**
   String get fullActivationCodeLabel;
 
   /// No description provided for @fullActivationCodeHint.
@@ -1850,13 +1850,13 @@ abstract class AppLocalizations {
   /// No description provided for @invalidLpaClipboard.
   ///
   /// In en, this message translates to:
-  /// **'Clipboard does not contain a valid LPA string.'**
+  /// **'The copied text has no activation code in it. Activation codes start with LPA:1\$.'**
   String get invalidLpaClipboard;
 
   /// No description provided for @invalidFqdnFormat.
   ///
   /// In en, this message translates to:
-  /// **'Invalid FQDN format'**
+  /// **'Enter a server name, such as smdp.io'**
   String get invalidFqdnFormat;
 
   /// No description provided for @invalidMatchingIdChars.
@@ -1874,13 +1874,13 @@ abstract class AppLocalizations {
   /// No description provided for @activationCodeRequired.
   ///
   /// In en, this message translates to:
-  /// **'Activation code is required'**
+  /// **'Enter your activation code first'**
   String get activationCodeRequired;
 
   /// No description provided for @invalidLpaFormatGeneric.
   ///
   /// In en, this message translates to:
-  /// **'Invalid LPA format'**
+  /// **'This isn\'t an eSIM activation code. They start with LPA:1\$.'**
   String get invalidLpaFormatGeneric;
 
   /// No description provided for @smdpAddressRequired.
@@ -1976,37 +1976,37 @@ abstract class AppLocalizations {
   /// No description provided for @downloadProfileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Download Profile'**
+  /// **'Add an eSIM'**
   String get downloadProfileTitle;
 
   /// No description provided for @connectingToEuicc.
   ///
   /// In en, this message translates to:
-  /// **'Connecting to eUICC...'**
+  /// **'Connecting to the card...'**
   String get connectingToEuicc;
 
   /// No description provided for @gettingChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Getting eUICC Challenge...'**
+  /// **'Reading the card...'**
   String get gettingChallenge;
 
   /// No description provided for @authenticatingWithSmdp.
   ///
   /// In en, this message translates to:
-  /// **'Authenticating with SM-DP+...'**
+  /// **'Contacting your provider...'**
   String get authenticatingWithSmdp;
 
   /// No description provided for @verifyingSignatures.
   ///
   /// In en, this message translates to:
-  /// **'Verifying SM-DP+ Signatures...'**
+  /// **'Checking the provider\'s identity...'**
   String get verifyingSignatures;
 
   /// No description provided for @retrievingMetadata.
   ///
   /// In en, this message translates to:
-  /// **'Retrieving Profile Metadata...'**
+  /// **'Looking up your eSIM...'**
   String get retrievingMetadata;
 
   /// No description provided for @preparingDownload.
@@ -2018,25 +2018,25 @@ abstract class AppLocalizations {
   /// No description provided for @preparingEuicc.
   ///
   /// In en, this message translates to:
-  /// **'Preparing eUICC...'**
+  /// **'Preparing the card...'**
   String get preparingEuicc;
 
   /// No description provided for @fetchingProfilePackage.
   ///
   /// In en, this message translates to:
-  /// **'Fetching Profile Package...'**
+  /// **'Downloading the eSIM...'**
   String get fetchingProfilePackage;
 
   /// No description provided for @installing.
   ///
   /// In en, this message translates to:
-  /// **'Installing ({sent} / {total} bytes)...'**
+  /// **'Installing. Keep the card connected.\n{sent} / {total} bytes'**
   String installing(Object sent, Object total);
 
   /// No description provided for @finalizing.
   ///
   /// In en, this message translates to:
-  /// **'Finalizing (Updating storage info)...'**
+  /// **'Finishing...'**
   String get finalizing;
 
   /// No description provided for @profileInstalledSuccessfully.
@@ -2120,13 +2120,13 @@ abstract class AppLocalizations {
   /// No description provided for @installationSuccessful.
   ///
   /// In en, this message translates to:
-  /// **'Installation Successful'**
+  /// **'eSIM added'**
   String get installationSuccessful;
 
   /// No description provided for @installationSuccessMessage.
   ///
   /// In en, this message translates to:
-  /// **'The profile has been successfully installed on your eUICC.'**
+  /// **'It is on your card. Turn it on to start using it.'**
   String get installationSuccessMessage;
 
   /// No description provided for @consumed.
@@ -2138,7 +2138,7 @@ abstract class AppLocalizations {
   /// No description provided for @enableProfileNow.
   ///
   /// In en, this message translates to:
-  /// **'Enable Profile Now'**
+  /// **'Turn it on now'**
   String get enableProfileNow;
 
   /// No description provided for @done.
@@ -2180,7 +2180,7 @@ abstract class AppLocalizations {
   /// No description provided for @downloadFailed.
   ///
   /// In en, this message translates to:
-  /// **'Download Failed'**
+  /// **'The eSIM was not added'**
   String get downloadFailed;
 
   /// No description provided for @tryAgain.
@@ -4346,7 +4346,7 @@ abstract class AppLocalizations {
   /// No description provided for @discoverProfiles.
   ///
   /// In en, this message translates to:
-  /// **'Discover profiles (SM-DS)'**
+  /// **'Find eSIMs waiting for this card (SM-DS)'**
   String get discoverProfiles;
 
   /// No description provided for @discoveringProfiles.
@@ -4358,7 +4358,7 @@ abstract class AppLocalizations {
   /// No description provided for @discoveryNoProfiles.
   ///
   /// In en, this message translates to:
-  /// **'No pending profiles were found via SM-DS discovery.'**
+  /// **'No eSIM is waiting for this card. Your provider may have given you a QR code or an activation code instead.'**
   String get discoveryNoProfiles;
 
   /// No description provided for @transferSmdsServerTitle.
@@ -4852,6 +4852,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'IMEI (optional)'**
   String get voWifiIMEIOptional;
+
+  /// No description provided for @voWifiSipBridge.
+  ///
+  /// In en, this message translates to:
+  /// **'SIP bridge'**
+  String get voWifiSipBridge;
+
+  /// No description provided for @voWifiSipBridgeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Make and receive this SIM\'s calls from your own SIP server'**
+  String get voWifiSipBridgeDescription;
+
+  /// No description provided for @voWifiSipServer.
+  ///
+  /// In en, this message translates to:
+  /// **'SIP server'**
+  String get voWifiSipServer;
+
+  /// No description provided for @voWifiSipTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get voWifiSipTransport;
+
+  /// No description provided for @voWifiSipUserName.
+  ///
+  /// In en, this message translates to:
+  /// **'User name'**
+  String get voWifiSipUserName;
+
+  /// No description provided for @voWifiSipAuthUserOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication name (optional)'**
+  String get voWifiSipAuthUserOptional;
+
+  /// No description provided for @voWifiSipPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get voWifiSipPassword;
+
+  /// No description provided for @voWifiSipForwardTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension to ring for incoming calls (optional)'**
+  String get voWifiSipForwardTo;
+
+  /// No description provided for @voWifiSipAllowOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the SIP server call out on this SIM'**
+  String get voWifiSipAllowOutgoing;
+
+  /// No description provided for @voWifiSipAllowOutgoingWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who can place calls on your SIP server can then call at this SIM\'s cost. Emergency calls are not supported.'**
+  String get voWifiSipAllowOutgoingWarning;
+
+  /// No description provided for @voWifiSipBridgeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.'**
+  String get voWifiSipBridgeNote;
+
+  /// No description provided for @voWifiSipConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the SIP server…'**
+  String get voWifiSipConnecting;
+
+  /// No description provided for @voWifiSipRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to the SIP server'**
+  String get voWifiSipRegistered;
+
+  /// No description provided for @voWifiSipCallBridged.
+  ///
+  /// In en, this message translates to:
+  /// **'This call is on your SIP server'**
+  String get voWifiSipCallBridged;
+
+  /// No description provided for @voWifiSipServerInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'SIP server must be a host name or host:port'**
+  String get voWifiSipServerInvalid;
+
+  /// No description provided for @voWifiSipUserNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'SIP user name is missing or invalid'**
+  String get voWifiSipUserNameInvalid;
+
+  /// No description provided for @voWifiSipForwardToInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'SIP extension to ring is invalid'**
+  String get voWifiSipForwardToInvalid;
+
+  /// No description provided for @voWifiSipCredentialsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The SIP server refused the user name or password'**
+  String get voWifiSipCredentialsRefused;
+
+  /// No description provided for @voWifiSipServerNotResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'The SIP server name could not be resolved'**
+  String get voWifiSipServerNotResolved;
+
+  /// No description provided for @voWifiSipCertificateNotTrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'The SIP server\'s certificate is not trusted'**
+  String get voWifiSipCertificateNotTrusted;
+
+  /// No description provided for @voWifiSipServerDidNotAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The SIP server did not answer'**
+  String get voWifiSipServerDidNotAnswer;
+
+  /// No description provided for @voWifiSipCouldNotSavePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the SIP password'**
+  String get voWifiSipCouldNotSavePassword;
 
   /// No description provided for @voWifiStopWiFiCallingBeforeManagingProfilesOrChanging.
   ///
@@ -5489,6 +5621,168 @@ abstract class AppLocalizations {
   /// **'Unknown Wi-Fi calling callback'**
   String get voWifiUnknownWiFiCallingCallback;
 
+  /// No description provided for @voWifiActiveSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No active sessions} =1{1 active session} other{{count} active sessions}}'**
+  String voWifiActiveSessions(int count);
+
+  /// No description provided for @voWifiDisconnectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect all'**
+  String get voWifiDisconnectAll;
+
+  /// No description provided for @voWifiNoActiveSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No active VoWiFi sessions'**
+  String get voWifiNoActiveSessions;
+
+  /// No description provided for @voWifiLoadSimFromDevicePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Load a SIM into VoWiFi from the device page.'**
+  String get voWifiLoadSimFromDevicePage;
+
+  /// No description provided for @voWifiLoadCurrentSim.
+  ///
+  /// In en, this message translates to:
+  /// **'Load current SIM to VoWiFi'**
+  String get voWifiLoadCurrentSim;
+
+  /// No description provided for @voWifiSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get voWifiSessions;
+
+  /// No description provided for @voWifiMessagesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages on this SIM, with delivery updates from the network.'**
+  String get voWifiMessagesSubtitle;
+
+  /// No description provided for @voWifiNoMessagesFor.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages for {number}'**
+  String voWifiNoMessagesFor(String number);
+
+  /// No description provided for @voWifiIdentityCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 number} other{{count} numbers}}'**
+  String voWifiIdentityCount(int count);
+
+  /// No description provided for @voWifiCarrierServiceSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier service SMS'**
+  String get voWifiCarrierServiceSms;
+
+  /// No description provided for @voWifiBinaryPayloadHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary content hidden'**
+  String get voWifiBinaryPayloadHidden;
+
+  /// No description provided for @voWifiTapSenderToReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a sender to reply'**
+  String get voWifiTapSenderToReply;
+
+  /// No description provided for @voWifiRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get voWifiRecipient;
+
+  /// No description provided for @voWifiRecipientFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the full number with + and country code, like {example}.'**
+  String voWifiRecipientFormat(String example);
+
+  /// No description provided for @voWifiRecipientInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full number with + and country code, like {example}'**
+  String voWifiRecipientInvalid(String example);
+
+  /// No description provided for @voWifiSelectSendingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the number to send from'**
+  String get voWifiSelectSendingNumber;
+
+  /// No description provided for @voWifiSelectSendingNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers are listed first.'**
+  String get voWifiSelectSendingNumberHint;
+
+  /// No description provided for @voWifiConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get voWifiConnected;
+
+  /// No description provided for @voWifiRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get voWifiRegistered;
+
+  /// No description provided for @voWifiError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get voWifiError;
+
+  /// No description provided for @voWifiSessionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for SMS over {reader} · ICCID {iccid}'**
+  String voWifiSessionSummary(String reader, String iccid);
+
+  /// No description provided for @voWifiAcceptedByNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Message accepted by the network.'**
+  String get voWifiAcceptedByNetwork;
+
+  /// No description provided for @voWifiSubmissionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The message could not be sent.'**
+  String get voWifiSubmissionFailed;
+
+  /// No description provided for @voWifiSubmitReportReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier submit report received.'**
+  String get voWifiSubmitReportReceived;
+
+  /// No description provided for @voWifiUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get voWifiUpdate;
+
+  /// No description provided for @voWifiDeliveryUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery update'**
+  String get voWifiDeliveryUpdate;
+
+  /// No description provided for @voWifiToRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'To {number}'**
+  String voWifiToRecipient(String number);
+
   /// No description provided for @voWifiSimStatus.
   ///
   /// In en, this message translates to:
@@ -5812,6 +6106,564 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.'**
   String get omapiSwitchOutcomeUnknown;
+
+  /// No description provided for @scanQrCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get scanQrCodeButton;
+
+  /// No description provided for @chooseQrPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get chooseQrPicture;
+
+  /// No description provided for @pasteActivationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code'**
+  String get pasteActivationCode;
+
+  /// No description provided for @enterServerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the details by hand'**
+  String get enterServerDetails;
+
+  /// No description provided for @notAnEsimCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That QR code isn\'t for an eSIM. Look for the one from your mobile provider.'**
+  String get notAnEsimCode;
+
+  /// No description provided for @clearServerOid.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the server ID'**
+  String get clearServerOid;
+
+  /// No description provided for @usePresetServer.
+  ///
+  /// In en, this message translates to:
+  /// **'My provider said no code is needed'**
+  String get usePresetServer;
+
+  /// No description provided for @usePresetServerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for an eSIM on {server}, the server stored on this card.'**
+  String usePresetServerSubtitle(String server);
+
+  /// No description provided for @restrictionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits set by this provider'**
+  String get restrictionsTitle;
+
+  /// No description provided for @restrictionCannotDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Once turned on, this eSIM can\'t be turned off. You won\'t be able to switch to another eSIM on this card.'**
+  String get restrictionCannotDisable;
+
+  /// No description provided for @restrictionCannotDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'This eSIM can\'t be deleted from the card.'**
+  String get restrictionCannotDelete;
+
+  /// No description provided for @restrictionsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand and still want this eSIM'**
+  String get restrictionsAccept;
+
+  /// No description provided for @restrictionsAcceptFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the provider\'s limits first'**
+  String get restrictionsAcceptFirst;
+
+  /// No description provided for @restrictionsNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This eSIM comes with limits that your card doesn\'t allow this provider to set, so it can\'t be installed. Ask your provider for an eSIM without them.'**
+  String get restrictionsNotAllowed;
+
+  /// No description provided for @serverIdentityMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.'**
+  String get serverIdentityMismatch;
+
+  /// No description provided for @downloadDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'You didn\'t accept the provider\'s limits, so the eSIM was not added.'**
+  String get downloadDeclined;
+
+  /// No description provided for @technicalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details'**
+  String get technicalDetails;
+
+  /// No description provided for @copyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy details'**
+  String get copyDetails;
+
+  /// No description provided for @copiedToClipboardShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copiedToClipboardShort;
+
+  /// No description provided for @errorCodeRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your provider didn\'t accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.'**
+  String get errorCodeRefused;
+
+  /// No description provided for @errorNothingWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.'**
+  String get errorNothingWaiting;
+
+  /// No description provided for @errorWrongCard.
+  ///
+  /// In en, this message translates to:
+  /// **'This eSIM is reserved for a different card. Ask your provider to issue it for this one.'**
+  String get errorWrongCard;
+
+  /// No description provided for @errorConfirmationCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The confirmation code is wrong. Check it with your provider and try again.'**
+  String get errorConfirmationCodeWrong;
+
+  /// No description provided for @errorTooManyTries.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has been tried too many times and no longer works. Ask your provider for a new one.'**
+  String get errorTooManyTries;
+
+  /// No description provided for @errorCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Ask your provider for a new one.'**
+  String get errorCodeExpired;
+
+  /// No description provided for @errorNotReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Your provider hasn\'t released this eSIM yet. Try again later, or contact them.'**
+  String get errorNotReleased;
+
+  /// No description provided for @errorCardNotAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your provider doesn\'t accept this kind of card. Ask them whether they support removable eSIM cards.'**
+  String get errorCardNotAccepted;
+
+  /// No description provided for @errorProviderRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your provider\'s server refused the request. Try again later, or contact your provider.'**
+  String get errorProviderRefused;
+
+  /// No description provided for @errorProviderUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your provider\'s server. Check your internet connection and try again.'**
+  String get errorProviderUnreachable;
+
+  /// No description provided for @errorCardFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn\'t enough space on the card. Delete an eSIM you no longer need, then try again.'**
+  String get errorCardFull;
+
+  /// No description provided for @errorAlreadyInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'This eSIM is already on the card.'**
+  String get errorAlreadyInstalled;
+
+  /// No description provided for @errorInstallInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'The installation was interrupted. Keep the card connected and try again.'**
+  String get errorInstallInterrupted;
+
+  /// No description provided for @errorSomethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errorSomethingWrong;
+
+  /// No description provided for @networkCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Network code'**
+  String get networkCode;
+
+  /// No description provided for @cardInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Card information'**
+  String get cardInformation;
+
+  /// No description provided for @noCardReplugHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If you changed the card and it isn\'t found, unplug the reader and plug it in again.'**
+  String get noCardReplugHint;
+
+  /// No description provided for @profileSwitchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, turn on or off'**
+  String profileSwitchLabel(String name);
+
+  /// No description provided for @identifiersShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get identifiersShowAll;
+
+  /// No description provided for @identifiersMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask as configured'**
+  String get identifiersMask;
+
+  /// No description provided for @identifiersHideAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide all'**
+  String get identifiersHideAll;
+
+  /// No description provided for @redactionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Redaction'**
+  String get redactionTitle;
+
+  /// No description provided for @redactionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control what the app shows on screen'**
+  String get redactionSubtitle;
+
+  /// No description provided for @redactionIdentifiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifiers'**
+  String get redactionIdentifiers;
+
+  /// No description provided for @redactionFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First {count}'**
+  String redactionFirst(int count);
+
+  /// No description provided for @redactionMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mid {count}'**
+  String redactionMiddle(int count);
+
+  /// No description provided for @redactionLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {count}'**
+  String redactionLast(int count);
+
+  /// No description provided for @redactionProfileContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile content'**
+  String get redactionProfileContent;
+
+  /// No description provided for @redactionFakeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake profile'**
+  String get redactionFakeProfile;
+
+  /// No description provided for @redactionUseFakeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fake local profile'**
+  String get redactionUseFakeProfile;
+
+  /// No description provided for @redactionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No redaction'**
+  String get redactionNone;
+
+  /// No description provided for @redactionNickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get redactionNickname;
+
+  /// No description provided for @redactionPhoneNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Redact phone numbers'**
+  String get redactionPhoneNumbers;
+
+  /// No description provided for @redactionHideNickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t show nickname'**
+  String get redactionHideNickname;
+
+  /// No description provided for @redactionCarrier.
+  ///
+  /// In en, this message translates to:
+  /// **'Redact carrier'**
+  String get redactionCarrier;
+
+  /// No description provided for @redactionCountryOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Display country only'**
+  String get redactionCountryOnly;
+
+  /// No description provided for @redactionTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get redactionTags;
+
+  /// No description provided for @redactionHideTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide tags'**
+  String get redactionHideTags;
+
+  /// No description provided for @redactionIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get redactionIcon;
+
+  /// No description provided for @redactionHideIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide icon'**
+  String get redactionHideIcon;
+
+  /// No description provided for @redactionRandomIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Use random icon'**
+  String get redactionRandomIcon;
+
+  /// No description provided for @cloudSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve compatibility and size prediction'**
+  String get cloudSubtitle;
+
+  /// No description provided for @cloudStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics collection'**
+  String get cloudStatistics;
+
+  /// No description provided for @cloudExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.'**
+  String get cloudExplanation;
+
+  /// No description provided for @cloudEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Nekoko Cloud'**
+  String get cloudEnable;
+
+  /// No description provided for @cloudEnableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribute to database improvement'**
+  String get cloudEnableSubtitle;
+
+  /// No description provided for @cloudEstimateSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate profile size'**
+  String get cloudEstimateSize;
+
+  /// No description provided for @cloudEstimateSizeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Predict storage usage for installed profiles'**
+  String get cloudEstimateSizeSubtitle;
+
+  /// No description provided for @clearIconCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear icon cache'**
+  String get clearIconCache;
+
+  /// No description provided for @clearIconCacheSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all cached operator icons'**
+  String get clearIconCacheSubtitle;
+
+  /// No description provided for @clearIconCacheConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes all cached operator icons. They are downloaded again when needed.'**
+  String get clearIconCacheConfirmation;
+
+  /// No description provided for @clearAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearAction;
+
+  /// No description provided for @iconCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon cache cleared'**
+  String get iconCacheCleared;
+
+  /// No description provided for @iconCacheClearFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t clear the icon cache: {error}'**
+  String iconCacheClearFailed(String error);
+
+  /// No description provided for @notificationPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification permission'**
+  String get notificationPermission;
+
+  /// No description provided for @defaultPasswordSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Default password saved'**
+  String get defaultPasswordSaved;
+
+  /// No description provided for @databaseFileNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Database file not found.'**
+  String get databaseFileNotFound;
+
+  /// No description provided for @databaseFolderNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Database folder not found.'**
+  String get databaseFolderNotFound;
+
+  /// No description provided for @databaseFolderOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the database folder: {error}'**
+  String databaseFolderOpenFailed(String error);
+
+  /// No description provided for @tagsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load tags: {error}'**
+  String tagsLoadFailed(String error);
+
+  /// No description provided for @toggleTorch.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the light on or off'**
+  String get toggleTorch;
+
+  /// No description provided for @resetToDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get resetToDefault;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @deleteReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reminder'**
+  String get deleteReminder;
+
+  /// No description provided for @readerWebBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Through your browser'**
+  String get readerWebBluetooth;
+
+  /// No description provided for @readerBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Wireless card reader'**
+  String get readerBluetooth;
+
+  /// No description provided for @readerUsbConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect USB reader'**
+  String get readerUsbConnect;
+
+  /// No description provided for @readerUsbConnectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Through your browser (SCRP readers)'**
+  String get readerUsbConnectSubtitle;
+
+  /// No description provided for @readerExtensionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For other USB card readers'**
+  String get readerExtensionSubtitle;
+
+  /// No description provided for @readerRemoteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A card reader on another device'**
+  String get readerRemoteSubtitle;
+
+  /// No description provided for @errorBluetoothLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The Bluetooth card reader isn\'t responding. Turn it on, keep it close and try again.'**
+  String get errorBluetoothLost;
+
+  /// No description provided for @copyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get copyAddress;
+
+  /// No description provided for @showOrHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide password'**
+  String get showOrHidePassword;
+
+  /// No description provided for @addAidTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add AID'**
+  String get addAidTooltip;
 }
 
 class _AppLocalizationsDelegate

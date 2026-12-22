@@ -2632,6 +2632,81 @@ class AppLocalizationsEs extends AppLocalizations {
   String get voWifiIMEIOptional => 'IMEI (optional)';
 
   @override
+  String get voWifiSipBridge => 'SIP bridge';
+
+  @override
+  String get voWifiSipBridgeDescription =>
+      'Make and receive this SIM\'s calls from your own SIP server';
+
+  @override
+  String get voWifiSipServer => 'SIP server';
+
+  @override
+  String get voWifiSipTransport => 'Transport';
+
+  @override
+  String get voWifiSipUserName => 'User name';
+
+  @override
+  String get voWifiSipAuthUserOptional => 'Authentication name (optional)';
+
+  @override
+  String get voWifiSipPassword => 'Password';
+
+  @override
+  String get voWifiSipForwardTo =>
+      'Extension to ring for incoming calls (optional)';
+
+  @override
+  String get voWifiSipAllowOutgoing =>
+      'Let the SIP server call out on this SIM';
+
+  @override
+  String get voWifiSipAllowOutgoingWarning =>
+      'Anyone who can place calls on your SIP server can then call at this SIM\'s cost. Emergency calls are not supported.';
+
+  @override
+  String get voWifiSipBridgeNote =>
+      'Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.';
+
+  @override
+  String get voWifiSipConnecting => 'Connecting to the SIP server…';
+
+  @override
+  String get voWifiSipRegistered => 'Connected to the SIP server';
+
+  @override
+  String get voWifiSipCallBridged => 'This call is on your SIP server';
+
+  @override
+  String get voWifiSipServerInvalid =>
+      'SIP server must be a host name or host:port';
+
+  @override
+  String get voWifiSipUserNameInvalid => 'SIP user name is missing or invalid';
+
+  @override
+  String get voWifiSipForwardToInvalid => 'SIP extension to ring is invalid';
+
+  @override
+  String get voWifiSipCredentialsRefused =>
+      'The SIP server refused the user name or password';
+
+  @override
+  String get voWifiSipServerNotResolved =>
+      'The SIP server name could not be resolved';
+
+  @override
+  String get voWifiSipCertificateNotTrusted =>
+      'The SIP server\'s certificate is not trusted';
+
+  @override
+  String get voWifiSipServerDidNotAnswer => 'The SIP server did not answer';
+
+  @override
+  String get voWifiSipCouldNotSavePassword => 'Could not save the SIP password';
+
+  @override
   String get voWifiStopWiFiCallingBeforeManagingProfilesOrChanging =>
       'Stop Wi-Fi calling before managing profiles or changing readers.';
 
@@ -3003,6 +3078,116 @@ class AppLocalizationsEs extends AppLocalizations {
       'Unknown Wi-Fi calling callback';
 
   @override
+  String voWifiActiveSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active sessions',
+      one: '1 active session',
+      zero: 'No active sessions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voWifiDisconnectAll => 'Disconnect all';
+
+  @override
+  String get voWifiNoActiveSessions => 'No active VoWiFi sessions';
+
+  @override
+  String get voWifiLoadSimFromDevicePage =>
+      'Load a SIM into VoWiFi from the device page.';
+
+  @override
+  String get voWifiLoadCurrentSim => 'Load current SIM to VoWiFi';
+
+  @override
+  String get voWifiSessions => 'Sessions';
+
+  @override
+  String get voWifiMessagesSubtitle =>
+      'Messages on this SIM, with delivery updates from the network.';
+
+  @override
+  String voWifiNoMessagesFor(String number) {
+    return 'No messages for $number';
+  }
+
+  @override
+  String voWifiIdentityCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count numbers',
+      one: '1 number',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voWifiCarrierServiceSms => 'Carrier service SMS';
+
+  @override
+  String get voWifiBinaryPayloadHidden => 'Binary content hidden';
+
+  @override
+  String get voWifiTapSenderToReply => 'Tap a sender to reply';
+
+  @override
+  String get voWifiRecipient => 'Recipient';
+
+  @override
+  String voWifiRecipientFormat(String example) {
+    return 'Use the full number with + and country code, like $example.';
+  }
+
+  @override
+  String voWifiRecipientInvalid(String example) {
+    return 'Enter the full number with + and country code, like $example';
+  }
+
+  @override
+  String get voWifiSelectSendingNumber => 'Choose the number to send from';
+
+  @override
+  String get voWifiSelectSendingNumberHint => 'Phone numbers are listed first.';
+
+  @override
+  String get voWifiConnected => 'Connected';
+
+  @override
+  String get voWifiRegistered => 'Registered';
+
+  @override
+  String get voWifiError => 'Error';
+
+  @override
+  String voWifiSessionSummary(String reader, String iccid) {
+    return 'Ready for SMS over $reader · ICCID $iccid';
+  }
+
+  @override
+  String get voWifiAcceptedByNetwork => 'Message accepted by the network.';
+
+  @override
+  String get voWifiSubmissionFailed => 'The message could not be sent.';
+
+  @override
+  String get voWifiSubmitReportReceived => 'Carrier submit report received.';
+
+  @override
+  String get voWifiUpdate => 'Update';
+
+  @override
+  String get voWifiDeliveryUpdate => 'Delivery update';
+
+  @override
+  String voWifiToRecipient(String number) {
+    return 'To $number';
+  }
+
+  @override
   String voWifiSimStatus(String status) {
     return 'SIM status $status';
   }
@@ -3192,4 +3377,322 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get omapiSwitchOutcomeUnknown =>
       'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+
+  @override
+  String get scanQrCodeButton => 'Scan QR code';
+
+  @override
+  String get chooseQrPicture => 'Choose a picture';
+
+  @override
+  String get pasteActivationCode => 'Paste code';
+
+  @override
+  String get enterServerDetails => 'Enter the details by hand';
+
+  @override
+  String get notAnEsimCode =>
+      'That QR code isn\'t for an eSIM. Look for the one from your mobile provider.';
+
+  @override
+  String get clearServerOid => 'Remove the server ID';
+
+  @override
+  String get usePresetServer => 'My provider said no code is needed';
+
+  @override
+  String usePresetServerSubtitle(String server) {
+    return 'Look for an eSIM on $server, the server stored on this card.';
+  }
+
+  @override
+  String get restrictionsTitle => 'Limits set by this provider';
+
+  @override
+  String get restrictionCannotDisable =>
+      'Once turned on, this eSIM can\'t be turned off. You won\'t be able to switch to another eSIM on this card.';
+
+  @override
+  String get restrictionCannotDelete =>
+      'This eSIM can\'t be deleted from the card.';
+
+  @override
+  String get restrictionsAccept => 'I understand and still want this eSIM';
+
+  @override
+  String get restrictionsAcceptFirst => 'Accept the provider\'s limits first';
+
+  @override
+  String get restrictionsNotAllowed =>
+      'This eSIM comes with limits that your card doesn\'t allow this provider to set, so it can\'t be installed. Ask your provider for an eSIM without them.';
+
+  @override
+  String get serverIdentityMismatch =>
+      'The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.';
+
+  @override
+  String get downloadDeclined =>
+      'You didn\'t accept the provider\'s limits, so the eSIM was not added.';
+
+  @override
+  String get technicalDetails => 'Technical details';
+
+  @override
+  String get copyDetails => 'Copy details';
+
+  @override
+  String get copiedToClipboardShort => 'Copied';
+
+  @override
+  String get errorCodeRefused =>
+      'Your provider didn\'t accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.';
+
+  @override
+  String get errorNothingWaiting =>
+      'That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.';
+
+  @override
+  String get errorWrongCard =>
+      'This eSIM is reserved for a different card. Ask your provider to issue it for this one.';
+
+  @override
+  String get errorConfirmationCodeWrong =>
+      'The confirmation code is wrong. Check it with your provider and try again.';
+
+  @override
+  String get errorTooManyTries =>
+      'This code has been tried too many times and no longer works. Ask your provider for a new one.';
+
+  @override
+  String get errorCodeExpired =>
+      'This code has expired. Ask your provider for a new one.';
+
+  @override
+  String get errorNotReleased =>
+      'Your provider hasn\'t released this eSIM yet. Try again later, or contact them.';
+
+  @override
+  String get errorCardNotAccepted =>
+      'Your provider doesn\'t accept this kind of card. Ask them whether they support removable eSIM cards.';
+
+  @override
+  String get errorProviderRefused =>
+      'Your provider\'s server refused the request. Try again later, or contact your provider.';
+
+  @override
+  String get errorProviderUnreachable =>
+      'Couldn\'t reach your provider\'s server. Check your internet connection and try again.';
+
+  @override
+  String get errorCardFull =>
+      'There isn\'t enough space on the card. Delete an eSIM you no longer need, then try again.';
+
+  @override
+  String get errorAlreadyInstalled => 'This eSIM is already on the card.';
+
+  @override
+  String get errorInstallInterrupted =>
+      'The installation was interrupted. Keep the card connected and try again.';
+
+  @override
+  String get errorSomethingWrong => 'Something went wrong. Try again.';
+
+  @override
+  String get networkCode => 'Network code';
+
+  @override
+  String get cardInformation => 'Card information';
+
+  @override
+  String get noCardReplugHint =>
+      'If you changed the card and it isn\'t found, unplug the reader and plug it in again.';
+
+  @override
+  String profileSwitchLabel(String name) {
+    return '$name, turn on or off';
+  }
+
+  @override
+  String get identifiersShowAll => 'Show all';
+
+  @override
+  String get identifiersMask => 'Mask as configured';
+
+  @override
+  String get identifiersHideAll => 'Hide all';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control what the app shows on screen';
+
+  @override
+  String get redactionIdentifiers => 'Identifiers';
+
+  @override
+  String redactionFirst(int count) {
+    return 'First $count';
+  }
+
+  @override
+  String redactionMiddle(int count) {
+    return 'Mid $count';
+  }
+
+  @override
+  String redactionLast(int count) {
+    return 'Last $count';
+  }
+
+  @override
+  String get redactionProfileContent => 'Profile content';
+
+  @override
+  String get redactionFakeProfile => 'Fake profile';
+
+  @override
+  String get redactionUseFakeProfile => 'Use fake local profile';
+
+  @override
+  String get redactionNone => 'No redaction';
+
+  @override
+  String get redactionNickname => 'Nickname';
+
+  @override
+  String get redactionPhoneNumbers => 'Redact phone numbers';
+
+  @override
+  String get redactionHideNickname => 'Don\'t show nickname';
+
+  @override
+  String get redactionCarrier => 'Redact carrier';
+
+  @override
+  String get redactionCountryOnly => 'Display country only';
+
+  @override
+  String get redactionTags => 'Tags';
+
+  @override
+  String get redactionHideTags => 'Hide tags';
+
+  @override
+  String get redactionIcon => 'Icon';
+
+  @override
+  String get redactionHideIcon => 'Hide icon';
+
+  @override
+  String get redactionRandomIcon => 'Use random icon';
+
+  @override
+  String get cloudSubtitle => 'Help improve compatibility and size prediction';
+
+  @override
+  String get cloudStatistics => 'Statistics collection';
+
+  @override
+  String get cloudExplanation =>
+      'Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.';
+
+  @override
+  String get cloudEnable => 'Enable Nekoko Cloud';
+
+  @override
+  String get cloudEnableSubtitle => 'Contribute to database improvement';
+
+  @override
+  String get cloudEstimateSize => 'Estimate profile size';
+
+  @override
+  String get cloudEstimateSizeSubtitle =>
+      'Predict storage usage for installed profiles';
+
+  @override
+  String get clearIconCache => 'Clear icon cache';
+
+  @override
+  String get clearIconCacheSubtitle => 'Remove all cached operator icons';
+
+  @override
+  String get clearIconCacheConfirmation =>
+      'This removes all cached operator icons. They are downloaded again when needed.';
+
+  @override
+  String get clearAction => 'Clear';
+
+  @override
+  String get iconCacheCleared => 'Icon cache cleared';
+
+  @override
+  String iconCacheClearFailed(String error) {
+    return 'Couldn\'t clear the icon cache: $error';
+  }
+
+  @override
+  String get notificationPermission => 'Notification permission';
+
+  @override
+  String get defaultPasswordSaved => 'Default password saved';
+
+  @override
+  String get databaseFileNotFound => 'Database file not found.';
+
+  @override
+  String get databaseFolderNotFound => 'Database folder not found.';
+
+  @override
+  String databaseFolderOpenFailed(String error) {
+    return 'Couldn\'t open the database folder: $error';
+  }
+
+  @override
+  String tagsLoadFailed(String error) {
+    return 'Couldn\'t load tags: $error';
+  }
+
+  @override
+  String get toggleTorch => 'Turn the light on or off';
+
+  @override
+  String get resetToDefault => 'Reset to default';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get deleteReminder => 'Delete reminder';
+
+  @override
+  String get readerWebBluetooth => 'Through your browser';
+
+  @override
+  String get readerBluetooth => 'Wireless card reader';
+
+  @override
+  String get readerUsbConnect => 'Connect USB reader';
+
+  @override
+  String get readerUsbConnectSubtitle => 'Through your browser (SCRP readers)';
+
+  @override
+  String get readerExtensionSubtitle => 'For other USB card readers';
+
+  @override
+  String get readerRemoteSubtitle => 'A card reader on another device';
+
+  @override
+  String get errorBluetoothLost =>
+      'The Bluetooth card reader isn\'t responding. Turn it on, keep it close and try again.';
+
+  @override
+  String get copyAddress => 'Copy address';
+
+  @override
+  String get showOrHidePassword => 'Show or hide password';
+
+  @override
+  String get addAidTooltip => 'Add AID';
 }

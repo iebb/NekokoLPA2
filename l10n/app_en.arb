@@ -110,7 +110,7 @@
   "profilesTitle": "Profiles",
   "switchEstkSlot": "Switch eSTK Slot",
   "notificationsButton": "Notifications",
-  "downloadProfile": "Download Profile",
+  "downloadProfile": "Add an eSIM",
   "reconnect": "Reconnect",
   "bluetoothNotConnected": "Bluetooth Not Connected",
   "bluetoothNotConnectedSubtitle": "Ensure Bluetooth is enabled and the device is nearby. Tap Connect to start using this device.",
@@ -121,10 +121,10 @@
   "remoteConnectionFailed": "Remote Reader Connection Failed",
   "remoteConnectionFailedMessage": "Ensure the remote server is running and accessible.\n\n{error}",
   "errorBluetoothTimeout": "Bluetooth operation timed out. Please try again.",
-  "errorOmapiSecurity": "Security error: Access to the card was denied by the OS or ARA-M rules.",
-  "errorApplicationNotFound": "eUICC management application (ISD-R) not found. This card may not be a valid eUICC.",
+  "errorOmapiSecurity": "Access to the card was refused. The card may not allow this app to manage it.",
+  "errorApplicationNotFound": "This doesn't look like an eSIM card. Ordinary SIM cards can't hold eSIMs.",
   "changeSettings": "Change Settings",
-  "connectCompatibleReader": "Connect a compatible reader to start.",
+  "connectCompatibleReader": "Connect your eSIM card",
   "connectReaderMessageBle": "You can also scan for compatible Bluetooth devices if you have a Bluetooth-enabled eUICC.",
   "connectReaderMessageNoBle": "Ensure your CCID reader is connected to your computer.",
   "downloadSmartCardExtension": "Download Smart Card Extension",
@@ -191,7 +191,7 @@
   "enablingProfile": "Enabling profile...",
   "disablingProfile": "Disabling profile...",
   "deleteProfile": "Delete Profile",
-  "deleteProfileConfirmation": "Are you sure you want to delete profile {profileName}?\nThis action cannot be undone.",
+  "deleteProfileConfirmation": "Are you sure you want to delete profile {profileName}?\nThis action cannot be undone. Most QR codes work only once, so you may need a new one from your provider.",
   "deletingProfile": "Deleting profile...",
   "deleting": "Deleting...",
   "dataUsage": "Data Usage",
@@ -259,22 +259,22 @@
   "remoteReaderConnectionFailed": "Remote Reader Connection Failed",
   "remoteReaderConnectionFailedSubtitle": "Ensure the remote server is running and accessible.\n\n{error}",
   "connectReader": "Connect a compatible reader to start.",
-  "connectReaderSubtitleBle": "You can also scan for compatible Bluetooth devices if you have a Bluetooth-enabled eUICC.",
-  "connectReaderSubtitleCcid": "Ensure your CCID reader is connected to your computer.",
+  "connectReaderSubtitleBle": "Using a Bluetooth card reader? Turn it on, keep it close and scan for it. Using a USB reader? Put the card in it and plug it in.",
+  "connectReaderSubtitleCcid": "Put your eSIM card in a USB card reader, then plug the reader in.",
   "connectReaderSubtitlePhoenix": "Make sure your Phoenix (serial) reader is plugged in, and turn it on under Settings → Reader types.",
   "connectReaderSubtitleDesktop": "Ensure your CCID reader is connected. Using a Phoenix serial reader? Enable it under Settings → Reader types.",
   "downloadExtension": "Download Smart Card Extension",
   "downloadExtensionSubtitle": "The extension is required to access USB CCID readers in this browser.",
   "cardUnsupported": "Card Unsupported",
-  "cardUnsupportedSubtitle": "This card is likely not an eUICC, or it is not supported by this reader, or being used by others.",
+  "cardUnsupportedSubtitle": "This may be an ordinary SIM card, which can't hold eSIMs, or a card this reader can't use. If another app is using the card, close that app and try again.",
   "omapiWelcome": "One good thing — your device does have OMAPI support and is highly likely to be compatible with removable cards!",
   "supportedDevices": "Supported Devices",
   "aboutAram": "About ARA-M",
   "accessDenied": "Access Denied",
-  "accessDeniedSubtitle": "Carrier privileges are required to access this eUICC. The card's ARA-M allowlist does not match the app's signature.",
-  "noCardDetectedSubtitle": "No unsupported or active eUICC found in this slot.",
-  "noProfilesInstalled": "No profiles installed",
-  "noProfilesInstalledSubtitle": "This eUICC card is empty.",
+  "accessDeniedSubtitle": "The card's maker chooses which apps may manage it, and this app is not on the card's list. The card may still work in an external card reader.",
+  "noCardDetectedSubtitle": "Put your eSIM card in, then tap Refresh.",
+  "noProfilesInstalled": "No eSIMs on this card yet",
+  "noProfilesInstalledSubtitle": "Your card is working. Add the eSIM your mobile provider gave you as a QR code or an activation code.",
   "cardRefreshingTitle": "Card is Refreshing",
   "cardRefreshingMessage": "The card is currently updating its state. Profile list cannot be retrieved at this moment. Please wait a few seconds and then try again.",
   "useRemoteIcon": "Use Remote Icon",
@@ -282,10 +282,10 @@
   "bleDisconnectedMessage": "The connection to the card reader was suddenly lost. Please ensure it is nearby and turned on.",
   "cardStuckRefreshingMessage": "Profile state change ongoing - try manually re-plug the SIM card if it stucks.",
   "cardNeedsReplugTitle": "Re-plug the SIM card",
-  "cardNeedsReplugMessage": "The card will not hand over its eUICC applet, so it cannot be managed right now. Remove the SIM card and insert it again, then try once more.",
-  "activationCodeTitle": "Activation Code",
-  "activationCodeSubtitle": "Scan a QR code, drop an image, or enter the LPA string manually.",
-  "fullActivationCodeLabel": "Full Activation Code",
+  "cardNeedsReplugMessage": "The card can't be managed right now. Take it out, put it back in, then try again.",
+  "activationCodeTitle": "Your activation code",
+  "activationCodeSubtitle": "Your mobile provider gives you a QR code or an activation code. Use whichever you have.",
+  "fullActivationCodeLabel": "Activation code",
   "fullActivationCodeHint": "LPA:1$smdp.io$MATCHING-ID",
   "pasteFromClipboardTooltip": "Paste from Clipboard",
   "selectFromGalleryTooltip": "Select from Gallery",
@@ -298,12 +298,12 @@
   "confirmationCodeLabel": "Confirmation Code",
   "confirmationCodeHint": "Enter secret code",
   "continueButton": "Continue",
-  "invalidLpaClipboard": "Clipboard does not contain a valid LPA string.",
-  "invalidFqdnFormat": "Invalid FQDN format",
+  "invalidLpaClipboard": "The copied text has no activation code in it. Activation codes start with LPA:1$.",
+  "invalidFqdnFormat": "Enter a server name, such as smdp.io",
   "invalidMatchingIdChars": "Invalid characters in Matching ID",
   "invalidOidFormat": "Invalid OID format (e.g. 1.2.840...)",
-  "activationCodeRequired": "Activation code is required",
-  "invalidLpaFormatGeneric": "Invalid LPA format",
+  "activationCodeRequired": "Enter your activation code first",
+  "invalidLpaFormatGeneric": "This isn't an eSIM activation code. They start with LPA:1$.",
   "smdpAddressRequired": "SM-DP+ address is required",
   "loadingNotifications": "Loading notifications...",
   "vowifi": "VoWiFi",
@@ -319,17 +319,17 @@
   "noQrFoundInImage": "No QR code found in image",
   "invalidAcInImage": "Invalid activation code found in image",
   "invalidAcFormatDetailed": "Invalid Activation Code format. Must start with LPA:1$...",
-  "downloadProfileTitle": "Download Profile",
-  "connectingToEuicc": "Connecting to eUICC...",
-  "gettingChallenge": "Getting eUICC Challenge...",
-  "authenticatingWithSmdp": "Authenticating with SM-DP+...",
-  "verifyingSignatures": "Verifying SM-DP+ Signatures...",
-  "retrievingMetadata": "Retrieving Profile Metadata...",
+  "downloadProfileTitle": "Add an eSIM",
+  "connectingToEuicc": "Connecting to the card...",
+  "gettingChallenge": "Reading the card...",
+  "authenticatingWithSmdp": "Contacting your provider...",
+  "verifyingSignatures": "Checking the provider's identity...",
+  "retrievingMetadata": "Looking up your eSIM...",
   "preparingDownload": "Preparing download...",
-  "preparingEuicc": "Preparing eUICC...",
-  "fetchingProfilePackage": "Fetching Profile Package...",
-  "installing": "Installing ({sent} / {total} bytes)...",
-  "finalizing": "Finalizing (Updating storage info)...",
+  "preparingEuicc": "Preparing the card...",
+  "fetchingProfilePackage": "Downloading the eSIM...",
+  "installing": "Installing. Keep the card connected.\n{sent} / {total} bytes",
+  "finalizing": "Finishing...",
   "profileInstalledSuccessfully": "Profile installed successfully!",
   "provider": "Provider",
   "iccid": "ICCID",
@@ -343,17 +343,17 @@
   "enterConfirmationCode": "Enter the code required by your carrier",
   "confirmationCodeRequired": "Confirmation code is required",
   "download": "Download",
-  "installationSuccessful": "Installation Successful",
-  "installationSuccessMessage": "The profile has been successfully installed on your eUICC.",
+  "installationSuccessful": "eSIM added",
+  "installationSuccessMessage": "It is on your card. Turn it on to start using it.",
   "consumed": "Consumed",
-  "enableProfileNow": "Enable Profile Now",
+  "enableProfileNow": "Turn it on now",
   "done": "Done",
   "profileEnabledSuccessfully": "Profile enabled successfully",
   "enterNewProfileName": "Enter a new name for this profile to help you identify it easier.",
   "profileName": "Profile Name",
   "profileNameHint": "e.g. Work Travel",
   "profileRenamedSuccessfully": "Profile renamed successfully",
-  "downloadFailed": "Download Failed",
+  "downloadFailed": "The eSIM was not added",
   "tryAgain": "Try Again",
   "savedSuccessfully": "Saved successfully",
   "saveCertificate": "Save Certificate",
@@ -902,9 +902,9 @@
   "transferSmdsDiscovering": "Discovering profiles via SM-DS…",
   "transferSmdsNoProfiles": "No pending profiles were found via SM-DS discovery.",
   "transferSelectProfile": "Select a profile to download",
-  "discoverProfiles": "Discover profiles (SM-DS)",
+  "discoverProfiles": "Find eSIMs waiting for this card (SM-DS)",
   "discoveringProfiles": "Discovering profiles…",
-  "discoveryNoProfiles": "No pending profiles were found via SM-DS discovery.",
+  "discoveryNoProfiles": "No eSIM is waiting for this card. Your provider may have given you a QR code or an activation code instead.",
   "transferSmdsServerTitle": "SM-DS server",
   "transferProfileOnServer": "{eventId} on {address}",
   "@transferProfileOnServer": {
@@ -997,6 +997,28 @@
   "voWifiProxyURLOptional": "Proxy URL (optional)",
   "voWifi127001RefersToThisIPhoneNot": "127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.",
   "voWifiIMEIOptional": "IMEI (optional)",
+  "voWifiSipBridge": "SIP bridge",
+  "voWifiSipBridgeDescription": "Make and receive this SIM's calls from your own SIP server",
+  "voWifiSipServer": "SIP server",
+  "voWifiSipTransport": "Transport",
+  "voWifiSipUserName": "User name",
+  "voWifiSipAuthUserOptional": "Authentication name (optional)",
+  "voWifiSipPassword": "Password",
+  "voWifiSipForwardTo": "Extension to ring for incoming calls (optional)",
+  "voWifiSipAllowOutgoing": "Let the SIP server call out on this SIM",
+  "voWifiSipAllowOutgoingWarning": "Anyone who can place calls on your SIP server can then call at this SIM's cost. Emergency calls are not supported.",
+  "voWifiSipBridgeNote": "Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.",
+  "voWifiSipConnecting": "Connecting to the SIP server…",
+  "voWifiSipRegistered": "Connected to the SIP server",
+  "voWifiSipCallBridged": "This call is on your SIP server",
+  "voWifiSipServerInvalid": "SIP server must be a host name or host:port",
+  "voWifiSipUserNameInvalid": "SIP user name is missing or invalid",
+  "voWifiSipForwardToInvalid": "SIP extension to ring is invalid",
+  "voWifiSipCredentialsRefused": "The SIP server refused the user name or password",
+  "voWifiSipServerNotResolved": "The SIP server name could not be resolved",
+  "voWifiSipCertificateNotTrusted": "The SIP server's certificate is not trusted",
+  "voWifiSipServerDidNotAnswer": "The SIP server did not answer",
+  "voWifiSipCouldNotSavePassword": "Could not save the SIP password",
   "voWifiStopWiFiCallingBeforeManagingProfilesOrChanging": "Stop Wi-Fi calling before managing profiles or changing readers.",
   "voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS": "Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.",
   "voWifiPhoneNumber": "Phone number",
@@ -1117,6 +1139,85 @@
   "voWifiTheNativeEngineReportedAnError": "The native engine reported an error",
   "voWifiTooManySIMResponseContinuations": "Too many SIM response continuations",
   "voWifiUnknownWiFiCallingCallback": "Unknown Wi-Fi calling callback",
+  "voWifiActiveSessions": "{count, plural, =0{No active sessions} =1{1 active session} other{{count} active sessions}}",
+  "@voWifiActiveSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voWifiDisconnectAll": "Disconnect all",
+  "voWifiNoActiveSessions": "No active VoWiFi sessions",
+  "voWifiLoadSimFromDevicePage": "Load a SIM into VoWiFi from the device page.",
+  "voWifiLoadCurrentSim": "Load current SIM to VoWiFi",
+  "voWifiSessions": "Sessions",
+  "voWifiMessagesSubtitle": "Messages on this SIM, with delivery updates from the network.",
+  "voWifiNoMessagesFor": "No messages for {number}",
+  "@voWifiNoMessagesFor": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiIdentityCount": "{count, plural, =1{1 number} other{{count} numbers}}",
+  "@voWifiIdentityCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voWifiCarrierServiceSms": "Carrier service SMS",
+  "voWifiBinaryPayloadHidden": "Binary content hidden",
+  "voWifiTapSenderToReply": "Tap a sender to reply",
+  "voWifiRecipient": "Recipient",
+  "voWifiRecipientFormat": "Use the full number with + and country code, like {example}.",
+  "@voWifiRecipientFormat": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiRecipientInvalid": "Enter the full number with + and country code, like {example}",
+  "@voWifiRecipientInvalid": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiSelectSendingNumber": "Choose the number to send from",
+  "voWifiSelectSendingNumberHint": "Phone numbers are listed first.",
+  "voWifiConnected": "Connected",
+  "voWifiRegistered": "Registered",
+  "voWifiError": "Error",
+  "voWifiSessionSummary": "Ready for SMS over {reader} · ICCID {iccid}",
+  "@voWifiSessionSummary": {
+    "placeholders": {
+      "reader": {
+        "type": "String"
+      },
+      "iccid": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiAcceptedByNetwork": "Message accepted by the network.",
+  "voWifiSubmissionFailed": "The message could not be sent.",
+  "voWifiSubmitReportReceived": "Carrier submit report received.",
+  "voWifiUpdate": "Update",
+  "voWifiDeliveryUpdate": "Delivery update",
+  "voWifiToRecipient": "To {number}",
+  "@voWifiToRecipient": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "voWifiSimStatus": "SIM status {status}",
   "@voWifiSimStatus": {
     "placeholders": {
@@ -1225,5 +1326,154 @@
   },
   "errorReportFailed": "Couldn't send the report. Check your connection and try again.",
   "linklanPasswordHint": "6-digit card password (default: last six digits of the EID)",
-  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again."
+  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.",
+  "scanQrCodeButton": "Scan QR code",
+  "chooseQrPicture": "Choose a picture",
+  "pasteActivationCode": "Paste code",
+  "enterServerDetails": "Enter the details by hand",
+  "notAnEsimCode": "That QR code isn't for an eSIM. Look for the one from your mobile provider.",
+  "clearServerOid": "Remove the server ID",
+  "usePresetServer": "My provider said no code is needed",
+  "usePresetServerSubtitle": "Look for an eSIM on {server}, the server stored on this card.",
+  "@usePresetServerSubtitle": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "restrictionsTitle": "Limits set by this provider",
+  "restrictionCannotDisable": "Once turned on, this eSIM can't be turned off. You won't be able to switch to another eSIM on this card.",
+  "restrictionCannotDelete": "This eSIM can't be deleted from the card.",
+  "restrictionsAccept": "I understand and still want this eSIM",
+  "restrictionsAcceptFirst": "Accept the provider's limits first",
+  "restrictionsNotAllowed": "This eSIM comes with limits that your card doesn't allow this provider to set, so it can't be installed. Ask your provider for an eSIM without them.",
+  "serverIdentityMismatch": "The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.",
+  "downloadDeclined": "You didn't accept the provider's limits, so the eSIM was not added.",
+  "technicalDetails": "Technical details",
+  "copyDetails": "Copy details",
+  "copiedToClipboardShort": "Copied",
+  "errorCodeRefused": "Your provider didn't accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.",
+  "errorNothingWaiting": "That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.",
+  "errorWrongCard": "This eSIM is reserved for a different card. Ask your provider to issue it for this one.",
+  "errorConfirmationCodeWrong": "The confirmation code is wrong. Check it with your provider and try again.",
+  "errorTooManyTries": "This code has been tried too many times and no longer works. Ask your provider for a new one.",
+  "errorCodeExpired": "This code has expired. Ask your provider for a new one.",
+  "errorNotReleased": "Your provider hasn't released this eSIM yet. Try again later, or contact them.",
+  "errorCardNotAccepted": "Your provider doesn't accept this kind of card. Ask them whether they support removable eSIM cards.",
+  "errorProviderRefused": "Your provider's server refused the request. Try again later, or contact your provider.",
+  "errorProviderUnreachable": "Couldn't reach your provider's server. Check your internet connection and try again.",
+  "errorCardFull": "There isn't enough space on the card. Delete an eSIM you no longer need, then try again.",
+  "errorAlreadyInstalled": "This eSIM is already on the card.",
+  "errorInstallInterrupted": "The installation was interrupted. Keep the card connected and try again.",
+  "errorSomethingWrong": "Something went wrong. Try again.",
+  "networkCode": "Network code",
+  "cardInformation": "Card information",
+  "noCardReplugHint": "If you changed the card and it isn't found, unplug the reader and plug it in again.",
+  "profileSwitchLabel": "{name}, turn on or off",
+  "@profileSwitchLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "identifiersShowAll": "Show all",
+  "identifiersMask": "Mask as configured",
+  "identifiersHideAll": "Hide all",
+  "redactionTitle": "Redaction",
+  "redactionSubtitle": "Control what the app shows on screen",
+  "redactionIdentifiers": "Identifiers",
+  "redactionFirst": "First {count}",
+  "@redactionFirst": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redactionMiddle": "Mid {count}",
+  "@redactionMiddle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redactionLast": "Last {count}",
+  "@redactionLast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redactionProfileContent": "Profile content",
+  "redactionFakeProfile": "Fake profile",
+  "redactionUseFakeProfile": "Use fake local profile",
+  "redactionNone": "No redaction",
+  "redactionNickname": "Nickname",
+  "redactionPhoneNumbers": "Redact phone numbers",
+  "redactionHideNickname": "Don't show nickname",
+  "redactionCarrier": "Redact carrier",
+  "redactionCountryOnly": "Display country only",
+  "redactionTags": "Tags",
+  "redactionHideTags": "Hide tags",
+  "redactionIcon": "Icon",
+  "redactionHideIcon": "Hide icon",
+  "redactionRandomIcon": "Use random icon",
+  "cloudSubtitle": "Help improve compatibility and size prediction",
+  "cloudStatistics": "Statistics collection",
+  "cloudExplanation": "Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.",
+  "cloudEnable": "Enable Nekoko Cloud",
+  "cloudEnableSubtitle": "Contribute to database improvement",
+  "cloudEstimateSize": "Estimate profile size",
+  "cloudEstimateSizeSubtitle": "Predict storage usage for installed profiles",
+  "clearIconCache": "Clear icon cache",
+  "clearIconCacheSubtitle": "Remove all cached operator icons",
+  "clearIconCacheConfirmation": "This removes all cached operator icons. They are downloaded again when needed.",
+  "clearAction": "Clear",
+  "iconCacheCleared": "Icon cache cleared",
+  "iconCacheClearFailed": "Couldn't clear the icon cache: {error}",
+  "@iconCacheClearFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationPermission": "Notification permission",
+  "defaultPasswordSaved": "Default password saved",
+  "databaseFileNotFound": "Database file not found.",
+  "databaseFolderNotFound": "Database folder not found.",
+  "databaseFolderOpenFailed": "Couldn't open the database folder: {error}",
+  "@databaseFolderOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsLoadFailed": "Couldn't load tags: {error}",
+  "@tagsLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "toggleTorch": "Turn the light on or off",
+  "resetToDefault": "Reset to default",
+  "clearSearch": "Clear search",
+  "deleteReminder": "Delete reminder",
+  "readerWebBluetooth": "Through your browser",
+  "readerBluetooth": "Wireless card reader",
+  "readerUsbConnect": "Connect USB reader",
+  "readerUsbConnectSubtitle": "Through your browser (SCRP readers)",
+  "readerExtensionSubtitle": "For other USB card readers",
+  "readerRemoteSubtitle": "A card reader on another device",
+  "errorBluetoothLost": "The Bluetooth card reader isn't responding. Turn it on, keep it close and try again.",
+  "copyAddress": "Copy address",
+  "showOrHidePassword": "Show or hide password",
+  "addAidTooltip": "Add AID"
 }
