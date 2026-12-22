@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
+import '../devtools/protocol_trace.dart';
 import '../settings/app_settings.dart';
 import '../utils/hex_utils.dart';
 import '../utils/platform_adapter.dart';
@@ -235,9 +236,15 @@ class HalDownloadChannel extends BaseChannel {
         throw ArgumentError('SE HAL read request exceeds short APDU capacity');
       }
       return ApduChainer.transceive(
-        transmitter: (apdu) => adapter.sendRawApdu(
-          Uint8List.fromList(apdu)..[0] = (apdu[0] & 0xFC) | channelNumber,
-        ),
+        transmitter: (apdu) {
+          final command = Uint8List.fromList(apdu)
+            ..[0] = (apdu[0] & 0xFC) | channelNumber;
+          return ProtocolTrace.instance.captureApdu(
+            adapter.log.name,
+            command,
+            () => adapter.sendRawApdu(command),
+          );
+        },
         cla: cla,
         ins: ins,
         p1: p1,

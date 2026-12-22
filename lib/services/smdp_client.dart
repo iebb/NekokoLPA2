@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:logging/logging.dart';
+import '../devtools/protocol_trace.dart';
 import '../settings/app_settings.dart';
 
 class SmdpException implements Exception {
@@ -77,7 +78,22 @@ class SmdpClient {
           };
 
     final body = jsonEncode(bodyData);
+    final startedAt = DateTime.now();
     final stopwatch = Stopwatch()..start();
+    void trace({http.Response? response, Object? error}) {
+      if (!ProtocolTrace.instance.isRecording) return;
+      ProtocolTrace.instance.add(
+        HttpExchange(
+          url: url,
+          requestBody: body,
+          status: response?.statusCode,
+          responseBody: response?.body,
+          error: error,
+          time: startedAt,
+          elapsed: stopwatch.elapsed,
+        ),
+      );
+    }
 
     try {
       _log.info(
@@ -87,9 +103,16 @@ class SmdpClient {
       _log.fine("HEADERS: $headers");
       _log.fine("BODY: $body");
 
-      final response = await _post(url, headers: headers, body: body);
+      final http.Response response;
+      try {
+        response = await _post(url, headers: headers, body: body);
+      } catch (e) {
+        trace(error: e);
+        rethrow;
+      }
 
       stopwatch.stop();
+      trace(response: response);
       _log.info(
         "SM-DP+ RESPONSE $endpoint <- ${response.statusCode} "
         "(${stopwatch.elapsedMilliseconds}ms, bodyBytes=${response.body.length})",

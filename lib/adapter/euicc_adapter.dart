@@ -7,6 +7,7 @@ import '../utils/apdu_exception.dart';
 import '../settings/app_settings.dart';
 import '../utils/hex_utils.dart';
 import '../utils/error_codes.dart';
+import '../devtools/protocol_trace.dart';
 import '../plugins/plugin_manager.dart';
 import '../plugins/session_plugin.dart';
 
@@ -268,7 +269,11 @@ class BaseChannel implements Channel {
       _log.info("[CH $channelNumber] >> ${HexUtils.bytesToHex(modApdu)}");
     }
 
-    final resp = await sendRawApdu(modApdu);
+    final resp = await ProtocolTrace.instance.captureApdu(
+      _log.name,
+      modApdu,
+      () => sendRawApdu(modApdu),
+    );
 
     if (AppSettings().enableApduLogging) {
       _log.info("[CH $channelNumber] << ${HexUtils.bytesToHex(resp)}");
@@ -447,7 +452,11 @@ abstract class BaseAdapter implements Adapter {
           if (AppSettings().enableApduLogging) {
             log.info("[RAW] >> ${HexUtils.bytesToHex(a)}");
           }
-          final r = await sendRawApdu(a);
+          final r = await ProtocolTrace.instance.captureApdu(
+            log.name,
+            a,
+            () => sendRawApdu(a),
+          );
           if (AppSettings().enableApduLogging) {
             log.info("[RAW] << ${HexUtils.bytesToHex(r)}");
           }

@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../devtools/protocol_trace.dart';
 import '../../l10n/app_localizations.dart';
 import '../../main.dart' show navigatorKey;
 import '../../utils/error_codes.dart';
@@ -1789,6 +1790,7 @@ class LinklanAdapter extends BaseAdapter implements BleAdapter {
                   hintText: l10n.linklanPasswordHint,
                   border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
+                    tooltip: AppLocalizations.of(context)!.showOrHidePassword,
                     icon: Icon(
                       obscure ? Icons.visibility : Icons.visibility_off,
                     ),
@@ -1904,13 +1906,22 @@ class _LinklanChannel implements Channel {
     if (data != null && data.isNotEmpty && le != null) {
       throw UnsupportedError('Linklan cannot encode both Lc and Le');
     }
-    return _adapter._transmitApdu(
+    final body = data ?? Uint8List(0);
+    // The card's firmware builds the real command, so this is its equivalent.
+    final command = Uint8List.fromList([
       cla,
       ins,
       p1,
       p2,
-      data ?? Uint8List(0),
-      p3: le,
+      if (body.length > 255) ...[0, body.length >> 8, body.length & 0xFF],
+      if (body.isNotEmpty && body.length <= 255) body.length,
+      ...body,
+      if (body.isEmpty) le ?? 0,
+    ]);
+    return ProtocolTrace.instance.captureApdu(
+      _adapter.log.name,
+      command,
+      () => _adapter._transmitApdu(cla, ins, p1, p2, body, p3: le),
     );
   });
 

@@ -19,6 +19,7 @@ import 'settings/display_settings_page.dart';
 import 'settings/redaction_settings_page.dart';
 import 'settings/reader_types_settings_page.dart';
 import 'settings/ble_devices_settings_page.dart';
+import '../devtools/dev_tools_page.dart';
 import 'app_logs_page.dart';
 import 'adb_bridge_connect_page.dart';
 import 'settings/tags_and_reminders_page.dart';
@@ -290,8 +291,8 @@ class SettingsPage extends StatelessWidget {
                           color: Colors.red,
                         ),
                       ),
-                      title: 'Redaction',
-                      subtitle: 'Control on-screen privacy for profile data',
+                      title: l10n.redactionTitle,
+                      subtitle: l10n.redactionSubtitle,
                       child: Icon(
                         Icons.chevron_right,
                         color: AppTheme.onSurfaceVerySubtle(context),
@@ -366,6 +367,7 @@ class SettingsPage extends StatelessWidget {
                   children: [
                     _buildDeveloperModeSwitcher(context, width),
                     if (AppSettings().developerModeEnabled) ...[
+                      _buildDevToolsLink(context, width),
                       _buildDecodeAsn1Switcher(context, width),
                       _buildLogConsoleSwitcher(context, width),
                       _buildLogsLink(context, width),
@@ -1414,7 +1416,7 @@ class SettingsPage extends StatelessWidget {
           if (!dbFile.existsSync()) {
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Database file not found.")),
+                SnackBar(content: Text(l10n.databaseFileNotFound)),
               );
             }
             return;
@@ -1427,7 +1429,7 @@ class SettingsPage extends StatelessWidget {
           if (!directory.existsSync()) {
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Database folder not found.")),
+                SnackBar(content: Text(l10n.databaseFolderNotFound)),
               );
             }
             return;
@@ -1446,7 +1448,9 @@ class SettingsPage extends StatelessWidget {
         } catch (e) {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text("Failed to open database folder: $e")),
+              SnackBar(
+                content: Text(l10n.databaseFolderOpenFailed(e.toString())),
+              ),
             );
           }
         }
@@ -1560,6 +1564,35 @@ class SettingsPage extends StatelessWidget {
         (v) => settings.setShowLogConsole(v),
       ),
       onTap: () => settings.setShowLogConsole(!settings.showLogConsole),
+    );
+  }
+
+  Widget _buildDevToolsLink(BuildContext context, double screenWidth) {
+    return _buildResponsiveTile(
+      context,
+      screenWidth: screenWidth,
+      icon: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.teal.withValues(alpha: 0.1),
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(
+          Icons.build_circle_outlined,
+          size: 20,
+          color: Colors.teal,
+        ),
+      ),
+      title: 'Developer tools',
+      subtitle: 'APDU console, card report, protocol trace, TLV decoder',
+      child: Icon(
+        Icons.chevron_right,
+        color: AppTheme.onSurfaceVerySubtle(context),
+      ),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const DevToolsPage()),
+      ),
     );
   }
 
@@ -1804,6 +1837,7 @@ class SettingsPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 suffixIcon: IconButton(
+                  tooltip: AppLocalizations.of(context)!.resetToDefault,
                   icon: const Icon(Icons.refresh_rounded),
                   onPressed: () {
                     controller.text = defaultDeviceTac;

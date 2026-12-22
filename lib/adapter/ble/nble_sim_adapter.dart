@@ -1527,6 +1527,7 @@ class NBLESimAdapter extends BaseAdapter implements BleAdapter {
                   hintText: l10n.devicePasswordHint,
                   border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
+                    tooltip: AppLocalizations.of(context)!.showOrHidePassword,
                     icon: Icon(
                       obscureText ? Icons.visibility : Icons.visibility_off,
                     ),
@@ -1933,6 +1934,7 @@ class _ManageDialogState extends State<_ManageDialog> {
               border: const OutlineInputBorder(),
               prefixIcon: const Icon(Icons.password),
               suffixIcon: IconButton(
+                tooltip: AppLocalizations.of(context)!.showOrHidePassword,
                 icon: Icon(
                   _obscurePass ? Icons.visibility : Icons.visibility_off,
                 ),

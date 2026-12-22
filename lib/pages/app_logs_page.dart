@@ -20,6 +20,22 @@ class _AppLogsPageState extends State<AppLogsPage> {
   StreamSubscription<LogRecord>? _subscription;
   Timer? _flushTimer;
   bool _autoScroll = true;
+  String _search = '';
+  Level _minLevel = Level.ALL;
+
+  List<LogRecord> get _visible {
+    final needle = _search.trim().toLowerCase();
+    if (needle.isEmpty && _minLevel == Level.ALL) return _logs;
+    return _logs
+        .where(
+          (log) =>
+              log.level >= _minLevel &&
+              (log.message.toLowerCase().contains(needle) ||
+                  log.loggerName.toLowerCase().contains(needle) ||
+                  '${log.error ?? ''}'.toLowerCase().contains(needle)),
+        )
+        .toList();
+  }
 
   /// How long new records are collected before the list repaints. See the note
   /// in [_onRecord] -- this is what keeps setState() out of the build phase.
@@ -79,71 +95,116 @@ class _AppLogsPageState extends State<AppLogsPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final logs = _visible;
     return StyledHeaderScaffold(
       title: AppLocalizations.of(context)!.applicationLogs,
       body: Column(
         children: [
-          Expanded(
-            child: ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.all(8),
-              itemCount: _logs.length,
-              itemBuilder: (context, index) {
-                final log = _logs[index];
-                final color = _getLevelColor(log.level);
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 0),
-                  child: SelectableText.rich(
-                    TextSpan(
-                      style: AppTheme.mono(const TextStyle()),
-                      children: [
-                        TextSpan(
-                          text:
-                              '${log.time.hour.toString().padLeft(2, '0')}:${log.time.minute.toString().padLeft(2, '0')}:${log.time.second.toString().padLeft(2, '0')} ',
-                          style: AppTheme.mono(
-                            TextStyle(
-                              fontSize: 11,
-                              color: AppTheme.onSurfaceVerySubtle(context),
-                            ),
-                          ),
-                        ),
-                        TextSpan(
-                          text: '[${log.loggerName}] ',
-                          style: AppTheme.mono(
-                            TextStyle(
-                              fontSize: 12,
-                              color: theme.colorScheme.onSurfaceVariant,
-                              height: 1.5,
-                            ),
-                          ),
-                        ),
-                        TextSpan(
-                          text: log.message,
-                          style: TextStyle(color: color, fontSize: 12),
-                        ),
-                        if (log.error != null)
-                          TextSpan(
-                            text: '\nERR: ${log.error}',
-                            style: const TextStyle(
-                              color: Colors.red,
-                              fontSize: 12,
-                            ),
-                          ),
-                        if (log.stackTrace != null)
-                          TextSpan(
-                            text: '\n${log.stackTrace}',
-                            style: const TextStyle(
-                              color: Colors.red,
-                              fontSize: 10,
-                            ),
-                          ),
-                      ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    decoration: const InputDecoration(
+                      hintText: 'Search logs',
+                      prefixIcon: Icon(Icons.search),
+                      border: OutlineInputBorder(),
+                      isDense: true,
                     ),
+                    autocorrect: false,
+                    onChanged: (value) => setState(() => _search = value),
                   ),
-                );
-              },
+                ),
+                const SizedBox(width: 12),
+                DropdownButton<Level>(
+                  value: _minLevel,
+                  underline: const SizedBox.shrink(),
+                  items: const [
+                    DropdownMenuItem(value: Level.ALL, child: Text('All')),
+                    DropdownMenuItem(value: Level.INFO, child: Text('Info')),
+                    DropdownMenuItem(
+                      value: Level.WARNING,
+                      child: Text('Warnings'),
+                    ),
+                    DropdownMenuItem(
+                      value: Level.SEVERE,
+                      child: Text('Errors'),
+                    ),
+                  ],
+                  onChanged: (level) => setState(() => _minLevel = level!),
+                ),
+              ],
             ),
           ),
+          if (logs.isEmpty)
+            Expanded(
+              child: Center(
+                child: Text(_logs.isEmpty ? 'No logs yet' : 'Nothing matches'),
+              ),
+            )
+          else
+            Expanded(
+              child: ListView.builder(
+                controller: _scrollController,
+                padding: const EdgeInsets.all(8),
+                itemCount: logs.length,
+                itemBuilder: (context, index) {
+                  final log = logs[index];
+                  final color = _getLevelColor(log.level);
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 0),
+                    child: SelectableText.rich(
+                      TextSpan(
+                        style: AppTheme.mono(const TextStyle()),
+                        children: [
+                          TextSpan(
+                            text:
+                                '${log.time.hour.toString().padLeft(2, '0')}:${log.time.minute.toString().padLeft(2, '0')}:${log.time.second.toString().padLeft(2, '0')} ',
+                            style: AppTheme.mono(
+                              TextStyle(
+                                fontSize: 11,
+                                color: AppTheme.onSurfaceVerySubtle(context),
+                              ),
+                            ),
+                          ),
+                          TextSpan(
+                            text: '[${log.loggerName}] ',
+                            style: AppTheme.mono(
+                              TextStyle(
+                                fontSize: 12,
+                                color: theme.colorScheme.onSurfaceVariant,
+                                height: 1.5,
+                              ),
+                            ),
+                          ),
+                          TextSpan(
+                            text: log.message,
+                            style: TextStyle(color: color, fontSize: 12),
+                          ),
+                          if (log.error != null)
+                            TextSpan(
+                              text: '\nERR: ${log.error}',
+                              style: const TextStyle(
+                                color: Colors.red,
+                                fontSize: 12,
+                              ),
+                            ),
+                          if (log.stackTrace != null)
+                            TextSpan(
+                              text: '\n${log.stackTrace}',
+                              style: const TextStyle(
+                                color: Colors.red,
+                                fontSize: 10,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
           Container(
             padding: const EdgeInsets.all(8),
             color: theme.colorScheme.surface,
@@ -169,11 +230,13 @@ class _AppLogsPageState extends State<AppLogsPage> {
                 const Spacer(),
                 IconButton(
                   icon: const Icon(Icons.copy, size: 20),
+                  tooltip: 'Copy shown lines',
                   onPressed: () {
-                    final text = _logs
+                    final text = logs
                         .map(
                           (l) =>
-                              "${l.time} [${l.loggerName}] ${l.level}: ${l.message}",
+                              "${l.time} [${l.loggerName}] ${l.level}: ${l.message}"
+                              "${l.error == null ? '' : '\nERR: ${l.error}'}",
                         )
                         .join("\n");
                     Clipboard.setData(ClipboardData(text: text));

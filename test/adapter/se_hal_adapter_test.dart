@@ -1759,6 +1759,7 @@ void main() {
         addTearDown(() {
           notifications.pendingCount.value = 0;
           notifications.isProcessing.value = false;
+          notifications.isUsingCard.value = false;
           notifications.isFetching.value = false;
         });
         final l10n = await AppLocalizations.delegate.load(locale);
@@ -1785,8 +1786,13 @@ void main() {
             .canPop;
         expect(find.byType(OutlinedButton), findsNothing);
         expect(canPop(), isTrue);
+        // A slow server alone does not hold the user on the page.
+        notifications.isProcessing.value = true;
+        await tester.pump();
+        expect(canPop(), isTrue);
+        notifications.isProcessing.value = false;
         for (final busy in [
-          notifications.isProcessing,
+          notifications.isUsingCard,
           notifications.isFetching,
         ]) {
           busy.value = true;

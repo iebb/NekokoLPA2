@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:logging/logging.dart';
 
+import '../../devtools/protocol_trace.dart';
 import '../../settings/app_settings.dart';
 import '../../src/rust/api/modem.dart' as rust;
 import '../../utils/error_codes.dart';
@@ -501,8 +502,11 @@ class _QrtrLogicalChannel implements Channel {
   ]) {
     return _adapter.runExclusive(() async {
       return ApduChainer.transceive(
-        transmitter: (apdu) =>
-            _adapter.transmitOnChannel(slot, channelNumber, apdu),
+        transmitter: (apdu) => ProtocolTrace.instance.captureApdu(
+          _adapter.log.name,
+          apdu,
+          () => _adapter.transmitOnChannel(slot, channelNumber, apdu),
+        ),
         cla: cla,
         ins: ins,
         p1: p1,
