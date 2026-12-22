@@ -1153,6 +1153,66 @@
       "count": {
         "type": "int"
       }
+    }
+  },
+  "voWifiCarrierServiceSms": "رسالة خدمة من شركة الاتصالات",
+  "voWifiBinaryPayloadHidden": "المحتوى الثنائي مخفي",
+  "voWifiTapSenderToReply": "اضغط على المرسل للرد",
+  "voWifiRecipient": "المستلم",
+  "voWifiRecipientFormat": "استخدم الرقم الكامل مع علامة + ورمز الدولة، مثل {example}.",
+  "@voWifiRecipientFormat": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiRecipientInvalid": "أدخل الرقم الكامل مع علامة + ورمز الدولة، مثل {example}",
+  "@voWifiRecipientInvalid": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiSelectSendingNumber": "اختر الرقم المراد الإرسال منه",
+  "voWifiSelectSendingNumberHint": "تُعرض أرقام الهواتف أولاً.",
+  "voWifiConnected": "متصل",
+  "voWifiRegistered": "مسجل",
+  "voWifiError": "خطأ",
+  "voWifiSessionSummary": "جاهز للرسائل النصية عبر {reader} · رقم ICCID {iccid}",
+  "@voWifiSessionSummary": {
+    "placeholders": {
+      "reader": {
+        "type": "String"
+      },
+      "iccid": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiAcceptedByNetwork": "تم قبول الرسالة من قِبل الشبكة.",
+  "voWifiSubmissionFailed": "تعذر إرسال الرسالة.",
+  "voWifiSubmitReportReceived": "تم استلام تقرير الإرسال من شركة الاتصالات.",
+  "voWifiUpdate": "تحديث",
+  "voWifiDeliveryUpdate": "تحديث التسليم",
+  "voWifiToRecipient": "إلى {number}",
+  "@voWifiToRecipient": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "voWifiSimStatus": "حالة الشريحة {status}",
+  "@voWifiSimStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+
   "adbBridgeTitle": "الاتصال باستخدام الكمبيوتر",
   "adbBridgeSubtitle": "الوصول إلى البطاقة عبر جلسة ADB لمرة واحدة — بدون روت، وبدون Shizuku",
   "adbBridgeDescription": "يتطلب فتح قناة للبطاقة جهة اتصال يثق بها النظام، وهو ما لا يتوفر للتطبيق مباشرة. لكن مستخدم shell يملك هذه الثقة، ويمكن للكمبيوتر تشغيل أداة مساعدة بصلاحية shell عبر ADB.\n\nأثناء توصيل الهاتف وتفعيل تصحيح أخطاء USB، افتح الاتصال وانسخ الأمر وشغّله على الكمبيوتر قبل انتهاء المؤقت. أبقِ نافذة الأوامر مفتوحة — فإغلاقها ينهي الجلسة. أعد الاتصال بعد إعادة تشغيل الهاتف أو تحديث التطبيق.",
