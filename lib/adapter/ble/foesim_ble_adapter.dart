@@ -10,6 +10,7 @@ import '../euicc_adapter.dart';
 import '../../utils/error_codes.dart';
 import 'ble_adapter.dart';
 import 'ble_transport_utils.dart';
+import 'foesim_claim.dart';
 import 'foesim_frame_decoder.dart';
 
 /// FOESIM / 7eSIM Bluetooth eSIM reader (advertises as `eSIM-BLE-XXXXXXXX`).
@@ -18,7 +19,8 @@ import 'foesim_frame_decoder.dart';
 ///
 ///   0x04 | len_lo | len_hi | `<payload>`
 ///
-/// but with a different characteristic layout and no Claim/PowerOn handshake.
+/// but with a different characteristic layout and its own claim (see
+/// [claimFoesimReader]).
 /// Verified against a real reader on 2026-11-13.
 class FoesimBleAdapter extends BaseAdapter implements BleAdapter {
   static final Logger _log = Logger('FoesimBleAdapter');
@@ -45,6 +47,7 @@ class FoesimBleAdapter extends BaseAdapter implements BleAdapter {
   final Guid txCharUuid = Guid('494d');
   final Guid rxCharUuid = Guid('4553');
 
+  static const Duration _claimTimeout = Duration(seconds: 5);
   static const String _installIdKey = 'foesim_ble_install_id';
 
   final StreamController<EuiccPortState> _stateController =
@@ -111,30 +114,21 @@ class FoesimBleAdapter extends BaseAdapter implements BleAdapter {
         await _rxSub?.cancel();
         _rxSub = _rxChar!.onValueReceived.listen(_onNotification);
 
-        // Vendor handshake, reverse-engineered from the FOESIM app's q().
-        // Without these two cmd=0x02 frames the reader rejects every card
-        // APDU with 6988. MANAGE CHANNEL / SELECT AID are handled later by
+        // Until a claim is accepted the reader rejects every card APDU with
+        // 6988. MANAGE CHANNEL / SELECT AID are handled later by
         // BaseAdapter.openLogicalChannel -- do not send them here.
         reportConnectStep(ReaderConnectStep.initializing);
-        await _transmit(
-          0x02,
-          Uint8List.fromList(<int>[0x02, 0x05, ...'eSIM-H'.codeUnits]),
+        final claimed = await claimFoesimReader(
+          (payload) => _transmit(0x02, payload, timeout: _claimTimeout),
+          installId: await _installIdSuffix(),
         );
-        final ack = await _transmit(
-          0x02,
-          Uint8List.fromList((await _installIdSuffix()).codeUnits),
-        );
-        // The reader acknowledges a known install id with 02 00 00, but a
-        // fresh/unknown id answers with a status frame (02 02 00 6988).
-        // Do not hard-fail here: the card path is what actually matters, and
-        // BaseAdapter's MANAGE CHANNEL will surface a real failure if the
-        // handshake did not unlock the reader.
-        if (ack.length >= 3 && ack[0] == 0x02 && ack[1] == 0 && ack[2] == 0) {
-          log.info('FOESIM BLE handshake acknowledged (02 00 00)');
+        // Do not hard-fail without an acknowledgement: the card path is what
+        // matters, and MANAGE CHANNEL surfaces a reader that stayed locked.
+        if (claimed) {
+          log.info('FOESIM BLE claim acknowledged (02 00 00)');
         } else {
-          log.warning('FOESIM BLE handshake status frame: ${ack.length} bytes');
+          log.warning('FOESIM BLE claim not acknowledged');
         }
-        log.info('FOESIM BLE handshake complete');
 
         _stateController.add(EuiccPortState.open);
       } catch (e) {
@@ -197,7 +191,11 @@ class FoesimBleAdapter extends BaseAdapter implements BleAdapter {
     return resp.sublist(3);
   }
 
-  Future<Uint8List> _transmit(int cmd, Uint8List? payload) async {
+  Future<Uint8List> _transmit(
+    int cmd,
+    Uint8List? payload, {
+    Duration timeout = const Duration(seconds: 15),
+  }) async {
     if (_device == null || _txChar == null || _rxChar == null) {
       throw AppException(
         AppErrorCode.ERROR_BLUETOOTH_CONNECT_FAILED,
@@ -224,7 +222,7 @@ class FoesimBleAdapter extends BaseAdapter implements BleAdapter {
     try {
       await _writeChunks(request);
       return await completer.future.timeout(
-        const Duration(seconds: 15),
+        timeout,
         onTimeout: () => throw AppException(
           AppErrorCode.ERROR_BLUETOOTH_TIMEOUT,
           message: 'FOESIM BLE transmission timeout',
