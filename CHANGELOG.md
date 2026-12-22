@@ -4,6 +4,26 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+## [2.10.0+613] - 2026-12-22
+
+### Added
+- iOS: a SIP bridge links Wi-Fi calling to your own SIP server, so a softphone or PBX can make and receive the SIM's calls. Calling out is off until you allow it. See docs/sip-bridge.md.
+- Developer Mode: APDU console, card report, protocol trace of the messages exchanged with the card and SM-DP+, and a TLV decoder.
+- Limits set by a provider: when an eSIM can't be turned off or deleted once installed, the app says so and asks before installing it. If the card doesn't allow the provider to set those limits, the download stops.
+- An eSIM can be looked up on the SM-DP+ server stored on the card, without an activation code.
+
+### Changed
+- Adding an eSIM starts with scanning a QR code, choosing a picture or pasting the code; typing the server details by hand is folded away. Pasting also finds a code inside a message or setup link.
+- Plainer wording throughout, and download errors that say what to do next, with the original text under Technical details.
+- All nine translations are complete, including the VoWiFi screens and the desktop VoWiFi page, which was English only.
+- The stock theme uses the system font instead of downloading one.
+
+### Fixed
+- Notifications: the card is free while they are sent, so a slow server no longer holds up switching profiles or starting a download. A notification is sent only once when several sends overlap.
+
+### Security
+- When an activation code names the server's identity (SM-DP+ OID), the server's certificate must match it, or nothing is downloaded.
+
 ## [2.9.0+612] - 2026-12-19
 
 ### Added
