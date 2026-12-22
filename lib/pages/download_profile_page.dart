@@ -697,8 +697,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                 _pendingCancelSmdpAddress = ac.smdpAddress;
                 final restrictions = await _checkRestrictions(
                   metadata!,
-                  channel,
-                  authServerResp,
                   retryingInstall: retryingInstall,
                 );
                 if (!mounted) {
@@ -768,32 +766,18 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
      return null;
   }
 
-  /// Checks the profile's policy rules against the card, and against what the
-  /// user agreed to when this is a retry. Ends the session if they do not pass.
+  /// Reads the profile's policy rules. On a retry, ends the session if they go
+  /// beyond what the user agreed to.
   Future<ProfileRestrictions> _checkRestrictions(
-    StoreMetadataRequest metadata,
-    Channel channel,
-    AuthenticateResponseOk card, {
+    StoreMetadataRequest metadata, {
     required bool retryingInstall,
   }) async {
-    try {
-      final restrictions = await checkProfilePolicy(
-        manager: widget.profileManager,
-        channel: channel,
-        metadata: metadata,
-        forbidden: card.euiccSigned1?.euiccInfo2?.forbiddenProfilePolicyRules,
-      );
-      if (retryingInstall && !restrictions.isWithin(_restrictions)) {
-        throw RestrictionsDeclinedException(restrictions);
-      }
-      return restrictions;
-    } on ProfileNotAllowedException {
-      await _cancelRspSession(reason: CancelSessionReason.pprNotAllowed);
-      rethrow;
-    } on RestrictionsDeclinedException {
+    final restrictions = ProfileRestrictions.of(metadata);
+    if (retryingInstall && !restrictions.isWithin(_restrictions)) {
       await _cancelRspSession(reason: CancelSessionReason.endUserRejection);
-      rethrow;
+      throw RestrictionsDeclinedException(restrictions);
     }
+    return restrictions;
   }
 
   Future<void> _downloadProfile() async {

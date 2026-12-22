@@ -40,66 +40,8 @@ void main() {
   });
 
   group('policy rules', () {
-    OperatorId operator(String mccMnc, {String? gid1}) => OperatorId(
-      mccMnc: HexUtils.hexToBytes(mccMnc),
-      gid1: gid1 == null ? null : HexUtils.hexToBytes(gid1),
-    );
-    ProfilePolicyAuthorisationRule rule(int ids, OperatorId allowed) =>
-        ProfilePolicyAuthorisationRule(
-          pprIds: PprIds(ids),
-          allowedOperators: [allowed],
-        );
     const both = ProfileRestrictions(PprIds.ppr1 | PprIds.ppr2);
     const cannotDelete = ProfileRestrictions(PprIds.ppr2);
-
-    test('of a card that lets any operator set them', () {
-      // Read from a card: any operator, with empty gids.
-      final table = GetRatResponse.decode(
-        HexUtils.hexToBytes(
-          'BF4318A016301480020560A10B30098003EEEEEE81008200820100',
-        ),
-      ).rat!;
-      expect(
-        restrictionsAllowed(both, owner: operator('62F220'), table: table),
-        isTrue,
-      );
-      expect(restrictionsAllowed(both, owner: null, table: table), isTrue);
-      expect(
-        restrictionsAllowed(
-          both,
-          owner: operator('62F220'),
-          table: table,
-          forbidden: const PprIds(PprIds.ppr1),
-        ),
-        isFalse,
-      );
-    });
-
-    test('need an entry for each rule and for the owner', () {
-      final table = [rule(PprIds.ppr2, operator('62F2E0'))];
-      bool allowed(ProfileRestrictions r, OperatorId? owner) =>
-          restrictionsAllowed(r, owner: owner, table: table);
-      expect(allowed(cannotDelete, operator('62F220')), isTrue);
-      expect(allowed(cannotDelete, operator('62F320')), isFalse);
-      expect(allowed(cannotDelete, null), isFalse);
-      expect(allowed(both, operator('62F220')), isFalse);
-      expect(
-        restrictionsAllowed(cannotDelete, owner: null, table: const []),
-        isFalse,
-      );
-    });
-
-    test('respect a different gid', () {
-      final table = [rule(PprIds.ppr2, operator('62F220', gid1: '01'))];
-      bool allowed(String? gid) => restrictionsAllowed(
-        cannotDelete,
-        owner: operator('62F220', gid1: gid),
-        table: table,
-      );
-      expect(allowed('01'), isTrue);
-      expect(allowed('02'), isFalse);
-      expect(allowed(null), isTrue);
-    });
 
     test('compare what was accepted with what a retry brings', () {
       expect(cannotDelete.isWithin(both), isTrue);

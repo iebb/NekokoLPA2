@@ -462,7 +462,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
           'Executed-Success',
           authClientResponse,
         );
-        await _acceptRestrictions(ac, txnId, metadata, channel, authServerResp);
+        await _acceptRestrictions(ac, txnId, metadata, channel);
         return _AuthResult(session, initialFree, authBefore, info1Bytes);
       } else {
         throw Exception("No profile metadata returned.");
@@ -472,45 +472,32 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
     }
   }
 
-  /// Checks the profile's policy rules and asks the user to accept them.
-  /// Ends the session and throws when either says no.
+  /// Asks the user to accept the profile's policy rules. Ends the session and
+  /// throws when they do not.
   Future<void> _acceptRestrictions(
     ActivationCode ac,
     String transactionId,
     StoreMetadataRequest metadata,
     Channel channel,
-    AuthenticateResponseOk card,
   ) async {
-    Future<void> cancel(CancelSessionReason reason) => cancelDownloadSession(
+    final restrictions = ProfileRestrictions.of(metadata);
+    if (!restrictions.any) return;
+    final accepted =
+        mounted &&
+        await confirmRestrictions(
+          context,
+          restrictions,
+          profileName: metadata.profileName,
+        );
+    if (accepted) return;
+    await cancelDownloadSession(
       manager: widget.profileManager,
       channel: channel,
       smdpAddress: ac.smdpAddress,
       transactionId: transactionId,
-      reason: reason,
+      reason: CancelSessionReason.endUserRejection,
     );
-    try {
-      final restrictions = await checkProfilePolicy(
-        manager: widget.profileManager,
-        channel: channel,
-        metadata: metadata,
-        forbidden: card.euiccSigned1?.euiccInfo2?.forbiddenProfilePolicyRules,
-      );
-      if (!restrictions.any) return;
-      final accepted =
-          mounted &&
-          await confirmRestrictions(
-            context,
-            restrictions,
-            profileName: metadata.profileName,
-          );
-      if (!accepted) {
-        await cancel(CancelSessionReason.endUserRejection);
-        throw RestrictionsDeclinedException(restrictions);
-      }
-    } on ProfileNotAllowedException {
-      await cancel(CancelSessionReason.pprNotAllowed);
-      rethrow;
-    }
+    throw RestrictionsDeclinedException(restrictions);
   }
 
   Future<_InstallResult> _install(

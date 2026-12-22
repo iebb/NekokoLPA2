@@ -4,6 +4,9 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- An eSIM whose provider sets limits is no longer stopped before installing when the card's rules don't list them. The app still asks first, and the card decides during installation.
+
 ### Fixed
 - The web app builds again, and Community Android builds are attached to every release so their update notices stay current.
 - 7eSIM Bluetooth readers: when the reader doesn't accept the usual handshake, the app tries the ones in the 7eSIM protocol document.

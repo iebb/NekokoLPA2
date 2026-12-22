@@ -13,16 +13,12 @@ download page, batch download and carrier transfer all run them.
 - **Server identity.** When the activation code has an SM-DP+ OID, the server's
   certificate must carry the same one in its subjectAltName. The check runs
   before the card talks to the server, so a mismatch leaves no session on it.
-- **Policy rules.** A profile can say that it cannot be disabled (PPR1) or
-  deleted (PPR2). The card must allow the profile's owner to set each rule, in
-  its Rules Authorisation Table, and must not forbid the rule in EUICCInfo2.
-  Otherwise the session is cancelled with `pprNotAllowed`.
-- **Consent.** The user must accept these limits before the installation starts,
-  whether or not the card's table asks for consent. A retry whose profile brings
+- **Consent.** A profile can say that it cannot be disabled (PPR1) or deleted
+  (PPR2). The user must accept these limits before the installation starts. A retry whose profile brings
   more limits than were accepted is stopped.
 
-If the card does not return its table, the user is still asked, and the card
-decides during installation.
+Whether the card allows the profile's owner to set these limits is not checked
+beforehand. The card decides during installation.
 
 TLS certificates are not checked: SM-DP+ servers use GSMA roots that platforms
 do not carry, and the card authenticates the server.

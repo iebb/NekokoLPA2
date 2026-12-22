@@ -23,7 +23,6 @@ class FriendlyError {
     final text = error.toString();
     final message = switch (error) {
       ServerIdentityException() => l10n.serverIdentityMismatch,
-      ProfileNotAllowedException() => l10n.restrictionsNotAllowed,
       RestrictionsDeclinedException() => l10n.downloadDeclined,
       SmdpException() => _smdp(error, l10n, withoutCode),
       InstallationException() => _installation(text, l10n),

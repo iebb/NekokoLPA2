@@ -176,24 +176,11 @@ class TransferDownloader {
         transactionId: txnId,
         reason: reason,
       );
-      try {
-        final restrictions = await checkProfilePolicy(
-          manager: manager,
-          channel: channel,
-          metadata: metadata,
-          forbidden: authServerResp
-              .euiccSigned1
-              ?.euiccInfo2
-              ?.forbiddenProfilePolicyRules,
-        );
-        if (restrictions.any &&
-            !await acceptRestrictions(restrictions, metadata.profileName)) {
-          await cancel(CancelSessionReason.endUserRejection);
-          throw RestrictionsDeclinedException(restrictions);
-        }
-      } on ProfileNotAllowedException {
-        await cancel(CancelSessionReason.pprNotAllowed);
-        rethrow;
+      final restrictions = ProfileRestrictions.of(metadata);
+      if (restrictions.any &&
+          !await acceptRestrictions(restrictions, metadata.profileName)) {
+        await cancel(CancelSessionReason.endUserRejection);
+        throw RestrictionsDeclinedException(restrictions);
       }
 
       // --- Prepare download + fetch BPP + install ---

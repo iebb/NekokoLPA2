@@ -1013,21 +1013,6 @@ class ProfileManager {
     );
   }
 
-  /// ES10b GetRAT: which operators may set which profile policy rules.
-  Future<List<ProfilePolicyAuthorisationRule>> getRulesAuthorisationTable({
-    Channel? useChannel,
-  }) async {
-    return _runOnChannel(useChannel, (channel) async {
-      final request = GetRatRequest();
-      _logAsn1Request(request);
-      final resp = GetRatResponse.decode(
-        await transmitLogicalApdu(channel, request.encode()),
-      );
-      _logAsn1Response(resp);
-      return resp.rat ?? const [];
-    });
-  }
-
   /// ES10a SetDefaultDpAddress: the SM-DP+ the card offers when a download has
   /// no activation code. An empty [address] clears it.
   Future<void> setDefaultSmdpAddress(

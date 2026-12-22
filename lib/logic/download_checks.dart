@@ -25,17 +25,6 @@ class ServerIdentityException implements Exception {
       'certificate ${found.isEmpty ? 'has none' : 'has ${found.join(', ')}'}';
 }
 
-/// The card does not let this operator set the policy rules in the profile.
-class ProfileNotAllowedException implements Exception {
-  const ProfileNotAllowedException(this.restrictions);
-
-  final ProfileRestrictions restrictions;
-
-  @override
-  String toString() =>
-      'Profile policy rules not allowed by the card: $restrictions';
-}
-
 /// The user did not accept the profile's policy rules.
 class RestrictionsDeclinedException implements Exception {
   const RestrictionsDeclinedException(this.restrictions);
@@ -119,86 +108,6 @@ String decodeOid(Uint8List bytes) {
   final first = arcs.removeAt(0);
   final root = first < BigInt.from(80) ? first ~/ BigInt.from(40) : BigInt.two;
   return [root, first - root * BigInt.from(40), ...arcs].join('.');
-}
-
-/// Whether the card lets the profile's owner set its policy rules.
-///
-/// Each rule needs a Rules Authorisation Table entry that names both the rule
-/// and the owner (SGP.22 §2.9.2). A gid that differs rules an entry out; a gid
-/// only one side has does not, since the card has the last word when it stores
-/// the metadata.
-bool restrictionsAllowed(
-  ProfileRestrictions restrictions, {
-  required OperatorId? owner,
-  required List<ProfilePolicyAuthorisationRule> table,
-  PprIds? forbidden,
-}) {
-  bool allowed(int rule) =>
-      (forbidden?.value ?? 0) & rule == 0 &&
-      table.any(
-        (entry) =>
-            (entry.pprIds?.value ?? 0) & rule != 0 &&
-            (entry.allowedOperators ?? const <OperatorId>[]).any(
-              (pattern) => _operatorMatches(pattern, owner),
-            ),
-      );
-  return (!restrictions.cannotDisable || allowed(PprIds.ppr1)) &&
-      (!restrictions.cannotDelete || allowed(PprIds.ppr2));
-}
-
-bool _operatorMatches(OperatorId pattern, OperatorId? owner) {
-  final wanted = HexUtils.bytesToHex(
-    pattern.mccMnc ?? Uint8List(0),
-  ).toUpperCase();
-  final actual = HexUtils.bytesToHex(
-    owner?.mccMnc ?? Uint8List(0),
-  ).toUpperCase();
-  if (wanted.isEmpty) return false;
-  for (var i = 0; i < wanted.length; i++) {
-    // E stands for any digit.
-    if (wanted[i] == 'E') continue;
-    if (i >= actual.length || wanted[i] != actual[i]) return false;
-  }
-  bool gidMatches(Uint8List? a, Uint8List? b) =>
-      a == null ||
-      b == null ||
-      a.isEmpty ||
-      b.isEmpty ||
-      HexUtils.bytesToHex(a) == HexUtils.bytesToHex(b);
-  return gidMatches(pattern.gid1, owner?.gid1) &&
-      gidMatches(pattern.gid2, owner?.gid2);
-}
-
-/// Reads the card's rules and checks [metadata] against them.
-///
-/// Returns the restrictions the user has to accept. Throws
-/// [ProfileNotAllowedException] when the card would refuse the profile. A card
-/// that does not answer leaves that decision to the installation.
-Future<ProfileRestrictions> checkProfilePolicy({
-  required ProfileManager manager,
-  required Channel channel,
-  required StoreMetadataRequest metadata,
-  PprIds? forbidden,
-}) async {
-  final restrictions = ProfileRestrictions.of(metadata);
-  if (!restrictions.any) return restrictions;
-
-  final List<ProfilePolicyAuthorisationRule> table;
-  try {
-    table = await manager.getRulesAuthorisationTable(useChannel: channel);
-  } catch (e) {
-    _log.warning('Rules Authorisation Table could not be read: $e');
-    return restrictions;
-  }
-  if (!restrictionsAllowed(
-    restrictions,
-    owner: metadata.profileOwner,
-    table: table,
-    forbidden: forbidden,
-  )) {
-    throw ProfileNotAllowedException(restrictions);
-  }
-  return restrictions;
 }
 
 /// Ends an RSP session on the card and at the server (SGP.22 §3.1.3.2). Best

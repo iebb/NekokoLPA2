@@ -214,22 +214,20 @@ void main() {
     );
   });
 
-  testWidgets('limits the card does not allow end the session', (tester) async {
-    // The card's EUICCInfo2 forbids PPR1, whatever its rules table says.
+  testWidgets('limits the card forbids are left to the installation', (
+    tester,
+  ) async {
+    // The card's EUICCInfo2 forbids PPR1.
     final server = await serve(tester, PprIds.ppr1);
     await show(tester, initialCode: _code);
     await online(
       tester,
       server,
       () => tapContinue(tester),
-      () => shown(l10n.restrictionsNotAllowed),
+      () => shown(l10n.download),
     );
-    expect(server.endpoints.last, 'cancelSession');
-    // Reason 3: pprNotAllowed.
-    expect(
-      target.card.requests.singleWhere((r) => r.startsWith('BF41')),
-      endsWith('810103'),
-    );
+    expect(shown(l10n.restrictionCannotDisable), isTrue);
+    expect(server.endpoints, isNot(contains('cancelSession')));
   });
 
   testWidgets("asks the card's own server without a code", (tester) async {
