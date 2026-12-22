@@ -5,6 +5,7 @@ All notable changes to NekokoLPA2 will be documented in this file.
 ## [Unreleased]
 
 ### Fixed
+- The web app builds again, and Community Android builds are attached to every release so their update notices stay current.
 - 7eSIM Bluetooth readers: when the reader doesn't accept the usual handshake, the app tries the ones in the 7eSIM protocol document.
 
 ## [2.10.0+613] - 2026-12-22

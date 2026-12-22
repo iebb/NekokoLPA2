@@ -84,6 +84,14 @@ class FeedPublisherTest(unittest.TestCase):
         android = [p for p in payloads if p['identifier'].startswith('open-') and p['platform'] == 'android']
         self.assertIn('.open-', android[0]['data']['download_url'])
 
+    def test_portable_channel_offers_the_installer_without_an_archive(self):
+        def portable():
+            return next(p for p in feeds.plan(self.release, 'open', self.certs)
+                        if p['identifier'] == 'open-portable')['data']['download_url']
+        self.assertTrue(portable().endswith('windows-x64.zip'))
+        self.release['assets'] = [a for a in self.release['assets'] if not a['name'].endswith('.zip')]
+        self.assertTrue(portable().endswith('windows-setup.exe'))
+
     def test_legacy_store_android_uses_a_chooser_not_the_wrong_apk(self):
         payloads = feeds.plan(self.release, 'open', self.certs)
         legacy = next(p for p in payloads if p['platform'] == 'android' and p['identifier'].startswith('store-'))

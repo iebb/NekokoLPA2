@@ -26,7 +26,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  select:
+    name: Select the release
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.conclusion == 'success' &&
@@ -34,6 +35,86 @@ jobs:
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      deploy: ${{ steps.release.outputs.deploy }}
+      tag: ${{ steps.release.outputs.tag }}
+      sha: ${{ steps.release.outputs.sha }}
+      version: ${{ steps.release.outputs.version }}
+      variants: ${{ steps.missing.outputs.variants }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Select the published release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/resolve_web_release.py >> "$GITHUB_OUTPUT"
+      - name: List the Community builds the release lacks
+        id: missing
+        if: steps.release.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          prefix="ee.nekoko.nlpa2.community-$(sed 's/^v//; s/+/-/' <<<"$TAG")"
+          assets="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+          has() { grep -qxF "$prefix-$1" <<<"$assets"; }
+          variants=()
+          has android.apk || variants+=('"community"')
+          { has rooted-arm64-v8a.apk && has magisk.zip; } || variants+=('"privileged"')
+          (IFS=,; echo "variants=[${variants[*]}]") | tee -a "$GITHUB_OUTPUT"
+
+  # Releases are created by the branding repository, which builds only the
+  # vendor-signed variants. The Community APKs need no secrets, so they are
+  # built here, from the source the release tag names.
+  community:
+    name: Build and attach ${{ matrix.variant }}
+    needs: select
+    if: needs.select.outputs.deploy == 'true' && needs.select.outputs.variants != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(needs.select.outputs.variants) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.select.outputs.sha }}
+          persist-credentials: false
+      - name: Build twice with the public key and compare APK bytes
+        run: python3 scripts/reproduce_community.py --variant "$VARIANT" --verify --output build/reproduced
+        env:
+          VARIANT: ${{ matrix.variant }}
+      - name: Name and attach the artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VARIANT: ${{ matrix.variant }}
+          TAG: ${{ needs.select.outputs.tag }}
+          VERSION: ${{ needs.select.outputs.version }}
+        run: |
+          prefix="dist/ee.nekoko.nlpa2.community-${VERSION/+/-}"
+          mkdir -p dist
+          if [ "$VARIANT" = privileged ]; then
+            cp build/reproduced/community.apk "$prefix-rooted-arm64-v8a.apk"
+            python3 scripts/package_rooted_android.py --apk build/reproduced/community.apk \
+              --output "$prefix-magisk.zip" --version "$VERSION"
+          else
+            cp build/reproduced/community.apk "$prefix-android.apk"
+          fi
+          gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+
+  publish:
+    name: Publish the feeds
+    needs: [select, community]
+    if: >-
+      !cancelled() && needs.select.outputs.deploy == 'true' &&
+      (needs.community.result == 'success' || needs.community.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,21 +124,31 @@ jobs:
           node-version: '24'
       - name: Verify feed representation
         run: node --experimental-strip-types --test test/scripts/update_feed_entry.test.mjs
-      - name: Select the published release
-        id: release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/resolve_web_release.py >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
-        if: steps.release.outputs.deploy == 'true'
         with:
           distribution: temurin
           java-version: '17'
-      - name: Publish verified public artifacts
-        if: steps.release.outputs.deploy == 'true'
+      # The desktop builds are attached by separate workflows after the release
+      # is created, and may still be running.
+      - name: Wait for the desktop downloads
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          TAG: ${{ needs.select.outputs.tag }}
+        run: |
+          for _ in $(seq 60); do
+            assets="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+            if grep -q 'setup\.exe$' <<<"$assets" && grep -q '\.AppImage$' <<<"$assets" &&
+               grep -q '\.tar\.gz$' <<<"$assets"; then
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::The Windows and Linux downloads were not attached within 30 minutes."
+          exit 1
+      - name: Publish verified public artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.select.outputs.tag }}
           MIGRATE_STANDARD_DESKTOP: ${{ github.event_name != 'workflow_dispatch' || inputs.migrate_standard_desktop }}
           UPDATE_WORKER_URL: ${{ secrets.UPDATE_WORKER_URL }}
           UPDATE_WORKER_KEY: ${{ secrets.UPDATE_WORKER_KEY }}

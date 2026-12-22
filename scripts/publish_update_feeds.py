@@ -73,7 +73,11 @@ def plan(release, channel, certificates, migrate_standard_desktop=False):
         def desktop(platform, variant, canonical, legacy):
             add(platform, variant, canonical if canonical in assets else legacy)
 
-        for variant, tail in [('open', 'setup.exe'), ('open-portable', 'x64.zip'), ('store', 'setup.exe')]:
+        # Releases without a portable archive offer its users the installer.
+        portable = any(name in assets for name in (
+            f'ee.nekoko.nlpa2.windows-{suffix}-x64.zip', f'{prefix}-windows-x64.zip'))
+        for variant, tail in [('open', 'setup.exe'), ('open-portable', 'x64.zip' if portable else 'setup.exe'),
+                              ('store', 'setup.exe')]:
             legacy_tail = 'windows-' + tail
             desktop('windows', variant, f'ee.nekoko.nlpa2.windows-{suffix}-{tail}', f'{prefix}-{legacy_tail}')
         for variant, tail in [('open', 'AppImage'), ('open-appimage', 'AppImage'), ('open-tgz', 'tar.gz'), ('store', 'AppImage')]:
