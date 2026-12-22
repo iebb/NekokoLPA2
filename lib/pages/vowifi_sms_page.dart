@@ -12,6 +12,7 @@ import '../theme/app_theme.dart';
 import '../vowifi/l10n.dart';
 import '../vowifi/privacy_redaction.dart';
 import '../widgets/styled_header_scaffold.dart';
+import '../utils/bidi.dart';
 
 class VowifiSmsPage extends StatefulWidget {
   const VowifiSmsPage({super.key, this.initialSessionId});
@@ -232,7 +233,10 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    VoWifiPrivacy.phoneNumber(session.profileName),
+                    isolateLtr(
+                      context,
+                      VoWifiPrivacy.phoneNumber(session.profileName),
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleSmall?.copyWith(
@@ -241,7 +245,10 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    VoWifiPrivacy.phoneNumber(_associatedLabel(session)),
+                    isolateLtr(
+                      context,
+                      VoWifiPrivacy.phoneNumber(_associatedLabel(session)),
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -367,8 +374,8 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
       clipBehavior: Clip.none,
       children: [
         avatar,
-        Positioned(
-          right: -4,
+        PositionedDirectional(
+          end: -4,
           top: -4,
           child: Container(
             width: 20,
@@ -474,7 +481,10 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                 ),
                 child: Text(
                   voWifiL10n(context).voWifiNoMessagesFor(
-                    VoWifiPrivacy.phoneNumber(_associatedLabel(session)),
+                    isolateLtr(
+                      context,
+                      VoWifiPrivacy.phoneNumber(_associatedLabel(session)),
+                    ),
                   ),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: AppTheme.onSurfaceSubtle(context),
@@ -487,8 +497,8 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Align(
                     alignment: message.direction == VowifiSmsDirection.outbound
-                        ? Alignment.centerRight
-                        : Alignment.centerLeft,
+                        ? AlignmentDirectional.centerEnd
+                        : AlignmentDirectional.centerStart,
                     child: _buildMessageCard(
                       context,
                       session,
@@ -536,7 +546,10 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  VoWifiPrivacy.phoneNumber(session.profileName),
+                  isolateLtr(
+                    context,
+                    VoWifiPrivacy.phoneNumber(session.profileName),
+                  ),
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -665,7 +678,10 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
           children: [
             Flexible(
               child: Text(
-                VoWifiPrivacy.phoneNumber(_associatedLabel(session)),
+                isolateLtr(
+                  context,
+                  VoWifiPrivacy.phoneNumber(_associatedLabel(session)),
+                ),
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: theme.colorScheme.primary,
                   fontWeight: FontWeight.w700,
@@ -747,11 +763,11 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: fill,
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(20),
-          topRight: const Radius.circular(20),
-          bottomLeft: Radius.circular(outgoing ? 20 : 6),
-          bottomRight: Radius.circular(outgoing ? 6 : 20),
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: const Radius.circular(20),
+          topEnd: const Radius.circular(20),
+          bottomStart: Radius.circular(outgoing ? 20 : 6),
+          bottomEnd: Radius.circular(outgoing ? 6 : 20),
         ),
         border: Border.all(
           color: theme.colorScheme.outlineVariant.withValues(alpha: 0.22),
@@ -922,6 +938,7 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
               Expanded(
                 child: TextField(
                   controller: _toController,
+                  textDirection: TextDirection.ltr,
                   keyboardType: TextInputType.phone,
                   obscureText: VoWifiPrivacy.isEnabled,
                   inputFormatters: [
@@ -937,33 +954,36 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                     // helperText removed here to fix height/alignment
                     hintText: _formatE164Display(associated).isEmpty
                         ? '+12025550123'
-                        : VoWifiPrivacy.phoneNumber(
-                            _formatE164Display(associated),
+                        : isolateLtr(
+                            context,
+                            VoWifiPrivacy.phoneNumber(
+                              _formatE164Display(associated),
+                            ),
                           ),
                     // Make it look attached to the button on the right
                     border: OutlineInputBorder(
-                      borderRadius: const BorderRadius.horizontal(
-                        left: Radius.circular(12),
-                        right: Radius.zero,
-                      ),
+                      borderRadius: const BorderRadiusDirectional.horizontal(
+                        start: Radius.circular(12),
+                        end: Radius.zero,
+                      ).resolve(Directionality.of(context)),
                       borderSide: BorderSide(
                         color: theme.colorScheme.outlineVariant,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: const BorderRadius.horizontal(
-                        left: Radius.circular(12),
-                        right: Radius.zero,
-                      ),
+                      borderRadius: const BorderRadiusDirectional.horizontal(
+                        start: Radius.circular(12),
+                        end: Radius.zero,
+                      ).resolve(Directionality.of(context)),
                       borderSide: BorderSide(
                         color: theme.colorScheme.outlineVariant,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: const BorderRadius.horizontal(
-                        left: Radius.circular(12),
-                        right: Radius.zero,
-                      ),
+                      borderRadius: const BorderRadiusDirectional.horizontal(
+                        start: Radius.circular(12),
+                        end: Radius.zero,
+                      ).resolve(Directionality.of(context)),
                       borderSide: BorderSide(
                         color: theme.colorScheme.primary,
                         width: 2,
@@ -980,9 +1000,9 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                       : _sendMessage,
                   style: FilledButton.styleFrom(
                     shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.horizontal(
-                        left: Radius.zero,
-                        right: Radius.circular(12),
+                      borderRadius: BorderRadiusDirectional.horizontal(
+                        start: Radius.zero,
+                        end: Radius.circular(12),
                       ),
                     ),
                   ),
@@ -1098,8 +1118,11 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        VoWifiPrivacy.phoneNumber(
-                                          _formatIdentityChoice(identity),
+                                        isolateLtr(
+                                          context,
+                                          VoWifiPrivacy.phoneNumber(
+                                            _formatIdentityChoice(identity),
+                                          ),
                                         ),
                                         style: theme.textTheme.titleSmall
                                             ?.copyWith(
@@ -1108,7 +1131,10 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        VoWifiPrivacy.phoneNumber(identity),
+                                        isolateLtr(
+                                          context,
+                                          VoWifiPrivacy.phoneNumber(identity),
+                                        ),
                                         style: theme.textTheme.bodySmall
                                             ?.copyWith(
                                               color: AppTheme.onSurfaceSubtle(
@@ -1398,10 +1424,16 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
     }
     if (message.direction == VowifiSmsDirection.outbound) {
       return voWifiL10n(context).voWifiToRecipient(
-        VoWifiPrivacy.phoneNumber(_messagePeerLabel(message, session)),
+        isolateLtr(
+          context,
+          VoWifiPrivacy.phoneNumber(_messagePeerLabel(message, session)),
+        ),
       );
     }
-    return VoWifiPrivacy.phoneNumber(_messagePeerLabel(message, session));
+    return isolateLtr(
+      context,
+      VoWifiPrivacy.phoneNumber(_messagePeerLabel(message, session)),
+    );
   }
 
   bool _isBinaryMessage(VowifiSmsMessage message) {

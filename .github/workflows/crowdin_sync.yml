@@ -78,7 +78,7 @@ jobs:
       - name: Commit translations to public master
         run: |
           set -euo pipefail
-          files=(l10n/app_de.arb l10n/app_es.arb l10n/app_fr.arb l10n/app_it.arb
+          files=(l10n/app_ar.arb l10n/app_de.arb l10n/app_es.arb l10n/app_fr.arb l10n/app_it.arb
                  l10n/app_ja.arb l10n/app_ko.arb l10n/app_ru.arb l10n/app_zh.arb
                  l10n/app_zh-TW.arb lib/l10n/app_localizations*.dart untranslated.json)
           if [[ -n "$(git ls-files l10n/drafts)" ]]; then files+=(l10n/drafts); fi

@@ -44,6 +44,7 @@ import '../widgets/common/error_details.dart';
 import '../widgets/restriction_notice.dart';
 import '../plugins/plugin_base.dart';
 import '../plugins/plugin_manager.dart';
+import '../utils/bidi.dart';
 
 
 class DownloadProfilePage extends StatefulWidget {
@@ -1295,13 +1296,14 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                               ),
                               // Turtle moving on top
                               if (_progress != null)
-                                 AnimatedPositioned(
+                                 AnimatedPositionedDirectional(
                                      duration: const Duration(milliseconds: 30),
                                      curve: Curves.easeInOut,
-                                     left: (maxWidth * _progress!) - 24, 
+                                     start: (maxWidth * _progress!) - 24, 
                                      top: -5, // Slightly moved up to sit on top
                                      child: Transform.flip(
-                                       flipX: true, // Face direction of progress (Right)
+                                       // The image faces left; progress runs toward the end side.
+                                     flipX: Directionality.of(context) == TextDirection.ltr,
                                        child: Image.asset(
                                          'assets/turtle.webp',
                                          width: 48,
@@ -1374,6 +1376,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                   const SizedBox(height: 24),
                   TextField(
                     controller: _controller,
+                    textDirection: TextDirection.ltr,
                     focusNode: _fullFocusNode,
                     // On a phone the keyboard would cover the buttons above.
                     autofocus: PlatformX.isDesktop,
@@ -1425,6 +1428,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                       const SizedBox(height: 8),
                       TextField(
                         controller: _smdpController,
+                        textDirection: TextDirection.ltr,
                         focusNode: _smdpFocusNode,
                         style: AppTheme.mono(TextStyle(
                           fontSize: 14, 
@@ -1445,6 +1449,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                       const SizedBox(height: 12),
                       TextField(
                         controller: _matchingIdController,
+                        textDirection: TextDirection.ltr,
                         focusNode: _matchingIdFocusNode,
                         style: AppTheme.mono(TextStyle(
                           fontSize: 14, 
@@ -1472,6 +1477,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                         const SizedBox(height: 12),
                         TextField(
                           controller: _smdpOidController,
+                          textDirection: TextDirection.ltr,
                           readOnly: true,
                           style: AppTheme.mono(TextStyle(
                             fontSize: 14, 
@@ -1505,6 +1511,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                         const SizedBox(height: 12),
                         TextField(
                           controller: _ccController,
+                          textDirection: TextDirection.ltr,
                           focusNode: _ccFocusNode,
                           style: AppTheme.mono(TextStyle(fontSize: 14, color: AppTheme.confirmationCode(context))),
                           decoration: InputDecoration(
@@ -1643,7 +1650,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     // Only a real ICCID is redacted; without metadata iccidHex is the
     // "unavailable" label and must stay readable.
     final iccidDisplay = _metadata?.iccid != null
-        ? ProfileRedaction.redactIccid(IccidFormatter.forDisplay(iccidHex))
+        ? isolateLtr(context, ProfileRedaction.redactIccid(IccidFormatter.forDisplay(iccidHex)))
         : iccidHex;
     final name = _metadata?.profileName ?? l10n.unknownProfile;
     final provider = _metadata?.serviceProviderName ?? l10n.unknownProvider;
@@ -1770,7 +1777,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: [
                                     Text(
-                                      SizeFormatter.format(_authServerResponse!.euiccSigned1!.euiccInfo2!.extCardResource?.freeNonVolatileMemory ?? 0),
+                                      isolateLtr(context, SizeFormatter.format(_authServerResponse!.euiccSigned1!.euiccInfo2!.extCardResource?.freeNonVolatileMemory ?? 0)),
                                       style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: theme.colorScheme.primary),
                                     ),
                                   Text(" ${AppLocalizations.of(context)!.free.toUpperCase()} ", style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: theme.colorScheme.onSurface.withValues(alpha: 0.4), letterSpacing: 0.5)),
@@ -1778,7 +1785,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                                   if (MediaQuery.of(context).size.width > 400) ...[
                                     const SizedBox(width: 10),
                                     Text(
-                                      SizeFormatter.format(_authServerResponse!.euiccSigned1!.euiccInfo2!.extCardResource?.freeVolatileMemory ?? 0),
+                                      isolateLtr(context, SizeFormatter.format(_authServerResponse!.euiccSigned1!.euiccInfo2!.extCardResource?.freeVolatileMemory ?? 0)),
                                       style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: theme.colorScheme.primary),
                                     ),
                                       Text(" RAM ", style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: theme.colorScheme.onSurface.withValues(alpha: 0.4), letterSpacing: 0.5)),
@@ -1812,7 +1819,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                                       ),
                                     ),
                                     Text(
-                                      SizeFormatter.format(_predictedSize!),
+                                      isolateLtr(context, SizeFormatter.format(_predictedSize!)),
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
@@ -2052,7 +2059,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.onSurface,
                     ),
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.end,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -2148,7 +2155,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                        final finalFree = _finalEuiccInfo2!.extCardResource?.freeNonVolatileMemory ?? 0;
                        final consumed = initialFree - finalFree;
                        
-                       final consumedStr = consumed > 0 ? SizeFormatter.format(consumed) : AppLocalizations.of(context)!.lessThan1Kb;
+                       final consumedStr = consumed > 0 ? isolateLtr(context, SizeFormatter.format(consumed)) : AppLocalizations.of(context)!.lessThan1Kb;
                        
                        return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -2176,7 +2183,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                    Text(AppLocalizations.of(context)!.free, style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
-                                   Text(SizeFormatter.format(finalFree), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: theme.colorScheme.primary)),
+                                   Text(isolateLtr(context, SizeFormatter.format(finalFree)), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: theme.colorScheme.primary)),
                                 ],
                               )
                             ],

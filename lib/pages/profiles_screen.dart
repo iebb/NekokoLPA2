@@ -3577,7 +3577,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 6, 10),
       decoration: AppTheme.bannerDecoration(context),
       child: Row(
         children: [
@@ -5406,10 +5406,10 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                 child: AppBar(
                   leadingWidth: isExtremelySmall ? 100 : 200,
                   leading: Padding(
-                    padding: EdgeInsets.only(
-                      left: isWide ? 20 : 12,
+                    padding: EdgeInsetsDirectional.only(
+                      start: isWide ? 20 : 12,
                       top: isExtremelySmall ? 4 : 8,
-                      right: 0,
+                      end: 0,
                       bottom: 0,
                     ),
                     child: Row(
@@ -5417,7 +5417,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                         Image.asset(AppSettings().logoAsset, height: 24),
                         if (!AppSettings().isOnline)
                           Padding(
-                            padding: const EdgeInsets.only(left: 4),
+                            padding: const EdgeInsetsDirectional.only(start: 4),
                             child: Icon(
                               Icons.cloud_off_rounded,
                               size: 14,

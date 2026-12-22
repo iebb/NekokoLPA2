@@ -1009,8 +1009,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                       ),
                                     ),
                                     if (count > 0)
-                                      Positioned(
-                                        right: -4,
+                                      PositionedDirectional(
+                                        end: -4,
                                         top: -4,
                                         child: Container(
                                           padding: const EdgeInsets.all(4),

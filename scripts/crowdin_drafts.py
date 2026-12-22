@@ -31,6 +31,7 @@ from crowdin_sync import (
     PROJECT_ID,
     CrowdinError,
     crowdin_request,
+    ensure_project_target_languages,
     get_crowdin_token,
 )
 
@@ -88,6 +89,9 @@ def main() -> int:
         return 0
 
     token = get_crowdin_token()
+    if not args.dry_run:
+        # The first drafts for a language can arrive before Crowdin targets it.
+        ensure_project_target_languages(token)
     strings = {
         row["identifier"]: row
         for row in fetch_all(token, f"/projects/{PROJECT_ID}/strings")

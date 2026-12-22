@@ -25,6 +25,7 @@ API_BASE = "https://api.crowdin.com/api/v2"
 POLL_INTERVAL_SECONDS = 2
 POLL_TIMEOUT_SECONDS = 120
 MANAGED_FILES = {
+    "ar": APP_DIR / "l10n" / "app_ar.arb",
     "fr": APP_DIR / "l10n" / "app_fr.arb",
     "es-ES": APP_DIR / "l10n" / "app_es.arb",
     "de": APP_DIR / "l10n" / "app_de.arb",

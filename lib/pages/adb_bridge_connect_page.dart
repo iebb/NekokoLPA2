@@ -131,7 +131,7 @@ class _AdbBridgeConnectPageState extends State<AdbBridgeConnectPage> {
           ),
           const SizedBox(height: 10),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton.icon(
               onPressed: _command.isEmpty ? null : () => _copy(l10n),
               icon: const Icon(Icons.copy, size: 18),

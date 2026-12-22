@@ -135,7 +135,7 @@ class _NineEsimUsbDialogState extends State<_NineEsimUsbDialog> {
             ),
             const SizedBox(height: 8),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: FilledButton.tonal(
                 onPressed: _busy ? null : _setPassword,
                 child: const Text('Set password'),
@@ -162,7 +162,7 @@ class _NineEsimUsbDialogState extends State<_NineEsimUsbDialog> {
                   : (value) => setState(() => _euiccMode = value),
             ),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: FilledButton.tonal(
                 onPressed: _busy ? null : _setAtr,
                 child: const Text('Set ATR'),

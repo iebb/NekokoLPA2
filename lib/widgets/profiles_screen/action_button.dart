@@ -89,9 +89,9 @@ class ActionButton extends StatelessWidget {
                                 size: 22,
                               )),
                     if (badgeCount > 0 && !isLoading)
-                      Positioned(
+                      PositionedDirectional(
                         top: -5,
-                        right: -5,
+                        end: -5,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 4,

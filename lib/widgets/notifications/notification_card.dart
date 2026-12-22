@@ -5,6 +5,7 @@ import '../../theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/loading_spinner.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import '../../utils/bidi.dart';
 
 class NotificationCard extends StatefulWidget {
   final PendingNotification notification;
@@ -252,7 +253,7 @@ class _NotificationCardState extends State<NotificationCard>
                                   const SizedBox(width: 6),
                                   Expanded(
                                     child: Text(
-                                      widget.iccid!,
+                                      isolateLtr(context, widget.iccid!),
                                       style: TextStyle(
                                         fontSize: 11,
                                         color:
@@ -445,7 +446,9 @@ class _NotificationCardState extends State<NotificationCard>
                               // Status text for sent/failed
                               if (widget.status != 'on-card') ...[
                                 Padding(
-                                  padding: const EdgeInsets.only(right: 4),
+                                  padding: const EdgeInsetsDirectional.only(
+                                    end: 4,
+                                  ),
                                   child: Text(
                                     widget.status == 'sent'
                                         ? AppLocalizations.of(context)!.sent
@@ -465,8 +468,8 @@ class _NotificationCardState extends State<NotificationCard>
                               ],
                               // Sequence number
                               Padding(
-                                padding: const EdgeInsets.only(
-                                  right: 4,
+                                padding: const EdgeInsetsDirectional.only(
+                                  end: 4,
                                   bottom: 2,
                                 ),
                                 child: Text(
@@ -507,7 +510,10 @@ class _NotificationCardState extends State<NotificationCard>
                       child: Align(
                         alignment: Alignment.topRight,
                         child: Padding(
-                          padding: const EdgeInsets.only(top: 5, right: 5),
+                          padding: const EdgeInsetsDirectional.only(
+                            top: 5,
+                            end: 5,
+                          ),
                           child: Icon(
                             Icons.send_rounded,
                             size: 15,

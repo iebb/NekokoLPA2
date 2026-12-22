@@ -140,8 +140,8 @@ class EuiccInfoDialog {
                     // Scrollable Content
                     Flexible(
                       child: SingleChildScrollView(
-                        padding: const EdgeInsets.only(
-                          right: 8,
+                        padding: const EdgeInsetsDirectional.only(
+                          end: 8,
                         ), // Prevent scrollbar overlap
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

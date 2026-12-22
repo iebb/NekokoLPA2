@@ -5,6 +5,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/profile_redaction.dart';
 import '../../widgets/styled_header_scaffold.dart';
 import '../../l10n/app_localizations.dart';
+import '../../utils/bidi.dart';
 
 class RedactionSettingsPage extends StatelessWidget {
   const RedactionSettingsPage({super.key});
@@ -154,7 +155,7 @@ class RedactionSettingsPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 8, bottom: 12),
+          padding: const EdgeInsetsDirectional.only(start: 8, bottom: 12),
           child: Text(
             title.toUpperCase(),
             style: TextStyle(
@@ -224,7 +225,7 @@ class RedactionSettingsPage extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            preview,
+            isolateLtr(context, preview),
             maxLines: compact ? 2 : 1,
             overflow: TextOverflow.fade,
             style: TextStyle(
@@ -293,15 +294,15 @@ class RedactionSettingsPage extends StatelessWidget {
       color: selected
           ? theme.colorScheme.primary.withValues(alpha: 0.14)
           : Colors.transparent,
-      borderRadius: BorderRadius.horizontal(
-        left: isFirst ? const Radius.circular(13) : Radius.zero,
-        right: isLast ? const Radius.circular(13) : Radius.zero,
+      borderRadius: BorderRadiusDirectional.horizontal(
+        start: isFirst ? const Radius.circular(13) : Radius.zero,
+        end: isLast ? const Radius.circular(13) : Radius.zero,
       ),
       child: InkWell(
-        borderRadius: BorderRadius.horizontal(
-          left: isFirst ? const Radius.circular(13) : Radius.zero,
-          right: isLast ? const Radius.circular(13) : Radius.zero,
-        ),
+        borderRadius: BorderRadiusDirectional.horizontal(
+          start: isFirst ? const Radius.circular(13) : Radius.zero,
+          end: isLast ? const Radius.circular(13) : Radius.zero,
+        ).resolve(Directionality.of(context)),
         onTap: () => toggle.onChanged(!toggle.value),
         child: Container(
           alignment: Alignment.center,

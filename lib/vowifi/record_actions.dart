@@ -172,7 +172,7 @@ Widget recordSwipe(
         : DismissDirection.horizontal,
     background: Container(
       color: Colors.red,
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       padding: const EdgeInsets.all(20),
       child: Text(
         voWifiL10n(context).voWifiDelete,
@@ -181,7 +181,7 @@ Widget recordSwipe(
     ),
     secondaryBackground: Container(
       color: Colors.blue,
-      alignment: Alignment.centerRight,
+      alignment: AlignmentDirectional.centerEnd,
       padding: const EdgeInsets.all(20),
       child: Text(
         voWifiL10n(context).voWifiRead,
@@ -206,7 +206,7 @@ Widget recordSwipe(
           )
         else if (unread)
           const Padding(
-            padding: EdgeInsets.only(right: 6),
+            padding: EdgeInsetsDirectional.only(end: 6),
             child: Icon(Icons.circle, size: 8, color: Colors.blue),
           ),
         Expanded(

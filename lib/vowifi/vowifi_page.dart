@@ -17,6 +17,7 @@ import 'inbox_page.dart';
 import 'call_history_page.dart';
 import 'privacy_redaction.dart';
 import '../settings/app_settings.dart';
+import '../utils/bidi.dart';
 
 class VoWifiPage extends StatefulWidget {
   const VoWifiPage({
@@ -349,7 +350,10 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
         audioState: _service.status['audio'] is Map
             ? _service.status['audio'] as Map
             : null,
-        peer: VoWifiPrivacy.phoneNumber(_service.call['peer'] as String? ?? ''),
+        peer: isolateLtr(
+          context,
+          VoWifiPrivacy.phoneNumber(_service.call['peer'] as String? ?? ''),
+        ),
         status: _stateLabel(_service.call['state'] as String? ?? ''),
         error: _actionError == null
             ? null
@@ -365,8 +369,11 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
     if (widget.communicationOnly && _section == 1 && !_service.inCall) {
       return AppleDialer(
         number: _peer.text,
-        line: VoWifiPrivacy.phoneNumber(
-          _service.ownNumberDisplay ?? voWifiL10n(context).voWifiWiFiCalling,
+        line: isolateLtr(
+          context,
+          VoWifiPrivacy.phoneNumber(
+            _service.ownNumberDisplay ?? voWifiL10n(context).voWifiWiFiCalling,
+          ),
         ),
         status: _service.checkingConnection ? _statusLabel() : null,
         onBack: _leave,
@@ -720,6 +727,8 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                   Expanded(
                     child: SelectableText(
                       VoWifiPrivacy.phoneNumber(ownNumber),
+                      textDirection: TextDirection.ltr,
+                      textAlign: ambientStartAlign(context),
                       key: const ValueKey('vowifi-own-number'),
                       onTap: VoWifiPrivacy.isEnabled ? null : _copyOwnNumber,
                       style: theme.textTheme.titleLarge?.copyWith(
@@ -1044,6 +1053,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
     key: const ValueKey('vowifi-phone-number'),
     controller: _peer,
     focusNode: _peerFocus,
+    textDirection: TextDirection.ltr,
     keyboardType: TextInputType.phone,
     style: Theme.of(
       context,
@@ -1198,7 +1208,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                 ),
               ),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: IconButton(
                   tooltip: voWifiL10n(context).voWifiDeleteDigit,
                   icon: const Icon(CupertinoIcons.delete_left),
@@ -1447,7 +1457,9 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
         ? ''
         : '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
     return Align(
-      alignment: outgoing ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: outgoing
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 320),
         child: Container(
@@ -1459,11 +1471,11 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                 : CupertinoColors.tertiarySystemGroupedBackground.resolveFrom(
                     context,
                   ),
-            borderRadius: BorderRadius.only(
-              topLeft: const Radius.circular(18),
-              topRight: const Radius.circular(18),
-              bottomLeft: Radius.circular(outgoing ? 18 : 5),
-              bottomRight: Radius.circular(outgoing ? 5 : 18),
+            borderRadius: BorderRadiusDirectional.only(
+              topStart: const Radius.circular(18),
+              topEnd: const Radius.circular(18),
+              bottomStart: Radius.circular(outgoing ? 18 : 5),
+              bottomEnd: Radius.circular(outgoing ? 5 : 18),
             ),
           ),
           child: Column(
@@ -1482,7 +1494,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
               ),
               const SizedBox(height: 4),
               Text(
-                '${outgoing ? voWifiL10n(context).voWifiTo : voWifiL10n(context).voWifiFrom} ${VoWifiPrivacy.phoneNumber(message['peer'] as String? ?? '')}  ·  $state${time.isEmpty ? '' : '  ·  $time'}',
+                '${outgoing ? voWifiL10n(context).voWifiTo : voWifiL10n(context).voWifiFrom} ${isolateLtr(context, VoWifiPrivacy.phoneNumber(message['peer'] as String? ?? ''))}  ·  $state${time.isEmpty ? '' : '  ·  $time'}',
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: outgoing
                       ? theme.colorScheme.onPrimary.withValues(alpha: 0.78)
@@ -1587,6 +1599,8 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
               ),
               SelectableText(
                 VoWifiPrivacy.phoneNumber(call['peer'] as String? ?? ''),
+                textDirection: TextDirection.ltr,
+                textAlign: ambientStartAlign(context),
                 style: theme.textTheme.titleLarge,
               ),
               if (_service.bridged)

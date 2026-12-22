@@ -13,6 +13,7 @@ import '../utils/profile_redaction.dart';
 import '../theme/app_theme.dart';
 import '../settings/app_settings.dart';
 import 'package:logging/logging.dart';
+import '../utils/bidi.dart';
 
 class EstkDatabase {
   static final EstkDatabase _instance = EstkDatabase._internal();
@@ -418,7 +419,7 @@ class EstkPlugin extends ProfilePlugin implements SessionPlugin {
 
                 // Close button
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: TextButton(
                     onPressed: () => Navigator.pop(context),
                     style: TextButton.styleFrom(
@@ -521,7 +522,7 @@ class EstkPlugin extends ProfilePlugin implements SessionPlugin {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    ProfileRedaction.redactEid(eid),
+                    isolateLtr(context, ProfileRedaction.redactEid(eid)),
                     style: AppTheme.mono(
                       TextStyle(
                         fontSize: 13,

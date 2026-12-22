@@ -187,7 +187,10 @@ class SettingsPage extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Align(alignment: Alignment.centerRight, child: child),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: child,
+                    ),
                   ],
                 )
               : Row(
@@ -436,7 +439,7 @@ class SettingsPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 8, bottom: 12),
+            padding: const EdgeInsetsDirectional.only(start: 8, bottom: 12),
             child: Text(
               title.toUpperCase(),
               style: TextStyle(
@@ -602,6 +605,7 @@ class SettingsPage extends StatelessWidget {
     final List<Map<String, String>> languages = [
       {'code': 'null', 'name': l10n.systemLanguage},
       {'code': 'en', 'name': 'English'},
+      {'code': 'ar', 'name': 'العربية'},
       {'code': 'de', 'name': 'Deutsch'},
       {'code': 'es', 'name': 'Español'},
       {'code': 'fr', 'name': 'Français'},

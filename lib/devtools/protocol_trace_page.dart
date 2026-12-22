@@ -137,7 +137,7 @@ class _ProtocolTracePageState extends State<ProtocolTracePage> {
                   (_Filter.failed, 'Failed'),
                 ])
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: ChoiceChip(
                       label: Text(label),
                       selected: _filter == filter,

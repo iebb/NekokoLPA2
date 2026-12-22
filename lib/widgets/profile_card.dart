@@ -16,6 +16,7 @@ import '../services/profile_size_prediction_service.dart';
 import '../plugins/plugin_manager.dart';
 import 'profile_card_bottom.dart';
 import '../utils/profile_redaction.dart';
+import '../utils/bidi.dart';
 
 class _Base64ImageCache {
   static const int _maxEntries = 128;
@@ -151,7 +152,10 @@ class ProfileCard extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 1),
                                     Text(
-                                      IccidFormatter.forDisplay(displayIccid),
+                                      isolateLtr(
+                                        context,
+                                        IccidFormatter.forDisplay(displayIccid),
+                                      ),
                                       style: TextStyle(
                                         fontSize: 11,
                                         color: theme.colorScheme.onSurface
@@ -244,9 +248,9 @@ class ProfileCard extends StatelessWidget {
 
                         // Absolute Positioned Storage Badge
                         if (eid != null)
-                          Positioned(
+                          PositionedDirectional(
                             bottom: 2,
-                            right: 16,
+                            end: 16,
                             child: ProfileSizeBadge(
                               eid: eid!,
                               profile: profile,
@@ -485,8 +489,8 @@ class ProfileCard extends StatelessWidget {
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.easeInOut,
                 alignment: profile.enabled
-                    ? Alignment.centerRight
-                    : Alignment.centerLeft,
+                    ? AlignmentDirectional.centerEnd
+                    : AlignmentDirectional.centerStart,
                 child: Container(
                   width: 20,
                   height: 20,
@@ -523,7 +527,7 @@ class ProfileIcon extends StatelessWidget {
     final theme = Theme.of(context);
     final settings = AppSettings();
     final size = isCompact ? 40.0 : 48.0;
-    final margin = EdgeInsets.only(right: isCompact ? 12 : 16);
+    final margin = EdgeInsetsDirectional.only(end: isCompact ? 12 : 16);
     final radius = isCompact ? 10.0 : 12.0;
 
     if (ProfileRedaction.hideIcon) {
@@ -647,7 +651,7 @@ class ProfileIcon extends StatelessWidget {
   Widget _buildNekokoIcon(
     ThemeData theme,
     double size,
-    EdgeInsets margin,
+    EdgeInsetsGeometry margin,
     double radius,
     bool isCompact,
     bool loadProfileIcons,
@@ -822,7 +826,7 @@ class ProfileIcon extends StatelessWidget {
     bool loadProfileIcons,
     bool hasProfileIcon,
     double size,
-    EdgeInsets margin,
+    EdgeInsetsGeometry margin,
     double radius,
     bool useNekokoIcons,
   ) {
@@ -856,7 +860,7 @@ class ProfileIcon extends StatelessWidget {
 
   Widget _buildPlaceholderIcon(ThemeData theme, bool isCompact) {
     final size = isCompact ? 40.0 : 48.0;
-    final margin = EdgeInsets.only(right: isCompact ? 12 : 16);
+    final margin = EdgeInsetsDirectional.only(end: isCompact ? 12 : 16);
     final radius = isCompact ? 10.0 : 12.0;
 
     return Container(
@@ -882,7 +886,7 @@ class ProfileIcon extends StatelessWidget {
   Widget _buildRandomizedIcon(
     ThemeData theme,
     double size,
-    EdgeInsets margin,
+    EdgeInsetsGeometry margin,
     double radius,
   ) {
     const icons = <IconData>[

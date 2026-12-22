@@ -10,6 +10,7 @@ import 'message_store.dart';
 import 'conversations.dart';
 import 'privacy_redaction.dart';
 import '../settings/app_settings.dart';
+import '../utils/bidi.dart';
 
 /// Reads committed messages without acquiring a reader or starting another IMS
 /// session. It remains usable after disconnecting a reader or restarting iOS.
@@ -173,7 +174,7 @@ class _VoWifiInboxPageState extends State<VoWifiInboxPage> {
       bottomNavigationBar: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 16, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 16, 12),
           child: CommunicationGlass(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -222,7 +223,7 @@ class _VoWifiInboxPageState extends State<VoWifiInboxPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   voWifiL10n(context).voWifiMessages,
                   style: theme.textTheme.headlineLarge?.copyWith(
@@ -321,7 +322,10 @@ class _VoWifiInboxPageState extends State<VoWifiInboxPage> {
                           children: [
                             Expanded(
                               child: Text(
-                                VoWifiPrivacy.phoneNumber(group.peer),
+                                isolateLtr(
+                                  context,
+                                  VoWifiPrivacy.phoneNumber(group.peer),
+                                ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.titleMedium?.copyWith(
@@ -418,7 +422,7 @@ class _VoWifiInboxPageState extends State<VoWifiInboxPage> {
             onPressed: () => setState(() => _conversation = null),
           ),
           title: Text(
-            VoWifiPrivacy.phoneNumber(key.$2),
+            isolateLtr(context, VoWifiPrivacy.phoneNumber(key.$2)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -434,8 +438,8 @@ class _VoWifiInboxPageState extends State<VoWifiInboxPage> {
                       .map(
                         (row) => Align(
                           alignment: row['direction'] == 'outgoing'
-                              ? Alignment.centerRight
-                              : Alignment.centerLeft,
+                              ? AlignmentDirectional.centerEnd
+                              : AlignmentDirectional.centerStart,
                           child: FractionallySizedBox(
                             widthFactor: .88,
                             child: _messageTile(row),
@@ -498,6 +502,8 @@ class _VoWifiInboxPageState extends State<VoWifiInboxPage> {
             children: [
               SelectableText(
                 VoWifiPrivacy.phoneNumber(message['peer'] as String? ?? ''),
+                textDirection: TextDirection.ltr,
+                textAlign: ambientStartAlign(context),
                 style: theme.textTheme.titleMedium,
               ),
               const SizedBox(height: 8),

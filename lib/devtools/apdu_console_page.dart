@@ -360,7 +360,7 @@ class _ApduConsolePageState extends State<ApduConsolePage> {
           '$status  ${result.elapsed.inMilliseconds} ms',
           style: TextStyle(color: result.ok ? null : scheme.error),
         ),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 8, 12),
+        childrenPadding: const EdgeInsetsDirectional.fromSTEB(16, 0, 8, 12),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SelectableText(

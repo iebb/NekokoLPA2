@@ -13,6 +13,7 @@ import '../widgets/styled_header_scaffold.dart';
 import 'package:flutter/services.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/profile_manager.dart';
+import '../utils/bidi.dart';
 
 class NotificationHistoryPage extends StatefulWidget {
   const NotificationHistoryPage({super.key});
@@ -199,14 +200,14 @@ class _NotificationHistoryPageState extends State<NotificationHistoryPage> {
                   _detailRow(
                     context,
                     AppLocalizations.of(context)!.eid,
-                    ProfileRedaction.redactEid(record.eid),
+                    isolateLtr(context, ProfileRedaction.redactEid(record.eid)),
                   ),
                   _detailRow(
                     context,
                     AppLocalizations.of(context)!.iccid,
-                    ProfileRedaction.redactIccid(
+                    isolateLtr(context, ProfileRedaction.redactIccid(
                       IccidFormatter.forDisplay(record.iccid),
-                    ),
+                    )),
                   ),
                   _detailRow(
                     context,
@@ -595,7 +596,7 @@ class _NotificationHistoryPageState extends State<NotificationHistoryPage> {
                                                     const SizedBox(width: 6),
                                                     Expanded(
                                                       child: Text(
-                                                        displayIccid,
+                                                        isolateLtr(context, displayIccid),
                                                         style: TextStyle(
                                                           fontSize: 12,
                                                           color:

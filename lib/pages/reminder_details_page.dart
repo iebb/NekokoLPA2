@@ -6,6 +6,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/styled_header_scaffold.dart';
 
 import '../l10n/app_localizations.dart';
+import '../utils/bidi.dart';
 
 class ReminderDetailsPage extends StatefulWidget {
   final String iccid;
@@ -161,20 +162,20 @@ class _ReminderDetailsPageState extends State<ReminderDetailsPage> {
                   _buildDetailRow(
                     context,
                     l10n.iccid,
-                    IccidFormatter.forDisplay(
+                    isolateLtr(context, IccidFormatter.forDisplay(
                       ProfileRedaction.redactIccid(p.iccid),
-                    ),
+                    )),
                   ),
                   _buildDetailRow(
                     context,
                     "EID",
-                    IccidFormatter.forDisplay(
+                    isolateLtr(context, IccidFormatter.forDisplay(
                       widget.eid.isNotEmpty
                           ? ProfileRedaction.redactEid(widget.eid)
                           : (p.eid == null
                               ? l10n.unavailable
                               : ProfileRedaction.redactEid(p.eid!)),
-                    ),
+                    )),
                   ), // Use notification EID if valid
                   _buildDetailRow(
                     context,

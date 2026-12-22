@@ -28,6 +28,7 @@ import '../plugins/plugin_manager.dart';
 import '../logic/download_checks.dart';
 import '../utils/friendly_error.dart';
 import '../widgets/restriction_notice.dart';
+import '../utils/bidi.dart';
 
 class BatchDownloadItem {
   final String lpa;
@@ -830,7 +831,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Text(
-                      "${l10n.remainingSpace}: ${SizeFormatter.format(_remainingSpace!)}",
+                      "${l10n.remainingSpace}: ${isolateLtr(context, SizeFormatter.format(_remainingSpace!))}",
                       style: TextStyle(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
@@ -847,7 +848,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
                         Row(
                           children: [
                             Text(
-                              "${l10n.estimatedDownloadSize}: ${SizeFormatter.format(_totalPredictedSize)}",
+                              "${l10n.estimatedDownloadSize}: ${isolateLtr(context, SizeFormatter.format(_totalPredictedSize))}",
                               style: TextStyle(
                                 color: theme.colorScheme.onSurface.withValues(
                                   alpha: 0.6,
@@ -1117,8 +1118,11 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
                                       DataCell(
                                         Text(
                                           item.iccid != null
-                                              ? ProfileRedaction.redactIccid(
-                                                  item.iccid!,
+                                              ? isolateLtr(
+                                                  context,
+                                                  ProfileRedaction.redactIccid(
+                                                    item.iccid!,
+                                                  ),
                                                 )
                                               : '-',
                                         ),
@@ -1126,7 +1130,12 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
                                       DataCell(
                                         Text(
                                           item.size != null
-                                              ? SizeFormatter.format(item.size!)
+                                              ? isolateLtr(
+                                                  context,
+                                                  SizeFormatter.format(
+                                                    item.size!,
+                                                  ),
+                                                )
                                               : '-',
                                         ),
                                       ),

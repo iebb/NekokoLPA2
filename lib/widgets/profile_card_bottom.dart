@@ -3,6 +3,7 @@ import '../models/profile_card_bottom_data.dart';
 import '../theme/app_theme.dart';
 import '../utils/profile_redaction.dart';
 import '../utils/size_formatter.dart';
+import '../utils/bidi.dart';
 
 class ProfileCardBottom extends StatelessWidget {
   final Color themeColor;
@@ -86,7 +87,7 @@ class ProfileCardBottom extends StatelessWidget {
                           const SizedBox(width: 4),
                           Flexible(
                             child: Text(
-                              displayPhoneNumber!,
+                              isolateLtr(context, displayPhoneNumber!),
                               style: TextStyle(
                                 fontSize: 11,
                                 color: textColor,
@@ -111,7 +112,7 @@ class ProfileCardBottom extends StatelessWidget {
                     ),
                   if (balance != null)
                     Padding(
-                      padding: const EdgeInsets.only(left: 8.0),
+                      padding: const EdgeInsetsDirectional.only(start: 8.0),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 4,
@@ -122,7 +123,7 @@ class ProfileCardBottom extends StatelessWidget {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
-                          displayBalance!,
+                          isolateLtr(context, displayBalance!),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -180,7 +181,10 @@ class ProfileCardBottom extends StatelessWidget {
 
                           // Usage
                           Text(
-                            "${SizeFormatter.format(pkg.remainingBytes.toInt())} / ${SizeFormatter.format(pkg.totalBytes.toInt())}",
+                            isolateLtr(
+                              context,
+                              "${SizeFormatter.format(pkg.remainingBytes.toInt())} / ${SizeFormatter.format(pkg.totalBytes.toInt())}",
+                            ),
                             style: AppTheme.badgeTextStyle(context, iconColor)
                                 .copyWith(
                                   fontSize: 9,

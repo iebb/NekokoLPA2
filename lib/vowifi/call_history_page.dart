@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'call_store.dart';
 import 'privacy_redaction.dart';
 import '../settings/app_settings.dart';
+import '../utils/bidi.dart';
 
 class VoWifiCallHistoryPage extends StatefulWidget {
   const VoWifiCallHistoryPage({
@@ -287,6 +288,8 @@ class _VoWifiCallHistoryPageState extends State<VoWifiCallHistoryPage> {
                   peer.isEmpty
                       ? voWifiL10n(context).voWifiUnknownCaller
                       : VoWifiPrivacy.phoneNumber(peer),
+                  textDirection: TextDirection.ltr,
+                  textAlign: ambientStartAlign(context),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontSize: 17,
                     height: 1.3,

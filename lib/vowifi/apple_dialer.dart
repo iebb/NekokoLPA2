@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'privacy_redaction.dart';
 import 'glass_surface.dart';
+import '../utils/bidi.dart';
 
 // Explicit system aliases avoid inheriting Material font family or tracking.
 const _textStyle = TextStyle(
@@ -193,7 +194,10 @@ class AppleDialer extends StatelessWidget {
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: Text(
-                                        VoWifiPrivacy.phoneNumber(number),
+                                        isolateLtr(
+                                          context,
+                                          VoWifiPrivacy.phoneNumber(number),
+                                        ),
                                         key: const ValueKey(
                                           'apple-dial-number',
                                         ),

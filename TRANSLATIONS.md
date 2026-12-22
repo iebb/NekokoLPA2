@@ -1,7 +1,7 @@
 # Translations
 
 NekokoLPA 2 is translated on [Crowdin](https://crowdin.com/project/nekokolpa2).
-Only edit `l10n/app_en.arb` by hand. Crowdin owns the other nine ARB files;
+Only edit `l10n/app_en.arb` by hand. Crowdin owns the other ten ARB files;
 Flutter generates `lib/l10n/`. Missing translations fall back to English.
 
 ## Contributor workflow
@@ -9,7 +9,7 @@ Flutter generates `lib/l10n/`. Missing translations fall back to English.
 1. Add or change English messages and placeholder metadata in `l10n/app_en.arb`.
 2. Run `flutter gen-l10n` and `python3 scripts/check_l10n.py` from this repository.
 3. Push to `master`. [Crowdin Sync](.github/workflows/crowdin_sync.yml) detects
-   English changes, uploads the existing Crowdin source file, downloads all nine
+   English changes, uploads the existing Crowdin source file, downloads all ten
    locales, regenerates localizations and commits them directly to this repository.
 
 No Kasutera pointer move or private GitHub token is needed. The workflow uses

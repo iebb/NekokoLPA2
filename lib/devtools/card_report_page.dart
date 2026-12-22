@@ -160,10 +160,10 @@ class _CardReportPageState extends State<CardReportPage> {
       title: Text(answer.query.title),
       subtitle: Text(summary),
       shape: const Border(),
-      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 8, 12),
+      childrenPadding: const EdgeInsetsDirectional.fromSTEB(16, 0, 8, 12),
       children: [
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: DecodedMessageView(data: answer.response!, isResponse: true),
         ),
       ],

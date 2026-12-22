@@ -139,8 +139,8 @@ class _AidSettingsPageState extends State<AidSettingsPage> {
                   direction: DismissDirection.endToStart,
                   onDismissed: (_) => _removeAid(index),
                   background: Container(
-                    alignment: Alignment.centerRight,
-                    padding: const EdgeInsets.only(right: 20),
+                    alignment: AlignmentDirectional.centerEnd,
+                    padding: const EdgeInsetsDirectional.only(end: 20),
                     decoration: BoxDecoration(
                       color: Colors.red,
                       borderRadius: BorderRadius.circular(12),

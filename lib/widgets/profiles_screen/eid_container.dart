@@ -3,6 +3,7 @@ import '../../theme/app_theme.dart';
 import '../../models/asn1/rsp_definitions.g.dart';
 import '../../utils/size_formatter.dart';
 import '../../utils/profile_redaction.dart';
+import '../../utils/bidi.dart';
 
 class EidContainer extends StatefulWidget {
   final String? eid;
@@ -109,7 +110,9 @@ class _EidContainerState extends State<EidContainer> {
                         ],
                         Flexible(
                           child: Text(
-                            eid != null ? _maskEid(eid) : (status ?? ""),
+                            eid != null
+                                ? isolateLtr(context, _maskEid(eid))
+                                : (status ?? ""),
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: eid != null
@@ -150,8 +153,11 @@ class _EidContainerState extends State<EidContainer> {
                                 ),
                               ),
                               TextSpan(
-                                text: SizeFormatter.format(
-                                  extCardResource!.freeNonVolatileMemory ?? 0,
+                                text: isolateLtr(
+                                  context,
+                                  SizeFormatter.format(
+                                    extCardResource!.freeNonVolatileMemory ?? 0,
+                                  ),
                                 ),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
@@ -168,8 +174,11 @@ class _EidContainerState extends State<EidContainer> {
                                 ),
                               ),
                               TextSpan(
-                                text: SizeFormatter.format(
-                                  extCardResource!.freeVolatileMemory ?? 0,
+                                text: isolateLtr(
+                                  context,
+                                  SizeFormatter.format(
+                                    extCardResource!.freeVolatileMemory ?? 0,
+                                  ),
                                 ),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
@@ -189,8 +198,11 @@ class _EidContainerState extends State<EidContainer> {
                       // On tiny screens, just show the free space value
                       Flexible(
                         child: Text(
-                          SizeFormatter.format(
-                            extCardResource!.freeNonVolatileMemory ?? 0,
+                          isolateLtr(
+                            context,
+                            SizeFormatter.format(
+                              extCardResource!.freeNonVolatileMemory ?? 0,
+                            ),
                           ),
                           style: TextStyle(
                             fontSize: 12,

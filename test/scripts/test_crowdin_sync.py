@@ -15,7 +15,7 @@ class CrowdinMigrationTest(unittest.TestCase):
         self.assertEqual(sync.SOURCE_REL, 'l10n/app_en.arb')
         self.assertEqual(sync.PROJECT_ID, 876432)
         self.assertEqual(sync.FILE_ID, 5)
-        self.assertEqual(len(sync.MANAGED_FILES), 9)
+        self.assertEqual(len(sync.MANAGED_FILES), 10)
     def test_bundle_writes_only_managed_locales_and_preserves_english(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
