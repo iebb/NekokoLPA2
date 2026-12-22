@@ -19,9 +19,6 @@ class AppTheme {
           seedColor: kPrimaryColor,
           brightness: isDark ? Brightness.dark : Brightness.light,
         ),
-        textTheme: GoogleFonts.interTextTheme(
-          isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme,
-        ),
         // Eliminating borders for MD3 stock theme as requested
         inputDecorationTheme: const InputDecorationTheme(
           border: InputBorder.none,
@@ -518,6 +515,10 @@ class AppTheme {
     return GoogleFonts.googleSansTextTheme(base);
   }
 
-  static TextStyle mono([TextStyle? base]) =>
-      GoogleFonts.ibmPlexMono(textStyle: base);
+  /// Only the regular weight is bundled. Asking the package for another one
+  /// makes it download the font, so the engine thickens the regular instead.
+  static TextStyle mono([TextStyle? base]) => GoogleFonts.ibmPlexMono(
+    textStyle: base,
+    fontWeight: FontWeight.w400,
+  ).copyWith(fontWeight: base?.fontWeight);
 }
