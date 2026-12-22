@@ -599,9 +599,10 @@ class SettingsPage extends StatelessWidget {
     final settings = AppSettings();
     final l10n = AppLocalizations.of(context)!;
 
-    final List<Map<String, String>> languages = [
+        final List<Map<String, String>> languages = [
       {'code': 'null', 'name': l10n.systemLanguage},
       {'code': 'en', 'name': 'English'},
+      {'code': 'ar', 'name': 'العربية'},
       {'code': 'de', 'name': 'Deutsch'},
       {'code': 'es', 'name': 'Español'},
       {'code': 'fr', 'name': 'Français'},
@@ -612,6 +613,7 @@ class SettingsPage extends StatelessWidget {
       {'code': 'zh', 'name': '简体中文'},
       {'code': 'zh_TW', 'name': '繁體中文'},
     ];
+
 
     return _buildResponsiveTile(
       context,
