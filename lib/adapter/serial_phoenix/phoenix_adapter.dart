@@ -6,7 +6,7 @@ import 'package:logging/logging.dart';
 import '../../utils/hex_utils.dart';
 import '../../utils/platform_adapter.dart';
 import '../euicc_adapter.dart';
-import 'phoenix_link.dart';
+import 'phoenix_link_stub.dart' if (dart.library.io) 'phoenix_link.dart';
 
 /// Reader support for Phoenix / Smartmouse style serial smart card readers.
 ///

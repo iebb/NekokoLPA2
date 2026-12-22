@@ -15,6 +15,10 @@ on:
         description: Published stable app tag; leave empty for latest
         type: string
         required: false
+      source_ref:
+        description: Build this commit instead of the release tag, for a web-only fix; its version must match
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -51,8 +55,13 @@ jobs:
         if: steps.release.outputs.deploy == 'true'
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.release.outputs.sha }}
+          ref: ${{ inputs.source_ref || steps.release.outputs.sha }}
           path: release-app
+
+      - name: Record the source commit
+        if: steps.release.outputs.deploy == 'true'
+        id: source
+        run: echo "sha=$(git -C release-app rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up Flutter
         if: steps.release.outputs.deploy == 'true'
@@ -93,5 +102,5 @@ jobs:
           wranglerVersion: '4.103.0'
           command: >-
             pages deploy release-app/build/web --project-name weblpa
-            --branch release --commit-hash ${{ steps.release.outputs.sha }}
+            --branch release --commit-hash ${{ steps.source.outputs.sha }}
             --commit-message "Release ${{ steps.release.outputs.version }}"
