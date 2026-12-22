@@ -57,7 +57,7 @@ func TestRTPPayloadRejectsMalformedExtension(t *testing.T) {
 func TestParsedRTPPacketCarriesSequenceTimestampAndMarker(t *testing.T) {
 	packet := append([]byte{0x80, 0x80 | 97, 0x12, 0x34, 0, 0, 0x56, 0x78, 0, 0, 0, 1}, []byte{0xf0, 0x3c}...)
 	parsed, ok := parseRTPPacket(packet)
-	if !ok || parsed.payloadType != 97 || parsed.sequence != 0x1234 || parsed.timestamp != 0x5678 || parsed.ssrc != 1 || !parsed.marker {
+	if !ok || parsed.PayloadType != 97 || parsed.Sequence != 0x1234 || parsed.Timestamp != 0x5678 || parsed.SSRC != 1 || !parsed.Marker {
 		t.Fatalf("parsed RTP = %#v ok=%v", parsed, ok)
 	}
 }
@@ -162,14 +162,14 @@ func TestSendDTMFUsesNegotiatedRFC4733Payload(t *testing.T) {
 			t.Fatal(readErr)
 		}
 		packet, ok := parseRTPPacket(buffer[:n])
-		if !ok || packet.payloadType != 110 || packet.sequence != uint16(40+index) || packet.timestamp != 8_000 {
+		if !ok || packet.PayloadType != 110 || packet.Sequence != uint16(40+index) || packet.Timestamp != 8_000 {
 			t.Fatalf("event packet %d = %#v ok=%v", index, packet, ok)
 		}
-		if len(packet.payload) != 4 || packet.payload[0] != 1 {
-			t.Fatalf("event payload %d = %x", index, packet.payload)
+		if len(packet.Payload) != 4 || packet.Payload[0] != 1 {
+			t.Fatalf("event payload %d = %x", index, packet.Payload)
 		}
-		if (packet.payload[1]&0x80 != 0) != (index >= 4) {
-			t.Fatalf("event end bit at packet %d = %x", index, packet.payload[1])
+		if (packet.Payload[1]&0x80 != 0) != (index >= 4) {
+			t.Fatalf("event end bit at packet %d = %x", index, packet.Payload[1])
 		}
 	}
 	if err := <-errChannel; err != nil {

@@ -22,6 +22,7 @@ import (
 	"proletarius.local/core/internal/vowifi/carrier"
 	"proletarius.local/core/internal/vowifi/imscore"
 	"proletarius.local/core/internal/vowifi/messaging"
+	"proletarius.local/core/internal/vowifi/sipbridge"
 )
 
 // Host must execute every APDU batch under one reader/profile lease, handling
@@ -61,6 +62,8 @@ type engineConfig struct {
 	EPDGPort  int    `json:"epdg_port"`
 	Proxy     string `json:"proxy"`
 	Overrides string `json:"carrier_overrides_yaml"`
+	// SIP optionally links this line to the user's SIP server.
+	SIP *sipbridge.Config `json:"sip"`
 }
 
 type runningSession struct {
@@ -68,11 +71,12 @@ type runningSession struct {
 	cancel          context.CancelFunc
 	done            chan struct{}
 	config          engineConfig
-	service         *imscore.Service // guarded by Engine.mu
-	checks          chan struct{}    // replaced for each IMS cycle; guarded by Engine.mu
-	checking        bool             // guarded by Engine.mu
-	checkRevision   uint64           // events arriving during a probe require another check
-	recoveryPending bool             // a failed verification is waiting for an existing call
+	service         *imscore.Service  // guarded by Engine.mu
+	checks          chan struct{}     // replaced for each IMS cycle; guarded by Engine.mu
+	checking        bool              // guarded by Engine.mu
+	checkRevision   uint64            // events arriving during a probe require another check
+	recoveryPending bool              // a failed verification is waiting for an existing call
+	bridge          *sipbridge.Bridge // set before serve starts, then read-only
 }
 
 // Engine owns one card generation and one in-process tunnel at a time.
@@ -95,6 +99,7 @@ type Engine struct {
 	audio                    *net.UDPConn
 	audioToken               string
 	audioPort                int
+	audioOpened              chan struct{} // closed when audio opens; guarded by mu
 	ikeAuthDiagnostic        *ikeAuthDiagnosticStatus
 	ikeAuthRequestDiagnostic *ikeAuthRequestDiagnosticStatus
 	connectionPolicy         *connectionPolicyStatus
@@ -133,6 +138,15 @@ func (e *Engine) Start(configJSON string) error {
 			return errors.New("proxy must be a SOCKS5 host:port")
 		}
 	}
+	if config.SIP != nil && config.SIP.Enabled {
+		sip, err := config.SIP.Normalize()
+		if err != nil {
+			return err
+		}
+		config.SIP = &sip
+	} else {
+		config.SIP = nil
+	}
 	e.mu.Lock()
 	if e.run != nil {
 		e.mu.Unlock()
@@ -140,6 +154,9 @@ func (e *Engine) Start(configJSON string) error {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	run := &runningSession{ctx: ctx, cancel: cancel, done: make(chan struct{}), config: config}
+	if config.SIP != nil {
+		run.bridge = sipbridge.New(*config.SIP, &bridgeLine{engine: e, run: run}, func() { e.bridgeChanged(run) })
+	}
 	e.run, e.phase, e.lastError, e.generation = run, "sim", "", config.Generation
 	e.retrying, e.terminal = false, false
 	e.ikeStage, e.attempt = "", 0
@@ -175,7 +192,9 @@ func (e *Engine) Stop() error {
 	return nil
 }
 
-func (e *Engine) Status() string {
+func (e *Engine) Status() string { return marshalJSON(e.statusSnapshot()) }
+
+func (e *Engine) statusSnapshot() map[string]any {
 	e.mu.Lock()
 	status := map[string]any{"type": "status", "phase": e.phase, "generation": e.generation, "registered": false, "messaging_ready": false, "call_ready": false, "carrier": e.carrierID, "epdg": e.epdg}
 	status["msisdn"], status["msisdn_source"] = "", ""
@@ -195,6 +214,9 @@ func (e *Engine) Status() string {
 	if e.lastError != "" {
 		status["error"] = e.lastError
 	}
+	if e.run != nil && e.run.bridge != nil {
+		status["sip"] = e.run.bridge.Status()
+	}
 	var service *imscore.Service
 	run := e.run
 	var card cardConfig
@@ -213,7 +235,7 @@ func (e *Engine) Status() string {
 		checking := run.checking
 		e.mu.Unlock()
 		if !current {
-			return marshalJSON(status)
+			return status
 		}
 		status["registered"] = ims["registered"]
 		status["checking_connection"] = checking
@@ -222,8 +244,11 @@ func (e *Engine) Status() string {
 		// The loopback bearer token is private to this core.
 		call.AudioToken, call.AudioPort = "", 0
 		status["call"] = call
+		// The app must neither ring nor open its audio for a call that the SIP
+		// side has taken.
+		status["bridged"] = run.bridge != nil && run.bridge.Owns()
 	}
-	return marshalJSON(status)
+	return status
 }
 
 func (e *Engine) emit(value any) {
@@ -253,7 +278,18 @@ func (e *Engine) phaseChanged(run *runningSession, phase string, err error) {
 }
 
 func (e *Engine) serve(run *runningSession) {
+	bridgeCtx, stopBridge := context.WithCancel(run.ctx)
+	bridgeDone := make(chan struct{})
+	if run.bridge != nil {
+		go func() { defer close(bridgeDone); run.bridge.Run(bridgeCtx) }()
+	} else {
+		close(bridgeDone)
+	}
 	defer func() {
+		// The bridge belongs to this run: it must not outlive a terminal
+		// failure, nor touch the line once the reader lease is released.
+		stopBridge()
+		<-bridgeDone
 		e.mu.Lock()
 		if e.run == run {
 			e.run = nil
@@ -543,7 +579,7 @@ func (e *Engine) connectCycle(run *runningSession, config engineConfig, effectiv
 	var renewalFailure error
 	ticker := time.NewTicker(250 * time.Millisecond)
 	defer ticker.Stop()
-	lastStatus := ""
+	var published statusPublisher
 	for {
 		select {
 		case <-ctx.Done():
@@ -624,10 +660,11 @@ func (e *Engine) connectCycle(run *runningSession, config engineConfig, effectiv
 				return renewalFailure
 			}
 			e.syncAudio(call)
-			status := e.Status()
-			if status != lastStatus {
-				e.host.OnEvent(status)
-				lastStatus = status
+			if run.bridge != nil {
+				run.bridge.Observe(bridgeCall(call))
+			}
+			if event, ok := published.next(e.statusSnapshot(), time.Now()); ok {
+				e.host.OnEvent(event)
 			}
 		}
 	}
@@ -724,6 +761,9 @@ func (e *Engine) Command(requestJSON string) (string, error) {
 	case "dial":
 		err = service.DialCall(ctx, request.Peer)
 	case "answer":
+		if run.bridge != nil && run.bridge.Owns() {
+			return "", errors.New("The call was answered on the SIP side")
+		}
 		err = service.AnswerCall(ctx)
 	case "reject":
 		err = service.RejectCall()

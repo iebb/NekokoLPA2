@@ -48,6 +48,11 @@ IMEI uses an app-generated identifier retained for this engine's lifetime,
 not the phone's unavailable hardware IMEI. Supplying a persisted override
 keeps the identity stable across app restarts.
 
+An optional `sip` object links the line to the user's SIP server: `enabled`,
+`server`, `transport` (`udp`, `tcp` or `tls`), `username`, `auth_user`,
+`password`, `forward_to` and `allow_outgoing`. See
+[the SIP bridge](../docs/sip-bridge.md). Start rejects an invalid account.
+
 Commands use `action` and an optional `generation`:
 
 | Action | Additional fields | Result |
@@ -76,6 +81,12 @@ Phases: `idle`, `sim`, `ike`, `ims`, `ready`, `failed`, `stopped`. Display actua
 readiness flags; phase `ready` alone is not a guarantee of usable SMS/media.
 Call states include `idle`, `outgoing`, `early`, `incoming`, `connecting`,
 `active`, `cancelling`, `ended`, `failed`; direction is `incoming`/`outgoing`.
+While a SIP server is configured, `sip` holds `state` (`connecting`,
+`registered`, `failed`) and an optional `error`. `bridged` is true while the
+current call belongs to the SIP side: the host keeps its audio closed, `answer`
+is refused, and `WritePCM`/`ReadPCM` carry nothing.
+Changes are sent at once. Changes in media counters alone are sent at most every
+five seconds; `Status()` always has current values.
 The private loopback audio bearer token is never exposed in status.
 
 While the current IMS session is registered, `msisdn` exposes the subscriber

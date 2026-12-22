@@ -15,6 +15,7 @@ import (
 	"github.com/1239t/swu-go/pkg/logger"
 	"github.com/emiago/sipgo/sip"
 	"github.com/google/uuid"
+	"proletarius.local/core/internal/vowifi/voicemedia"
 )
 
 type CallState struct {
@@ -34,6 +35,8 @@ type CallState struct {
 	RTPReceived          uint64 `json:"rtp_received"`
 	AudioDecodeErrors    uint64 `json:"audio_decode_errors"`
 	AudioTransportErrors uint64 `json:"audio_transport_errors"`
+	// RejectCode is the SIP status that refused an outgoing call.
+	RejectCode int `json:"-"`
 }
 
 // incomingCallDecisionTimeout bounds an unanswered inbound INVITE. It is
@@ -413,6 +416,7 @@ func (c *callRuntime) watchInvite(ctx context.Context, peer, callID string, cseq
 			default:
 				c.mu.Lock()
 				c.non2xxACK = true
+				c.state.RejectCode = int(response.StatusCode)
 				c.mu.Unlock()
 				if ack, err := c.buildRequest(sip.ACK, peer, callID, cseq, nil); err == nil {
 					_ = c.service.transportRuntime.enqueueWrite(ctx, ack)
@@ -1630,23 +1634,23 @@ func (c *callRuntime) runRTPDownlink(media net.PacketConn, audio *net.UDPConn) {
 		c.mu.Lock()
 		expectedPT := c.payloadType
 		c.mu.Unlock()
-		if decoded.payloadType != expectedPT {
+		if decoded.PayloadType != expectedPT {
 			continue
 		}
 		c.mu.Lock()
 		c.state.RTPReceived++
 		c.mu.Unlock()
-		if !haveSequence || decoded.ssrc != currentSSRC {
+		if !haveSequence || decoded.SSRC != currentSSRC {
 			// A media gateway handover can legitimately replace the SSRC and
 			// restart sequence numbering. Treat it as a new stream, not as a
 			// flood of stale/out-of-order packets.
 			haveSequence = false
-			currentSSRC = decoded.ssrc
+			currentSSRC = decoded.SSRC
 			lastPCM = lastPCM[:0]
 		}
 		missing := 0
 		if haveSequence {
-			delta := int16(decoded.sequence - lastSequence)
+			delta := int16(decoded.Sequence - lastSequence)
 			if delta <= 0 {
 				// Late and duplicated packets are more harmful than a concealed
 				// frame: decoding them would replay stale speech as a loud click.
@@ -1658,7 +1662,7 @@ func (c *callRuntime) runRTPDownlink(media net.PacketConn, audio *net.UDPConn) {
 				missing = min(int(delta)-1, 3)
 			}
 		}
-		lastSequence, haveSequence = decoded.sequence, true
+		lastSequence, haveSequence = decoded.Sequence, true
 		c.mu.Lock()
 		peer, token, codec, amr, amrOctetAligned := c.audioPeer, c.state.AudioToken, c.state.Codec, c.amr, c.amrOctetAligned
 		c.mu.Unlock()
@@ -1667,7 +1671,7 @@ func (c *callRuntime) runRTPDownlink(media net.PacketConn, audio *net.UDPConn) {
 		}
 		var pcm []byte
 		if codec == "AMR" {
-			amrPayload := decoded.payload
+			amrPayload := decoded.Payload
 			if !amrOctetAligned {
 				amrPayload, err = amrBandwidthEfficientToOctetAligned(amrPayload)
 			}
@@ -1686,7 +1690,7 @@ func (c *callRuntime) runRTPDownlink(media net.PacketConn, audio *net.UDPConn) {
 				continue
 			}
 		} else {
-			pcm = decodeG711(decoded.payload, true)
+			pcm = decodeG711(decoded.Payload, true)
 		}
 		for index := 0; index < missing; index++ {
 			concealed := concealPCMFrame(lastPCM, index+1)
@@ -1755,53 +1759,14 @@ func fadeInPCMFrame(frame []byte, samples int) {
 	}
 }
 
-type parsedRTPPacket struct {
-	payload     []byte
-	payloadType byte
-	sequence    uint16
-	timestamp   uint32
-	marker      bool
-	ssrc        uint32
+// parseRTPPacket and the G.711 helpers are shared with the SIP bridge leg.
+func parseRTPPacket(packet []byte) (voicemedia.RTPPacket, bool) {
+	return voicemedia.ParseRTP(packet)
 }
 
-func parseRTPPacket(packet []byte) (parsedRTPPacket, bool) {
-	if len(packet) < 12 || packet[0]>>6 != 2 {
-		return parsedRTPPacket{}, false
-	}
-	offset := 12 + int(packet[0]&0x0f)*4
-	if offset > len(packet) {
-		return parsedRTPPacket{}, false
-	}
-	if packet[0]&0x10 != 0 {
-		if offset+4 > len(packet) {
-			return parsedRTPPacket{}, false
-		}
-		extensionWords := int(binary.BigEndian.Uint16(packet[offset+2 : offset+4]))
-		offset += 4 + extensionWords*4
-		if offset > len(packet) {
-			return parsedRTPPacket{}, false
-		}
-	}
-	end := len(packet)
-	if packet[0]&0x20 != 0 {
-		padding := int(packet[len(packet)-1])
-		if padding == 0 || padding > end-offset {
-			return parsedRTPPacket{}, false
-		}
-		end -= padding
-	}
-	if offset >= end {
-		return parsedRTPPacket{}, false
-	}
-	return parsedRTPPacket{
-		payload:     packet[offset:end],
-		payloadType: packet[1] & 0x7f,
-		sequence:    binary.BigEndian.Uint16(packet[2:4]),
-		timestamp:   binary.BigEndian.Uint32(packet[4:8]),
-		marker:      packet[1]&0x80 != 0,
-		ssrc:        binary.BigEndian.Uint32(packet[8:12]),
-	}, true
-}
+func encodeG711(pcm []byte, alaw bool) []byte { return voicemedia.EncodeG711(pcm, alaw) }
+
+func decodeG711(data []byte, alaw bool) []byte { return voicemedia.DecodeG711(data, alaw) }
 
 // rtpPayload validates the RTP v2 header and strips CSRC, extension and padding.
 func rtpPayload(packet []byte) ([]byte, byte, bool) {
@@ -1809,103 +1774,7 @@ func rtpPayload(packet []byte) ([]byte, byte, bool) {
 	if !ok {
 		return nil, 0, false
 	}
-	return parsed.payload, parsed.payloadType, true
-}
-
-func encodeG711(pcm []byte, alaw bool) []byte {
-	out := make([]byte, len(pcm)/2)
-	for i := range out {
-		s := int16(binary.LittleEndian.Uint16(pcm[i*2:]))
-		if alaw {
-			out[i] = linearToALaw(s)
-		} else {
-			out[i] = linearToMuLaw(s)
-		}
-	}
-	return out
-}
-
-func decodeG711(data []byte, alaw bool) []byte {
-	out := make([]byte, len(data)*2)
-	for i, b := range data {
-		var s int16
-		if alaw {
-			s = aLawToLinear(b)
-		} else {
-			s = muLawToLinear(b)
-		}
-		binary.LittleEndian.PutUint16(out[i*2:], uint16(s))
-	}
-	return out
-}
-
-func linearToMuLaw(sample int16) byte {
-	s := int(sample)
-	sign := byte(0)
-	if s < 0 {
-		sign = 0x80
-		s = -s
-	}
-	if s > 32635 {
-		s = 32635
-	}
-	s += 132
-	exp := 7
-	for mask := 0x4000; exp > 0 && s&mask == 0; mask >>= 1 {
-		exp--
-	}
-	mant := (s >> (exp + 3)) & 0x0f
-	return ^(sign | byte(exp<<4) | byte(mant))
-}
-func muLawToLinear(v byte) int16 {
-	v = ^v
-	t := ((int(v) & 0x0f) << 3) + 132
-	t <<= (v & 0x70) >> 4
-	if v&0x80 != 0 {
-		return int16(132 - t)
-	}
-	return int16(t - 132)
-}
-func linearToALaw(sample int16) byte {
-	s := int(sample)
-	sign := byte(0x80)
-	if s < 0 {
-		sign = 0
-		s = -s - 1
-	}
-	if s > 32767 {
-		s = 32767
-	}
-	var exp int
-	if s >= 256 {
-		for v := s >> 8; v > 1; v >>= 1 {
-			exp++
-		}
-		exp++
-		if exp > 7 {
-			exp = 7
-		}
-	}
-	mant := byte((s >> uint(exp+3)) & 0x0f)
-	if exp == 0 {
-		mant = byte((s >> 4) & 0x0f)
-	}
-	return (sign | byte(exp<<4) | mant) ^ 0x55
-}
-func aLawToLinear(v byte) int16 {
-	v ^= 0x55
-	t := int(v&0x0f) << 4
-	exp := int((v & 0x70) >> 4)
-	if exp == 0 {
-		t += 8
-	} else {
-		t += 0x108
-		t <<= uint(exp - 1)
-	}
-	if v&0x80 == 0 {
-		return int16(-t)
-	}
-	return int16(t)
+	return parsed.Payload, parsed.PayloadType, true
 }
 
 func sipCallIDFromRequest(req *sip.Request) string {

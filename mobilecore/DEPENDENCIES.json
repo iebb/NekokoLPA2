@@ -477,9 +477,11 @@
         "proletarius.local/core/internal/vowifi/policy",
         "proletarius.local/core/internal/vowifi/sim",
         "proletarius.local/core/internal/vowifi/simauth",
+        "proletarius.local/core/internal/vowifi/sipbridge",
         "proletarius.local/core/internal/vowifi/socks5",
         "proletarius.local/core/internal/vowifi/subscriber",
-        "proletarius.local/core/internal/vowifi/voiceclient"
+        "proletarius.local/core/internal/vowifi/voiceclient",
+        "proletarius.local/core/internal/vowifi/voicemedia"
       ],
       "notices": [
         {
