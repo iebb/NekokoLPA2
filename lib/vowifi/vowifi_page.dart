@@ -50,6 +50,14 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
   final _epdg = TextEditingController();
   final _proxy = TextEditingController();
   final _imei = TextEditingController();
+  final _sipServer = TextEditingController();
+  final _sipUser = TextEditingController();
+  final _sipAuthUser = TextEditingController();
+  final _sipPassword = TextEditingController();
+  final _sipForwardTo = TextEditingController();
+  String _sipTransport = 'udp';
+  bool _sipEnabled = false;
+  bool _sipAllowOutgoing = false;
   final _peer = TextEditingController();
   final _message = TextEditingController();
   final _peerFocus = FocusNode();
@@ -108,6 +116,14 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
       _epdg.text = settings['epdg'] ?? '';
       _proxy.text = settings['proxy'] ?? '';
       _imei.text = settings['imei'] ?? '';
+      _sipEnabled = settings['sip_enabled'] == 'true';
+      _sipServer.text = settings['sip_server'] ?? '';
+      _sipTransport = settings['sip_transport'] ?? 'udp';
+      _sipUser.text = settings['sip_username'] ?? '';
+      _sipAuthUser.text = settings['sip_auth_user'] ?? '';
+      _sipPassword.text = settings['sip_password'] ?? '';
+      _sipForwardTo.text = settings['sip_forward_to'] ?? '';
+      _sipAllowOutgoing = settings['sip_allow_outgoing'] == 'true';
     } catch (error) {
       _showError(error);
     } finally {
@@ -168,6 +184,30 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
     }
   }
 
+  Map<String, String> _sipChanges() {
+    final values = {
+      'sip_enabled': '$_sipEnabled',
+      'sip_server': _sipServer.text.trim(),
+      'sip_transport': _sipTransport,
+      'sip_username': _sipUser.text.trim(),
+      'sip_auth_user': _sipAuthUser.text.trim(),
+      'sip_password': _sipPassword.text,
+      'sip_forward_to': _sipForwardTo.text.trim(),
+      'sip_allow_outgoing': '$_sipAllowOutgoing',
+    };
+    const defaults = {
+      'sip_enabled': 'false',
+      'sip_transport': 'udp',
+      'sip_allow_outgoing': 'false',
+    };
+    return {
+      for (final entry in values.entries)
+        if (entry.value !=
+            (_loadedSettings[entry.key] ?? defaults[entry.key] ?? ''))
+          entry.key: entry.value,
+    };
+  }
+
   Future<void> _start() async {
     if (_preparingStart || _service.busy || _service.active) return;
     final imei = _imei.text.trim();
@@ -176,6 +216,17 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
         StateError('IMEI must have 15 digits and a valid check digit'),
       );
       return;
+    }
+    if (_sipEnabled) {
+      // The engine checks the account fully; this avoids a SIM read first.
+      if (_sipServer.text.trim().isEmpty) {
+        _showError(StateError('SIP server must be a host name or host:port'));
+        return;
+      }
+      if (_sipUser.text.trim().isEmpty) {
+        _showError(StateError('SIP user name is missing or invalid'));
+        return;
+      }
     }
     setState(() {
       _actionError = null;
@@ -191,6 +242,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
         if (_proxy.text.trim() != (_loadedSettings['proxy'] ?? ''))
           'proxy': _proxy.text.trim(),
         if (imei != (_loadedSettings['imei'] ?? '')) 'imei': imei,
+        ..._sipChanges(),
       });
     } catch (error) {
       _showError(error);
@@ -263,7 +315,18 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
     _keypadController.dispose();
     // The application owner (or injected caller) owns the SIM/native bridge.
     // Disposing a view must not tear down registration or incoming SMS/calls.
-    for (final controller in [_epdg, _proxy, _imei, _peer, _message]) {
+    for (final controller in [
+      _epdg,
+      _proxy,
+      _imei,
+      _sipServer,
+      _sipUser,
+      _sipAuthUser,
+      _sipPassword,
+      _sipForwardTo,
+      _peer,
+      _message,
+    ]) {
       controller.dispose();
     }
     super.dispose();
@@ -278,7 +341,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
     final busy =
         _service.busy || _leaving || _settingsLoading || _preparingStart;
     final active = _service.active;
-    if (_service.inCall && !incoming) {
+    if (_service.inCall && !incoming && !_service.bridged) {
       return AppleActiveCall(
         startedAt: DateTime.tryParse(
           _service.call['started_at'] as String? ?? '',
@@ -694,6 +757,25 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                 ),
               ),
           ],
+          if (_service.sipBridge case final sip?) ...[
+            const SizedBox(height: 18),
+            Text(
+              voWifiL10n(context).voWifiSipBridge,
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              sip.error != null
+                  ? VoWifiPrivacy.identifiers(_errorLabel(sip.error!))
+                  : sip.state == 'registered'
+                  ? voWifiL10n(context).voWifiSipRegistered
+                  : voWifiL10n(context).voWifiSipConnecting,
+              key: const ValueKey('vowifi-sip-status'),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: sip.state == 'failed' ? theme.colorScheme.error : null,
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           if (_service.callReady && _service.messagingReady && error == null)
             ExpansionTile(
@@ -833,6 +915,8 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
         ),
         const SizedBox(height: 12),
+        _sipSettings(enabled: !active && !busy),
+        const SizedBox(height: 12),
         _pageWidth(
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -863,6 +947,98 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
       ],
     );
   }
+
+  // The settings sheet is its own route: this page's setState does not reach
+  // it, so its switches rebuild themselves.
+  Widget _sipSettings({required bool enabled}) => StatefulBuilder(
+    builder: (context, setSheetState) {
+      final theme = Theme.of(context);
+      final l10n = voWifiL10n(context);
+      return _surface(
+        ExpansionTile(
+          key: const ValueKey('vowifi-sip-settings'),
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(top: 12),
+          shape: const Border(),
+          collapsedShape: const Border(),
+          initiallyExpanded: _sipEnabled,
+          title: Text(l10n.voWifiSipBridge, style: theme.textTheme.titleMedium),
+          subtitle: Text(
+            l10n.voWifiSipBridgeDescription,
+            style: theme.textTheme.bodySmall,
+          ),
+          children: [
+            SwitchListTile.adaptive(
+              key: const ValueKey('vowifi-sip-enabled'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.voWifiSipBridge),
+              value: _sipEnabled,
+              onChanged: enabled
+                  ? (value) => setSheetState(() => _sipEnabled = value)
+                  : null,
+            ),
+            _setting(
+              _sipServer,
+              l10n.voWifiSipServer,
+              enabled: enabled,
+              hint: 'sip.example.com',
+              keyboard: TextInputType.url,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: SegmentedButton<String>(
+                key: const ValueKey('vowifi-sip-transport'),
+                segments: const [
+                  ButtonSegment(value: 'udp', label: Text('UDP')),
+                  ButtonSegment(value: 'tcp', label: Text('TCP')),
+                  ButtonSegment(value: 'tls', label: Text('TLS')),
+                ],
+                selected: {_sipTransport},
+                onSelectionChanged: enabled
+                    ? (value) =>
+                          setSheetState(() => _sipTransport = value.single)
+                    : null,
+              ),
+            ),
+            _setting(_sipUser, l10n.voWifiSipUserName, enabled: enabled),
+            _setting(
+              _sipAuthUser,
+              l10n.voWifiSipAuthUserOptional,
+              enabled: enabled,
+            ),
+            _setting(
+              _sipPassword,
+              l10n.voWifiSipPassword,
+              enabled: enabled,
+              obscureText: true,
+            ),
+            _setting(_sipForwardTo, l10n.voWifiSipForwardTo, enabled: enabled),
+            SwitchListTile.adaptive(
+              key: const ValueKey('vowifi-sip-allow-outgoing'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.voWifiSipAllowOutgoing),
+              subtitle: Text(
+                l10n.voWifiSipAllowOutgoingWarning,
+                style: theme.textTheme.bodySmall,
+              ),
+              value: _sipAllowOutgoing,
+              onChanged: enabled
+                  ? (value) => setSheetState(() => _sipAllowOutgoing = value)
+                  : null,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(
+                l10n.voWifiSipBridgeNote,
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+      );
+    },
+  );
 
   Widget _phoneField() => TextField(
     key: const ValueKey('vowifi-phone-number'),
@@ -1413,7 +1589,9 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                 VoWifiPrivacy.phoneNumber(call['peer'] as String? ?? ''),
                 style: theme.textTheme.titleLarge,
               ),
-              if (call['media_ready'] == true)
+              if (_service.bridged)
+                Text(voWifiL10n(context).voWifiSipCallBridged)
+              else if (call['media_ready'] == true)
                 Text(voWifiL10n(context).voWifiAudioConnected),
               const SizedBox(height: 8),
               Wrap(
@@ -1448,7 +1626,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                           : voWifiL10n(context).voWifiHangUp,
                     ),
                   ),
-                  if (!incoming)
+                  if (!incoming && !_service.bridged)
                     TextButton.icon(
                       onPressed: _showKeypad,
                       icon: const Icon(CupertinoIcons.circle_grid_3x3),

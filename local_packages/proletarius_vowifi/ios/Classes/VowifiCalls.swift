@@ -111,6 +111,13 @@ final class VowifiCalls: NSObject, CXProviderDelegate {
         let nextID = call["call_id"] as? String ?? ""
         let nextDirection = call["direction"] as? String ?? ""
         if !nextID.isEmpty, finishedCallIDs.contains(nextID) { return }
+        if status["bridged"] as? Bool == true {
+            // The SIP side has this call. Stop the ring here and leave the
+            // microphone and speaker alone; a dial of ours still waiting for
+            // the engine gets its own error.
+            if callUUID != nil, !awaitingEngine { finish(reason: .answeredElsewhere) }
+            return
+        }
         let terminal = ["idle", "unavailable", "ended", "failed", "rejected", "busy"].contains(nextState)
         if let currentID = callID, !currentID.isEmpty, !nextID.isEmpty, currentID != nextID { return }
         if terminal {

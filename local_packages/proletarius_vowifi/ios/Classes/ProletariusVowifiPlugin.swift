@@ -293,6 +293,15 @@ public final class ProletariusVowifiPlugin: NSObject, FlutterPlugin {
         switch call.method {
         case "reduceTransparency": result(UIAccessibility.isReduceTransparencyEnabled)
         case "status": refreshStatus(result: result)
+        case "loadSecret":
+            guard let key = call.arguments as? String else { result(FlutterMethodNotImplemented); return }
+            result(VowifiSecrets.load(key))
+        case "saveSecret":
+            guard let arguments = call.arguments as? [String: String],
+                  let key = arguments["key"], let value = arguments["value"] else {
+                result(FlutterMethodNotImplemented); return
+            }
+            do { try VowifiSecrets.save(key, value: value); result(nil) } catch { result(Self.flutterError(error)) }
         case "stop": stop(phase: "stopped", completion: result)
         case "start":
             guard let json = call.arguments as? String, let config = Self.object(json) else {
@@ -452,6 +461,10 @@ public final class ProletariusVowifiPlugin: NSObject, FlutterPlugin {
                         try engine.writePCM(frame)
                     }
                     self.beginPlayback(current, engine: engine)
+                    // iOS suspends the app once the screen locks, which would
+                    // take the SIP server's line down with it.
+                    let bridge = config["sip"] as? [String: Any]
+                    UIApplication.shared.isIdleTimerDisabled = bridge?["enabled"] as? Bool ?? false
                     self.recovery.started(runID: current.recoveryID)
                     self.scheduleRecovery()
                     result(status)
@@ -563,6 +576,7 @@ public final class ProletariusVowifiPlugin: NSObject, FlutterPlugin {
         current?.cancel()
         audio.stop()
         calls.endAll()
+        UIApplication.shared.isIdleTimerDisabled = false
         emitStatus(phase: phase, generation: current?.generation ?? 0)
         guard let current = current else {
             let waiters = stopWaiters; stopWaiters.removeAll()

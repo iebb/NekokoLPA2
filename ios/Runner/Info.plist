@@ -61,7 +61,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Use the microphone for Wi-Fi calls through your connected SIM reader.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Connect Wi-Fi calling through a local proxy when you configure one.</string>
+	<string>Connect Wi-Fi calling to a local proxy or SIP server when you configure one.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

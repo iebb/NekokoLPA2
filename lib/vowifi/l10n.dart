@@ -16,6 +16,30 @@ String localizedVoWifiError(
   "IMEI must have 15 digits and a valid check digit" => voWifiL10n(
     context,
   ).voWifiIMEIMustHave15DigitsAndAValidCheck,
+  "SIP server must be a host name or host:port" => voWifiL10n(
+    context,
+  ).voWifiSipServerInvalid,
+  "SIP user name is missing or invalid" => voWifiL10n(
+    context,
+  ).voWifiSipUserNameInvalid,
+  "SIP extension to ring is invalid" => voWifiL10n(
+    context,
+  ).voWifiSipForwardToInvalid,
+  "The SIP server refused the user name or password" => voWifiL10n(
+    context,
+  ).voWifiSipCredentialsRefused,
+  "The SIP server name could not be resolved" => voWifiL10n(
+    context,
+  ).voWifiSipServerNotResolved,
+  "The SIP server's certificate is not trusted" => voWifiL10n(
+    context,
+  ).voWifiSipCertificateNotTrusted,
+  "The SIP server did not answer" => voWifiL10n(
+    context,
+  ).voWifiSipServerDidNotAnswer,
+  "Could not save the SIP password" => voWifiL10n(
+    context,
+  ).voWifiSipCouldNotSavePassword,
   "Could not save Wi-Fi calling settings" => voWifiL10n(
     context,
   ).voWifiCouldNotSaveWiFiCallingSettings,

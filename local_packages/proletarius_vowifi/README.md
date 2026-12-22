@@ -20,7 +20,13 @@ propagates failures/cancellation to IMS, which can then withhold RP-ACK and
 allow carrier retry. Persist by `message_id` to tolerate a late commit followed
 by a retry. The subsequent `sms` event is a UI notification of committed data.
 
-Calls use CallKit. The app must contain `NSMicrophoneUsageDescription` and the
+`loadSecret` takes a key and returns its value or null; `saveSecret` takes `key`
+and `value`, where an empty value removes the entry. Both use the Keychain, on
+this device only. When `start` carries an enabled `sip` object, the screen stays
+on until the session stops.
+
+Calls use CallKit. A call with `bridged` set belongs to the user's SIP server:
+its ring here ends as answered elsewhere, and no audio session opens. The app must contain `NSMicrophoneUsageDescription` and the
 `audio` background mode. The audio session uses `playAndRecord`/`voiceChat`,
 receiver or headphones/Bluetooth HFP by default, with an optional `speaker`
 command. Native converts the negotiated hardware format (normally 48 kHz) to

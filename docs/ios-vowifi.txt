@@ -23,6 +23,9 @@ continuity, not UI branding. There is no private VoWiFi binary/helper process.
 The plugin observes application/scene and network lifecycle itself; AppDelegate
 does not acquire fork-specific appearance or reader-password channels.
 
+mobilecore/internal/vowifi/sipbridge/ optionally registers with the user's SIP
+server and joins its calls to the IMS line; see docs/sip-bridge.md.
+
 Security and the Three UK baseline
 ---------------------------------
 Protocol code is preserved from integration build 634, whose tester reported

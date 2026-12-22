@@ -6,6 +6,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// VoWiFi-specific settings; does not change the LPA's device identity.
 class VoWifiSettingsStore {
+  // The SIP password is not here: it belongs in the platform's secret storage.
+  static const _keys = [
+    'epdg',
+    'proxy',
+    'imei',
+    'sip_enabled',
+    'sip_server',
+    'sip_transport',
+    'sip_username',
+    'sip_auth_user',
+    'sip_forward_to',
+    'sip_allow_outgoing',
+  ];
+
   Future<Map<String, String>> load(
     String scope, {
     Map<String, String> defaults = const {},
@@ -17,7 +31,7 @@ class VoWifiSettingsStore {
       final decoded = jsonDecode(raw);
       if (decoded is Map) {
         values = {
-          for (final key in ['epdg', 'proxy', 'imei'])
+          for (final key in _keys)
             if (decoded[key] is String) key: decoded[key] as String,
         };
       }
@@ -35,7 +49,7 @@ class VoWifiSettingsStore {
     Map<String, String> defaults = const {},
   }) async {
     final values = await load(scope, defaults: defaults);
-    for (final key in ['epdg', 'proxy', 'imei']) {
+    for (final key in _keys) {
       if (changes[key] is String) {
         final value = (changes[key] as String).trim();
         if (key == 'imei') {
@@ -62,6 +76,27 @@ class VoWifiSettingsStore {
       throw StateError('Could not save Wi-Fi calling settings');
     }
   }
+
+  /// Names the SIP password of [scope] in the platform's secret storage.
+  static String secretKey(String scope) =>
+      'sip.${sha256.convert(utf8.encode(scope))}';
+
+  /// The engine's `sip` object, or null while the bridge is off.
+  static Map<String, dynamic>? sipConfig(
+    Map<String, String> settings,
+    String password,
+  ) => settings['sip_enabled'] != 'true'
+      ? null
+      : {
+          'enabled': true,
+          'server': settings['sip_server'] ?? '',
+          'transport': settings['sip_transport'] ?? 'udp',
+          'username': settings['sip_username'] ?? '',
+          'auth_user': settings['sip_auth_user'] ?? '',
+          'password': password,
+          'forward_to': settings['sip_forward_to'] ?? '',
+          'allow_outgoing': settings['sip_allow_outgoing'] == 'true',
+        };
 
   String _key(String scope) =>
       'vowifi.settings.${sha256.convert(utf8.encode(scope))}';
