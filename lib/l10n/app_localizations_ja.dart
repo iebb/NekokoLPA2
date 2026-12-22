@@ -9,11 +9,11 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get addBluetoothReader => 'Add Bluetooth reader';
+  String get addBluetoothReader => 'Bluetooth リーダーを追加';
 
   @override
   String get bluetoothSetupFailed =>
-      'Unable to set up the Bluetooth reader. Check that Bluetooth is on and the reader is nearby, then try again.';
+      'Bluetooth リーダーを設定できませんでした。Bluetooth がオンで、リーダーが近くにあることを確認してから、もう一度お試しください。';
 
   @override
   String get settingsTitle => '設定';
@@ -207,11 +207,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ccidReaderSubtitle => 'USB スマートカードリーダーと PC/SC デバイス';
 
   @override
-  String get phoenixReaderTitle => 'Phoenix serial reader';
+  String get phoenixReaderTitle => 'Phoenix シリアルリーダー';
 
   @override
   String get phoenixReaderSubtitle =>
-      'RS-232 Phoenix/Smartmouse readers on a COM port (PL2303, CH340)';
+      'COM ポート接続の RS-232 Phoenix/Smartmouse リーダー (PL2303、CH340)';
 
   @override
   String get bluetoothReaderTitle => 'Bluetooth';
@@ -346,7 +346,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationsButton => '通知';
 
   @override
-  String get downloadProfile => 'プロファイルをダウンロード';
+  String get downloadProfile => 'eSIM を追加';
 
   @override
   String get reconnect => '再接続';
@@ -385,17 +385,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errorOmapiSecurity =>
-      'セキュリティエラー: カードへのアクセスは、OS または ARA-M のルールによって拒否されました。';
+      'カードへのアクセスが拒否されました。このカードは、このアプリによる管理を許可していない可能性があります。';
 
   @override
   String get errorApplicationNotFound =>
-      'eUICC 管理アプリ (ISD-R) が見つかりません。このカードは有効な eUICC ではない可能性があります。';
+      'eSIM カードではないようです。通常の SIM カードには eSIM を保存できません。';
 
   @override
   String get changeSettings => '設定を変更';
 
   @override
-  String get connectCompatibleReader => '開始するには互換性のあるリーダーを接続してください。';
+  String get connectCompatibleReader => 'eSIM カードを接続してください';
 
   @override
   String get connectReaderMessageBle =>
@@ -524,34 +524,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String get connectingToReader => 'リーダーに接続中...';
 
   @override
-  String get waitingForBluetooth => 'Waiting for Bluetooth to turn on...';
+  String get waitingForBluetooth => 'Bluetooth がオンになるのを待っています...';
 
   @override
-  String get connectingOverBluetooth => 'Connecting over Bluetooth...';
+  String get connectingOverBluetooth => 'Bluetooth で接続中...';
 
   @override
   String connectingOverBluetoothAttempt(int attempt, int total) {
-    return 'Connecting over Bluetooth (attempt $attempt of $total)...';
+    return 'Bluetooth で接続中 ($attempt/$total 回目)...';
   }
 
   @override
-  String get discoveringReaderServices => 'Discovering reader services...';
+  String get discoveringReaderServices => 'リーダーのサービスを検索中...';
 
   @override
-  String get settingUpBluetoothLink => 'Setting up the Bluetooth link...';
+  String get settingUpBluetoothLink => 'Bluetooth リンクを設定中...';
 
   @override
-  String get authenticatingWithReader => 'Authenticating with the reader...';
+  String get authenticatingWithReader => 'リーダーを認証中...';
 
   @override
-  String get initializingReader => 'Initializing the reader...';
+  String get initializingReader => 'リーダーを初期化中...';
 
   @override
-  String get switchingReaderToEuiccMode =>
-      'Switching the reader to eUICC mode...';
+  String get switchingReaderToEuiccMode => 'リーダーを eUICC モードに切り替え中...';
 
   @override
-  String get waitingForReaderRestart => 'Waiting for the reader to restart...';
+  String get waitingForReaderRestart => 'リーダーの再起動を待っています...';
 
   @override
   String get moreOptions => 'その他のオプション';
@@ -573,7 +572,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deleteProfileConfirmation(Object profileName) {
-    return '「$profileName」のプロファイルを削除してもよろしいですか？\nこの操作は元に戻せません。';
+    return 'プロファイル $profileName を削除しますか？\nこの操作は元に戻せません。ほとんどの QR コードは 1 回しか使えないため、通信事業者から新しいコードをもらう必要がある場合があります。';
   }
 
   @override
@@ -796,19 +795,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get connectReaderSubtitleBle =>
-      'Bluetooth 対応の eUICC を持っている場合は、互換性のある Bluetooth デバイスをスキャンすることもできます。';
+      'Bluetooth カードリーダーの場合は、電源を入れて近くに置き、スキャンしてください。USB リーダーの場合は、カードを入れてから接続してください。';
 
   @override
   String get connectReaderSubtitleCcid =>
-      'CCID リーダーがコンピューターに接続されていることを確認してください。';
+      'eSIM カードを USB カードリーダーに入れてから、リーダーを接続してください。';
 
   @override
   String get connectReaderSubtitlePhoenix =>
-      'Make sure your Phoenix (serial) reader is plugged in, and turn it on under Settings → Reader types.';
+      'Phoenix (シリアル) リーダーが接続されていることを確認し、「設定」→「リーダーの種類」で有効にしてください。';
 
   @override
   String get connectReaderSubtitleDesktop =>
-      'Ensure your CCID reader is connected. Using a Phoenix serial reader? Enable it under Settings → Reader types.';
+      'CCID リーダーが接続されていることを確認してください。Phoenix シリアルリーダーの場合は、「設定」→「リーダーの種類」で有効にしてください。';
 
   @override
   String get downloadExtension => 'スマートカードの拡張機能をダウンロード';
@@ -822,7 +821,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardUnsupportedSubtitle =>
-      'このカードは eUICC ではないかリーダーに非対応または、他のリーダー使用されていない可能性があります。';
+      'eSIM を保存できない通常の SIM カードか、このリーダーでは使えないカードの可能性があります。別のアプリがカードを使用している場合は、そのアプリを閉じてからもう一度お試しください。';
 
   @override
   String get omapiWelcome =>
@@ -839,16 +838,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get accessDeniedSubtitle =>
-      'この eUICC にアクセスするには、キャリアの権限が必要です。カードの ARA-M 許可リストがアプリの署名と一致しません。';
+      'カードを管理できるアプリはカードのメーカーが決めており、このアプリはリストに含まれていません。外付けのカードリーダーでは使える場合があります。';
 
   @override
-  String get noCardDetectedSubtitle => 'このスロットは非対応、または有効な eUICC が見つかりません。';
+  String get noCardDetectedSubtitle => 'eSIM カードを入れてから、「更新」をタップしてください。';
 
   @override
-  String get noProfilesInstalled => 'インストール済みのプロファイルはありません';
+  String get noProfilesInstalled => 'このカードにはまだ eSIM がありません';
 
   @override
-  String get noProfilesInstalledSubtitle => 'この eUICC カードは空です。';
+  String get noProfilesInstalledSubtitle =>
+      'カードは正常に動作しています。通信事業者から QR コードまたはアクティベーションコードで受け取った eSIM を追加してください。';
 
   @override
   String get cardRefreshingTitle => 'カードを更新しました';
@@ -876,17 +876,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardNeedsReplugMessage =>
-      'カードが eUICC アプレットを引き渡さないため、現在は管理できません。SIM カードを取り外してから挿し直し、もう一度お試しください。';
+      '現在このカードを管理できません。カードを取り出して入れ直してから、もう一度お試しください。';
 
   @override
   String get activationCodeTitle => 'アクティベーションコード';
 
   @override
   String get activationCodeSubtitle =>
-      'QR コードをスキャン、または画像を読み込むか LPA の文字列を手動で入力してください。';
+      '通信事業者から QR コードまたはアクティベーションコードが提供されます。お持ちのほうを使ってください。';
 
   @override
-  String get fullActivationCodeLabel => '完全なアクティベーションコード';
+  String get fullActivationCodeLabel => 'アクティベーションコード';
 
   @override
   String get fullActivationCodeHint => 'LPA:1\$smdp.io\$マッチング ID';
@@ -925,10 +925,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get continueButton => '続行';
 
   @override
-  String get invalidLpaClipboard => 'クリップボードに有効な LPA の文字列が含まれていません。';
+  String get invalidLpaClipboard =>
+      'コピーしたテキストにアクティベーションコードが含まれていません。アクティベーションコードは LPA:1\$ で始まります。';
 
   @override
-  String get invalidFqdnFormat => '無効な FQDN 形式';
+  String get invalidFqdnFormat => 'サーバー名を入力してください (例: smdp.io)';
 
   @override
   String get invalidMatchingIdChars => 'マッチング ID に無効な文字が含まれています';
@@ -937,10 +938,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get invalidOidFormat => '無効な OID 形式 (例: 1.2.840...)';
 
   @override
-  String get activationCodeRequired => 'アクティベーションコードが必要です';
+  String get activationCodeRequired => '先にアクティベーションコードを入力してください';
 
   @override
-  String get invalidLpaFormatGeneric => '無効な LPA 形式';
+  String get invalidLpaFormatGeneric =>
+      'これは eSIM のアクティベーションコードではありません。コードは LPA:1\$ で始まります。';
 
   @override
   String get smdpAddressRequired => 'SM-DP+ が必要です';
@@ -962,17 +964,17 @@ class AppLocalizationsJa extends AppLocalizations {
       'VoWiFi は実験的な機能です。お使いの携帯電話事業者と直接通信し、生の APDU に対応した互換性のある外付け SIM/eSIM リーダーでのみ動作します。事業者やリーダーによって互換性は異なります。';
 
   @override
-  String get vowifiAutoRenewTitle => 'Auto-renew sessions';
+  String get vowifiAutoRenewTitle => 'セッションを自動更新';
 
   @override
   String get vowifiAutoRenewSubtitle =>
-      'Renew sessions with less than 10% time remaining, switching profiles and authenticating when needed.';
+      '残り時間が 10% 未満のセッションを更新します。必要に応じてプロファイルの切り替えと認証を行います。';
 
   @override
-  String get vowifiAutoRenewEnabled => 'Auto-renew enabled';
+  String get vowifiAutoRenewEnabled => '自動更新が有効';
 
   @override
-  String get vowifiAutoRenewDue => 'Renewal due (<10% remaining)';
+  String get vowifiAutoRenewDue => '更新時期です (残り 10% 未満)';
 
   @override
   String get processing => '処理中...';
@@ -991,39 +993,39 @@ class AppLocalizationsJa extends AppLocalizations {
       'アクティベーションコードの形式が無効です。LPA:1\$ で始まっている必要があります...';
 
   @override
-  String get downloadProfileTitle => 'プロファイルをダウンロード';
+  String get downloadProfileTitle => 'eSIM を追加';
 
   @override
-  String get connectingToEuicc => 'eUICC に接続中...';
+  String get connectingToEuicc => 'カードに接続中...';
 
   @override
-  String get gettingChallenge => 'eUICC チャレンジを取得中...';
+  String get gettingChallenge => 'カードを読み取り中...';
 
   @override
-  String get authenticatingWithSmdp => 'SM-DP+ を認証中...';
+  String get authenticatingWithSmdp => '通信事業者に接続中...';
 
   @override
-  String get verifyingSignatures => 'SM-DP+ の署名を検証中...';
+  String get verifyingSignatures => '通信事業者を確認中...';
 
   @override
-  String get retrievingMetadata => 'プロファイルメタデータを取得中...';
+  String get retrievingMetadata => 'eSIM を検索中...';
 
   @override
   String get preparingDownload => 'ダウンロードを準備中...';
 
   @override
-  String get preparingEuicc => 'eUICC を準備中...';
+  String get preparingEuicc => 'カードを準備中...';
 
   @override
-  String get fetchingProfilePackage => 'プロファイルパッケージを取得中...';
+  String get fetchingProfilePackage => 'eSIM をダウンロード中...';
 
   @override
   String installing(Object sent, Object total) {
-    return 'インストール中 ($sent / $total バイト)...';
+    return 'インストール中です。カードを外さないでください。\n$sent / $total バイト';
   }
 
   @override
-  String get finalizing => '完了中 (ストレージ情報を更新中)...';
+  String get finalizing => '完了処理中...';
 
   @override
   String get profileInstalledSuccessfully => 'プロファイルのインストールが成功しました！';
@@ -1065,16 +1067,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get download => 'ダウンロード';
 
   @override
-  String get installationSuccessful => 'インストールが成功しました';
+  String get installationSuccessful => 'eSIM を追加しました';
 
   @override
-  String get installationSuccessMessage => 'プロファイルが eUICC にインストールされました。';
+  String get installationSuccessMessage => 'カードに保存されました。オンにすると使用できます。';
 
   @override
   String get consumed => '消費';
 
   @override
-  String get enableProfileNow => '今すぐにプロファイル有効化';
+  String get enableProfileNow => '今すぐオンにする';
 
   @override
   String get done => '完了';
@@ -1095,7 +1097,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileRenamedSuccessfully => 'プロファイル名の変更が成功しました';
 
   @override
-  String get downloadFailed => 'ダウンロードが失敗しました';
+  String get downloadFailed => 'eSIM は追加されませんでした';
 
   @override
   String get tryAgain => '再試行';
@@ -2240,18 +2242,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get transferEnablingSource => 'ソースプロファイルを準備中…';
 
   @override
-  String get transferSwitchSourceTitle => 'Enable this profile first?';
+  String get transferSwitchSourceTitle => '先にこのプロファイルを有効化しますか？';
 
   @override
   String get transferSwitchSourceBody =>
-      'The transfer has to enable this profile first. On some cards, a profile\'s access rules block this app once it is enabled. If that happens, switch back to your previous profile with SIM Toolkit to regain access.';
+      '転送するには、先にこのプロファイルを有効化する必要があります。カードによっては、有効化したプロファイルのアクセスルールによってこのアプリがブロックされることがあります。その場合は、SIM Toolkit で前のプロファイルに戻すとアクセスできるようになります。';
 
   @override
-  String get transferSwitchSourceConfirm => 'Enable and continue';
+  String get transferSwitchSourceConfirm => '有効化して続行';
 
   @override
   String transferSwitchSourceLostAccess(String error) {
-    return 'The app may have lost access to the card after enabling this profile, because its access rules can block this app. Switch back to your previous profile with SIM Toolkit, then reopen the app.\n\n$error';
+    return 'このプロファイルのアクセスルールがこのアプリをブロックするため、有効化後にカードへアクセスできなくなった可能性があります。SIM Toolkit で前のプロファイルに戻してから、アプリを開き直してください。\n\n$error';
   }
 
   @override
@@ -2270,13 +2272,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get transferSelectProfile => 'ダウンロードするプロファイルを選択';
 
   @override
-  String get discoverProfiles => 'プロファイルを探す (SM-DS)';
+  String get discoverProfiles => 'このカード宛ての eSIM を検索 (SM-DS)';
 
   @override
   String get discoveringProfiles => 'プロファイルを検出中…';
 
   @override
-  String get discoveryNoProfiles => 'SM-DS による検出では、保留中のプロファイルは見つかりませんでした。';
+  String get discoveryNoProfiles =>
+      'このカード宛ての eSIM はありません。通信事業者から QR コードまたはアクティベーションコードを受け取っている可能性があります。';
 
   @override
   String get transferSmdsServerTitle => 'SM-DS サーバー';
@@ -2287,737 +2290,701 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get downloadBusyCannotLeave =>
-      'Please wait for the current operation to finish.';
+  String get downloadBusyCannotLeave => '現在の処理が終わるまでお待ちください。';
 
   @override
-  String get qrtrReaderTitle => 'Qualcomm modem (QRTR)';
+  String get qrtrReaderTitle => 'Qualcomm モデム (QRTR)';
 
   @override
-  String get qrtrReaderSubtitle =>
-      'Qualcomm\'s low-level modem protocol (requires Shizuku)';
+  String get qrtrReaderSubtitle => 'Qualcomm の低レベルモデムプロトコル (Shizuku が必要)';
 
   @override
   String get qrtrReaderSocketDenied =>
-      'Blocked by this firmware\'s SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.';
+      'このファームウェアの SELinux ポリシーでブロックされました。ADB で起動した Shizuku はモデムバスを開けません。このデバイスで QRTR を使うには、root で Shizuku を起動する必要があります。';
 
   @override
-  String get voWifiCallHistory => 'Call history';
+  String get voWifiCallHistory => '通話履歴';
 
   @override
-  String get voWifiRefreshCallHistory => 'Refresh call history';
+  String get voWifiRefreshCallHistory => '通話履歴を更新';
 
   @override
-  String get voWifiKeypad => 'Keypad';
+  String get voWifiKeypad => 'キーパッド';
 
   @override
-  String get voWifiAllCalls => 'All calls';
+  String get voWifiAllCalls => 'すべての通話';
 
   @override
-  String get voWifiMissed => 'Missed';
+  String get voWifiMissed => '不在着信';
 
   @override
   String get voWifiCouldNotLoadCallHistoryPullDownToRetry =>
-      'Could not load call history. Pull down to retry.';
+      '通話履歴を読み込めませんでした。下に引いて再試行してください。';
 
   @override
-  String get voWifiNoCallHistoryYet => 'No call history yet';
+  String get voWifiNoCallHistoryYet => '通話履歴はまだありません';
 
   @override
-  String get voWifiCompleted => 'Completed';
+  String get voWifiCompleted => '完了';
 
   @override
-  String get voWifiInCall => 'In call';
+  String get voWifiInCall => '通話中';
 
   @override
-  String get voWifiFailed => 'Failed';
+  String get voWifiFailed => '失敗';
 
   @override
-  String get voWifiDeclinedBusy => 'Declined / busy';
+  String get voWifiDeclinedBusy => '拒否 / 話し中';
 
   @override
-  String get voWifiNotAnswered => 'Not answered';
+  String get voWifiNotAnswered => '応答なし';
 
   @override
-  String get voWifiInterruptedFinalStateUnknown =>
-      'Interrupted · final state unknown';
+  String get voWifiInterruptedFinalStateUnknown => '中断 · 最終状態は不明';
 
   @override
-  String get voWifiConnecting => 'Connecting';
+  String get voWifiConnecting => '接続中';
 
   @override
-  String get voWifiIncoming => 'Incoming';
+  String get voWifiIncoming => '着信';
 
   @override
-  String get voWifiOutgoing => 'Outgoing';
+  String get voWifiOutgoing => '発信';
 
   @override
-  String get voWifiUnknownCaller => 'Unknown caller';
+  String get voWifiUnknownCaller => '不明な発信者';
 
   @override
-  String get voWifiDuration => 'Duration';
+  String get voWifiDuration => '通話時間';
 
   @override
-  String get voWifiUseNumberInDialer => 'Use number in dialer';
+  String get voWifiUseNumberInDialer => 'ダイヤラーで番号を使う';
 
   @override
-  String get voWifiFilterMessages => 'Filter messages';
+  String get voWifiFilterMessages => 'メッセージを絞り込む';
 
   @override
-  String get voWifiAll => 'All';
+  String get voWifiAll => 'すべて';
 
   @override
-  String get voWifiInbox => 'Inbox';
+  String get voWifiInbox => '受信箱';
 
   @override
-  String get voWifiSent => 'Sent';
+  String get voWifiSent => '送信済み';
 
   @override
-  String get voWifiUnhideToSearch => 'Unhide to search';
+  String get voWifiUnhideToSearch => '検索するには表示してください';
 
   @override
-  String get voWifiSearch => 'Search';
+  String get voWifiSearch => '検索';
 
   @override
-  String get voWifiNewMessage => 'New message';
+  String get voWifiNewMessage => '新規メッセージ';
 
   @override
-  String get voWifiMessages => 'Messages';
+  String get voWifiMessages => 'メッセージ';
 
   @override
   String get voWifiCouldNotLoadMessagesPullDownToRetry =>
-      'Could not load messages. Pull down to retry.';
+      'メッセージを読み込めませんでした。下に引いて再試行してください。';
 
   @override
-  String get voWifiNoConversations => 'No conversations';
+  String get voWifiNoConversations => '会話はありません';
 
   @override
-  String get voWifiNoReceivedMessagesYet => 'No received messages yet';
+  String get voWifiNoReceivedMessagesYet => '受信メッセージはまだありません';
 
   @override
-  String get voWifiNoSentMessagesYet => 'No sent messages yet';
+  String get voWifiNoSentMessagesYet => '送信メッセージはまだありません';
 
   @override
   String get voWifiConnectWiFiCallingAndKeepTheAppIn =>
-      'Connect Wi-Fi calling and keep the app in the foreground to receive calls and SMS.';
+      '通話や SMS を受けるには、Wi-Fi 通話を接続し、アプリを前面に表示したままにしてください。';
 
   @override
-  String get voWifiMessageHidden => 'Message hidden';
+  String get voWifiMessageHidden => 'メッセージは非表示です';
 
   @override
-  String get voWifiYesterday => 'Yesterday';
+  String get voWifiYesterday => '昨日';
 
   @override
-  String get voWifiConversations => 'Conversations';
+  String get voWifiConversations => '会話';
 
   @override
-  String get voWifiReply => 'Reply';
+  String get voWifiReply => '返信';
 
   @override
-  String get voWifiReceived => 'Received';
+  String get voWifiReceived => '受信済み';
 
   @override
-  String get voWifiSubmittedDeliveryUnconfirmed =>
-      'Submitted, delivery unconfirmed';
+  String get voWifiSubmittedDeliveryUnconfirmed => '送信済み (配信未確認)';
 
   @override
-  String get voWifiSubmitting => 'Submitting';
+  String get voWifiSubmitting => '送信処理中';
 
   @override
-  String get voWifiRecents => 'Recents';
+  String get voWifiRecents => '履歴';
 
   @override
-  String get voWifiCall => 'Call';
+  String get voWifiCall => '発信';
 
   @override
-  String get voWifiDeleteDigit => 'Delete digit';
+  String get voWifiDeleteDigit => '1 桁削除';
 
   @override
-  String get voWifiIdle => 'Idle';
+  String get voWifiIdle => '待機中';
 
   @override
-  String get voWifiCalling => 'Calling';
+  String get voWifiCalling => '発信中';
 
   @override
-  String get voWifiRinging => 'Ringing';
+  String get voWifiRinging => '呼び出し中';
 
   @override
-  String get voWifiIncomingCall => 'Incoming call';
+  String get voWifiIncomingCall => '着信';
 
   @override
-  String get voWifiEndingCall => 'Ending call';
+  String get voWifiEndingCall => '通話を終了中';
 
   @override
-  String get voWifiCallEnded => 'Call ended';
+  String get voWifiCallEnded => '通話終了';
 
   @override
-  String get voWifiDeclined => 'Declined';
+  String get voWifiDeclined => '拒否しました';
 
   @override
-  String get voWifiBusy => 'Busy';
+  String get voWifiBusy => '話し中';
 
   @override
-  String get voWifiSubmitted => 'Submitted';
+  String get voWifiSubmitted => '送信処理済み';
 
   @override
-  String get voWifiWiFiCalling => 'Wi-Fi calling';
+  String get voWifiWiFiCalling => 'Wi-Fi 通話';
 
   @override
-  String get voWifiDial => 'Dial';
+  String get voWifiDial => 'ダイヤル';
 
   @override
-  String get voWifiBack => 'Back';
+  String get voWifiBack => '戻る';
 
   @override
-  String get voWifiConnectionSettings => 'Connection settings';
+  String get voWifiConnectionSettings => '接続設定';
 
   @override
-  String get voWifiConnectionOverview => 'Connection overview';
+  String get voWifiConnectionOverview => '接続の概要';
 
   @override
-  String get voWifiOverview => 'Overview';
+  String get voWifiOverview => '概要';
 
   @override
-  String get voWifiRecentCalls => 'Recent calls';
+  String get voWifiRecentCalls => '最近の通話';
 
   @override
-  String get voWifiIncomingOutgoingAndMissed => 'Incoming, outgoing and missed';
+  String get voWifiIncomingOutgoingAndMissed => '着信、発信、不在着信';
 
   @override
-  String get voWifiGroupedBySIMAndNumber => 'Grouped by SIM and number';
+  String get voWifiGroupedBySIMAndNumber => 'SIM と番号ごとに表示';
 
   @override
-  String get voWifiUSBCCIDSmartCardReader => 'USB CCID smart-card reader';
+  String get voWifiUSBCCIDSmartCardReader => 'USB CCID スマートカードリーダー';
 
   @override
-  String get voWifiBluetoothSIMReader => 'Bluetooth SIM reader';
+  String get voWifiBluetoothSIMReader => 'Bluetooth SIM リーダー';
 
   @override
-  String get voWifiMyNumber => 'My number';
+  String get voWifiMyNumber => '自分の番号';
 
   @override
-  String get voWifiCopied => 'Copied';
+  String get voWifiCopied => 'コピーしました';
 
   @override
-  String get voWifiCopyMyNumber => 'Copy my number';
+  String get voWifiCopyMyNumber => '自分の番号をコピー';
 
   @override
   String get voWifiTheCarrierHasNotSuppliedAPhoneNumber =>
-      'The carrier has not supplied a phone number';
+      '通信事業者から電話番号が提供されていません';
 
   @override
-  String get voWifiConnectionDetails => 'Connection details';
+  String get voWifiConnectionDetails => '接続の詳細';
 
   @override
-  String get voWifiStoppingWiFiCalling => 'Stopping Wi-Fi calling…';
+  String get voWifiStoppingWiFiCalling => 'Wi-Fi 通話を停止中…';
 
   @override
-  String get voWifiPleaseWait => 'Please wait…';
+  String get voWifiPleaseWait => 'お待ちください…';
 
   @override
-  String get voWifiStopWiFiCalling => 'Stop Wi-Fi calling';
+  String get voWifiStopWiFiCalling => 'Wi-Fi 通話を停止';
 
   @override
-  String get voWifiConnect => 'Connect';
+  String get voWifiConnect => '接続';
 
   @override
   String get voWifiCarrierSettingsAreDetectedFromTheActiveSIM =>
-      'Carrier settings are detected from the active SIM';
+      '通信事業者の設定は、有効な SIM から検出されます';
 
   @override
-  String get voWifiEPDGHostOptional => 'ePDG host (optional)';
+  String get voWifiEPDGHostOptional => 'ePDG ホスト (任意)';
 
   @override
-  String get voWifiProxyURLOptional => 'Proxy URL (optional)';
+  String get voWifiProxyURLOptional => 'プロキシ URL (任意)';
 
   @override
   String get voWifi127001RefersToThisIPhoneNot =>
-      '127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.';
+      '127.0.0.1 は Mac ではなくこの iPhone を指します。Mac のプロキシを使うには、Mac の LAN アドレスを入力してください。';
 
   @override
-  String get voWifiIMEIOptional => 'IMEI (optional)';
+  String get voWifiIMEIOptional => 'IMEI (任意)';
 
   @override
-  String get voWifiSipBridge => 'SIP bridge';
+  String get voWifiSipBridge => 'SIP ブリッジ';
 
   @override
-  String get voWifiSipBridgeDescription =>
-      'Make and receive this SIM\'s calls from your own SIP server';
+  String get voWifiSipBridgeDescription => '自分の SIP サーバーからこの SIM で発着信します';
 
   @override
-  String get voWifiSipServer => 'SIP server';
+  String get voWifiSipServer => 'SIP サーバー';
 
   @override
-  String get voWifiSipTransport => 'Transport';
+  String get voWifiSipTransport => 'トランスポート';
 
   @override
-  String get voWifiSipUserName => 'User name';
+  String get voWifiSipUserName => 'ユーザー名';
 
   @override
-  String get voWifiSipAuthUserOptional => 'Authentication name (optional)';
+  String get voWifiSipAuthUserOptional => '認証名 (任意)';
 
   @override
-  String get voWifiSipPassword => 'Password';
+  String get voWifiSipPassword => 'パスワード';
 
   @override
-  String get voWifiSipForwardTo =>
-      'Extension to ring for incoming calls (optional)';
+  String get voWifiSipForwardTo => '着信時に呼び出す内線 (任意)';
 
   @override
-  String get voWifiSipAllowOutgoing =>
-      'Let the SIP server call out on this SIM';
+  String get voWifiSipAllowOutgoing => 'SIP サーバーからこの SIM での発信を許可';
 
   @override
   String get voWifiSipAllowOutgoingWarning =>
-      'Anyone who can place calls on your SIP server can then call at this SIM\'s cost. Emergency calls are not supported.';
+      'SIP サーバーで発信できる人は誰でも、この SIM の料金負担で発信できるようになります。緊急通報には対応していません。';
 
   @override
   String get voWifiSipBridgeNote =>
-      'Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.';
+      'リーダーを接続し、アプリを開いたままにしてください。画面は点灯したままになり、アプリがバックグラウンドになると iOS がブリッジを停止します。この iPhone と SIP サーバー間の通話音声は暗号化されません。';
 
   @override
-  String get voWifiSipConnecting => 'Connecting to the SIP server…';
+  String get voWifiSipConnecting => 'SIP サーバーに接続中…';
 
   @override
-  String get voWifiSipRegistered => 'Connected to the SIP server';
+  String get voWifiSipRegistered => 'SIP サーバーに接続済み';
 
   @override
-  String get voWifiSipCallBridged => 'This call is on your SIP server';
+  String get voWifiSipCallBridged => 'この通話は SIP サーバー上にあります';
 
   @override
-  String get voWifiSipServerInvalid =>
-      'SIP server must be a host name or host:port';
+  String get voWifiSipServerInvalid => 'SIP サーバーはホスト名または host:port で指定してください';
 
   @override
-  String get voWifiSipUserNameInvalid => 'SIP user name is missing or invalid';
+  String get voWifiSipUserNameInvalid => 'SIP ユーザー名が未入力か無効です';
 
   @override
-  String get voWifiSipForwardToInvalid => 'SIP extension to ring is invalid';
+  String get voWifiSipForwardToInvalid => '呼び出す SIP 内線が無効です';
 
   @override
-  String get voWifiSipCredentialsRefused =>
-      'The SIP server refused the user name or password';
+  String get voWifiSipCredentialsRefused => 'SIP サーバーがユーザー名またはパスワードを拒否しました';
 
   @override
-  String get voWifiSipServerNotResolved =>
-      'The SIP server name could not be resolved';
+  String get voWifiSipServerNotResolved => 'SIP サーバー名を解決できませんでした';
 
   @override
-  String get voWifiSipCertificateNotTrusted =>
-      'The SIP server\'s certificate is not trusted';
+  String get voWifiSipCertificateNotTrusted => 'SIP サーバーの証明書は信頼されていません';
 
   @override
-  String get voWifiSipServerDidNotAnswer => 'The SIP server did not answer';
+  String get voWifiSipServerDidNotAnswer => 'SIP サーバーが応答しませんでした';
 
   @override
-  String get voWifiSipCouldNotSavePassword => 'Could not save the SIP password';
+  String get voWifiSipCouldNotSavePassword => 'SIP パスワードを保存できませんでした';
 
   @override
   String get voWifiStopWiFiCallingBeforeManagingProfilesOrChanging =>
-      'Stop Wi-Fi calling before managing profiles or changing readers.';
+      'プロファイルの管理やリーダーの変更の前に、Wi-Fi 通話を停止してください。';
 
   @override
   String get voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS =>
-      'Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.';
+      '通話には iPhone のシステム通話画面を使用します。リーダーの SMS は Apple の「メッセージ」とは別に保存されます。バックグラウンドやロック中は、iOS が待機中の接続を一時停止することがあります。前面に戻すかネットワークが変わると接続を確認し、必要に応じて再接続します。その間、新しい通話と SMS は確認を待ちます。アプリを強制終了するとセッションが終了するため、開き直してから手動で再接続してください。';
 
   @override
-  String get voWifiPhoneNumber => 'Phone number';
+  String get voWifiPhoneNumber => '電話番号';
 
   @override
-  String get voWifiCountryCodeAndNumber => '+ country code and number';
+  String get voWifiCountryCodeAndNumber => '+ 国番号と電話番号';
 
   @override
-  String get voWifiHideKeyboard => 'Hide keyboard';
+  String get voWifiHideKeyboard => 'キーボードを隠す';
 
   @override
-  String get voWifiCalls => 'Calls';
+  String get voWifiCalls => '通話';
 
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
-      'Ready for incoming calls · system Answer / Decline';
+      '着信の準備完了 · システム画面で応答 / 拒否';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>
-      'Connect Wi-Fi calling to receive calls';
+      '着信を受けるには Wi-Fi 通話を接続してください';
 
   @override
   String get voWifiCallHistoryCouldNotBeSavedOnThisDevice =>
-      'Call history could not be saved on this device';
+      'このデバイスに通話履歴を保存できませんでした';
 
   @override
-  String get voWifiIncomingOutgoingAndMissedCalls =>
-      'Incoming, outgoing and missed calls';
+  String get voWifiIncomingOutgoingAndMissedCalls => '着信、発信、不在着信';
 
   @override
-  String get voWifiAllMessages => 'All messages';
+  String get voWifiAllMessages => 'すべてのメッセージ';
 
   @override
   String get voWifiYourRecentReaderMessagesWillAppearHere =>
-      'Your recent reader messages will appear here.';
+      'リーダーの最近のメッセージがここに表示されます。';
 
   @override
   String get voWifiStoredOnThisDeviceSubmittedMessagesAreNotConfirmed =>
-      'Stored on this device. Submitted messages are not confirmed delivered.';
+      'このデバイスに保存されています。送信したメッセージの配信は確認されていません。';
 
   @override
-  String get voWifiMessage => 'Message';
+  String get voWifiMessage => 'メッセージ';
 
   @override
-  String get voWifiWriteAMessage => 'Write a message…';
+  String get voWifiWriteAMessage => 'メッセージを入力…';
 
   @override
-  String get voWifiSending => 'Sending…';
+  String get voWifiSending => '送信中…';
 
   @override
-  String get voWifiSendSMS => 'Send SMS';
+  String get voWifiSendSMS => 'SMS を送信';
 
   @override
-  String get voWifiTo => 'To';
+  String get voWifiTo => '宛先';
 
   @override
-  String get voWifiFrom => 'From';
+  String get voWifiFrom => '差出人';
 
   @override
-  String get voWifiAudioConnected => 'Audio connected';
+  String get voWifiAudioConnected => '音声接続済み';
 
   @override
-  String get voWifiAnswer => 'Answer';
+  String get voWifiAnswer => '応答';
 
   @override
-  String get voWifiDecline => 'Decline';
+  String get voWifiDecline => '拒否';
 
   @override
-  String get voWifiHangUp => 'Hang up';
+  String get voWifiHangUp => '電話を切る';
 
   @override
-  String get voWifiReader => 'Reader';
+  String get voWifiReader => 'リーダー';
 
   @override
-  String get voWifiReady => 'Ready';
+  String get voWifiReady => '準備完了';
 
   @override
-  String get voWifiComplete => 'complete';
+  String get voWifiComplete => '完了';
 
   @override
-  String get voWifiFailed2 => 'failed';
+  String get voWifiFailed2 => '失敗';
 
   @override
-  String get voWifiInProgress => 'in progress';
+  String get voWifiInProgress => '進行中';
 
   @override
-  String get voWifiWaiting => 'waiting';
+  String get voWifiWaiting => '待機中';
 
   @override
-  String get voWifiWiFiCallingConnectionProgress =>
-      'Wi-Fi calling connection progress';
+  String get voWifiWiFiCallingConnectionProgress => 'Wi-Fi 通話の接続状況';
 
   @override
-  String get voWifiCheckingConnection => 'Checking connection…';
+  String get voWifiCheckingConnection => '接続を確認中…';
 
   @override
-  String get voWifiReadingTheActiveSIM => 'Reading the active SIM…';
+  String get voWifiReadingTheActiveSIM => '有効な SIM を読み取り中…';
 
   @override
-  String get voWifiPreparingEPDGNetworkPath => 'Preparing ePDG network path…';
+  String get voWifiPreparingEPDGNetworkPath => 'ePDG のネットワーク経路を準備中…';
 
   @override
-  String get voWifiWaitingForTheFirstEPDGResponse =>
-      'Waiting for the first ePDG response…';
+  String get voWifiWaitingForTheFirstEPDGResponse => 'ePDG の最初の応答を待っています…';
 
   @override
-  String get voWifiWaitingForCarrierAuthentication =>
-      'Waiting for carrier authentication…';
+  String get voWifiWaitingForCarrierAuthentication => '通信事業者の認証を待っています…';
 
   @override
-  String get voWifiRespondingToCarrierIdentityRequest =>
-      'Responding to carrier identity request…';
+  String get voWifiRespondingToCarrierIdentityRequest => '通信事業者の ID 要求に応答中…';
 
   @override
-  String get voWifiProcessingSIMAKAAuthentication =>
-      'Processing SIM AKA authentication…';
+  String get voWifiProcessingSIMAKAAuthentication => 'SIM AKA 認証を処理中…';
 
   @override
   String get voWifiWaitingForCarrierAuthenticationResult =>
-      'Waiting for carrier authentication result…';
+      '通信事業者の認証結果を待っています…';
 
   @override
-  String get voWifiConfirmingTheAuthenticatedTunnel =>
-      'Confirming the authenticated tunnel…';
+  String get voWifiConfirmingTheAuthenticatedTunnel => '認証済みトンネルを確認中…';
 
   @override
-  String get voWifiPreparingTheEncryptedTunnel =>
-      'Preparing the encrypted tunnel…';
+  String get voWifiPreparingTheEncryptedTunnel => '暗号化トンネルを準備中…';
 
   @override
-  String get voWifiConnectingToTheCarrierEPDG =>
-      'Connecting to the carrier ePDG…';
+  String get voWifiConnectingToTheCarrierEPDG => '通信事業者の ePDG に接続中…';
 
   @override
-  String get voWifiRegisteringWithIMS => 'Registering with IMS…';
+  String get voWifiRegisteringWithIMS => 'IMS に登録中…';
 
   @override
-  String get voWifiIMSRegistered => 'IMS registered';
+  String get voWifiIMSRegistered => 'IMS 登録済み';
 
   @override
-  String get voWifiWaitingForIMSRegistration => 'Waiting for IMS registration…';
+  String get voWifiWaitingForIMSRegistration => 'IMS 登録を待っています…';
 
   @override
-  String get voWifiConnectionInterruptedRetrying =>
-      'Connection interrupted; retrying…';
+  String get voWifiConnectionInterruptedRetrying => '接続が中断されました。再試行中…';
 
   @override
-  String get voWifiConnectionFailed => 'Connection failed';
+  String get voWifiConnectionFailed => '接続に失敗しました';
 
   @override
   String get voWifiSessionStoppedWhileTheAppWasInTheBackground =>
-      'Session stopped while the app was in the background';
+      'アプリがバックグラウンドの間にセッションが停止しました';
 
   @override
-  String get voWifiDisconnected => 'Disconnected';
+  String get voWifiDisconnected => '切断済み';
 
   @override
-  String get voWifiReadyToConnectWithTheActiveSIM =>
-      'Ready to connect with the active SIM';
+  String get voWifiReadyToConnectWithTheActiveSIM => '有効な SIM で接続できます';
 
   @override
-  String get voWifiShowSensitiveInformation => 'Show sensitive information';
+  String get voWifiShowSensitiveInformation => '機密情報を表示';
 
   @override
-  String get voWifiHideSensitiveInformation => 'Hide sensitive information';
+  String get voWifiHideSensitiveInformation => '機密情報を隠す';
 
   @override
   String get voWifiTheActionCouldNotBeCompletedTryAgain =>
-      'The action could not be completed. Try again.';
+      '操作を完了できませんでした。もう一度お試しください。';
 
   @override
-  String get voWifiSpeaker => 'Speaker';
+  String get voWifiSpeaker => 'スピーカー';
 
   @override
-  String get voWifiMute => 'Mute';
+  String get voWifiMute => 'ミュート';
 
   @override
-  String get voWifiHideKeypad => 'Hide keypad';
+  String get voWifiHideKeypad => 'キーパッドを隠す';
 
   @override
-  String get voWifiEndCall => 'End call';
+  String get voWifiEndCall => '通話を終了';
 
   @override
-  String get voWifiDeleteRecords => 'Delete records?';
+  String get voWifiDeleteRecords => '履歴を削除しますか？';
 
   @override
-  String get voWifiCancel => 'Cancel';
+  String get voWifiCancel => 'キャンセル';
 
   @override
-  String get voWifiDelete => 'Delete';
+  String get voWifiDelete => '削除';
 
   @override
   String get voWifiCouldNotUpdateRecordsTryAgain =>
-      'Could not update records. Try again.';
+      '履歴を更新できませんでした。もう一度お試しください。';
 
   @override
-  String get voWifiDone => 'Done';
+  String get voWifiDone => '完了';
 
   @override
-  String get voWifiEdit => 'Edit';
+  String get voWifiEdit => '編集';
 
   @override
-  String get voWifiDeselectAll => 'Deselect all';
+  String get voWifiDeselectAll => '選択をすべて解除';
 
   @override
-  String get voWifiSelectAll => 'Select all';
+  String get voWifiSelectAll => 'すべて選択';
 
   @override
-  String get voWifiDeleteSelected => 'Delete selected';
+  String get voWifiDeleteSelected => '選択項目を削除';
 
   @override
-  String get voWifiRead => 'Read';
+  String get voWifiRead => '既読';
 
   @override
   String voWifiDeleteRecordCount(int count) {
-    return 'Delete the $count selected records from this device? This cannot be undone.';
+    return '選択した $count 件をこのデバイスから削除しますか？この操作は元に戻せません。';
   }
 
   @override
   String voWifiSelectedRecordCount(int count) {
-    return '$count records selected';
+    return '$count 件を選択中';
   }
 
   @override
-  String get voWifiIMEIMustContain15Digits => 'IMEI must contain 15 digits';
+  String get voWifiIMEIMustContain15Digits => 'IMEI は 15 桁で入力してください';
 
   @override
   String get voWifiIMEIMustHave15DigitsAndAValidCheck =>
-      'IMEI must have 15 digits and a valid check digit';
+      'IMEI は 15 桁で、チェックディジットが正しい必要があります';
 
   @override
-  String get voWifiCouldNotSaveWiFiCallingSettings =>
-      'Could not save Wi-Fi calling settings';
+  String get voWifiCouldNotSaveWiFiCallingSettings => 'Wi-Fi 通話の設定を保存できませんでした';
 
   @override
   String get voWifiTheNativeWiFiCallingEngineIsUnavailableIn =>
-      'The native Wi-Fi calling engine is unavailable in this build';
+      'このビルドではネイティブの Wi-Fi 通話エンジンを利用できません';
 
   @override
   String get voWifiCallKitRejectedTheTransactionBecauseTheAppNeedsThe =>
-      'CallKit rejected the transaction because the app needs the VoIP background mode.';
+      'アプリに VoIP バックグラウンドモードが必要なため、CallKit がトランザクションを拒否しました。';
 
   @override
   String get voWifiAWiFiCallingSessionIsAlreadyActive =>
-      'A Wi-Fi calling session is already active';
+      'Wi-Fi 通話のセッションはすでに有効です';
 
   @override
   String get voWifiThisReaderDoesNotSupportWiFiCalling =>
-      'This reader does not support Wi-Fi calling';
+      'このリーダーは Wi-Fi 通話に対応していません';
 
   @override
   String get voWifiConnectThisReaderInManageBeforeStartingWiFi =>
-      'Connect this reader in Manage before starting Wi-Fi calling';
+      'Wi-Fi 通話を開始する前に、「管理」でこのリーダーを接続してください';
 
   @override
-  String get voWifiTheSIMReaderDisconnected => 'The SIM reader disconnected';
+  String get voWifiTheSIMReaderDisconnected => 'SIM リーダーが切断されました';
 
   @override
   String get voWifiTheActiveSIMDidNotProvideAnIMSI =>
-      'The active SIM did not provide an IMSI';
+      '有効な SIM から IMSI を取得できませんでした';
 
   @override
-  String get voWifiWiFiCallingIsNotReady => 'Wi-Fi calling is not ready';
+  String get voWifiWiFiCallingIsNotReady => 'Wi-Fi 通話の準備ができていません';
 
   @override
-  String get voWifiIMSMessagingIsNotRegistered =>
-      'IMS messaging is not registered';
+  String get voWifiIMSMessagingIsNotRegistered => 'IMS メッセージングが登録されていません';
 
   @override
-  String get voWifiSIMSessionChanged => 'SIM session changed';
+  String get voWifiSIMSessionChanged => 'SIM セッションが変わりました';
 
   @override
-  String get voWifiSIMSessionHasEnded => 'SIM session has ended';
+  String get voWifiSIMSessionHasEnded => 'SIM セッションが終了しました';
 
   @override
-  String get voWifiSIMSessionWasCancelled => 'SIM session was cancelled.';
+  String get voWifiSIMSessionWasCancelled => 'SIM セッションはキャンセルされました。';
 
   @override
   String get voWifiIncomingSMSCouldNotBeSavedOnThisDevice =>
-      'Incoming SMS could not be saved on this device';
+      '受信した SMS をこのデバイスに保存できませんでした';
 
   @override
   String get voWifiMicrophonePermissionIsRequiredToMakeACall =>
-      'Microphone permission is required to make a call.';
+      '発信するにはマイクの許可が必要です。';
 
   @override
-  String get voWifiOpenTheAppToConnectVoWiFi =>
-      'Open the app to connect VoWiFi.';
+  String get voWifiOpenTheAppToConnectVoWiFi => 'VoWiFi を接続するにはアプリを開いてください。';
 
   @override
   String get voWifiStopTheCurrentVoWiFiSessionBeforeConnecting =>
-      'Stop the current VoWiFi session before connecting.';
+      '接続する前に、現在の VoWiFi セッションを停止してください。';
 
   @override
-  String get voWifiConnectionCancelled => 'Connection cancelled.';
+  String get voWifiConnectionCancelled => '接続をキャンセルしました。';
 
   @override
   String get voWifiTheSIMReaderDidNotAnswerWithin30Seconds =>
-      'The SIM reader did not answer within 30 seconds.';
+      'SIM リーダーが 30 秒以内に応答しませんでした。';
 
   @override
-  String get voWifiNewWiFiSMS => 'New Wi-Fi SMS';
+  String get voWifiNewWiFiSMS => '新しい Wi-Fi SMS';
 
   @override
-  String get voWifiOpenToReadYourMessage =>
-      'Open the app to read your message.';
+  String get voWifiOpenToReadYourMessage => 'メッセージを読むにはアプリを開いてください。';
 
   @override
   String get voWifiReaderInUse =>
-      'Wi-Fi calling is using the reader. Stop it before managing profiles.';
+      'Wi-Fi 通話がリーダーを使用しています。プロファイルを管理する前に停止してください。';
 
   @override
-  String get voWifiCouldNotConfirmConnectionState =>
-      'Could not confirm the current connection state';
+  String get voWifiCouldNotConfirmConnectionState => '現在の接続状態を確認できませんでした';
 
   @override
-  String get voWifiCannotCorrectSIMCommandLength =>
-      'Cannot correct SIM command length';
+  String get voWifiCannotCorrectSIMCommandLength => 'SIM コマンドの長さを修正できません';
 
   @override
-  String get voWifiIncompleteSIMResponse => 'Incomplete SIM response';
+  String get voWifiIncompleteSIMResponse => 'SIM の応答が不完全です';
 
   @override
-  String get voWifiInvalidSIMCommandBatch => 'Invalid SIM command batch';
+  String get voWifiInvalidSIMCommandBatch => 'SIM コマンドのバッチが無効です';
 
   @override
-  String get voWifiInvalidSIMCommandBatchSize =>
-      'Invalid SIM command batch size';
+  String get voWifiInvalidSIMCommandBatchSize => 'SIM コマンドのバッチサイズが無効です';
 
   @override
-  String get voWifiInvalidSIMCommandEncoding => 'Invalid SIM command encoding';
+  String get voWifiInvalidSIMCommandEncoding => 'SIM コマンドのエンコードが無効です';
 
   @override
-  String get voWifiInvalidWiFiCallingResponse =>
-      'Invalid Wi-Fi calling response';
+  String get voWifiInvalidWiFiCallingResponse => 'Wi-Fi 通話の応答が無効です';
 
   @override
-  String get voWifiInvalidIncomingSMSSegments =>
-      'Invalid incoming SMS segments';
+  String get voWifiInvalidIncomingSMSSegments => '受信 SMS のセグメントが無効です';
 
   @override
-  String get voWifiSIMResponseExceedsSizeLimit =>
-      'SIM response exceeds size limit';
+  String get voWifiSIMResponseExceedsSizeLimit => 'SIM の応答がサイズ上限を超えています';
 
   @override
   String get voWifiTheSIMReaderDidNotReconnectPleaseRetry =>
-      'The SIM reader did not reconnect. Please retry.';
+      'SIM リーダーが再接続されませんでした。もう一度お試しください。';
 
   @override
   String get voWifiTheSIMReaderDisconnectedReconnectItAndTryWi =>
-      'The SIM reader disconnected. Reconnect it and try Wi-Fi calling again.';
+      'SIM リーダーが切断されました。再接続してから、もう一度 Wi-Fi 通話をお試しください。';
 
   @override
-  String get voWifiTheNativeEngineReportedAnError =>
-      'The native engine reported an error';
+  String get voWifiTheNativeEngineReportedAnError => 'ネイティブエンジンがエラーを報告しました';
 
   @override
-  String get voWifiTooManySIMResponseContinuations =>
-      'Too many SIM response continuations';
+  String get voWifiTooManySIMResponseContinuations => 'SIM 応答の継続回数が多すぎます';
 
   @override
-  String get voWifiUnknownWiFiCallingCallback =>
-      'Unknown Wi-Fi calling callback';
+  String get voWifiUnknownWiFiCallingCallback => '不明な Wi-Fi 通話コールバック';
 
   @override
   String voWifiActiveSessions(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count active sessions',
-      one: '1 active session',
-      zero: 'No active sessions',
+      other: '$count 件の有効なセッション',
+      one: '1 件の有効なセッション',
+      zero: '有効なセッションはありません',
     );
     return '$_temp0';
   }
 
   @override
-  String get voWifiDisconnectAll => 'Disconnect all';
+  String get voWifiDisconnectAll => 'すべて切断';
 
   @override
-  String get voWifiNoActiveSessions => 'No active VoWiFi sessions';
+  String get voWifiNoActiveSessions => '有効な VoWiFi セッションはありません';
 
   @override
   String get voWifiLoadSimFromDevicePage =>
-      'Load a SIM into VoWiFi from the device page.';
+      'デバイスページから SIM を VoWiFi に読み込んでください。';
 
   @override
-  String get voWifiLoadCurrentSim => 'Load current SIM to VoWiFi';
+  String get voWifiLoadCurrentSim => '現在の SIM を VoWiFi に読み込む';
 
   @override
-  String get voWifiSessions => 'Sessions';
+  String get voWifiSessions => 'セッション';
 
   @override
-  String get voWifiMessagesSubtitle =>
-      'Messages on this SIM, with delivery updates from the network.';
+  String get voWifiMessagesSubtitle => 'この SIM のメッセージと、ネットワークからの配信状況です。';
 
   @override
   String voWifiNoMessagesFor(String number) {
-    return 'No messages for $number';
+    return '$number のメッセージはありません';
   }
 
   @override
@@ -3025,580 +2992,571 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count numbers',
-      one: '1 number',
+      other: '$count 個の番号',
+      one: '1 個の番号',
     );
     return '$_temp0';
   }
 
   @override
-  String get voWifiCarrierServiceSms => 'Carrier service SMS';
+  String get voWifiCarrierServiceSms => '通信事業者のサービス SMS';
 
   @override
-  String get voWifiBinaryPayloadHidden => 'Binary content hidden';
+  String get voWifiBinaryPayloadHidden => 'バイナリの内容は非表示です';
 
   @override
-  String get voWifiTapSenderToReply => 'Tap a sender to reply';
+  String get voWifiTapSenderToReply => '送信者をタップして返信';
 
   @override
-  String get voWifiRecipient => 'Recipient';
+  String get voWifiRecipient => '宛先';
 
   @override
   String voWifiRecipientFormat(String example) {
-    return 'Use the full number with + and country code, like $example.';
+    return '$example のように、+ と国番号を含む番号を入力してください。';
   }
 
   @override
   String voWifiRecipientInvalid(String example) {
-    return 'Enter the full number with + and country code, like $example';
+    return '$example のように、+ と国番号を含む番号を入力してください';
   }
 
   @override
-  String get voWifiSelectSendingNumber => 'Choose the number to send from';
+  String get voWifiSelectSendingNumber => '送信に使う番号を選択';
 
   @override
-  String get voWifiSelectSendingNumberHint => 'Phone numbers are listed first.';
+  String get voWifiSelectSendingNumberHint => '電話番号が先に表示されます。';
 
   @override
-  String get voWifiConnected => 'Connected';
+  String get voWifiConnected => '接続済み';
 
   @override
-  String get voWifiRegistered => 'Registered';
+  String get voWifiRegistered => '登録済み';
 
   @override
-  String get voWifiError => 'Error';
+  String get voWifiError => 'エラー';
 
   @override
   String voWifiSessionSummary(String reader, String iccid) {
-    return 'Ready for SMS over $reader · ICCID $iccid';
+    return '$reader で SMS を利用できます · ICCID $iccid';
   }
 
   @override
-  String get voWifiAcceptedByNetwork => 'Message accepted by the network.';
+  String get voWifiAcceptedByNetwork => 'ネットワークがメッセージを受け付けました。';
 
   @override
-  String get voWifiSubmissionFailed => 'The message could not be sent.';
+  String get voWifiSubmissionFailed => 'メッセージを送信できませんでした。';
 
   @override
-  String get voWifiSubmitReportReceived => 'Carrier submit report received.';
+  String get voWifiSubmitReportReceived => '通信事業者の送信レポートを受信しました。';
 
   @override
-  String get voWifiUpdate => 'Update';
+  String get voWifiUpdate => '更新情報';
 
   @override
-  String get voWifiDeliveryUpdate => 'Delivery update';
+  String get voWifiDeliveryUpdate => '配信状況';
 
   @override
   String voWifiToRecipient(String number) {
-    return 'To $number';
+    return '$number 宛て';
   }
 
   @override
   String voWifiSimStatus(String status) {
-    return 'SIM status $status';
+    return 'SIM ステータス $status';
   }
 
   @override
-  String get adbBridgeTitle => 'Connect using computer';
+  String get adbBridgeTitle => 'パソコンを使って接続';
 
   @override
   String get adbBridgeSubtitle =>
-      'Reach the card over a one-time ADB session — no root, no Shizuku';
+      '1 回限りの ADB セッションでカードにアクセスします (root も Shizuku も不要)';
 
   @override
   String get adbBridgeDescription =>
-      'Opening a channel to the card needs a caller the system trusts, which the app is not. The shell user is, and a computer can start a helper as shell over ADB.\n\nWith the phone plugged in and USB debugging on, open the connection, copy the command, and run it on the computer while the timer is going. Keep that terminal open — closing it ends the session. Reconnect after a reboot or an app update.';
+      'カードへのチャネルを開くには、システムが信頼する呼び出し元が必要ですが、このアプリは該当しません。shell ユーザーは該当し、パソコンから ADB で補助プログラムを shell として起動できます。\n\nスマートフォンを接続して USB デバッグをオンにし、接続を開いてコマンドをコピーし、タイマーが動いている間にパソコンで実行してください。ターミナルは開いたままにしてください。閉じるとセッションが終了します。再起動やアプリの更新後は、もう一度接続してください。';
 
   @override
-  String get adbBridgeStart => 'Start connection';
+  String get adbBridgeStart => '接続を開始';
 
   @override
-  String get adbBridgeRestart => 'Start connection again';
+  String get adbBridgeRestart => 'もう一度接続を開始';
 
   @override
-  String get adbBridgeDisconnect => 'Disconnect';
+  String get adbBridgeDisconnect => '切断';
 
   @override
-  String get adbBridgeCopy => 'Copy ADB command';
+  String get adbBridgeCopy => 'ADB コマンドをコピー';
 
   @override
-  String get adbBridgeCopied => 'Command copied';
+  String get adbBridgeCopied => 'コマンドをコピーしました';
 
   @override
-  String get adbBridgeConnected => 'Connected';
+  String get adbBridgeConnected => '接続済み';
 
   @override
-  String get adbBridgeWaiting => 'Waiting for the computer…';
+  String get adbBridgeWaiting => 'パソコンを待っています…';
 
   @override
-  String get adbBridgeDisconnected => 'Not connected';
+  String get adbBridgeDisconnected => '未接続';
 
   @override
   String adbBridgeWindow(int seconds) {
-    return 'Run the command within ${seconds}s.';
+    return '$seconds 秒以内にコマンドを実行してください。';
   }
 
   @override
-  String get seHalReaderTitle => 'SE HAL (direct access)';
+  String get seHalReaderTitle => 'SE HAL (直接アクセス)';
 
   @override
   String get seHalReaderSubtitle =>
-      'SIM cards and built-in eSIMs through the Secure Element HAL (requires Shizuku)';
+      'Secure Element HAL 経由の SIM カードと内蔵 eSIM (Shizuku が必要)';
 
   @override
-  String get seHalAdvancedSettings => 'SE HAL advanced settings';
+  String get seHalAdvancedSettings => 'SE HAL の詳細設定';
 
   @override
   String seHalBorrowSlot(int slot) {
-    return 'SIM$slot: borrow channel 1';
+    return 'SIM$slot: チャネル 1 を借用';
   }
 
   @override
   String get seHalBorrowHint =>
-      'Off opens a new channel. Turn on only if channel 1 already has ISD-R selected.';
+      'オフの場合は新しいチャネルを開きます。チャネル 1 で ISD-R がすでに選択されている場合のみオンにしてください。';
 
   @override
-  String get seHalBorrowTitle => 'Borrow channel 1?';
+  String get seHalBorrowTitle => 'チャネル 1 を借用しますか？';
 
   @override
   String seHalBorrowWarning(int slot) {
-    return 'Turn this on only if channel 1 on SIM$slot has ISD-R selected right now; commands sent to another application can have unpredictable effects. Turn it off again after changing the card.';
+    return 'SIM$slot のチャネル 1 で現在 ISD-R が選択されている場合のみオンにしてください。別のアプリケーションにコマンドを送ると、予期しない影響が出ることがあります。カードを交換したらオフに戻してください。';
   }
 
   @override
-  String get seHalBorrowConfirm => 'Borrow';
+  String get seHalBorrowConfirm => '借用';
 
   @override
-  String get seHalDownloadTitle => 'SE HAL: experimental download';
+  String get seHalDownloadTitle => 'SE HAL: 試験的なダウンロード';
 
   @override
   String get seHalInstallWarning =>
-      'This installs the profile and keeps the existing ones. Do not use another LPA or remove the SIM until it finishes. If it fails, check the profile list before using the activation code again.';
+      'プロファイルをインストールし、既存のものは残します。終わるまで、ほかの LPA を使ったり SIM を取り外したりしないでください。失敗した場合は、アクティベーションコードを再使用する前にプロファイルの一覧を確認してください。';
 
   @override
   String get seHalPreviewWarning =>
-      'The preview talks to the server and the card but installs nothing; you confirm again before installing. Do not use another LPA meanwhile.';
+      'プレビューではサーバーとカードに通信しますが、何もインストールしません。インストール前にもう一度確認します。その間、ほかの LPA を使わないでください。';
 
   @override
-  String get seHalAcceptInstall => 'Install';
+  String get seHalAcceptInstall => 'インストール';
 
   @override
-  String get seHalContinuePreview => 'Continue to preview';
+  String get seHalContinuePreview => 'プレビューに進む';
 
   @override
-  String get seHalDownloadUnusedQr => 'Download (unused QR only)';
+  String get seHalDownloadUnusedQr => 'ダウンロード (未使用の QR のみ)';
 
   @override
-  String get seHalReturnToEnable => 'Return to profiles to enable';
+  String get seHalReturnToEnable => 'プロファイルに戻って有効化';
 
   @override
-  String get seHalSwitchTitle => 'SE HAL: enable profile';
+  String get seHalSwitchTitle => 'SE HAL: プロファイルを有効化';
 
   @override
-  String get seHalDisableTitle => 'SE HAL: disable profile';
+  String get seHalDisableTitle => 'SE HAL: プロファイルを無効化';
 
   @override
   String get seHalEnableWarning =>
-      'The currently enabled profile will be disabled, and the connection may drop for a moment. If the result is unclear, restart the device and check before trying again.';
+      '現在有効なプロファイルは無効になり、一時的に接続が切れることがあります。結果がはっきりしない場合は、デバイスを再起動して確認してから、もう一度お試しください。';
 
   @override
   String get seHalDisableWarning =>
-      'Calls and data through this profile will stop. If the result is unclear, restart the device and check before trying again.';
+      'このプロファイルでの通話とデータ通信は停止します。結果がはっきりしない場合は、デバイスを再起動して確認してから、もう一度お試しください。';
 
   @override
-  String get seHalAcceptSwitch => 'Enable';
+  String get seHalAcceptSwitch => '有効化';
 
   @override
-  String get seHalAcceptDisable => 'Disable';
+  String get seHalAcceptDisable => '無効化';
 
   @override
-  String get seHalStateChanged =>
-      'Profile state changed. Restart the device if the connection does not come back.';
+  String get seHalStateChanged => 'プロファイルの状態が変わりました。接続が戻らない場合は、デバイスを再起動してください。';
 
   @override
   String seHalStateUnknown(String error) {
-    return 'SE HAL: $error\nThe result is unknown. Refresh to check the profile state before trying again.';
+    return 'SE HAL: $error\n結果は不明です。もう一度試す前に、更新してプロファイルの状態を確認してください。';
   }
 
   @override
   String get seHalInstallNotVerified =>
-      'SE HAL: the installation could not be confirmed. Check the profile list before using the activation code again.';
+      'SE HAL: インストールを確認できませんでした。アクティベーションコードを再使用する前に、プロファイルの一覧を確認してください。';
 
   @override
   String seHalDeleteUnknown(String error) {
-    return 'The deletion could not be confirmed: $error\nRefresh the profile list to check.';
+    return '削除を確認できませんでした: $error\nプロファイルの一覧を更新して確認してください。';
   }
 
   @override
-  String get pluginEsimCcRewards => 'eSIM.cc Rewards';
+  String get pluginEsimCcRewards => 'eSIM.cc リワード';
 
   @override
-  String get pluginEsimCcPortal => 'eSIM.cc Portal';
+  String get pluginEsimCcPortal => 'eSIM.cc ポータル';
 
   @override
-  String get pluginEsimGgProfile => 'eSIM.gg Profile';
+  String get pluginEsimGgProfile => 'eSIM.gg プロファイル';
 
   @override
-  String get pluginEsimGgPortal => 'eSIM.gg Portal';
+  String get pluginEsimGgPortal => 'eSIM.gg ポータル';
 
   @override
-  String get pluginEsimGgWelcome => 'Welcome to eSIM.gg Portal';
+  String get pluginEsimGgWelcome => 'eSIM.gg ポータルへようこそ';
 
   @override
-  String get pluginVisitWebsite => 'Visit Website';
+  String get pluginVisitWebsite => 'ウェブサイトを見る';
 
   @override
-  String get omapiEuiccDetectedTitle => 'Keep this eUICC available';
+  String get omapiEuiccDetectedTitle => 'この eUICC を利用可能なままにする';
 
   @override
   String get omapiEuiccSystemDisableWarning =>
-      'Disabling this SIM/eSIM slot in Android system settings may stop OMAPI from detecting it. Enable or switch profiles in this app instead. If the slot is already disabled, re-enable it in system settings and refresh the reader list.';
+      'Android のシステム設定でこの SIM/eSIM スロットを無効にすると、OMAPI で検出できなくなることがあります。代わりに、このアプリでプロファイルを有効化または切り替えてください。すでに無効になっている場合は、システム設定で有効に戻し、リーダーの一覧を更新してください。';
 
   @override
-  String get deleteNotificationHistoryEntry => 'Delete local history entry';
+  String get deleteNotificationHistoryEntry => 'ローカル履歴の項目を削除';
 
   @override
-  String get sendErrorReport => 'Send report';
+  String get sendErrorReport => 'レポートを送信';
 
   @override
-  String get sendErrorReportTitle => 'Send error report?';
+  String get sendErrorReportTitle => 'エラーレポートを送信しますか？';
 
   @override
   String get sendErrorReportMessage =>
-      'This sends the error, your device model and the app\'s recent log to the developers for review. The log can include your eSIM\'s EID and profile ICCIDs.';
+      'エラー内容、デバイスの機種、アプリの最近のログを開発者に送信します。ログには eSIM の EID とプロファイルの ICCID が含まれる場合があります。';
 
   @override
   String errorReportSent(String reference) {
-    return 'Report sent. Reference: $reference';
+    return 'レポートを送信しました。参照番号: $reference';
   }
 
   @override
-  String get errorReportFailed =>
-      'Couldn\'t send the report. Check your connection and try again.';
+  String get errorReportFailed => 'レポートを送信できませんでした。接続を確認して、もう一度お試しください。';
 
   @override
-  String get linklanPasswordHint =>
-      '6-digit card password (default: last six digits of the EID)';
+  String get linklanPasswordHint => '6 桁のカードパスワード (初期値: EID の下 6 桁)';
 
   @override
   String get omapiSwitchOutcomeUnknown =>
-      'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+      'プロファイルの切り替え中に SIM が再読み込みされ、結果を確認できませんでした。切り替えはすでに完了している可能性があります。もう一度試す前に、プロファイルの一覧を更新してください。';
 
   @override
-  String get scanQrCodeButton => 'Scan QR code';
+  String get scanQrCodeButton => 'QR コードをスキャン';
 
   @override
-  String get chooseQrPicture => 'Choose a picture';
+  String get chooseQrPicture => '画像を選択';
 
   @override
-  String get pasteActivationCode => 'Paste code';
+  String get pasteActivationCode => 'コードを貼り付け';
 
   @override
-  String get enterServerDetails => 'Enter the details by hand';
+  String get enterServerDetails => '手動で入力';
 
   @override
   String get notAnEsimCode =>
-      'That QR code isn\'t for an eSIM. Look for the one from your mobile provider.';
+      'この QR コードは eSIM のものではありません。通信事業者の QR コードを探してください。';
 
   @override
-  String get clearServerOid => 'Remove the server ID';
+  String get clearServerOid => 'サーバー ID を削除';
 
   @override
-  String get usePresetServer => 'My provider said no code is needed';
+  String get usePresetServer => 'コードは不要と案内された';
 
   @override
   String usePresetServerSubtitle(String server) {
-    return 'Look for an eSIM on $server, the server stored on this card.';
+    return 'このカードに保存されているサーバー $server で eSIM を探します。';
   }
 
   @override
-  String get restrictionsTitle => 'Limits set by this provider';
+  String get restrictionsTitle => 'この通信事業者による制限';
 
   @override
   String get restrictionCannotDisable =>
-      'Once turned on, this eSIM can\'t be turned off. You won\'t be able to switch to another eSIM on this card.';
+      'この eSIM は一度オンにするとオフにできません。このカードで別の eSIM に切り替えられなくなります。';
 
   @override
-  String get restrictionCannotDelete =>
-      'This eSIM can\'t be deleted from the card.';
+  String get restrictionCannotDelete => 'この eSIM はカードから削除できません。';
 
   @override
-  String get restrictionsAccept => 'I understand and still want this eSIM';
+  String get restrictionsAccept => '理解したうえで、この eSIM を追加します';
 
   @override
-  String get restrictionsAcceptFirst => 'Accept the provider\'s limits first';
+  String get restrictionsAcceptFirst => '先に通信事業者の制限に同意してください';
 
   @override
   String get restrictionsNotAllowed =>
-      'This eSIM comes with limits that your card doesn\'t allow this provider to set, so it can\'t be installed. Ask your provider for an eSIM without them.';
+      'この eSIM には、このカードがこの通信事業者に許可していない制限が付いているため、インストールできません。制限のない eSIM を通信事業者に依頼してください。';
 
   @override
   String get serverIdentityMismatch =>
-      'The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.';
+      '応答したサーバーが、アクティベーションコードに記載されたサーバーと異なります。何もダウンロードしていません。コードを通信事業者に確認してください。';
 
   @override
-  String get downloadDeclined =>
-      'You didn\'t accept the provider\'s limits, so the eSIM was not added.';
+  String get downloadDeclined => '通信事業者の制限に同意しなかったため、eSIM は追加されませんでした。';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => '技術的な詳細';
 
   @override
-  String get copyDetails => 'Copy details';
+  String get copyDetails => '詳細をコピー';
 
   @override
-  String get copiedToClipboardShort => 'Copied';
+  String get copiedToClipboardShort => 'コピーしました';
 
   @override
   String get errorCodeRefused =>
-      'Your provider didn\'t accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.';
+      '通信事業者がこのコードを受け付けませんでした。使用済み、期限切れ、または入力ミスの可能性があります。新しいコードを通信事業者に依頼してください。';
 
   @override
   String get errorNothingWaiting =>
-      'That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.';
+      'このサーバーには、このカード宛ての eSIM がありません。QR コードまたはアクティベーションコードを通信事業者に依頼してください。';
 
   @override
   String get errorWrongCard =>
-      'This eSIM is reserved for a different card. Ask your provider to issue it for this one.';
+      'この eSIM は別のカード用に予約されています。このカード用に発行するよう通信事業者に依頼してください。';
 
   @override
   String get errorConfirmationCodeWrong =>
-      'The confirmation code is wrong. Check it with your provider and try again.';
+      '確認コードが正しくありません。通信事業者に確認して、もう一度お試しください。';
 
   @override
   String get errorTooManyTries =>
-      'This code has been tried too many times and no longer works. Ask your provider for a new one.';
+      'このコードは試行回数が上限を超えたため使えません。新しいコードを通信事業者に依頼してください。';
 
   @override
-  String get errorCodeExpired =>
-      'This code has expired. Ask your provider for a new one.';
+  String get errorCodeExpired => 'このコードは期限切れです。新しいコードを通信事業者に依頼してください。';
 
   @override
   String get errorNotReleased =>
-      'Your provider hasn\'t released this eSIM yet. Try again later, or contact them.';
+      'この eSIM はまだ通信事業者から提供されていません。後でもう一度試すか、通信事業者にお問い合わせください。';
 
   @override
   String get errorCardNotAccepted =>
-      'Your provider doesn\'t accept this kind of card. Ask them whether they support removable eSIM cards.';
+      '通信事業者はこの種類のカードに対応していません。取り外し可能な eSIM カードに対応しているか、通信事業者にご確認ください。';
 
   @override
   String get errorProviderRefused =>
-      'Your provider\'s server refused the request. Try again later, or contact your provider.';
+      '通信事業者のサーバーが要求を拒否しました。後でもう一度試すか、通信事業者にお問い合わせください。';
 
   @override
   String get errorProviderUnreachable =>
-      'Couldn\'t reach your provider\'s server. Check your internet connection and try again.';
+      '通信事業者のサーバーに接続できませんでした。インターネット接続を確認して、もう一度お試しください。';
 
   @override
-  String get errorCardFull =>
-      'There isn\'t enough space on the card. Delete an eSIM you no longer need, then try again.';
+  String get errorCardFull => 'カードの空き容量が足りません。不要な eSIM を削除してから、もう一度お試しください。';
 
   @override
-  String get errorAlreadyInstalled => 'This eSIM is already on the card.';
+  String get errorAlreadyInstalled => 'この eSIM はすでにカードにあります。';
 
   @override
   String get errorInstallInterrupted =>
-      'The installation was interrupted. Keep the card connected and try again.';
+      'インストールが中断されました。カードを接続したまま、もう一度お試しください。';
 
   @override
-  String get errorSomethingWrong => 'Something went wrong. Try again.';
+  String get errorSomethingWrong => '問題が発生しました。もう一度お試しください。';
 
   @override
-  String get networkCode => 'Network code';
+  String get networkCode => 'ネットワークコード';
 
   @override
-  String get cardInformation => 'Card information';
+  String get cardInformation => 'カード情報';
 
   @override
-  String get noCardReplugHint =>
-      'If you changed the card and it isn\'t found, unplug the reader and plug it in again.';
+  String get noCardReplugHint => 'カードを交換して検出されない場合は、リーダーを抜いてもう一度接続してください。';
 
   @override
   String profileSwitchLabel(String name) {
-    return '$name, turn on or off';
+    return '$name、オン / オフの切り替え';
   }
 
   @override
-  String get identifiersShowAll => 'Show all';
+  String get identifiersShowAll => 'すべて表示';
 
   @override
-  String get identifiersMask => 'Mask as configured';
+  String get identifiersMask => '設定に従って隠す';
 
   @override
-  String get identifiersHideAll => 'Hide all';
+  String get identifiersHideAll => 'すべて隠す';
 
   @override
-  String get redactionTitle => 'Redaction';
+  String get redactionTitle => '情報の秘匿';
 
   @override
-  String get redactionSubtitle => 'Control what the app shows on screen';
+  String get redactionSubtitle => '画面に表示する内容を設定します';
 
   @override
-  String get redactionIdentifiers => 'Identifiers';
+  String get redactionIdentifiers => '識別子';
 
   @override
   String redactionFirst(int count) {
-    return 'First $count';
+    return '先頭 $count 桁';
   }
 
   @override
   String redactionMiddle(int count) {
-    return 'Mid $count';
+    return '中央 $count 桁';
   }
 
   @override
   String redactionLast(int count) {
-    return 'Last $count';
+    return '末尾 $count 桁';
   }
 
   @override
-  String get redactionProfileContent => 'Profile content';
+  String get redactionProfileContent => 'プロファイルの内容';
 
   @override
-  String get redactionFakeProfile => 'Fake profile';
+  String get redactionFakeProfile => 'ダミープロファイル';
 
   @override
-  String get redactionUseFakeProfile => 'Use fake local profile';
+  String get redactionUseFakeProfile => 'ダミーのローカルプロファイルを使用';
 
   @override
-  String get redactionNone => 'No redaction';
+  String get redactionNone => '秘匿しない';
 
   @override
-  String get redactionNickname => 'Nickname';
+  String get redactionNickname => 'ニックネーム';
 
   @override
-  String get redactionPhoneNumbers => 'Redact phone numbers';
+  String get redactionPhoneNumbers => '電話番号を隠す';
 
   @override
-  String get redactionHideNickname => 'Don\'t show nickname';
+  String get redactionHideNickname => 'ニックネームを表示しない';
 
   @override
-  String get redactionCarrier => 'Redact carrier';
+  String get redactionCarrier => '通信事業者を隠す';
 
   @override
-  String get redactionCountryOnly => 'Display country only';
+  String get redactionCountryOnly => '国のみ表示';
 
   @override
-  String get redactionTags => 'Tags';
+  String get redactionTags => 'タグ';
 
   @override
-  String get redactionHideTags => 'Hide tags';
+  String get redactionHideTags => 'タグを隠す';
 
   @override
-  String get redactionIcon => 'Icon';
+  String get redactionIcon => 'アイコン';
 
   @override
-  String get redactionHideIcon => 'Hide icon';
+  String get redactionHideIcon => 'アイコンを隠す';
 
   @override
-  String get redactionRandomIcon => 'Use random icon';
+  String get redactionRandomIcon => 'ランダムなアイコンを使用';
 
   @override
-  String get cloudSubtitle => 'Help improve compatibility and size prediction';
+  String get cloudSubtitle => '互換性とサイズ予測の改善に協力します';
 
   @override
-  String get cloudStatistics => 'Statistics collection';
+  String get cloudStatistics => '統計情報の収集';
 
   @override
   String get cloudExplanation =>
-      'Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.';
+      'Nekoko Cloud は、プロファイルのサイズと互換性の問題をより正確に予測するため、匿名化されたインストール統計を収集します。収集するのはインストールデータのみで、個人情報は含まれません。オフにすると、サイズ予測は利用できません。';
 
   @override
-  String get cloudEnable => 'Enable Nekoko Cloud';
+  String get cloudEnable => 'Nekoko Cloud を有効化';
 
   @override
-  String get cloudEnableSubtitle => 'Contribute to database improvement';
+  String get cloudEnableSubtitle => 'データベースの改善に協力します';
 
   @override
-  String get cloudEstimateSize => 'Estimate profile size';
+  String get cloudEstimateSize => 'プロファイルサイズを推定';
 
   @override
-  String get cloudEstimateSizeSubtitle =>
-      'Predict storage usage for installed profiles';
+  String get cloudEstimateSizeSubtitle => 'インストール済みプロファイルの使用容量を予測します';
 
   @override
-  String get clearIconCache => 'Clear icon cache';
+  String get clearIconCache => 'アイコンのキャッシュを消去';
 
   @override
-  String get clearIconCacheSubtitle => 'Remove all cached operator icons';
+  String get clearIconCacheSubtitle => 'キャッシュされた通信事業者アイコンをすべて削除します';
 
   @override
   String get clearIconCacheConfirmation =>
-      'This removes all cached operator icons. They are downloaded again when needed.';
+      'キャッシュされた通信事業者アイコンをすべて削除します。必要になると再度ダウンロードされます。';
 
   @override
-  String get clearAction => 'Clear';
+  String get clearAction => '消去';
 
   @override
-  String get iconCacheCleared => 'Icon cache cleared';
+  String get iconCacheCleared => 'アイコンのキャッシュを消去しました';
 
   @override
   String iconCacheClearFailed(String error) {
-    return 'Couldn\'t clear the icon cache: $error';
+    return 'アイコンのキャッシュを消去できませんでした: $error';
   }
 
   @override
-  String get notificationPermission => 'Notification permission';
+  String get notificationPermission => '通知の許可';
 
   @override
-  String get defaultPasswordSaved => 'Default password saved';
+  String get defaultPasswordSaved => '既定のパスワードを保存しました';
 
   @override
-  String get databaseFileNotFound => 'Database file not found.';
+  String get databaseFileNotFound => 'データベースファイルが見つかりません。';
 
   @override
-  String get databaseFolderNotFound => 'Database folder not found.';
+  String get databaseFolderNotFound => 'データベースフォルダーが見つかりません。';
 
   @override
   String databaseFolderOpenFailed(String error) {
-    return 'Couldn\'t open the database folder: $error';
+    return 'データベースフォルダーを開けませんでした: $error';
   }
 
   @override
   String tagsLoadFailed(String error) {
-    return 'Couldn\'t load tags: $error';
+    return 'タグを読み込めませんでした: $error';
   }
 
   @override
-  String get toggleTorch => 'Turn the light on or off';
+  String get toggleTorch => 'ライトのオン / オフを切り替え';
 
   @override
-  String get resetToDefault => 'Reset to default';
+  String get resetToDefault => '既定値に戻す';
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => '検索をクリア';
 
   @override
-  String get deleteReminder => 'Delete reminder';
+  String get deleteReminder => 'リマインダーを削除';
 
   @override
-  String get readerWebBluetooth => 'Through your browser';
+  String get readerWebBluetooth => 'ブラウザ経由';
 
   @override
-  String get readerBluetooth => 'Wireless card reader';
+  String get readerBluetooth => 'ワイヤレスカードリーダー';
 
   @override
-  String get readerUsbConnect => 'Connect USB reader';
+  String get readerUsbConnect => 'USB リーダーを接続';
 
   @override
-  String get readerUsbConnectSubtitle => 'Through your browser (SCRP readers)';
+  String get readerUsbConnectSubtitle => 'ブラウザ経由 (SCRP リーダー)';
 
   @override
-  String get readerExtensionSubtitle => 'For other USB card readers';
+  String get readerExtensionSubtitle => 'その他の USB カードリーダー用';
 
   @override
-  String get readerRemoteSubtitle => 'A card reader on another device';
+  String get readerRemoteSubtitle => '別のデバイスのカードリーダー';
 
   @override
   String get errorBluetoothLost =>
-      'The Bluetooth card reader isn\'t responding. Turn it on, keep it close and try again.';
+      'Bluetooth カードリーダーが応答しません。電源を入れて近くに置き、もう一度お試しください。';
 
   @override
-  String get copyAddress => 'Copy address';
+  String get copyAddress => 'アドレスをコピー';
 
   @override
-  String get showOrHidePassword => 'Show or hide password';
+  String get showOrHidePassword => 'パスワードの表示 / 非表示';
 
   @override
-  String get addAidTooltip => 'Add AID';
+  String get addAidTooltip => 'AID を追加';
 }

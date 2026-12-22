@@ -9,11 +9,11 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get addBluetoothReader => 'Add Bluetooth reader';
+  String get addBluetoothReader => 'Aggiungi lettore Bluetooth';
 
   @override
   String get bluetoothSetupFailed =>
-      'Unable to set up the Bluetooth reader. Check that Bluetooth is on and the reader is nearby, then try again.';
+      'Impossibile configurare il lettore Bluetooth. Verifica che il Bluetooth sia attivo e che il lettore sia vicino, poi riprova.';
 
   @override
   String get settingsTitle => 'Impostazioni';
@@ -225,11 +225,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lettori di smart card USB e dispositivi PC/SC';
 
   @override
-  String get phoenixReaderTitle => 'Phoenix serial reader';
+  String get phoenixReaderTitle => 'Lettore seriale Phoenix';
 
   @override
   String get phoenixReaderSubtitle =>
-      'RS-232 Phoenix/Smartmouse readers on a COM port (PL2303, CH340)';
+      'Lettori RS-232 Phoenix/Smartmouse su una porta COM (PL2303, CH340)';
 
   @override
   String get bluetoothReaderTitle => 'Bluetooth';
@@ -253,7 +253,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Slot per schede SIM integrati tramite Open Mobile API';
 
   @override
-  String get tmapiReaderTitle => 'Telephony API';
+  String get tmapiReaderTitle => 'API Telephony';
 
   @override
   String get tmapiReaderSubtitle => 'eSIM integrata tramite Telephony API';
@@ -377,7 +377,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get notificationsButton => 'Notifiche';
 
   @override
-  String get downloadProfile => 'Scarica profilo';
+  String get downloadProfile => 'Aggiungi una eSIM';
 
   @override
   String get reconnect => 'Riconnetti';
@@ -416,18 +416,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get errorOmapiSecurity =>
-      'Errore di sicurezza: l\'accesso alla carta è stato negato dal sistema operativo o dalle regole ARA-M.';
+      'L\'accesso alla scheda è stato rifiutato. La scheda potrebbe non consentire a questa app di gestirla.';
 
   @override
   String get errorApplicationNotFound =>
-      'Applicazione di gestione eUICC (ISD-R) non trovata. Questa carta potrebbe non essere una eUICC valida.';
+      'Questa non sembra una scheda eSIM. Le normali schede SIM non possono contenere eSIM.';
 
   @override
   String get changeSettings => 'Cambia impostazioni';
 
   @override
-  String get connectCompatibleReader =>
-      'Connetti un lettore compatibile per iniziare.';
+  String get connectCompatibleReader => 'Collega la tua scheda eSIM';
 
   @override
   String get connectReaderMessageBle =>
@@ -562,34 +561,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get connectingToReader => 'Connessione al lettore...';
 
   @override
-  String get waitingForBluetooth => 'Waiting for Bluetooth to turn on...';
+  String get waitingForBluetooth => 'In attesa che il Bluetooth si attivi...';
 
   @override
-  String get connectingOverBluetooth => 'Connecting over Bluetooth...';
+  String get connectingOverBluetooth => 'Connessione tramite Bluetooth...';
 
   @override
   String connectingOverBluetoothAttempt(int attempt, int total) {
-    return 'Connecting over Bluetooth (attempt $attempt of $total)...';
+    return 'Connessione tramite Bluetooth (tentativo $attempt di $total)...';
   }
 
   @override
-  String get discoveringReaderServices => 'Discovering reader services...';
+  String get discoveringReaderServices => 'Ricerca dei servizi del lettore...';
 
   @override
-  String get settingUpBluetoothLink => 'Setting up the Bluetooth link...';
+  String get settingUpBluetoothLink =>
+      'Configurazione del collegamento Bluetooth...';
 
   @override
-  String get authenticatingWithReader => 'Authenticating with the reader...';
+  String get authenticatingWithReader => 'Autenticazione con il lettore...';
 
   @override
-  String get initializingReader => 'Initializing the reader...';
+  String get initializingReader => 'Inizializzazione del lettore...';
 
   @override
   String get switchingReaderToEuiccMode =>
-      'Switching the reader to eUICC mode...';
+      'Passaggio del lettore alla modalità eUICC...';
 
   @override
-  String get waitingForReaderRestart => 'Waiting for the reader to restart...';
+  String get waitingForReaderRestart => 'In attesa del riavvio del lettore...';
 
   @override
   String get moreOptions => 'Altre opzioni';
@@ -611,7 +611,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String deleteProfileConfirmation(Object profileName) {
-    return 'Sei sicuro di voler eliminare il profilo $profileName?\nQuesta azione è irreversibile.';
+    return 'Vuoi davvero eliminare il profilo $profileName?\nL\'azione non può essere annullata. La maggior parte dei codici QR funziona una sola volta, quindi potrebbe servirti un nuovo codice dal tuo operatore.';
   }
 
   @override
@@ -842,19 +842,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get connectReaderSubtitleBle =>
-      'Puoi anche cercare dispositivi Bluetooth compatibili se hai una eUICC abilitata al Bluetooth.';
+      'Usi un lettore di schede Bluetooth? Accendilo, tienilo vicino e avvia la ricerca. Usi un lettore USB? Inserisci la scheda e collegalo.';
 
   @override
   String get connectReaderSubtitleCcid =>
-      'Assicurati che il tuo lettore CCID sia connesso al computer.';
+      'Inserisci la scheda eSIM in un lettore di schede USB, poi collega il lettore.';
 
   @override
   String get connectReaderSubtitlePhoenix =>
-      'Make sure your Phoenix (serial) reader is plugged in, and turn it on under Settings → Reader types.';
+      'Verifica che il lettore Phoenix (seriale) sia collegato e attivalo in Impostazioni → Tipi di Lettore.';
 
   @override
   String get connectReaderSubtitleDesktop =>
-      'Ensure your CCID reader is connected. Using a Phoenix serial reader? Enable it under Settings → Reader types.';
+      'Verifica che il lettore CCID sia collegato. Usi un lettore seriale Phoenix? Attivalo in Impostazioni → Tipi di Lettore.';
 
   @override
   String get downloadExtension => 'Scarica Estensione Smart Card';
@@ -868,7 +868,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get cardUnsupportedSubtitle =>
-      'Questa scheda probabilmente non è una eUICC, o non è supportata da questo lettore, o è già in uso.';
+      'Potrebbe essere una normale scheda SIM, che non può contenere eSIM, oppure una scheda che questo lettore non può usare. Se un\'altra app sta usando la scheda, chiudila e riprova.';
 
   @override
   String get omapiWelcome =>
@@ -885,17 +885,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get accessDeniedSubtitle =>
-      'I privilegi dell\'operatore sono richiesti per accedere a questa eUICC. La lista ARA-M consentite della scheda non corrisponde alla firma dell\'app.';
+      'Il produttore della scheda decide quali app possono gestirla e questa app non è nell\'elenco. La scheda potrebbe comunque funzionare in un lettore esterno.';
 
   @override
   String get noCardDetectedSubtitle =>
-      'Nessuna eUICC supportata o attiva in questo slot.';
+      'Inserisci la scheda eSIM, poi tocca Aggiorna.';
 
   @override
-  String get noProfilesInstalled => 'Nessun profilo installato';
+  String get noProfilesInstalled => 'Ancora nessuna eSIM su questa scheda';
 
   @override
-  String get noProfilesInstalledSubtitle => 'Questa scheda eUICC è vuota.';
+  String get noProfilesInstalledSubtitle =>
+      'La scheda funziona. Aggiungi la eSIM che il tuo operatore ti ha fornito come codice QR o codice di attivazione.';
 
   @override
   String get cardRefreshingTitle => 'Aggiornamento della carta in corso';
@@ -923,17 +924,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get cardNeedsReplugMessage =>
-      'La carta non rilascia la sua applet eUICC, quindi non può essere gestita in questo momento. Rimuovi la SIM, reinseriscila e riprova.';
+      'Al momento la scheda non può essere gestita. Estraila, reinseriscila e riprova.';
 
   @override
-  String get activationCodeTitle => 'Codice di attivazione';
+  String get activationCodeTitle => 'Il tuo codice di attivazione';
 
   @override
   String get activationCodeSubtitle =>
-      'Scansiona un codice QR, trascina un\'immagine o inserisci manualmente la stringa LPA.';
+      'Il tuo operatore ti fornisce un codice QR o un codice di attivazione. Usa quello che hai.';
 
   @override
-  String get fullActivationCodeLabel => 'Codice di attivazione completo';
+  String get fullActivationCodeLabel => 'Codice di attivazione';
 
   @override
   String get fullActivationCodeHint => 'LPA:1\$smdp.io\$MATCHING-ID';
@@ -973,10 +974,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invalidLpaClipboard =>
-      'Non è stata trovata una stringa LPA valida dagli appunti.';
+      'Il testo copiato non contiene un codice di attivazione. I codici di attivazione iniziano con LPA:1\$.';
 
   @override
-  String get invalidFqdnFormat => 'Formato FQDN non valido';
+  String get invalidFqdnFormat =>
+      'Inserisci il nome di un server, ad esempio smdp.io';
 
   @override
   String get invalidMatchingIdChars =>
@@ -986,10 +988,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invalidOidFormat => 'Formato OID non valido (es. 1.2.840...)';
 
   @override
-  String get activationCodeRequired => 'Il codice di attivazione è richiesto';
+  String get activationCodeRequired =>
+      'Inserisci prima il codice di attivazione';
 
   @override
-  String get invalidLpaFormatGeneric => 'Formato LPA non valido';
+  String get invalidLpaFormatGeneric =>
+      'Questo non è un codice di attivazione eSIM. Iniziano con LPA:1\$.';
 
   @override
   String get smdpAddressRequired => 'L\'indirizzo SM-DP+ è richiesto';
@@ -1012,17 +1016,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il VoWiFi è sperimentale. Comunica direttamente con il tuo operatore di rete mobile e funziona solo con un lettore SIM/eSIM esterno compatibile che supporti le APDU grezze. La compatibilità con operatori e lettori può variare.';
 
   @override
-  String get vowifiAutoRenewTitle => 'Auto-renew sessions';
+  String get vowifiAutoRenewTitle => 'Rinnova automaticamente le sessioni';
 
   @override
   String get vowifiAutoRenewSubtitle =>
-      'Renew sessions with less than 10% time remaining, switching profiles and authenticating when needed.';
+      'Rinnova le sessioni con meno del 10% di tempo residuo, cambiando profilo e autenticandosi quando serve.';
 
   @override
-  String get vowifiAutoRenewEnabled => 'Auto-renew enabled';
+  String get vowifiAutoRenewEnabled => 'Rinnovo automatico attivo';
 
   @override
-  String get vowifiAutoRenewDue => 'Renewal due (<10% remaining)';
+  String get vowifiAutoRenewDue => 'Rinnovo necessario (<10% rimanente)';
 
   @override
   String get processing => 'Elaborazione...';
@@ -1042,40 +1046,40 @@ class AppLocalizationsIt extends AppLocalizations {
       'Formato codice di attivazione non è valido. Deve iniziare con LPA:1\$...';
 
   @override
-  String get downloadProfileTitle => 'Scarica profilo';
+  String get downloadProfileTitle => 'Aggiungi una eSIM';
 
   @override
-  String get connectingToEuicc => 'Connessione all\'eUICC...';
+  String get connectingToEuicc => 'Connessione alla scheda...';
 
   @override
-  String get gettingChallenge => 'Recupero challenge eUICC...';
+  String get gettingChallenge => 'Lettura della scheda...';
 
   @override
-  String get authenticatingWithSmdp => 'Autenticazione con SM-DP+...';
+  String get authenticatingWithSmdp => 'Contatto con il tuo operatore...';
 
   @override
-  String get verifyingSignatures => 'Verifica firme SM-DP+...';
+  String get verifyingSignatures =>
+      'Verifica dell\'identità dell\'operatore...';
 
   @override
-  String get retrievingMetadata => 'Recupero metadati profilo...';
+  String get retrievingMetadata => 'Ricerca della tua eSIM...';
 
   @override
   String get preparingDownload => 'Preparazione download...';
 
   @override
-  String get preparingEuicc => 'Preparazione eUICC...';
+  String get preparingEuicc => 'Preparazione della scheda...';
 
   @override
-  String get fetchingProfilePackage => 'Recupero pacchetto profilo...';
+  String get fetchingProfilePackage => 'Download della eSIM...';
 
   @override
   String installing(Object sent, Object total) {
-    return 'Installazione ($sent / $total byte)...';
+    return 'Installazione in corso. Tieni collegata la scheda.\n$sent / $total byte';
   }
 
   @override
-  String get finalizing =>
-      'Finalizzazione (Aggiornamento informazioni memoria)...';
+  String get finalizing => 'Completamento...';
 
   @override
   String get profileInstalledSuccessfully => 'Profilo installato con successo!';
@@ -1118,17 +1122,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get download => 'Scarica';
 
   @override
-  String get installationSuccessful => 'Installazione riuscita';
+  String get installationSuccessful => 'eSIM aggiunta';
 
   @override
   String get installationSuccessMessage =>
-      'Il profilo è stato installato con successo sulla tua eUICC.';
+      'È sulla tua scheda. Attivala per iniziare a usarla.';
 
   @override
   String get consumed => 'Consumati';
 
   @override
-  String get enableProfileNow => 'Abilita profilo scaricato';
+  String get enableProfileNow => 'Attivala ora';
 
   @override
   String get done => 'Fatto';
@@ -1151,7 +1155,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il profilo è stato modificato con successo';
 
   @override
-  String get downloadFailed => 'Download fallito';
+  String get downloadFailed => 'La eSIM non è stata aggiunta';
 
   @override
   String get tryAgain => 'Riprova';
@@ -2325,18 +2329,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get transferEnablingSource => 'Preparazione del profilo di origine…';
 
   @override
-  String get transferSwitchSourceTitle => 'Enable this profile first?';
+  String get transferSwitchSourceTitle => 'Abilitare prima questo profilo?';
 
   @override
   String get transferSwitchSourceBody =>
-      'The transfer has to enable this profile first. On some cards, a profile\'s access rules block this app once it is enabled. If that happens, switch back to your previous profile with SIM Toolkit to regain access.';
+      'Per il trasferimento bisogna prima abilitare questo profilo. Su alcune schede le regole di accesso di un profilo bloccano questa app quando è abilitato. In tal caso, torna al profilo precedente con SIM Toolkit per riottenere l\'accesso.';
 
   @override
-  String get transferSwitchSourceConfirm => 'Enable and continue';
+  String get transferSwitchSourceConfirm => 'Abilita e continua';
 
   @override
   String transferSwitchSourceLostAccess(String error) {
-    return 'The app may have lost access to the card after enabling this profile, because its access rules can block this app. Switch back to your previous profile with SIM Toolkit, then reopen the app.\n\n$error';
+    return 'L\'app potrebbe aver perso l\'accesso alla scheda dopo l\'abilitazione di questo profilo, perché le sue regole di accesso possono bloccarla. Torna al profilo precedente con SIM Toolkit, poi riapri l\'app.\n\n$error';
   }
 
   @override
@@ -2356,14 +2360,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get transferSelectProfile => 'Seleziona un profilo da scaricare';
 
   @override
-  String get discoverProfiles => 'Cerca profili (SM-DS)';
+  String get discoverProfiles =>
+      'Cerca eSIM in attesa per questa scheda (SM-DS)';
 
   @override
   String get discoveringProfiles => 'Ricerca dei profili…';
 
   @override
   String get discoveryNoProfiles =>
-      'Nessun profilo in sospeso trovato tramite la ricerca SM-DS.';
+      'Nessuna eSIM è in attesa per questa scheda. Il tuo operatore potrebbe averti dato un codice QR o un codice di attivazione.';
 
   @override
   String get transferSmdsServerTitle => 'Server SM-DS';
@@ -2375,736 +2380,746 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get downloadBusyCannotLeave =>
-      'Please wait for the current operation to finish.';
+      'Attendi il termine dell\'operazione in corso.';
 
   @override
-  String get qrtrReaderTitle => 'Qualcomm modem (QRTR)';
+  String get qrtrReaderTitle => 'Modem Qualcomm (QRTR)';
 
   @override
   String get qrtrReaderSubtitle =>
-      'Qualcomm\'s low-level modem protocol (requires Shizuku)';
+      'Protocollo modem di basso livello di Qualcomm (richiede Shizuku)';
 
   @override
   String get qrtrReaderSocketDenied =>
-      'Blocked by this firmware\'s SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.';
+      'Bloccato dalla policy SELinux di questo firmware: Shizuku avviato tramite ADB non può aprire il bus del modem. Su questo dispositivo QRTR richiede Shizuku avviato con root.';
 
   @override
-  String get voWifiCallHistory => 'Call history';
+  String get voWifiCallHistory => 'Cronologia chiamate';
 
   @override
-  String get voWifiRefreshCallHistory => 'Refresh call history';
+  String get voWifiRefreshCallHistory => 'Aggiorna cronologia chiamate';
 
   @override
-  String get voWifiKeypad => 'Keypad';
+  String get voWifiKeypad => 'Tastierino';
 
   @override
-  String get voWifiAllCalls => 'All calls';
+  String get voWifiAllCalls => 'Tutte le chiamate';
 
   @override
-  String get voWifiMissed => 'Missed';
+  String get voWifiMissed => 'Perse';
 
   @override
   String get voWifiCouldNotLoadCallHistoryPullDownToRetry =>
-      'Could not load call history. Pull down to retry.';
+      'Impossibile caricare la cronologia chiamate. Trascina verso il basso per riprovare.';
 
   @override
-  String get voWifiNoCallHistoryYet => 'No call history yet';
+  String get voWifiNoCallHistoryYet => 'Ancora nessuna chiamata';
 
   @override
-  String get voWifiCompleted => 'Completed';
+  String get voWifiCompleted => 'Completata';
 
   @override
-  String get voWifiInCall => 'In call';
+  String get voWifiInCall => 'In chiamata';
 
   @override
-  String get voWifiFailed => 'Failed';
+  String get voWifiFailed => 'Non riuscito';
 
   @override
-  String get voWifiDeclinedBusy => 'Declined / busy';
+  String get voWifiDeclinedBusy => 'Rifiutata / occupato';
 
   @override
-  String get voWifiNotAnswered => 'Not answered';
+  String get voWifiNotAnswered => 'Senza risposta';
 
   @override
   String get voWifiInterruptedFinalStateUnknown =>
-      'Interrupted · final state unknown';
+      'Interrotta · stato finale sconosciuto';
 
   @override
-  String get voWifiConnecting => 'Connecting';
+  String get voWifiConnecting => 'Connessione in corso';
 
   @override
-  String get voWifiIncoming => 'Incoming';
+  String get voWifiIncoming => 'In arrivo';
 
   @override
-  String get voWifiOutgoing => 'Outgoing';
+  String get voWifiOutgoing => 'In uscita';
 
   @override
-  String get voWifiUnknownCaller => 'Unknown caller';
+  String get voWifiUnknownCaller => 'Chiamante sconosciuto';
 
   @override
-  String get voWifiDuration => 'Duration';
+  String get voWifiDuration => 'Durata';
 
   @override
-  String get voWifiUseNumberInDialer => 'Use number in dialer';
+  String get voWifiUseNumberInDialer => 'Usa il numero nel tastierino';
 
   @override
-  String get voWifiFilterMessages => 'Filter messages';
+  String get voWifiFilterMessages => 'Filtra messaggi';
 
   @override
-  String get voWifiAll => 'All';
+  String get voWifiAll => 'Tutti';
 
   @override
-  String get voWifiInbox => 'Inbox';
+  String get voWifiInbox => 'In arrivo';
 
   @override
-  String get voWifiSent => 'Sent';
+  String get voWifiSent => 'Inviato';
 
   @override
-  String get voWifiUnhideToSearch => 'Unhide to search';
+  String get voWifiUnhideToSearch => 'Mostra per cercare';
 
   @override
-  String get voWifiSearch => 'Search';
+  String get voWifiSearch => 'Cerca';
 
   @override
-  String get voWifiNewMessage => 'New message';
+  String get voWifiNewMessage => 'Nuovo messaggio';
 
   @override
-  String get voWifiMessages => 'Messages';
+  String get voWifiMessages => 'Messaggi';
 
   @override
   String get voWifiCouldNotLoadMessagesPullDownToRetry =>
-      'Could not load messages. Pull down to retry.';
+      'Impossibile caricare i messaggi. Trascina verso il basso per riprovare.';
 
   @override
-  String get voWifiNoConversations => 'No conversations';
+  String get voWifiNoConversations => 'Nessuna conversazione';
 
   @override
-  String get voWifiNoReceivedMessagesYet => 'No received messages yet';
+  String get voWifiNoReceivedMessagesYet => 'Ancora nessun messaggio ricevuto';
 
   @override
-  String get voWifiNoSentMessagesYet => 'No sent messages yet';
+  String get voWifiNoSentMessagesYet => 'Ancora nessun messaggio inviato';
 
   @override
   String get voWifiConnectWiFiCallingAndKeepTheAppIn =>
-      'Connect Wi-Fi calling and keep the app in the foreground to receive calls and SMS.';
+      'Connetti le chiamate Wi-Fi e tieni l\'app in primo piano per ricevere chiamate e SMS.';
 
   @override
-  String get voWifiMessageHidden => 'Message hidden';
+  String get voWifiMessageHidden => 'Messaggio nascosto';
 
   @override
-  String get voWifiYesterday => 'Yesterday';
+  String get voWifiYesterday => 'Ieri';
 
   @override
-  String get voWifiConversations => 'Conversations';
+  String get voWifiConversations => 'Conversazioni';
 
   @override
-  String get voWifiReply => 'Reply';
+  String get voWifiReply => 'Rispondi';
 
   @override
-  String get voWifiReceived => 'Received';
+  String get voWifiReceived => 'Ricevuto';
 
   @override
   String get voWifiSubmittedDeliveryUnconfirmed =>
-      'Submitted, delivery unconfirmed';
+      'Trasmesso, consegna non confermata';
 
   @override
-  String get voWifiSubmitting => 'Submitting';
+  String get voWifiSubmitting => 'Trasmissione in corso';
 
   @override
-  String get voWifiRecents => 'Recents';
+  String get voWifiRecents => 'Recenti';
 
   @override
-  String get voWifiCall => 'Call';
+  String get voWifiCall => 'Chiama';
 
   @override
-  String get voWifiDeleteDigit => 'Delete digit';
+  String get voWifiDeleteDigit => 'Cancella cifra';
 
   @override
-  String get voWifiIdle => 'Idle';
+  String get voWifiIdle => 'Inattivo';
 
   @override
-  String get voWifiCalling => 'Calling';
+  String get voWifiCalling => 'Chiamata in corso';
 
   @override
-  String get voWifiRinging => 'Ringing';
+  String get voWifiRinging => 'Squilla';
 
   @override
-  String get voWifiIncomingCall => 'Incoming call';
+  String get voWifiIncomingCall => 'Chiamata in arrivo';
 
   @override
-  String get voWifiEndingCall => 'Ending call';
+  String get voWifiEndingCall => 'Chiusura della chiamata';
 
   @override
-  String get voWifiCallEnded => 'Call ended';
+  String get voWifiCallEnded => 'Chiamata terminata';
 
   @override
-  String get voWifiDeclined => 'Declined';
+  String get voWifiDeclined => 'Rifiutata';
 
   @override
-  String get voWifiBusy => 'Busy';
+  String get voWifiBusy => 'Occupato';
 
   @override
-  String get voWifiSubmitted => 'Submitted';
+  String get voWifiSubmitted => 'Trasmesso';
 
   @override
-  String get voWifiWiFiCalling => 'Wi-Fi calling';
+  String get voWifiWiFiCalling => 'Chiamate Wi-Fi';
 
   @override
-  String get voWifiDial => 'Dial';
+  String get voWifiDial => 'Componi';
 
   @override
-  String get voWifiBack => 'Back';
+  String get voWifiBack => 'Indietro';
 
   @override
-  String get voWifiConnectionSettings => 'Connection settings';
+  String get voWifiConnectionSettings => 'Impostazioni di connessione';
 
   @override
-  String get voWifiConnectionOverview => 'Connection overview';
+  String get voWifiConnectionOverview => 'Panoramica della connessione';
 
   @override
-  String get voWifiOverview => 'Overview';
+  String get voWifiOverview => 'Panoramica';
 
   @override
-  String get voWifiRecentCalls => 'Recent calls';
+  String get voWifiRecentCalls => 'Chiamate recenti';
 
   @override
-  String get voWifiIncomingOutgoingAndMissed => 'Incoming, outgoing and missed';
+  String get voWifiIncomingOutgoingAndMissed => 'In arrivo, in uscita e perse';
 
   @override
-  String get voWifiGroupedBySIMAndNumber => 'Grouped by SIM and number';
+  String get voWifiGroupedBySIMAndNumber => 'Raggruppati per SIM e numero';
 
   @override
-  String get voWifiUSBCCIDSmartCardReader => 'USB CCID smart-card reader';
+  String get voWifiUSBCCIDSmartCardReader => 'Lettore di smart card USB CCID';
 
   @override
-  String get voWifiBluetoothSIMReader => 'Bluetooth SIM reader';
+  String get voWifiBluetoothSIMReader => 'Lettore SIM Bluetooth';
 
   @override
-  String get voWifiMyNumber => 'My number';
+  String get voWifiMyNumber => 'Il mio numero';
 
   @override
-  String get voWifiCopied => 'Copied';
+  String get voWifiCopied => 'Copiato';
 
   @override
-  String get voWifiCopyMyNumber => 'Copy my number';
+  String get voWifiCopyMyNumber => 'Copia il mio numero';
 
   @override
   String get voWifiTheCarrierHasNotSuppliedAPhoneNumber =>
-      'The carrier has not supplied a phone number';
+      'L\'operatore non ha fornito un numero di telefono';
 
   @override
-  String get voWifiConnectionDetails => 'Connection details';
+  String get voWifiConnectionDetails => 'Dettagli della connessione';
 
   @override
-  String get voWifiStoppingWiFiCalling => 'Stopping Wi-Fi calling…';
+  String get voWifiStoppingWiFiCalling => 'Arresto delle chiamate Wi-Fi…';
 
   @override
-  String get voWifiPleaseWait => 'Please wait…';
+  String get voWifiPleaseWait => 'Attendi…';
 
   @override
-  String get voWifiStopWiFiCalling => 'Stop Wi-Fi calling';
+  String get voWifiStopWiFiCalling => 'Interrompi le chiamate Wi-Fi';
 
   @override
-  String get voWifiConnect => 'Connect';
+  String get voWifiConnect => 'Connetti';
 
   @override
   String get voWifiCarrierSettingsAreDetectedFromTheActiveSIM =>
-      'Carrier settings are detected from the active SIM';
+      'Le impostazioni dell\'operatore vengono rilevate dalla SIM attiva';
 
   @override
-  String get voWifiEPDGHostOptional => 'ePDG host (optional)';
+  String get voWifiEPDGHostOptional => 'Host ePDG (facoltativo)';
 
   @override
-  String get voWifiProxyURLOptional => 'Proxy URL (optional)';
+  String get voWifiProxyURLOptional => 'URL del proxy (facoltativo)';
 
   @override
   String get voWifi127001RefersToThisIPhoneNot =>
-      '127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.';
+      '127.0.0.1 indica questo iPhone, non il tuo Mac. Per usare un proxy sul Mac, inserisci il suo indirizzo LAN.';
 
   @override
-  String get voWifiIMEIOptional => 'IMEI (optional)';
+  String get voWifiIMEIOptional => 'IMEI (facoltativo)';
 
   @override
-  String get voWifiSipBridge => 'SIP bridge';
+  String get voWifiSipBridge => 'Bridge SIP';
 
   @override
   String get voWifiSipBridgeDescription =>
-      'Make and receive this SIM\'s calls from your own SIP server';
+      'Effettua e ricevi le chiamate di questa SIM dal tuo server SIP';
 
   @override
-  String get voWifiSipServer => 'SIP server';
+  String get voWifiSipServer => 'Server SIP';
 
   @override
-  String get voWifiSipTransport => 'Transport';
+  String get voWifiSipTransport => 'Trasporto';
 
   @override
-  String get voWifiSipUserName => 'User name';
+  String get voWifiSipUserName => 'Nome utente';
 
   @override
-  String get voWifiSipAuthUserOptional => 'Authentication name (optional)';
+  String get voWifiSipAuthUserOptional =>
+      'Nome di autenticazione (facoltativo)';
 
   @override
   String get voWifiSipPassword => 'Password';
 
   @override
   String get voWifiSipForwardTo =>
-      'Extension to ring for incoming calls (optional)';
+      'Interno da far squillare per le chiamate in arrivo (facoltativo)';
 
   @override
   String get voWifiSipAllowOutgoing =>
-      'Let the SIP server call out on this SIM';
+      'Consenti al server SIP di chiamare con questa SIM';
 
   @override
   String get voWifiSipAllowOutgoingWarning =>
-      'Anyone who can place calls on your SIP server can then call at this SIM\'s cost. Emergency calls are not supported.';
+      'Chiunque possa chiamare dal tuo server SIP potrà farlo a spese di questa SIM. Le chiamate di emergenza non sono supportate.';
 
   @override
   String get voWifiSipBridgeNote =>
-      'Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.';
+      'Tieni l\'app aperta con il lettore collegato. Lo schermo resta acceso e iOS arresta il bridge quando l\'app è in background. L\'audio tra questo iPhone e il server SIP non è cifrato.';
 
   @override
-  String get voWifiSipConnecting => 'Connecting to the SIP server…';
+  String get voWifiSipConnecting => 'Connessione al server SIP…';
 
   @override
-  String get voWifiSipRegistered => 'Connected to the SIP server';
+  String get voWifiSipRegistered => 'Connesso al server SIP';
 
   @override
-  String get voWifiSipCallBridged => 'This call is on your SIP server';
+  String get voWifiSipCallBridged => 'Questa chiamata è sul tuo server SIP';
 
   @override
   String get voWifiSipServerInvalid =>
-      'SIP server must be a host name or host:port';
+      'Il server SIP deve essere un nome host o host:porta';
 
   @override
-  String get voWifiSipUserNameInvalid => 'SIP user name is missing or invalid';
+  String get voWifiSipUserNameInvalid =>
+      'Il nome utente SIP manca o non è valido';
 
   @override
-  String get voWifiSipForwardToInvalid => 'SIP extension to ring is invalid';
+  String get voWifiSipForwardToInvalid =>
+      'L\'interno SIP da far squillare non è valido';
 
   @override
   String get voWifiSipCredentialsRefused =>
-      'The SIP server refused the user name or password';
+      'Il server SIP ha rifiutato il nome utente o la password';
 
   @override
   String get voWifiSipServerNotResolved =>
-      'The SIP server name could not be resolved';
+      'Impossibile risolvere il nome del server SIP';
 
   @override
   String get voWifiSipCertificateNotTrusted =>
-      'The SIP server\'s certificate is not trusted';
+      'Il certificato del server SIP non è attendibile';
 
   @override
-  String get voWifiSipServerDidNotAnswer => 'The SIP server did not answer';
+  String get voWifiSipServerDidNotAnswer => 'Il server SIP non ha risposto';
 
   @override
-  String get voWifiSipCouldNotSavePassword => 'Could not save the SIP password';
+  String get voWifiSipCouldNotSavePassword =>
+      'Impossibile salvare la password SIP';
 
   @override
   String get voWifiStopWiFiCallingBeforeManagingProfilesOrChanging =>
-      'Stop Wi-Fi calling before managing profiles or changing readers.';
+      'Interrompi le chiamate Wi-Fi prima di gestire i profili o cambiare lettore.';
 
   @override
   String get voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS =>
-      'Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.';
+      'Le chiamate usano la schermata di chiamata dell\'iPhone. Gli SMS del lettore sono salvati separatamente da Messaggi di Apple. iOS può sospendere una connessione inattiva in background o a schermo bloccato. Tornando in primo piano o cambiando rete, la connessione viene verificata e ristabilita se necessario; nuove chiamate e SMS attendono la verifica. La chiusura forzata termina la sessione, quindi riconnettiti manualmente dopo la riapertura.';
 
   @override
-  String get voWifiPhoneNumber => 'Phone number';
+  String get voWifiPhoneNumber => 'Numero di telefono';
 
   @override
-  String get voWifiCountryCodeAndNumber => '+ country code and number';
+  String get voWifiCountryCodeAndNumber => '+ prefisso internazionale e numero';
 
   @override
-  String get voWifiHideKeyboard => 'Hide keyboard';
+  String get voWifiHideKeyboard => 'Nascondi tastiera';
 
   @override
-  String get voWifiCalls => 'Calls';
+  String get voWifiCalls => 'Chiamate';
 
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
-      'Ready for incoming calls · system Answer / Decline';
+      'Pronto per le chiamate in arrivo · Rispondi / Rifiuta di sistema';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>
-      'Connect Wi-Fi calling to receive calls';
+      'Connetti le chiamate Wi-Fi per ricevere chiamate';
 
   @override
   String get voWifiCallHistoryCouldNotBeSavedOnThisDevice =>
-      'Call history could not be saved on this device';
+      'Impossibile salvare la cronologia chiamate su questo dispositivo';
 
   @override
   String get voWifiIncomingOutgoingAndMissedCalls =>
-      'Incoming, outgoing and missed calls';
+      'Chiamate in arrivo, in uscita e perse';
 
   @override
-  String get voWifiAllMessages => 'All messages';
+  String get voWifiAllMessages => 'Tutti i messaggi';
 
   @override
   String get voWifiYourRecentReaderMessagesWillAppearHere =>
-      'Your recent reader messages will appear here.';
+      'I messaggi recenti del lettore appariranno qui.';
 
   @override
   String get voWifiStoredOnThisDeviceSubmittedMessagesAreNotConfirmed =>
-      'Stored on this device. Submitted messages are not confirmed delivered.';
+      'Salvati su questo dispositivo. La consegna dei messaggi trasmessi non è confermata.';
 
   @override
-  String get voWifiMessage => 'Message';
+  String get voWifiMessage => 'Messaggio';
 
   @override
-  String get voWifiWriteAMessage => 'Write a message…';
+  String get voWifiWriteAMessage => 'Scrivi un messaggio…';
 
   @override
-  String get voWifiSending => 'Sending…';
+  String get voWifiSending => 'Invio in corso…';
 
   @override
-  String get voWifiSendSMS => 'Send SMS';
+  String get voWifiSendSMS => 'Invia SMS';
 
   @override
-  String get voWifiTo => 'To';
+  String get voWifiTo => 'A';
 
   @override
-  String get voWifiFrom => 'From';
+  String get voWifiFrom => 'Da';
 
   @override
-  String get voWifiAudioConnected => 'Audio connected';
+  String get voWifiAudioConnected => 'Audio connesso';
 
   @override
-  String get voWifiAnswer => 'Answer';
+  String get voWifiAnswer => 'Rispondi';
 
   @override
-  String get voWifiDecline => 'Decline';
+  String get voWifiDecline => 'Rifiuta';
 
   @override
-  String get voWifiHangUp => 'Hang up';
+  String get voWifiHangUp => 'Riaggancia';
 
   @override
-  String get voWifiReader => 'Reader';
+  String get voWifiReader => 'Lettore';
 
   @override
-  String get voWifiReady => 'Ready';
+  String get voWifiReady => 'Pronto';
 
   @override
-  String get voWifiComplete => 'complete';
+  String get voWifiComplete => 'completato';
 
   @override
-  String get voWifiFailed2 => 'failed';
+  String get voWifiFailed2 => 'non riuscito';
 
   @override
-  String get voWifiInProgress => 'in progress';
+  String get voWifiInProgress => 'in corso';
 
   @override
-  String get voWifiWaiting => 'waiting';
+  String get voWifiWaiting => 'in attesa';
 
   @override
   String get voWifiWiFiCallingConnectionProgress =>
-      'Wi-Fi calling connection progress';
+      'Avanzamento della connessione per le chiamate Wi-Fi';
 
   @override
-  String get voWifiCheckingConnection => 'Checking connection…';
+  String get voWifiCheckingConnection => 'Verifica della connessione…';
 
   @override
-  String get voWifiReadingTheActiveSIM => 'Reading the active SIM…';
+  String get voWifiReadingTheActiveSIM => 'Lettura della SIM attiva…';
 
   @override
-  String get voWifiPreparingEPDGNetworkPath => 'Preparing ePDG network path…';
+  String get voWifiPreparingEPDGNetworkPath =>
+      'Preparazione del percorso di rete ePDG…';
 
   @override
   String get voWifiWaitingForTheFirstEPDGResponse =>
-      'Waiting for the first ePDG response…';
+      'In attesa della prima risposta ePDG…';
 
   @override
   String get voWifiWaitingForCarrierAuthentication =>
-      'Waiting for carrier authentication…';
+      'In attesa dell\'autenticazione dell\'operatore…';
 
   @override
   String get voWifiRespondingToCarrierIdentityRequest =>
-      'Responding to carrier identity request…';
+      'Risposta alla richiesta di identità dell\'operatore…';
 
   @override
   String get voWifiProcessingSIMAKAAuthentication =>
-      'Processing SIM AKA authentication…';
+      'Elaborazione dell\'autenticazione SIM AKA…';
 
   @override
   String get voWifiWaitingForCarrierAuthenticationResult =>
-      'Waiting for carrier authentication result…';
+      'In attesa del risultato dell\'autenticazione dell\'operatore…';
 
   @override
   String get voWifiConfirmingTheAuthenticatedTunnel =>
-      'Confirming the authenticated tunnel…';
+      'Conferma del tunnel autenticato…';
 
   @override
   String get voWifiPreparingTheEncryptedTunnel =>
-      'Preparing the encrypted tunnel…';
+      'Preparazione del tunnel cifrato…';
 
   @override
   String get voWifiConnectingToTheCarrierEPDG =>
-      'Connecting to the carrier ePDG…';
+      'Connessione all\'ePDG dell\'operatore…';
 
   @override
-  String get voWifiRegisteringWithIMS => 'Registering with IMS…';
+  String get voWifiRegisteringWithIMS => 'Registrazione a IMS…';
 
   @override
-  String get voWifiIMSRegistered => 'IMS registered';
+  String get voWifiIMSRegistered => 'Registrato a IMS';
 
   @override
-  String get voWifiWaitingForIMSRegistration => 'Waiting for IMS registration…';
+  String get voWifiWaitingForIMSRegistration =>
+      'In attesa della registrazione IMS…';
 
   @override
   String get voWifiConnectionInterruptedRetrying =>
-      'Connection interrupted; retrying…';
+      'Connessione interrotta; nuovo tentativo…';
 
   @override
-  String get voWifiConnectionFailed => 'Connection failed';
+  String get voWifiConnectionFailed => 'Connessione non riuscita';
 
   @override
   String get voWifiSessionStoppedWhileTheAppWasInTheBackground =>
-      'Session stopped while the app was in the background';
+      'Sessione interrotta mentre l\'app era in background';
 
   @override
-  String get voWifiDisconnected => 'Disconnected';
+  String get voWifiDisconnected => 'Disconnesso';
 
   @override
   String get voWifiReadyToConnectWithTheActiveSIM =>
-      'Ready to connect with the active SIM';
+      'Pronto a connettersi con la SIM attiva';
 
   @override
-  String get voWifiShowSensitiveInformation => 'Show sensitive information';
+  String get voWifiShowSensitiveInformation => 'Mostra informazioni sensibili';
 
   @override
-  String get voWifiHideSensitiveInformation => 'Hide sensitive information';
+  String get voWifiHideSensitiveInformation =>
+      'Nascondi informazioni sensibili';
 
   @override
   String get voWifiTheActionCouldNotBeCompletedTryAgain =>
-      'The action could not be completed. Try again.';
+      'Impossibile completare l\'azione. Riprova.';
 
   @override
-  String get voWifiSpeaker => 'Speaker';
+  String get voWifiSpeaker => 'Altoparlante';
 
   @override
-  String get voWifiMute => 'Mute';
+  String get voWifiMute => 'Muto';
 
   @override
-  String get voWifiHideKeypad => 'Hide keypad';
+  String get voWifiHideKeypad => 'Nascondi tastierino';
 
   @override
-  String get voWifiEndCall => 'End call';
+  String get voWifiEndCall => 'Termina chiamata';
 
   @override
-  String get voWifiDeleteRecords => 'Delete records?';
+  String get voWifiDeleteRecords => 'Eliminare le voci?';
 
   @override
-  String get voWifiCancel => 'Cancel';
+  String get voWifiCancel => 'Annulla';
 
   @override
-  String get voWifiDelete => 'Delete';
+  String get voWifiDelete => 'Elimina';
 
   @override
   String get voWifiCouldNotUpdateRecordsTryAgain =>
-      'Could not update records. Try again.';
+      'Impossibile aggiornare le voci. Riprova.';
 
   @override
-  String get voWifiDone => 'Done';
+  String get voWifiDone => 'Fine';
 
   @override
-  String get voWifiEdit => 'Edit';
+  String get voWifiEdit => 'Modifica';
 
   @override
-  String get voWifiDeselectAll => 'Deselect all';
+  String get voWifiDeselectAll => 'Deseleziona tutto';
 
   @override
-  String get voWifiSelectAll => 'Select all';
+  String get voWifiSelectAll => 'Seleziona tutto';
 
   @override
-  String get voWifiDeleteSelected => 'Delete selected';
+  String get voWifiDeleteSelected => 'Elimina selezionati';
 
   @override
-  String get voWifiRead => 'Read';
+  String get voWifiRead => 'Letto';
 
   @override
   String voWifiDeleteRecordCount(int count) {
-    return 'Delete the $count selected records from this device? This cannot be undone.';
+    return 'Eliminare da questo dispositivo le $count voci selezionate? L\'azione non può essere annullata.';
   }
 
   @override
   String voWifiSelectedRecordCount(int count) {
-    return '$count records selected';
+    return '$count voci selezionate';
   }
 
   @override
-  String get voWifiIMEIMustContain15Digits => 'IMEI must contain 15 digits';
+  String get voWifiIMEIMustContain15Digits => 'L\'IMEI deve contenere 15 cifre';
 
   @override
   String get voWifiIMEIMustHave15DigitsAndAValidCheck =>
-      'IMEI must have 15 digits and a valid check digit';
+      'L\'IMEI deve avere 15 cifre e una cifra di controllo valida';
 
   @override
   String get voWifiCouldNotSaveWiFiCallingSettings =>
-      'Could not save Wi-Fi calling settings';
+      'Impossibile salvare le impostazioni delle chiamate Wi-Fi';
 
   @override
   String get voWifiTheNativeWiFiCallingEngineIsUnavailableIn =>
-      'The native Wi-Fi calling engine is unavailable in this build';
+      'Il motore nativo per le chiamate Wi-Fi non è disponibile in questa build';
 
   @override
   String get voWifiCallKitRejectedTheTransactionBecauseTheAppNeedsThe =>
-      'CallKit rejected the transaction because the app needs the VoIP background mode.';
+      'CallKit ha rifiutato la transazione perché l\'app necessita della modalità VoIP in background.';
 
   @override
   String get voWifiAWiFiCallingSessionIsAlreadyActive =>
-      'A Wi-Fi calling session is already active';
+      'Una sessione di chiamate Wi-Fi è già attiva';
 
   @override
   String get voWifiThisReaderDoesNotSupportWiFiCalling =>
-      'This reader does not support Wi-Fi calling';
+      'Questo lettore non supporta le chiamate Wi-Fi';
 
   @override
   String get voWifiConnectThisReaderInManageBeforeStartingWiFi =>
-      'Connect this reader in Manage before starting Wi-Fi calling';
+      'Connetti questo lettore in Gestisci prima di avviare le chiamate Wi-Fi';
 
   @override
-  String get voWifiTheSIMReaderDisconnected => 'The SIM reader disconnected';
+  String get voWifiTheSIMReaderDisconnected =>
+      'Il lettore SIM si è disconnesso';
 
   @override
   String get voWifiTheActiveSIMDidNotProvideAnIMSI =>
-      'The active SIM did not provide an IMSI';
+      'La SIM attiva non ha fornito un IMSI';
 
   @override
-  String get voWifiWiFiCallingIsNotReady => 'Wi-Fi calling is not ready';
+  String get voWifiWiFiCallingIsNotReady => 'Le chiamate Wi-Fi non sono pronte';
 
   @override
   String get voWifiIMSMessagingIsNotRegistered =>
-      'IMS messaging is not registered';
+      'La messaggistica IMS non è registrata';
 
   @override
-  String get voWifiSIMSessionChanged => 'SIM session changed';
+  String get voWifiSIMSessionChanged => 'La sessione SIM è cambiata';
 
   @override
-  String get voWifiSIMSessionHasEnded => 'SIM session has ended';
+  String get voWifiSIMSessionHasEnded => 'La sessione SIM è terminata';
 
   @override
-  String get voWifiSIMSessionWasCancelled => 'SIM session was cancelled.';
+  String get voWifiSIMSessionWasCancelled =>
+      'La sessione SIM è stata annullata.';
 
   @override
   String get voWifiIncomingSMSCouldNotBeSavedOnThisDevice =>
-      'Incoming SMS could not be saved on this device';
+      'Impossibile salvare l\'SMS in arrivo su questo dispositivo';
 
   @override
   String get voWifiMicrophonePermissionIsRequiredToMakeACall =>
-      'Microphone permission is required to make a call.';
+      'Per effettuare una chiamata serve l\'autorizzazione al microfono.';
 
   @override
   String get voWifiOpenTheAppToConnectVoWiFi =>
-      'Open the app to connect VoWiFi.';
+      'Apri l\'app per connettere VoWiFi.';
 
   @override
   String get voWifiStopTheCurrentVoWiFiSessionBeforeConnecting =>
-      'Stop the current VoWiFi session before connecting.';
+      'Interrompi la sessione VoWiFi in corso prima di connetterti.';
 
   @override
-  String get voWifiConnectionCancelled => 'Connection cancelled.';
+  String get voWifiConnectionCancelled => 'Connessione annullata.';
 
   @override
   String get voWifiTheSIMReaderDidNotAnswerWithin30Seconds =>
-      'The SIM reader did not answer within 30 seconds.';
+      'Il lettore SIM non ha risposto entro 30 secondi.';
 
   @override
-  String get voWifiNewWiFiSMS => 'New Wi-Fi SMS';
+  String get voWifiNewWiFiSMS => 'Nuovo SMS via Wi-Fi';
 
   @override
   String get voWifiOpenToReadYourMessage =>
-      'Open the app to read your message.';
+      'Apri l\'app per leggere il messaggio.';
 
   @override
   String get voWifiReaderInUse =>
-      'Wi-Fi calling is using the reader. Stop it before managing profiles.';
+      'Le chiamate Wi-Fi stanno usando il lettore. Interrompile prima di gestire i profili.';
 
   @override
   String get voWifiCouldNotConfirmConnectionState =>
-      'Could not confirm the current connection state';
+      'Impossibile confermare lo stato attuale della connessione';
 
   @override
   String get voWifiCannotCorrectSIMCommandLength =>
-      'Cannot correct SIM command length';
+      'Impossibile correggere la lunghezza del comando SIM';
 
   @override
-  String get voWifiIncompleteSIMResponse => 'Incomplete SIM response';
+  String get voWifiIncompleteSIMResponse => 'Risposta SIM incompleta';
 
   @override
-  String get voWifiInvalidSIMCommandBatch => 'Invalid SIM command batch';
+  String get voWifiInvalidSIMCommandBatch => 'Gruppo di comandi SIM non valido';
 
   @override
   String get voWifiInvalidSIMCommandBatchSize =>
-      'Invalid SIM command batch size';
+      'Dimensione del gruppo di comandi SIM non valida';
 
   @override
-  String get voWifiInvalidSIMCommandEncoding => 'Invalid SIM command encoding';
+  String get voWifiInvalidSIMCommandEncoding =>
+      'Codifica del comando SIM non valida';
 
   @override
   String get voWifiInvalidWiFiCallingResponse =>
-      'Invalid Wi-Fi calling response';
+      'Risposta delle chiamate Wi-Fi non valida';
 
   @override
   String get voWifiInvalidIncomingSMSSegments =>
-      'Invalid incoming SMS segments';
+      'Segmenti dell\'SMS in arrivo non validi';
 
   @override
   String get voWifiSIMResponseExceedsSizeLimit =>
-      'SIM response exceeds size limit';
+      'La risposta SIM supera la dimensione massima';
 
   @override
   String get voWifiTheSIMReaderDidNotReconnectPleaseRetry =>
-      'The SIM reader did not reconnect. Please retry.';
+      'Il lettore SIM non si è riconnesso. Riprova.';
 
   @override
   String get voWifiTheSIMReaderDisconnectedReconnectItAndTryWi =>
-      'The SIM reader disconnected. Reconnect it and try Wi-Fi calling again.';
+      'Il lettore SIM si è disconnesso. Ricollegalo e riprova le chiamate Wi-Fi.';
 
   @override
   String get voWifiTheNativeEngineReportedAnError =>
-      'The native engine reported an error';
+      'Il motore nativo ha segnalato un errore';
 
   @override
   String get voWifiTooManySIMResponseContinuations =>
-      'Too many SIM response continuations';
+      'Troppe continuazioni nella risposta SIM';
 
   @override
   String get voWifiUnknownWiFiCallingCallback =>
-      'Unknown Wi-Fi calling callback';
+      'Callback delle chiamate Wi-Fi sconosciuta';
 
   @override
   String voWifiActiveSessions(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count active sessions',
-      one: '1 active session',
-      zero: 'No active sessions',
+      other: '$count sessioni attive',
+      one: '1 sessione attiva',
+      zero: 'Nessuna sessione attiva',
     );
     return '$_temp0';
   }
 
   @override
-  String get voWifiDisconnectAll => 'Disconnect all';
+  String get voWifiDisconnectAll => 'Disconnetti tutto';
 
   @override
-  String get voWifiNoActiveSessions => 'No active VoWiFi sessions';
+  String get voWifiNoActiveSessions => 'Nessuna sessione VoWiFi attiva';
 
   @override
   String get voWifiLoadSimFromDevicePage =>
-      'Load a SIM into VoWiFi from the device page.';
+      'Carica una SIM in VoWiFi dalla pagina del dispositivo.';
 
   @override
-  String get voWifiLoadCurrentSim => 'Load current SIM to VoWiFi';
+  String get voWifiLoadCurrentSim => 'Carica la SIM attuale in VoWiFi';
 
   @override
-  String get voWifiSessions => 'Sessions';
+  String get voWifiSessions => 'Sessioni';
 
   @override
   String get voWifiMessagesSubtitle =>
-      'Messages on this SIM, with delivery updates from the network.';
+      'Messaggi di questa SIM, con gli aggiornamenti di consegna dalla rete.';
 
   @override
   String voWifiNoMessagesFor(String number) {
-    return 'No messages for $number';
+    return 'Nessun messaggio per $number';
   }
 
   @override
@@ -3112,580 +3127,589 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count numbers',
-      one: '1 number',
+      other: '$count numeri',
+      one: '1 numero',
     );
     return '$_temp0';
   }
 
   @override
-  String get voWifiCarrierServiceSms => 'Carrier service SMS';
+  String get voWifiCarrierServiceSms => 'SMS di servizio dell\'operatore';
 
   @override
-  String get voWifiBinaryPayloadHidden => 'Binary content hidden';
+  String get voWifiBinaryPayloadHidden => 'Contenuto binario nascosto';
 
   @override
-  String get voWifiTapSenderToReply => 'Tap a sender to reply';
+  String get voWifiTapSenderToReply => 'Tocca un mittente per rispondere';
 
   @override
-  String get voWifiRecipient => 'Recipient';
+  String get voWifiRecipient => 'Destinatario';
 
   @override
   String voWifiRecipientFormat(String example) {
-    return 'Use the full number with + and country code, like $example.';
+    return 'Usa il numero completo con + e prefisso internazionale, ad esempio $example.';
   }
 
   @override
   String voWifiRecipientInvalid(String example) {
-    return 'Enter the full number with + and country code, like $example';
+    return 'Inserisci il numero completo con + e prefisso internazionale, ad esempio $example';
   }
 
   @override
-  String get voWifiSelectSendingNumber => 'Choose the number to send from';
+  String get voWifiSelectSendingNumber => 'Scegli il numero da cui inviare';
 
   @override
-  String get voWifiSelectSendingNumberHint => 'Phone numbers are listed first.';
+  String get voWifiSelectSendingNumberHint =>
+      'I numeri di telefono sono elencati per primi.';
 
   @override
-  String get voWifiConnected => 'Connected';
+  String get voWifiConnected => 'Connesso';
 
   @override
-  String get voWifiRegistered => 'Registered';
+  String get voWifiRegistered => 'Registrato';
 
   @override
-  String get voWifiError => 'Error';
+  String get voWifiError => 'Errore';
 
   @override
   String voWifiSessionSummary(String reader, String iccid) {
-    return 'Ready for SMS over $reader · ICCID $iccid';
+    return 'Pronto per gli SMS tramite $reader · ICCID $iccid';
   }
 
   @override
-  String get voWifiAcceptedByNetwork => 'Message accepted by the network.';
+  String get voWifiAcceptedByNetwork => 'Messaggio accettato dalla rete.';
 
   @override
-  String get voWifiSubmissionFailed => 'The message could not be sent.';
+  String get voWifiSubmissionFailed => 'Impossibile inviare il messaggio.';
 
   @override
-  String get voWifiSubmitReportReceived => 'Carrier submit report received.';
+  String get voWifiSubmitReportReceived =>
+      'Rapporto di invio dell\'operatore ricevuto.';
 
   @override
-  String get voWifiUpdate => 'Update';
+  String get voWifiUpdate => 'Aggiornamento';
 
   @override
-  String get voWifiDeliveryUpdate => 'Delivery update';
+  String get voWifiDeliveryUpdate => 'Aggiornamento di consegna';
 
   @override
   String voWifiToRecipient(String number) {
-    return 'To $number';
+    return 'A $number';
   }
 
   @override
   String voWifiSimStatus(String status) {
-    return 'SIM status $status';
+    return 'Stato SIM $status';
   }
 
   @override
-  String get adbBridgeTitle => 'Connect using computer';
+  String get adbBridgeTitle => 'Connetti tramite computer';
 
   @override
   String get adbBridgeSubtitle =>
-      'Reach the card over a one-time ADB session — no root, no Shizuku';
+      'Raggiungi la scheda con una sessione ADB una tantum, senza root né Shizuku';
 
   @override
   String get adbBridgeDescription =>
-      'Opening a channel to the card needs a caller the system trusts, which the app is not. The shell user is, and a computer can start a helper as shell over ADB.\n\nWith the phone plugged in and USB debugging on, open the connection, copy the command, and run it on the computer while the timer is going. Keep that terminal open — closing it ends the session. Reconnect after a reboot or an app update.';
+      'Per aprire un canale verso la scheda serve un processo di cui il sistema si fidi, e l\'app non lo è. L\'utente shell sì, e un computer può avviare un assistente come shell tramite ADB.\n\nCon il telefono collegato e il debug USB attivo, apri la connessione, copia il comando ed eseguilo sul computer mentre scorre il timer. Tieni aperto quel terminale: chiuderlo termina la sessione. Riconnettiti dopo un riavvio o un aggiornamento dell\'app.';
 
   @override
-  String get adbBridgeStart => 'Start connection';
+  String get adbBridgeStart => 'Avvia connessione';
 
   @override
-  String get adbBridgeRestart => 'Start connection again';
+  String get adbBridgeRestart => 'Avvia di nuovo la connessione';
 
   @override
-  String get adbBridgeDisconnect => 'Disconnect';
+  String get adbBridgeDisconnect => 'Disconnetti';
 
   @override
-  String get adbBridgeCopy => 'Copy ADB command';
+  String get adbBridgeCopy => 'Copia comando ADB';
 
   @override
-  String get adbBridgeCopied => 'Command copied';
+  String get adbBridgeCopied => 'Comando copiato';
 
   @override
-  String get adbBridgeConnected => 'Connected';
+  String get adbBridgeConnected => 'Connesso';
 
   @override
-  String get adbBridgeWaiting => 'Waiting for the computer…';
+  String get adbBridgeWaiting => 'In attesa del computer…';
 
   @override
-  String get adbBridgeDisconnected => 'Not connected';
+  String get adbBridgeDisconnected => 'Non connesso';
 
   @override
   String adbBridgeWindow(int seconds) {
-    return 'Run the command within ${seconds}s.';
+    return 'Esegui il comando entro $seconds s.';
   }
 
   @override
-  String get seHalReaderTitle => 'SE HAL (direct access)';
+  String get seHalReaderTitle => 'SE HAL (accesso diretto)';
 
   @override
   String get seHalReaderSubtitle =>
-      'SIM cards and built-in eSIMs through the Secure Element HAL (requires Shizuku)';
+      'Schede SIM ed eSIM integrate tramite la HAL Secure Element (richiede Shizuku)';
 
   @override
-  String get seHalAdvancedSettings => 'SE HAL advanced settings';
+  String get seHalAdvancedSettings => 'Impostazioni avanzate SE HAL';
 
   @override
   String seHalBorrowSlot(int slot) {
-    return 'SIM$slot: borrow channel 1';
+    return 'SIM$slot: usa in prestito il canale 1';
   }
 
   @override
   String get seHalBorrowHint =>
-      'Off opens a new channel. Turn on only if channel 1 already has ISD-R selected.';
+      'Se disattivato, apre un nuovo canale. Attivalo solo se sul canale 1 è già selezionato ISD-R.';
 
   @override
-  String get seHalBorrowTitle => 'Borrow channel 1?';
+  String get seHalBorrowTitle => 'Usare in prestito il canale 1?';
 
   @override
   String seHalBorrowWarning(int slot) {
-    return 'Turn this on only if channel 1 on SIM$slot has ISD-R selected right now; commands sent to another application can have unpredictable effects. Turn it off again after changing the card.';
+    return 'Attivalo solo se sul canale 1 di SIM$slot è selezionato ISD-R in questo momento; i comandi inviati a un\'altra applicazione possono avere effetti imprevedibili. Disattivalo dopo aver cambiato scheda.';
   }
 
   @override
-  String get seHalBorrowConfirm => 'Borrow';
+  String get seHalBorrowConfirm => 'Usa in prestito';
 
   @override
-  String get seHalDownloadTitle => 'SE HAL: experimental download';
+  String get seHalDownloadTitle => 'SE HAL: download sperimentale';
 
   @override
   String get seHalInstallWarning =>
-      'This installs the profile and keeps the existing ones. Do not use another LPA or remove the SIM until it finishes. If it fails, check the profile list before using the activation code again.';
+      'Il profilo viene installato e quelli esistenti vengono mantenuti. Non usare altre LPA e non rimuovere la SIM fino al termine. In caso di errore, controlla l\'elenco dei profili prima di riutilizzare il codice di attivazione.';
 
   @override
   String get seHalPreviewWarning =>
-      'The preview talks to the server and the card but installs nothing; you confirm again before installing. Do not use another LPA meanwhile.';
+      'L\'anteprima comunica con il server e la scheda ma non installa nulla; ti verrà chiesta conferma prima dell\'installazione. Nel frattempo non usare altre LPA.';
 
   @override
-  String get seHalAcceptInstall => 'Install';
+  String get seHalAcceptInstall => 'Installa';
 
   @override
-  String get seHalContinuePreview => 'Continue to preview';
+  String get seHalContinuePreview => 'Continua all\'anteprima';
 
   @override
-  String get seHalDownloadUnusedQr => 'Download (unused QR only)';
+  String get seHalDownloadUnusedQr => 'Scarica (solo QR non usato)';
 
   @override
-  String get seHalReturnToEnable => 'Return to profiles to enable';
+  String get seHalReturnToEnable => 'Torna ai profili per abilitare';
 
   @override
-  String get seHalSwitchTitle => 'SE HAL: enable profile';
+  String get seHalSwitchTitle => 'SE HAL: abilita profilo';
 
   @override
-  String get seHalDisableTitle => 'SE HAL: disable profile';
+  String get seHalDisableTitle => 'SE HAL: disabilita profilo';
 
   @override
   String get seHalEnableWarning =>
-      'The currently enabled profile will be disabled, and the connection may drop for a moment. If the result is unclear, restart the device and check before trying again.';
+      'Il profilo attualmente abilitato verrà disabilitato e la connessione potrebbe interrompersi per un momento. Se il risultato non è chiaro, riavvia il dispositivo e controlla prima di riprovare.';
 
   @override
   String get seHalDisableWarning =>
-      'Calls and data through this profile will stop. If the result is unclear, restart the device and check before trying again.';
+      'Chiamate e dati di questo profilo si interromperanno. Se il risultato non è chiaro, riavvia il dispositivo e controlla prima di riprovare.';
 
   @override
-  String get seHalAcceptSwitch => 'Enable';
+  String get seHalAcceptSwitch => 'Abilita';
 
   @override
-  String get seHalAcceptDisable => 'Disable';
+  String get seHalAcceptDisable => 'Disabilita';
 
   @override
   String get seHalStateChanged =>
-      'Profile state changed. Restart the device if the connection does not come back.';
+      'Lo stato del profilo è cambiato. Riavvia il dispositivo se la connessione non torna.';
 
   @override
   String seHalStateUnknown(String error) {
-    return 'SE HAL: $error\nThe result is unknown. Refresh to check the profile state before trying again.';
+    return 'SE HAL: $error\nIl risultato è sconosciuto. Aggiorna per controllare lo stato del profilo prima di riprovare.';
   }
 
   @override
   String get seHalInstallNotVerified =>
-      'SE HAL: the installation could not be confirmed. Check the profile list before using the activation code again.';
+      'SE HAL: impossibile confermare l\'installazione. Controlla l\'elenco dei profili prima di riutilizzare il codice di attivazione.';
 
   @override
   String seHalDeleteUnknown(String error) {
-    return 'The deletion could not be confirmed: $error\nRefresh the profile list to check.';
+    return 'Impossibile confermare l\'eliminazione: $error\nAggiorna l\'elenco dei profili per controllare.';
   }
 
   @override
-  String get pluginEsimCcRewards => 'eSIM.cc Rewards';
+  String get pluginEsimCcRewards => 'Premi eSIM.cc';
 
   @override
-  String get pluginEsimCcPortal => 'eSIM.cc Portal';
+  String get pluginEsimCcPortal => 'Portale eSIM.cc';
 
   @override
-  String get pluginEsimGgProfile => 'eSIM.gg Profile';
+  String get pluginEsimGgProfile => 'Profilo eSIM.gg';
 
   @override
-  String get pluginEsimGgPortal => 'eSIM.gg Portal';
+  String get pluginEsimGgPortal => 'Portale eSIM.gg';
 
   @override
-  String get pluginEsimGgWelcome => 'Welcome to eSIM.gg Portal';
+  String get pluginEsimGgWelcome => 'Ti diamo il benvenuto nel portale eSIM.gg';
 
   @override
-  String get pluginVisitWebsite => 'Visit Website';
+  String get pluginVisitWebsite => 'Visita il sito web';
 
   @override
-  String get omapiEuiccDetectedTitle => 'Keep this eUICC available';
+  String get omapiEuiccDetectedTitle => 'Mantieni disponibile questa eUICC';
 
   @override
   String get omapiEuiccSystemDisableWarning =>
-      'Disabling this SIM/eSIM slot in Android system settings may stop OMAPI from detecting it. Enable or switch profiles in this app instead. If the slot is already disabled, re-enable it in system settings and refresh the reader list.';
+      'Disattivando questo slot SIM/eSIM nelle impostazioni di sistema di Android, OMAPI potrebbe non rilevarlo più. Abilita o cambia i profili da questa app. Se lo slot è già disattivato, riattivalo nelle impostazioni di sistema e aggiorna l\'elenco dei lettori.';
 
   @override
-  String get deleteNotificationHistoryEntry => 'Delete local history entry';
+  String get deleteNotificationHistoryEntry =>
+      'Elimina voce della cronologia locale';
 
   @override
-  String get sendErrorReport => 'Send report';
+  String get sendErrorReport => 'Invia rapporto';
 
   @override
-  String get sendErrorReportTitle => 'Send error report?';
+  String get sendErrorReportTitle => 'Inviare un rapporto di errore?';
 
   @override
   String get sendErrorReportMessage =>
-      'This sends the error, your device model and the app\'s recent log to the developers for review. The log can include your eSIM\'s EID and profile ICCIDs.';
+      'L\'errore, il modello del dispositivo e il registro recente dell\'app vengono inviati agli sviluppatori per l\'analisi. Il registro può includere l\'EID della tua eSIM e gli ICCID dei profili.';
 
   @override
   String errorReportSent(String reference) {
-    return 'Report sent. Reference: $reference';
+    return 'Rapporto inviato. Riferimento: $reference';
   }
 
   @override
   String get errorReportFailed =>
-      'Couldn\'t send the report. Check your connection and try again.';
+      'Impossibile inviare il rapporto. Controlla la connessione e riprova.';
 
   @override
   String get linklanPasswordHint =>
-      '6-digit card password (default: last six digits of the EID)';
+      'Password della scheda a 6 cifre (predefinita: le ultime sei cifre dell\'EID)';
 
   @override
   String get omapiSwitchOutcomeUnknown =>
-      'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+      'La SIM si è ricaricata durante il cambio di profilo e non è stato possibile leggere il risultato. Il cambio potrebbe essere già avvenuto; aggiorna l\'elenco dei profili prima di riprovare.';
 
   @override
-  String get scanQrCodeButton => 'Scan QR code';
+  String get scanQrCodeButton => 'Scansiona codice QR';
 
   @override
-  String get chooseQrPicture => 'Choose a picture';
+  String get chooseQrPicture => 'Scegli un\'immagine';
 
   @override
-  String get pasteActivationCode => 'Paste code';
+  String get pasteActivationCode => 'Incolla codice';
 
   @override
-  String get enterServerDetails => 'Enter the details by hand';
+  String get enterServerDetails => 'Inserisci i dati a mano';
 
   @override
   String get notAnEsimCode =>
-      'That QR code isn\'t for an eSIM. Look for the one from your mobile provider.';
+      'Quel codice QR non è di una eSIM. Cerca quello del tuo operatore.';
 
   @override
-  String get clearServerOid => 'Remove the server ID';
+  String get clearServerOid => 'Rimuovi l\'ID del server';
 
   @override
-  String get usePresetServer => 'My provider said no code is needed';
+  String get usePresetServer =>
+      'Il mio operatore ha detto che non serve un codice';
 
   @override
   String usePresetServerSubtitle(String server) {
-    return 'Look for an eSIM on $server, the server stored on this card.';
+    return 'Cerca una eSIM su $server, il server memorizzato su questa scheda.';
   }
 
   @override
-  String get restrictionsTitle => 'Limits set by this provider';
+  String get restrictionsTitle => 'Limiti imposti da questo operatore';
 
   @override
   String get restrictionCannotDisable =>
-      'Once turned on, this eSIM can\'t be turned off. You won\'t be able to switch to another eSIM on this card.';
+      'Una volta attivata, questa eSIM non può essere disattivata. Non potrai passare a un\'altra eSIM su questa scheda.';
 
   @override
   String get restrictionCannotDelete =>
-      'This eSIM can\'t be deleted from the card.';
+      'Questa eSIM non può essere eliminata dalla scheda.';
 
   @override
-  String get restrictionsAccept => 'I understand and still want this eSIM';
+  String get restrictionsAccept => 'Ho capito e voglio comunque questa eSIM';
 
   @override
-  String get restrictionsAcceptFirst => 'Accept the provider\'s limits first';
+  String get restrictionsAcceptFirst =>
+      'Accetta prima i limiti dell\'operatore';
 
   @override
   String get restrictionsNotAllowed =>
-      'This eSIM comes with limits that your card doesn\'t allow this provider to set, so it can\'t be installed. Ask your provider for an eSIM without them.';
+      'Questa eSIM ha dei limiti che la tua scheda non consente a questo operatore di imporre, quindi non può essere installata. Chiedi al tuo operatore una eSIM senza questi limiti.';
 
   @override
   String get serverIdentityMismatch =>
-      'The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.';
+      'Il server che ha risposto non è quello indicato nel codice di attivazione. Non è stato scaricato nulla. Verifica il codice con il tuo operatore.';
 
   @override
   String get downloadDeclined =>
-      'You didn\'t accept the provider\'s limits, so the eSIM was not added.';
+      'Non hai accettato i limiti dell\'operatore, quindi la eSIM non è stata aggiunta.';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Dettagli tecnici';
 
   @override
-  String get copyDetails => 'Copy details';
+  String get copyDetails => 'Copia dettagli';
 
   @override
-  String get copiedToClipboardShort => 'Copied';
+  String get copiedToClipboardShort => 'Copiato';
 
   @override
   String get errorCodeRefused =>
-      'Your provider didn\'t accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.';
+      'Il tuo operatore non ha accettato questo codice. Potrebbe essere già stato usato, scaduto o digitato male. Chiedine uno nuovo al tuo operatore.';
 
   @override
   String get errorNothingWaiting =>
-      'That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.';
+      'Quel server non ha eSIM in attesa per questa scheda. Chiedi al tuo operatore un codice QR o un codice di attivazione.';
 
   @override
   String get errorWrongCard =>
-      'This eSIM is reserved for a different card. Ask your provider to issue it for this one.';
+      'Questa eSIM è riservata a un\'altra scheda. Chiedi al tuo operatore di emetterla per questa.';
 
   @override
   String get errorConfirmationCodeWrong =>
-      'The confirmation code is wrong. Check it with your provider and try again.';
+      'Il codice di conferma è errato. Verificalo con il tuo operatore e riprova.';
 
   @override
   String get errorTooManyTries =>
-      'This code has been tried too many times and no longer works. Ask your provider for a new one.';
+      'Questo codice è stato provato troppe volte e non funziona più. Chiedine uno nuovo al tuo operatore.';
 
   @override
   String get errorCodeExpired =>
-      'This code has expired. Ask your provider for a new one.';
+      'Questo codice è scaduto. Chiedine uno nuovo al tuo operatore.';
 
   @override
   String get errorNotReleased =>
-      'Your provider hasn\'t released this eSIM yet. Try again later, or contact them.';
+      'Il tuo operatore non ha ancora reso disponibile questa eSIM. Riprova più tardi o contattalo.';
 
   @override
   String get errorCardNotAccepted =>
-      'Your provider doesn\'t accept this kind of card. Ask them whether they support removable eSIM cards.';
+      'Il tuo operatore non accetta questo tipo di scheda. Chiedigli se supporta le schede eSIM rimovibili.';
 
   @override
   String get errorProviderRefused =>
-      'Your provider\'s server refused the request. Try again later, or contact your provider.';
+      'Il server del tuo operatore ha rifiutato la richiesta. Riprova più tardi o contatta il tuo operatore.';
 
   @override
   String get errorProviderUnreachable =>
-      'Couldn\'t reach your provider\'s server. Check your internet connection and try again.';
+      'Impossibile raggiungere il server del tuo operatore. Controlla la connessione a Internet e riprova.';
 
   @override
   String get errorCardFull =>
-      'There isn\'t enough space on the card. Delete an eSIM you no longer need, then try again.';
+      'Non c\'è abbastanza spazio sulla scheda. Elimina una eSIM che non ti serve più, poi riprova.';
 
   @override
-  String get errorAlreadyInstalled => 'This eSIM is already on the card.';
+  String get errorAlreadyInstalled => 'Questa eSIM è già sulla scheda.';
 
   @override
   String get errorInstallInterrupted =>
-      'The installation was interrupted. Keep the card connected and try again.';
+      'L\'installazione è stata interrotta. Tieni collegata la scheda e riprova.';
 
   @override
-  String get errorSomethingWrong => 'Something went wrong. Try again.';
+  String get errorSomethingWrong => 'Qualcosa è andato storto. Riprova.';
 
   @override
-  String get networkCode => 'Network code';
+  String get networkCode => 'Codice di rete';
 
   @override
-  String get cardInformation => 'Card information';
+  String get cardInformation => 'Informazioni sulla scheda';
 
   @override
   String get noCardReplugHint =>
-      'If you changed the card and it isn\'t found, unplug the reader and plug it in again.';
+      'Se hai cambiato scheda e non viene rilevata, scollega il lettore e ricollegalo.';
 
   @override
   String profileSwitchLabel(String name) {
-    return '$name, turn on or off';
+    return '$name, attiva o disattiva';
   }
 
   @override
-  String get identifiersShowAll => 'Show all';
+  String get identifiersShowAll => 'Mostra tutto';
 
   @override
-  String get identifiersMask => 'Mask as configured';
+  String get identifiersMask => 'Maschera come configurato';
 
   @override
-  String get identifiersHideAll => 'Hide all';
+  String get identifiersHideAll => 'Nascondi tutto';
 
   @override
-  String get redactionTitle => 'Redaction';
+  String get redactionTitle => 'Oscuramento';
 
   @override
-  String get redactionSubtitle => 'Control what the app shows on screen';
+  String get redactionSubtitle =>
+      'Controlla ciò che l\'app mostra sullo schermo';
 
   @override
-  String get redactionIdentifiers => 'Identifiers';
+  String get redactionIdentifiers => 'Identificatori';
 
   @override
   String redactionFirst(int count) {
-    return 'First $count';
+    return 'Primi $count';
   }
 
   @override
   String redactionMiddle(int count) {
-    return 'Mid $count';
+    return '$count centrali';
   }
 
   @override
   String redactionLast(int count) {
-    return 'Last $count';
+    return 'Ultimi $count';
   }
 
   @override
-  String get redactionProfileContent => 'Profile content';
+  String get redactionProfileContent => 'Contenuto del profilo';
 
   @override
-  String get redactionFakeProfile => 'Fake profile';
+  String get redactionFakeProfile => 'Profilo fittizio';
 
   @override
-  String get redactionUseFakeProfile => 'Use fake local profile';
+  String get redactionUseFakeProfile => 'Usa un profilo locale fittizio';
 
   @override
-  String get redactionNone => 'No redaction';
+  String get redactionNone => 'Nessun oscuramento';
 
   @override
-  String get redactionNickname => 'Nickname';
+  String get redactionNickname => 'Nome profilo';
 
   @override
-  String get redactionPhoneNumbers => 'Redact phone numbers';
+  String get redactionPhoneNumbers => 'Oscura i numeri di telefono';
 
   @override
-  String get redactionHideNickname => 'Don\'t show nickname';
+  String get redactionHideNickname => 'Non mostrare il nome profilo';
 
   @override
-  String get redactionCarrier => 'Redact carrier';
+  String get redactionCarrier => 'Oscura l\'operatore';
 
   @override
-  String get redactionCountryOnly => 'Display country only';
+  String get redactionCountryOnly => 'Mostra solo il Paese';
 
   @override
-  String get redactionTags => 'Tags';
+  String get redactionTags => 'Tag';
 
   @override
-  String get redactionHideTags => 'Hide tags';
+  String get redactionHideTags => 'Nascondi tag';
 
   @override
-  String get redactionIcon => 'Icon';
+  String get redactionIcon => 'Icona';
 
   @override
-  String get redactionHideIcon => 'Hide icon';
+  String get redactionHideIcon => 'Nascondi icona';
 
   @override
-  String get redactionRandomIcon => 'Use random icon';
+  String get redactionRandomIcon => 'Usa un\'icona casuale';
 
   @override
-  String get cloudSubtitle => 'Help improve compatibility and size prediction';
+  String get cloudSubtitle =>
+      'Aiuta a migliorare la compatibilità e la stima delle dimensioni';
 
   @override
-  String get cloudStatistics => 'Statistics collection';
+  String get cloudStatistics => 'Raccolta di statistiche';
 
   @override
   String get cloudExplanation =>
-      'Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.';
+      'Nekoko Cloud raccoglie statistiche di installazione anonimizzate per prevedere meglio le dimensioni dei profili e i problemi di compatibilità. Vengono raccolti solo dati di installazione, senza informazioni personali. La stima delle dimensioni non è disponibile se questa opzione è disattivata.';
 
   @override
-  String get cloudEnable => 'Enable Nekoko Cloud';
+  String get cloudEnable => 'Abilita Nekoko Cloud';
 
   @override
-  String get cloudEnableSubtitle => 'Contribute to database improvement';
+  String get cloudEnableSubtitle => 'Contribuisci a migliorare il database';
 
   @override
-  String get cloudEstimateSize => 'Estimate profile size';
+  String get cloudEstimateSize => 'Stima dimensione profilo';
 
   @override
   String get cloudEstimateSizeSubtitle =>
-      'Predict storage usage for installed profiles';
+      'Prevedi lo spazio usato dai profili installati';
 
   @override
-  String get clearIconCache => 'Clear icon cache';
+  String get clearIconCache => 'Svuota cache icone';
 
   @override
-  String get clearIconCacheSubtitle => 'Remove all cached operator icons';
+  String get clearIconCacheSubtitle =>
+      'Rimuovi tutte le icone degli operatori nella cache';
 
   @override
   String get clearIconCacheConfirmation =>
-      'This removes all cached operator icons. They are downloaded again when needed.';
+      'Verranno rimosse tutte le icone degli operatori nella cache. Saranno scaricate di nuovo quando servono.';
 
   @override
-  String get clearAction => 'Clear';
+  String get clearAction => 'Svuota';
 
   @override
-  String get iconCacheCleared => 'Icon cache cleared';
+  String get iconCacheCleared => 'Cache icone svuotata';
 
   @override
   String iconCacheClearFailed(String error) {
-    return 'Couldn\'t clear the icon cache: $error';
+    return 'Impossibile svuotare la cache icone: $error';
   }
 
   @override
-  String get notificationPermission => 'Notification permission';
+  String get notificationPermission => 'Autorizzazione alle notifiche';
 
   @override
-  String get defaultPasswordSaved => 'Default password saved';
+  String get defaultPasswordSaved => 'Password predefinita salvata';
 
   @override
-  String get databaseFileNotFound => 'Database file not found.';
+  String get databaseFileNotFound => 'File del database non trovato.';
 
   @override
-  String get databaseFolderNotFound => 'Database folder not found.';
+  String get databaseFolderNotFound => 'Cartella del database non trovata.';
 
   @override
   String databaseFolderOpenFailed(String error) {
-    return 'Couldn\'t open the database folder: $error';
+    return 'Impossibile aprire la cartella del database: $error';
   }
 
   @override
   String tagsLoadFailed(String error) {
-    return 'Couldn\'t load tags: $error';
+    return 'Impossibile caricare i tag: $error';
   }
 
   @override
-  String get toggleTorch => 'Turn the light on or off';
+  String get toggleTorch => 'Accendi o spegni la luce';
 
   @override
-  String get resetToDefault => 'Reset to default';
+  String get resetToDefault => 'Ripristina predefinito';
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Cancella ricerca';
 
   @override
-  String get deleteReminder => 'Delete reminder';
+  String get deleteReminder => 'Elimina promemoria';
 
   @override
-  String get readerWebBluetooth => 'Through your browser';
+  String get readerWebBluetooth => 'Tramite il browser';
 
   @override
-  String get readerBluetooth => 'Wireless card reader';
+  String get readerBluetooth => 'Lettore di schede wireless';
 
   @override
-  String get readerUsbConnect => 'Connect USB reader';
+  String get readerUsbConnect => 'Connetti lettore USB';
 
   @override
-  String get readerUsbConnectSubtitle => 'Through your browser (SCRP readers)';
+  String get readerUsbConnectSubtitle => 'Tramite il browser (lettori SCRP)';
 
   @override
-  String get readerExtensionSubtitle => 'For other USB card readers';
+  String get readerExtensionSubtitle => 'Per altri lettori di schede USB';
 
   @override
-  String get readerRemoteSubtitle => 'A card reader on another device';
+  String get readerRemoteSubtitle =>
+      'Un lettore di schede su un altro dispositivo';
 
   @override
   String get errorBluetoothLost =>
-      'The Bluetooth card reader isn\'t responding. Turn it on, keep it close and try again.';
+      'Il lettore di schede Bluetooth non risponde. Accendilo, tienilo vicino e riprova.';
 
   @override
-  String get copyAddress => 'Copy address';
+  String get copyAddress => 'Copia indirizzo';
 
   @override
-  String get showOrHidePassword => 'Show or hide password';
+  String get showOrHidePassword => 'Mostra o nascondi la password';
 
   @override
-  String get addAidTooltip => 'Add AID';
+  String get addAidTooltip => 'Aggiungi AID';
 }
