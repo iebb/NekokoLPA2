@@ -1,0 +1,4370 @@
+{
+  "addBluetoothReader": {
+    "source": "Add Bluetooth reader",
+    "text": "إضافة قارئ بلوتوث"
+  },
+  "bluetoothSetupFailed": {
+    "source": "Unable to set up the Bluetooth reader. Check that Bluetooth is on and the reader is nearby, then try again.",
+    "text": "تعذر إعداد قارئ البلوتوث. تأكد من تفعيل البلوتوث وقرب القارئ منك، ثم حاول مرة أخرى."
+  },
+  "settingsTitle": {
+    "source": "Settings",
+    "text": "الإعدادات"
+  },
+  "displaySettings": {
+    "source": "Display Settings",
+    "text": "إعدادات العرض"
+  },
+  "appearance": {
+    "source": "Appearance",
+    "text": "المظهر"
+  },
+  "appearanceSubtitle": {
+    "source": "Customize theme, layout, and display preferences",
+    "text": "تخصيص السمة والتخطيط وتفضيلات العرض"
+  },
+  "darkMode": {
+    "source": "Dark Mode",
+    "text": "الوضع الداكن"
+  },
+  "themeStyle": {
+    "source": "Theme Style",
+    "text": "نمط السمة"
+  },
+  "themeStyleSubtitle": {
+    "source": "Choose between Custom and MD3 style",
+    "text": "الاختيار بين النمط المخصص ونمط MD3"
+  },
+  "customDesign": {
+    "source": "Nekoko Style",
+    "text": "نمط Nekoko"
+  },
+  "stockMD3": {
+    "source": "Stock MD3",
+    "text": "نمط MD3 القياسي"
+  },
+  "waterfallLayout": {
+    "source": "Waterfall Layout",
+    "text": "تخطيط متدرج (Waterfall)"
+  },
+  "waterfallLayoutSubtitle": {
+    "source": "Use Masonry style layout on wide screens",
+    "text": "استخدام تخطيط Masonry على الشاشات العريضة"
+  },
+  "system": {
+    "source": "System",
+    "text": "النظام"
+  },
+  "light": {
+    "source": "Light",
+    "text": "فاتح"
+  },
+  "dark": {
+    "source": "Dark",
+    "text": "داكن"
+  },
+  "language": {
+    "source": "Language",
+    "text": "اللغة"
+  },
+  "systemLanguage": {
+    "source": "System Language",
+    "text": "لغة النظام"
+  },
+  "general": {
+    "source": "General",
+    "text": "عام"
+  },
+  "ui": {
+    "source": "UI",
+    "text": "واجهة المستخدم"
+  },
+  "autoLoadProfiles": {
+    "source": "Auto-load Profiles",
+    "text": "تحميل الشرائح تلقائيًا"
+  },
+  "autoLoadProfilesSubtitle": {
+    "source": "Load profiles when reader is selected",
+    "text": "تحميل الشرائح عند اختيار القارئ"
+  },
+  "loadProfileIcons": {
+    "source": "Load Profile Icons",
+    "text": "تحميل أيقونات الشرائح"
+  },
+  "loadProfileIconsSubtitle": {
+    "source": "Fetch profile icons from eUICC (slower)",
+    "text": "جلب أيقونات الشرائح من eUICC (أبطأ)"
+  },
+  "useNekokoIcons": {
+    "source": "Use Operator Icons",
+    "text": "استخدام أيقونات المشغلين"
+  },
+  "useNekokoIconsSubtitle": {
+    "source": "Fetch carrier icons from operator-icons",
+    "text": "جلب شعارات شركات الاتصالات من operator-icons"
+  },
+  "forceDeviceDropdown": {
+    "source": "Force Device Dropdown",
+    "text": "فرض القائمة المنسدلة للأجهزة"
+  },
+  "forceDeviceDropdownSubtitle": {
+    "source": "Always use dropdown for device selection",
+    "text": "استخدام القائمة المنسدلة دائمًا لاختيار الجهاز"
+  },
+  "sizeDisplayUnit": {
+    "source": "Size Display Unit",
+    "text": "وحدة عرض الحجم"
+  },
+  "sizeDisplayUnitSubtitle": {
+    "source": "Unit format for storage size display",
+    "text": "تنسيق الوحدة لعرض مساحة التخزين"
+  },
+  "phoneFormat": {
+    "source": "Phone Number Format",
+    "text": "تنسيق رقم الهاتف"
+  },
+  "phoneFormatSubtitle": {
+    "source": "Format for displaying phone numbers",
+    "text": "تنسيق عرض أرقام الهواتف"
+  },
+  "notifications": {
+    "source": "Notifications",
+    "text": "الإشعارات"
+  },
+  "notificationSettings": {
+    "source": "Notification Settings",
+    "text": "إعدادات الإشعارات"
+  },
+  "notificationSettingsSubtitle": {
+    "source": "Configure automatic processing and removal",
+    "text": "تهيئة المعالجة التلقائية والحذف"
+  },
+  "notificationHistory": {
+    "source": "Notification History",
+    "text": "سجل الإشعارات"
+  },
+  "notificationHistorySubtitle": {
+    "source": "Find, manage and resend sent notifications",
+    "text": "البحث عن الإشعارات المرسلة وإدارتها وإعادة إرسالها"
+  },
+  "tagsAndReminders": {
+    "source": "Tags & Reminders",
+    "text": "الوسوم والتذكيرات"
+  },
+  "tagManager": {
+    "source": "Tag Manager",
+    "text": "مدير الوسوم"
+  },
+  "tagManagerSubtitle": {
+    "source": "Create and edit profile tags",
+    "text": "إنشاء وتعديل وسوم الشرائح"
+  },
+  "tagReminders": {
+    "source": "Tag Reminders",
+    "text": "تذكيرات الوسوم"
+  },
+  "tagRemindersSubtitle": {
+    "source": "Scheduled notifications based on date tags",
+    "text": "إشعارات مجدولة بناءً على وسوم التاريخ"
+  },
+  "manageTagsAndReminders": {
+    "source": "Manage Tags & Reminders",
+    "text": "إدارة الوسوم والتذكيرات"
+  },
+  "manageTagsAndRemindersSubtitle": {
+    "source": "Configure tags, permissions, and test alerts",
+    "text": "تهيئة الوسوم والأذونات وتنبيهات الاختبار"
+  },
+  "viewScheduledReminders": {
+    "source": "View Scheduled Reminders",
+    "text": "عرض التذكيرات المجدولة"
+  },
+  "viewScheduledRemindersSubtitle": {
+    "source": "Manage your upcoming tag-based notifications",
+    "text": "إدارة إشعارات الوسوم القادمة"
+  },
+  "connectivity": {
+    "source": "Connectivity",
+    "text": "الاتصال"
+  },
+  "remoteReaders": {
+    "source": "Remote Readers",
+    "text": "القارئات البعيدة"
+  },
+  "remoteReadersSubtitle": {
+    "source": "Configure RemoCard companion apps",
+    "text": "تهيئة تطبيقات RemoCard المصاحبة"
+  },
+  "enableBle": {
+    "source": "Bluetooth Connector",
+    "text": "موصل البلوتوث"
+  },
+  "enableBleSubtitle": {
+    "source": "Enable scanning and connecting to Bluetooth readers",
+    "text": "تمكين البحث عن قارئات البلوتوث والاتصال بها"
+  },
+  "enableCcid": {
+    "source": "USB CCID Connector",
+    "text": "موصل USB CCID"
+  },
+  "enableCcidSubtitle": {
+    "source": "Enable USB smart card readers (CCID)",
+    "text": "تمكين قارئات البطاقات الذكية عبر USB (CCID)"
+  },
+  "enableOmapi": {
+    "source": "OMAPI Connector",
+    "text": "موصل OMAPI"
+  },
+  "enableOmapiSubtitle": {
+    "source": "Enable Open Mobile API functionality for OMAPI-based eUICC management.",
+    "text": "تمكين وظيفة Open Mobile API لإدارة eUICC عبر OMAPI."
+  },
+  "enableTmapi": {
+    "source": "Telephony API Connector",
+    "text": "موصل Telephony API"
+  },
+  "enableTmapiSubtitle": {
+    "source": "Enable Telephony API functionality for SIM-based eUICC management.",
+    "text": "تمكين وظيفة Telephony API لإدارة eUICC عبر شريحة SIM."
+  },
+  "readerTypes": {
+    "source": "Reader Types",
+    "text": "أنواع القارئات"
+  },
+  "readerTypesSubtitle": {
+    "source": "Manage enabled reader types (CCID, Bluetooth, Remote, etc.)",
+    "text": "إدارة أنواع القارئات المفعلة (CCID، بلوتوث، بعيد، إلخ)"
+  },
+  "enabledReaderTypes": {
+    "source": "Enabled Reader Types",
+    "text": "أنواع القارئات المفعلة"
+  },
+  "enabledReaderTypesSubtitle": {
+    "source": "Control which types of readers are available in the app",
+    "text": "التحكم في أنواع القارئات المتاحة في التطبيق"
+  },
+  "remoteReaderSettings": {
+    "source": "Remote Reader Settings",
+    "text": "إعدادات القارئ البعيد"
+  },
+  "remoteReaderSettingsSubtitle": {
+    "source": "Configure remote reader servers and connections",
+    "text": "تهيئة خوادم واتصالات القارئات البعيدة"
+  },
+  "ccidReaderTitle": {
+    "source": "CCID (USB/PC/SC)",
+    "text": "CCID (USB/PC/SC)"
+  },
+  "ccidReaderSubtitle": {
+    "source": "USB smart card readers and PC/SC devices",
+    "text": "قارئات البطاقات الذكية USB وأجهزة PC/SC"
+  },
+  "phoenixReaderTitle": {
+    "source": "Phoenix serial reader",
+    "text": "قارئ Phoenix التسلسلي"
+  },
+  "phoenixReaderSubtitle": {
+    "source": "RS-232 Phoenix/Smartmouse readers on a COM port (PL2303, CH340)",
+    "text": "قارئات RS-232 Phoenix/Smartmouse على منفذ COM (PL2303, CH340)"
+  },
+  "bluetoothReaderTitle": {
+    "source": "Bluetooth",
+    "text": "بلوتوث"
+  },
+  "bluetoothReaderSubtitle": {
+    "source": "Bluetooth LE smart card readers and writers",
+    "text": "قارئات وكاتبات البطاقات الذكية Bluetooth LE"
+  },
+  "remoteReadersTitle": {
+    "source": "Remote Readers",
+    "text": "القارئات البعيدة"
+  },
+  "remoteReadersConnectorSubtitle": {
+    "source": "Network-connected remote smart card readers",
+    "text": "قارئات البطاقات الذكية البعيدة المتصلة بالشبكة"
+  },
+  "omapiReaderTitle": {
+    "source": "OMAPI",
+    "text": "OMAPI"
+  },
+  "omapiReaderSubtitle": {
+    "source": "Built-in SIM card slots via Open Mobile API",
+    "text": "منافذ بطاقات SIM المدمجة عبر Open Mobile API"
+  },
+  "tmapiReaderTitle": {
+    "source": "Telephony API",
+    "text": "Telephony API"
+  },
+  "tmapiReaderSubtitle": {
+    "source": "Built-in SIM card slots via Telephony API",
+    "text": "منافذ بطاقات SIM المدمجة عبر Telephony API"
+  },
+  "remoteServerConfiguration": {
+    "source": "Remote Server Configuration",
+    "text": "تهيئة الخادم البعيد"
+  },
+  "remoteServerConfigurationSubtitle": {
+    "source": "Manage remote reader servers and connection settings",
+    "text": "إدارة خوادم القارئات البعيدة وإعدادات الاتصال"
+  },
+  "enableBrowser": {
+    "source": "Enable Browser",
+    "text": "تمكين المتصفح"
+  },
+  "enableBrowserSubtitle": {
+    "source": "Show additional browser tabs like Store, Buy, or Help",
+    "text": "إظهار علامات تبويب إضافية مثل المتجر أو الشراء أو المساعدة"
+  },
+  "transport": {
+    "source": "Transport",
+    "text": "النقل"
+  },
+  "disableRefreshFlags": {
+    "source": "Disable Refresh Flags",
+    "text": "تعطيل علامات التحديث"
+  },
+  "disableRefreshFlagsSubtitle": {
+    "source": "This will not apply to external readers",
+    "text": "لن ينطبق هذا على القارئات الخارجية"
+  },
+  "apduMaxSegmentSize": {
+    "source": "APDU Max Segment Size",
+    "text": "أقصى حجم لجزء APDU"
+  },
+  "apduMaxSegmentSizeSubtitle": {
+    "source": "Maximum data size per APDU chunk",
+    "text": "الحد الأقصى لحجم البيانات لكل حزمة APDU"
+  },
+  "ensureSingleChannel": {
+    "source": "Ensure Single Channel",
+    "text": "ضمان قناة واحدة"
+  },
+  "ensureSingleChannelSubtitle": {
+    "source": "Close other logical channels before opening a new one",
+    "text": "إغلاق القنوات المنطقية الأخرى قبل فتح قناة جديدة"
+  },
+  "analytics": {
+    "source": "Analytics & Cloud Services",
+    "text": "التحليلات والخدمات السحابية"
+  },
+  "nekokoCloud": {
+    "source": "Nekoko Cloud",
+    "text": "سحابة Nekoko"
+  },
+  "nekokoCloudSubtitle": {
+    "source": "Analyze installation data for better prediction",
+    "text": "تحليل بيانات التثبيت لتحسين التنبؤ"
+  },
+  "developer": {
+    "source": "Developer",
+    "text": "المطور"
+  },
+  "developerMode": {
+    "source": "Developer Mode",
+    "text": "وضع المطور"
+  },
+  "developerModeSubtitle": {
+    "source": "Enable advanced debugging features",
+    "text": "تمكين ميزات التصحيح المتقدمة"
+  },
+  "exportDatabase": {
+    "source": "Export Database",
+    "text": "تصدير قاعدة البيانات"
+  },
+  "exportDatabaseSubtitle": {
+    "source": "Save a copy of your application database to external storage.",
+    "text": "حفظ نسخة من قاعدة بيانات التطبيق في التخزين الخارجي."
+  },
+  "openDatabaseFolder": {
+    "source": "Open Database Folder",
+    "text": "فتح مجلد قاعدة البيانات"
+  },
+  "openDatabaseFolderSubtitle": {
+    "source": "Reveal local storage folder in explorer",
+    "text": "إظهار مجلد التخزين المحلي في مستكشف الملفات"
+  },
+  "decodeAsn1": {
+    "source": "Decode ASN.1 Logs (Slow)",
+    "text": "فك تشفير سجلات ASN.1 (بطيء)"
+  },
+  "decodeAsn1Subtitle": {
+    "source": "Heavily impacts performance",
+    "text": "يؤثر بشكل كبير على الأداء"
+  },
+  "viewAppLogs": {
+    "source": "View App Logs",
+    "text": "عرض سجلات التطبيق"
+  },
+  "viewAppLogsSubtitle": {
+    "source": "View collected application logs",
+    "text": "عرض سجلات التطبيق المجمعة"
+  },
+  "about": {
+    "source": "About",
+    "text": "حول التطبيق"
+  },
+  "version": {
+    "source": "Version",
+    "text": "الإصدار"
+  },
+  "build": {
+    "source": "Build",
+    "text": "البناء"
+  },
+  "checkUpdates": {
+    "source": "Check for Updates",
+    "text": "التحقق من التحديثات"
+  },
+  "checkUpdatesSubtitle": {
+    "source": "Automatically check for new versions on startup",
+    "text": "التحقق تلقائيًا من وجود إصدارات جديدة عند بدء التشغيل"
+  },
+  "licenses": {
+    "source": "Open Source Licenses",
+    "text": "تراخيص المصادر المفتوحة"
+  },
+  "licensesSubtitle": {
+    "source": "License information for open source libraries used",
+    "text": "معلومات الترخيص للمكتبات مفتوحة المصدر المستخدمة"
+  },
+  "noUpdatesFound": {
+    "source": "No updates found",
+    "text": "لم يتم العثور على تحديثات"
+  },
+  "profilesTitle": {
+    "source": "Profiles",
+    "text": "الشرائح"
+  },
+  "switchEstkSlot": {
+    "source": "Switch eSTK Slot",
+    "text": "تبديل منفذ eSTK"
+  },
+  "notificationsButton": {
+    "source": "Notifications",
+    "text": "الإشعارات"
+  },
+  "downloadProfile": {
+    "source": "Add an eSIM",
+    "text": "إضافة شريحة eSIM"
+  },
+  "reconnect": {
+    "source": "Reconnect",
+    "text": "إعادة الاتصال"
+  },
+  "bluetoothNotConnected": {
+    "source": "Bluetooth Not Connected",
+    "text": "البلوتوث غير متصل"
+  },
+  "bluetoothNotConnectedSubtitle": {
+    "source": "Ensure Bluetooth is enabled and the device is nearby. Tap Connect to start using this device.",
+    "text": "تأكد من تفعيل البلوتوث وقرب الجهاز منك. اضغط على اتصال لبدء استخدام هذا الجهاز."
+  },
+  "bluetoothConnectionFailed": {
+    "source": "Bluetooth Connection Failed",
+    "text": "فشل الاتصال عبر البلوتوث"
+  },
+  "bluetoothConnectionFailedSubtitle": {
+    "source": "Failed to connect to Bluetooth device.\n\n{error}",
+    "text": "تعذر الاتصال بجهاز البلوتوث.\n\n{error}"
+  },
+  "removeDevice": {
+    "source": "Remove Device",
+    "text": "إزالة الجهاز"
+  },
+  "retryConnection": {
+    "source": "Connect",
+    "text": "اتصال"
+  },
+  "remoteConnectionFailed": {
+    "source": "Remote Reader Connection Failed",
+    "text": "فشل اتصال القارئ البعيد"
+  },
+  "remoteConnectionFailedMessage": {
+    "source": "Ensure the remote server is running and accessible.\n\n{error}",
+    "text": "تأكد من أن الخادم البعيد يعمل ويمكن الوصول إليه.\n\n{error}"
+  },
+  "errorBluetoothTimeout": {
+    "source": "Bluetooth operation timed out. Please try again.",
+    "text": "انتهت مهلة عملية البلوتوث. يرجى المحاولة مرة أخرى."
+  },
+  "errorOmapiSecurity": {
+    "source": "Access to the card was refused. The card may not allow this app to manage it.",
+    "text": "تم رفض الوصول إلى البطاقة. قد لا تسمح البطاقة لهذا التطبيق بإدارتها."
+  },
+  "errorApplicationNotFound": {
+    "source": "This doesn't look like an eSIM card. Ordinary SIM cards can't hold eSIMs.",
+    "text": "لا تبدو هذه كبطاقة eSIM. بطاقات SIM العادية لا يمكنها تخزين شرائح eSIM."
+  },
+  "changeSettings": {
+    "source": "Change Settings",
+    "text": "تغيير الإعدادات"
+  },
+  "connectCompatibleReader": {
+    "source": "Connect your eSIM card",
+    "text": "وصّل بطاقة eSIM الخاصة بك"
+  },
+  "connectReaderMessageBle": {
+    "source": "You can also scan for compatible Bluetooth devices if you have a Bluetooth-enabled eUICC.",
+    "text": "يمكنك أيضًا البحث عن أجهزة بلوتوث متوافقة إذا كانت لديك بطاقة eUICC تدعم البلوتوث."
+  },
+  "connectReaderMessageNoBle": {
+    "source": "Ensure your CCID reader is connected to your computer.",
+    "text": "تأكد من توصيل قارئ CCID بجهاز الكمبيوتر الخاص بك."
+  },
+  "downloadSmartCardExtension": {
+    "source": "Download Smart Card Extension",
+    "text": "تنزيل إضافة البطاقة الذكية"
+  },
+  "smartCardExtensionMessage": {
+    "source": "The extension is required to access USB CCID readers in this browser.",
+    "text": "هذه الإضافة مطلوبة للوصول إلى قارئات USB CCID في هذا المتصفح."
+  },
+  "scanForBluetooth": {
+    "source": "Scan for Bluetooth",
+    "text": "البحث عن بلوتوث"
+  },
+  "connectRemote": {
+    "source": "Connect Remote",
+    "text": "اتصال بعيد"
+  },
+  "noCardDetected": {
+    "source": "No Card Detected",
+    "text": "لم يتم اكتشاف بطاقة"
+  },
+  "noCardDetectedMessage": {
+    "source": "No unsupported or active eUICC found in this slot.",
+    "text": "لم يتم العثور على بطاقة eUICC مدعومة أو نشطة في هذا المنفذ."
+  },
+  "noDataLoaded": {
+    "source": "Not connected",
+    "text": "غير متصل"
+  },
+  "loadProfiles": {
+    "source": "Connect",
+    "text": "اتصال"
+  },
+  "disconnect": {
+    "source": "Disconnect",
+    "text": "قطع الاتصال"
+  },
+  "disconnecting": {
+    "source": "Disconnecting...",
+    "text": "جارٍ قطع الاتصال..."
+  },
+  "profilesEmpty": {
+    "source": "No Profiles on Card",
+    "text": "لا توجد شرائح على البطاقة"
+  },
+  "profilesEmptyMessage": {
+    "source": "This eUICC card is empty.",
+    "text": "بطاقة eUICC هذه فارغة."
+  },
+  "renameProfile": {
+    "source": "Rename Profile",
+    "text": "إعادة تسمية الشريحة"
+  },
+  "nickname": {
+    "source": "Nickname",
+    "text": "الاسم المستعار"
+  },
+  "enterProfileNickname": {
+    "source": "Enter profile nickname",
+    "text": "أدخل الاسم المستعار للشريحة"
+  },
+  "profileNicknameNote": {
+    "source": "Note: Tags are managed separately via the 'Manage Tags' menu.",
+    "text": "ملاحظة: تتم إدارة الوسوم بشكل منفصل عبر قائمة 'إدارة الوسوم'."
+  },
+  "useProfileIcon": {
+    "source": "Use Profile Icon",
+    "text": "استخدام أيقونة الشريحة"
+  },
+  "useProfileIconSubtitle": {
+    "source": "Icon from eSIM card",
+    "text": "أيقونة من بطاقة eSIM"
+  },
+  "removeCustomIcon": {
+    "source": "Remove Custom Icon",
+    "text": "إزالة الأيقونة المخصصة"
+  },
+  "noRemoteIcon": {
+    "source": "No remote icon available for this operator",
+    "text": "لا تتوفر أيقونة عن بُعد لهذا المشغل"
+  },
+  "cancel": {
+    "source": "Cancel",
+    "text": "إلغاء"
+  },
+  "ok": {
+    "source": "OK",
+    "text": "موافق"
+  },
+  "save": {
+    "source": "Save",
+    "text": "حفظ"
+  },
+  "delete": {
+    "source": "Delete",
+    "text": "حذف"
+  },
+  "refresh": {
+    "source": "Refresh",
+    "text": "تحديث"
+  },
+  "initializing": {
+    "source": "Initializing...",
+    "text": "جارٍ التهيئة..."
+  },
+  "refreshingProfiles": {
+    "source": "Refreshing profiles...",
+    "text": "جارٍ تحديث الشرائح..."
+  },
+  "retrievingEid": {
+    "source": "Retrieving EID and Info...",
+    "text": "جارٍ جلب رقم EID والمعلومات..."
+  },
+  "updatingProfile": {
+    "source": "Updating profile...",
+    "text": "جارٍ تحديث الشريحة..."
+  },
+  "manageIsdR": {
+    "source": "Manage ISD-R AIDs",
+    "text": "إدارة معرفات ISD-R AID"
+  },
+  "manageIsdRSubtitle": {
+    "source": "Configure default Application IDs for eUICC",
+    "text": "تهيئة معرفات التطبيق الافتراضية لبطاقة eUICC"
+  },
+  "transportFailed": {
+    "source": "Transport Failed",
+    "text": "فشل النقل"
+  },
+  "remoteTransportFailedMessage": {
+    "source": "Connected to remote server, but the command failed. This usually means the remote device is momentarily busy or disconnected from the card. Would you like to retry?",
+    "text": "تم الاتصال بالخادم البعيد، ولكن فشل تنفيذ الأمر. يعني هذا عادةً أن الجهاز البعيد مشغول مؤقتًا أو مفصول عن البطاقة. هل ترغب في إعادة المحاولة؟"
+  },
+  "retry": {
+    "source": "Retry",
+    "text": "إعادة المحاولة"
+  },
+  "scanningForReaders": {
+    "source": "Scanning for readers...",
+    "text": "جارٍ البحث عن قارئات..."
+  },
+  "switchedEstkSlot": {
+    "source": "Switched eSTK Slot",
+    "text": "تم تبديل منفذ eSTK"
+  },
+  "scanningForUnresponsiveDevices": {
+    "source": "Scanning for unresponsive devices...",
+    "text": "جارٍ البحث عن الأجهزة غير المستجيبة..."
+  },
+  "resettingConnection": {
+    "source": "Resetting connection...",
+    "text": "جارٍ إعادة تعيين الاتصال..."
+  },
+  "connectingToReader": {
+    "source": "Connecting to reader...",
+    "text": "جارٍ الاتصال بالقارئ..."
+  },
+  "waitingForBluetooth": {
+    "source": "Waiting for Bluetooth to turn on...",
+    "text": "في انتظار تشغيل البلوتوث..."
+  },
+  "connectingOverBluetooth": {
+    "source": "Connecting over Bluetooth...",
+    "text": "جارٍ الاتصال عبر البلوتوث..."
+  },
+  "connectingOverBluetoothAttempt": {
+    "source": "Connecting over Bluetooth (attempt {attempt} of {total})...",
+    "text": "جارٍ الاتصال عبر البلوتوث (المحاولة {attempt} من {total})..."
+  },
+  "discoveringReaderServices": {
+    "source": "Discovering reader services...",
+    "text": "جارٍ اكتشاف خدمات القارئ..."
+  },
+  "settingUpBluetoothLink": {
+    "source": "Setting up the Bluetooth link...",
+    "text": "جارٍ إعداد رابط البلوتوث..."
+  },
+  "authenticatingWithReader": {
+    "source": "Authenticating with the reader...",
+    "text": "جارٍ المصادقة مع القارئ..."
+  },
+  "initializingReader": {
+    "source": "Initializing the reader...",
+    "text": "جارٍ تهيئة القارئ..."
+  },
+  "switchingReaderToEuiccMode": {
+    "source": "Switching the reader to eUICC mode...",
+    "text": "جارٍ تحويل القارئ إلى وضع eUICC..."
+  },
+  "waitingForReaderRestart": {
+    "source": "Waiting for the reader to restart...",
+    "text": "في انتظار إعادة تشغيل القارئ..."
+  },
+  "moreOptions": {
+    "source": "More options",
+    "text": "المزيد من الخيارات"
+  },
+  "retrievingProfiles": {
+    "source": "Retrieving profiles...",
+    "text": "جارٍ جلب الشرائح..."
+  },
+  "savingProfileMetadata": {
+    "source": "Saving profile metadata...",
+    "text": "جارٍ حفظ البيانات الوصفية للشريحة..."
+  },
+  "enablingProfile": {
+    "source": "Enabling profile...",
+    "text": "جارٍ تفعيل الشريحة..."
+  },
+  "disablingProfile": {
+    "source": "Disabling profile...",
+    "text": "جارٍ تعطيل الشريحة..."
+  },
+  "deleteProfile": {
+    "source": "Delete Profile",
+    "text": "حذف الشريحة"
+  },
+  "deleteProfileConfirmation": {
+    "source": "Are you sure you want to delete profile {profileName}?\nThis action cannot be undone. Most QR codes work only once, so you may need a new one from your provider.",
+    "text": "هل أنت متأكد من حذف الشريحة {profileName}؟\nلا يمكن التراجع عن هذا الإجراء. معظم رموز QR تعمل مرة واحدة فقط، لذا قد تحتاج إلى رمز جديد من مزود الخدمة."
+  },
+  "deletingProfile": {
+    "source": "Deleting profile...",
+    "text": "جارٍ حذف الشريحة..."
+  },
+  "deleting": {
+    "source": "Deleting...",
+    "text": "جارٍ الحذف..."
+  },
+  "dataUsage": {
+    "source": "Data Usage",
+    "text": "استخدام البيانات"
+  },
+  "details": {
+    "source": "Details",
+    "text": "التفاصيل"
+  },
+  "rename": {
+    "source": "Rename",
+    "text": "إعادة التسمية"
+  },
+  "changeIcon": {
+    "source": "Change Icon",
+    "text": "تغيير الأيقونة"
+  },
+  "manageTags": {
+    "source": "Manage Tags",
+    "text": "إدارة الوسوم"
+  },
+  "copyIccid": {
+    "source": "Copy ICCID",
+    "text": "نسخ ICCID"
+  },
+  "notificationProcessingError": {
+    "source": "Cannot perform operations while notifications are processing",
+    "text": "لا يمكن تنفيذ العمليات أثناء معالجة الإشعارات"
+  },
+  "operationInProgressError": {
+    "source": "Operation in progress, please wait",
+    "text": "هناك عملية قيد التنفيذ، يرجى الانتظار"
+  },
+  "iccidCopied": {
+    "source": "ICCID copied: {iccid}",
+    "text": "تم نسخ رقم ICCID: {iccid}"
+  },
+  "operationRestricted": {
+    "source": "Operation Restricted",
+    "text": "عملية مقيدة"
+  },
+  "notificationProcessingDownloadError": {
+    "source": "Notifications are still being processed. Please wait until completion before downloading new profiles.",
+    "text": "لا تزال الإشعارات قيد المعالجة. يرجى الانتظار حتى تكتمل قبل تنزيل شرائح جديدة."
+  },
+  "operational": {
+    "source": "Operational",
+    "text": "تشغيلي"
+  },
+  "test": {
+    "source": "Test",
+    "text": "تجريبي"
+  },
+  "provisioning": {
+    "source": "Provisioning",
+    "text": "قيد التجهيز"
+  },
+  "profileDetails": {
+    "source": "Profile Details",
+    "text": "تفاصيل الشريحة"
+  },
+  "profileDetailsSubtitle": {
+    "source": "Information from the eUICC for this profile slot.",
+    "text": "معلومات من بطاقة eUICC لمنفذ الشريحة هذا."
+  },
+  "enabled": {
+    "source": "Enabled",
+    "text": "مفعّل"
+  },
+  "disabled": {
+    "source": "Disabled",
+    "text": "معطّل"
+  },
+  "tagsManagedSeparately": {
+    "source": "Note: Tags are managed separately via the 'Manage Tags' menu.",
+    "text": "ملاحظة: تتم إدارة الوسوم بشكل منفصل عبر قائمة 'إدارة الوسوم'."
+  },
+  "changeProfileIcon": {
+    "source": "Change Profile Icon",
+    "text": "تغيير أيقونة الشريحة"
+  },
+  "selectFromGallery": {
+    "source": "Select from Gallery",
+    "text": "اختيار من المعرض"
+  },
+  "nekokoOperatorIcon": {
+    "source": "Operator icon",
+    "text": "أيقونة المشغل"
+  },
+  "iconFromEsim": {
+    "source": "Icon from eSIM card",
+    "text": "أيقونة من بطاقة eSIM"
+  },
+  "updateIconFailed": {
+    "source": "Failed to update icon: {error}",
+    "text": "فشل تحديث الأيقونة: {error}"
+  },
+  "failedToReadImage": {
+    "source": "Failed to read image file",
+    "text": "فشل قراءة ملف الصورة"
+  },
+  "failedToProcessImage": {
+    "source": "Failed to process image",
+    "text": "فشل معالجة الصورة"
+  },
+  "customIconSet": {
+    "source": "Custom icon set successfully",
+    "text": "تم تعيين الأيقونة المخصصة بنجاح"
+  },
+  "noMccMnc": {
+    "source": "No MCC/MNC available for this profile",
+    "text": "لا يتوفر رمز MCC/MNC لهذه الشريحة"
+  },
+  "fetchingRemoteIcon": {
+    "source": "Fetching remote icon...",
+    "text": "جارٍ جلب الأيقونة عن بُعد..."
+  },
+  "remoteIconSaved": {
+    "source": "Remote icon saved as custom icon",
+    "text": "تم حفظ الأيقونة البعيدة كأيقونة مخصصة"
+  },
+  "fetchRemoteIconFailed": {
+    "source": "Failed to fetch remote icon: {error}",
+    "text": "فشل جلب الأيقونة عن بُعد: {error}"
+  },
+  "noProfileIcon": {
+    "source": "No profile icon available",
+    "text": "لا تتوفر أيقونة للشريحة"
+  },
+  "profileIconSaved": {
+    "source": "Profile icon saved as custom icon",
+    "text": "تم حفظ أيقونة الشريحة كأيقونة مخصصة"
+  },
+  "customIconRemoved": {
+    "source": "Custom icon removed",
+    "text": "تمت إزالة الأيقونة المخصصة"
+  },
+  "failed": {
+    "source": "Failed",
+    "text": "فشل"
+  },
+  "euiccError": {
+    "source": "The eUICC returned an error while attempting to {action} the profile.",
+    "text": "أرجعت بطاقة eUICC خطأ أثناء محاولة {action} الشريحة."
+  },
+  "dismiss": {
+    "source": "Dismiss",
+    "text": "تجاهل"
+  },
+  "dataPlan": {
+    "source": "Data Plan",
+    "text": "باقة البيانات"
+  },
+  "used": {
+    "source": "used",
+    "text": "مستخدم"
+  },
+  "total": {
+    "source": "total",
+    "text": "الإجمالي"
+  },
+  "expires": {
+    "source": "Expires: {date}",
+    "text": "تنتهي في: {date}"
+  },
+  "close": {
+    "source": "Close",
+    "text": "إغلاق"
+  },
+  "server": {
+    "source": "Server",
+    "text": "الخادم"
+  },
+  "switchFailed": {
+    "source": "Switch failed",
+    "text": "فشل التبديل"
+  },
+  "deviceRefreshFailed": {
+    "source": "Device refresh failed",
+    "text": "فشل تحديث الجهاز"
+  },
+  "euiccOptions": {
+    "source": "eUICC Options",
+    "text": "خيارات eUICC"
+  },
+  "euiccInfo": {
+    "source": "eUICC Info",
+    "text": "معلومات eUICC"
+  },
+  "hideEid": {
+    "source": "Hide EID",
+    "text": "إخفاء رقم EID"
+  },
+  "showEid": {
+    "source": "Show EID",
+    "text": "إظهار رقم EID"
+  },
+  "copyEid": {
+    "source": "Copy EID",
+    "text": "نسخ رقم EID"
+  },
+  "eidCopied": {
+    "source": "EID copied to clipboard",
+    "text": "تم نسخ رقم EID إلى الحافظة"
+  },
+  "connectRemotes": {
+    "source": "Connect Remotes",
+    "text": "اتصال بالقارئات البعيدة"
+  },
+  "configureRemotes": {
+    "source": "Configure Remotes",
+    "text": "تهيئة القارئات البعيدة"
+  },
+  "connectingToRemoteReaders": {
+    "source": "Connecting to remote readers in background...",
+    "text": "جارٍ الاتصال بالقارئات البعيدة في الخلفية..."
+  },
+  "noRemoteReadersFound": {
+    "source": "No remote readers found",
+    "text": "لم يتم العثور على قارئات بعيدة"
+  },
+  "connectedRemoteReaders": {
+    "source": "Connected {count} remote reader(s)",
+    "text": "تم الاتصال بـ {count} قارئ (قارئات) بعيدة"
+  },
+  "failedToConnectRemoteReaders": {
+    "source": "Failed to connect remote readers: {error}",
+    "text": "فشل الاتصال بالقارئات البعيدة: {error}"
+  },
+  "remoteReaderPassword": {
+    "source": "Remote Reader Password",
+    "text": "كلمة مرور القارئ البعيد"
+  },
+  "remoteReaderPasswordSubtitle": {
+    "source": "This remote reader requires a password.",
+    "text": "يتطلب هذا القارئ البعيد كلمة مرور."
+  },
+  "password": {
+    "source": "Password",
+    "text": "كلمة المرور"
+  },
+  "deleteConnection": {
+    "source": "Delete Connection",
+    "text": "حذف الاتصال"
+  },
+  "connect": {
+    "source": "Connect",
+    "text": "اتصال"
+  },
+  "remoteReaderConnectionFailed": {
+    "source": "Remote Reader Connection Failed",
+    "text": "فشل اتصال القارئ البعيد"
+  },
+  "remoteReaderConnectionFailedSubtitle": {
+    "source": "Ensure the remote server is running and accessible.\n\n{error}",
+    "text": "تأكد من أن الخادم البعيد يعمل ويمكن الوصول إليه.\n\n{error}"
+  },
+  "connectReader": {
+    "source": "Connect a compatible reader to start.",
+    "text": "وصّل قارئًا متوافقًا للبدء."
+  },
+  "connectReaderSubtitleBle": {
+    "source": "Using a Bluetooth card reader? Turn it on, keep it close and scan for it. Using a USB reader? Put the card in it and plug it in.",
+    "text": "هل تستخدم قارئ بطاقات بلوتوث؟ قم بتشغيله وأبقه قريبًا وابحث عنه. هل تستخدم قارئ USB؟ ضع البطاقة فيه وقم بتوصيله."
+  },
+  "connectReaderSubtitleCcid": {
+    "source": "Put your eSIM card in a USB card reader, then plug the reader in.",
+    "text": "ضع بطاقة eSIM في قارئ بطاقات USB، ثم وصّل القارئ."
+  },
+  "connectReaderSubtitlePhoenix": {
+    "source": "Make sure your Phoenix (serial) reader is plugged in, and turn it on under Settings → Reader types.",
+    "text": "تأكد من توصيل قارئ Phoenix (التسلسلي)، وقم بتفعيله من الإعدادات ← أنواع القارئات."
+  },
+  "connectReaderSubtitleDesktop": {
+    "source": "Ensure your CCID reader is connected. Using a Phoenix serial reader? Enable it under Settings → Reader types.",
+    "text": "تأكد من توصيل قارئ CCID. هل تستخدم قارئ Phoenix تسلسلي؟ قم بتمكينه من الإعدادات ← أنواع القارئات."
+  },
+  "downloadExtension": {
+    "source": "Download Smart Card Extension",
+    "text": "تنزيل إضافة البطاقة الذكية"
+  },
+  "downloadExtensionSubtitle": {
+    "source": "The extension is required to access USB CCID readers in this browser.",
+    "text": "هذه الإضافة مطلوبة للوصول إلى قارئات USB CCID في هذا المتصفح."
+  },
+  "cardUnsupported": {
+    "source": "Card Unsupported",
+    "text": "البطاقة غير مدعومة"
+  },
+  "cardUnsupportedSubtitle": {
+    "source": "This may be an ordinary SIM card, which can't hold eSIMs, or a card this reader can't use. If another app is using the card, close that app and try again.",
+    "text": "قد تكون هذه بطاقة SIM عادية لا يمكنها تخزين شرائح eSIM، أو بطاقة لا يمكن لهذا القارئ استخدامها. إذا كان هناك تطبيق آخر يستخدم البطاقة، فأغلقه وحاول مرة أخرى."
+  },
+  "omapiWelcome": {
+    "source": "One good thing — your device does have OMAPI support and is highly likely to be compatible with removable cards!",
+    "text": "أمر رائع — جهازك يدعم تقنية OMAPI ومن المرجح جدًا أن يكون متوافقًا مع البطاقات القابلة للإزالة!"
+  },
+  "supportedDevices": {
+    "source": "Supported Devices",
+    "text": "الأجهزة المدعومة"
+  },
+  "aboutAram": {
+    "source": "About ARA-M",
+    "text": "حول ARA-M"
+  },
+  "accessDenied": {
+    "source": "Access Denied",
+    "text": "تم رفض الوصول"
+  },
+  "accessDeniedSubtitle": {
+    "source": "The card's maker chooses which apps may manage it, and this app is not on the card's list. The card may still work in an external card reader.",
+    "text": "الشركة المصنعة للبطاقة هي التي تحدد التطبيقات المسموح لها بإدارتها، وهذا التطبيق ليس ضمن قائمة البطاقة. قد تظل البطاقة تعمل في قارئ بطاقات خارجي."
+  },
+  "noCardDetectedSubtitle": {
+    "source": "Put your eSIM card in, then tap Refresh.",
+    "text": "أدخل بطاقة eSIM الخاصة بك، ثم اضغط على تحديث."
+  },
+  "noProfilesInstalled": {
+    "source": "No eSIMs on this card yet",
+    "text": "لا توجد شرائح eSIM على هذه البطاقة بعد"
+  },
+  "noProfilesInstalledSubtitle": {
+    "source": "Your card is working. Add the eSIM your mobile provider gave you as a QR code or an activation code.",
+    "text": "بطاقتك تعمل. أضف شريحة eSIM التي قدمها لك مشغل شبكة الجوال كرمز QR أو رمز تفعيل."
+  },
+  "cardRefreshingTitle": {
+    "source": "Card is Refreshing",
+    "text": "جارٍ تحديث البطاقة"
+  },
+  "cardRefreshingMessage": {
+    "source": "The card is currently updating its state. Profile list cannot be retrieved at this moment. Please wait a few seconds and then try again.",
+    "text": "تقوم البطاقة حاليًا بتحديث حالتها. لا يمكن جلب قائمة الشرائح في هذه اللحظة. يرجى الانتظار بضع ثوانٍ ثم المحاولة مرة أخرى."
+  },
+  "useRemoteIcon": {
+    "source": "Use Remote Icon",
+    "text": "استخدام الأيقونة البعيدة"
+  },
+  "bleDisconnectedTitle": {
+    "source": "Bluetooth Connection Lost",
+    "text": "فُقد الاتصال عبر البلوتوث"
+  },
+  "bleDisconnectedMessage": {
+    "source": "The connection to the card reader was suddenly lost. Please ensure it is nearby and turned on.",
+    "text": "فُقد الاتصال بقارئ البطاقات فجأة. يرجى التأكد من أنه قريب ومشغّل."
+  },
+  "cardStuckRefreshingMessage": {
+    "source": "Profile state change ongoing - try manually re-plug the SIM card if it stucks.",
+    "text": "جارٍ تغيير حالة الشريحة - حاول إعادة إدخال بطاقة SIM يدويًا إذا توقفت عن الاستجابة."
+  },
+  "cardNeedsReplugTitle": {
+    "source": "Re-plug the SIM card",
+    "text": "أعد إدخال بطاقة SIM"
+  },
+  "cardNeedsReplugMessage": {
+    "source": "The card can't be managed right now. Take it out, put it back in, then try again.",
+    "text": "لا يمكن إدارة البطاقة الآن. أخرجها، ثم أعد إدخالها وحاول مرة أخرى."
+  },
+  "activationCodeTitle": {
+    "source": "Your activation code",
+    "text": "رمز التفعيل الخاص بك"
+  },
+  "activationCodeSubtitle": {
+    "source": "Your mobile provider gives you a QR code or an activation code. Use whichever you have.",
+    "text": "يزودك مشغل شبكة الجوال برمز QR أو رمز تفعيل. استخدم أيهما لديك."
+  },
+  "fullActivationCodeLabel": {
+    "source": "Activation code",
+    "text": "رمز التفعيل"
+  },
+  "fullActivationCodeHint": {
+    "source": "LPA:1$smdp.io$MATCHING-ID",
+    "text": "LPA:1$smdp.io$MATCHING-ID"
+  },
+  "pasteFromClipboardTooltip": {
+    "source": "Paste from Clipboard",
+    "text": "لصق من الحافظة"
+  },
+  "selectFromGalleryTooltip": {
+    "source": "Select from Gallery",
+    "text": "اختيار من المعرض"
+  },
+  "scanQrCodeTooltip": {
+    "source": "Scan QR Code",
+    "text": "مسح رمز QR"
+  },
+  "smdpAddressLabel": {
+    "source": "SM-DP+ Address",
+    "text": "عنوان SM-DP+"
+  },
+  "smdpAddressHint": {
+    "source": "smdp.io",
+    "text": "smdp.io"
+  },
+  "matchingIdLabel": {
+    "source": "Matching ID",
+    "text": "معرّف المطابقة (Matching ID)"
+  },
+  "matchingIdHint": {
+    "source": "ABC-123",
+    "text": "ABC-123"
+  },
+  "smdpOidLabel": {
+    "source": "SM-DP+ OID",
+    "text": "معرّف SM-DP+ OID"
+  },
+  "confirmationCodeLabel": {
+    "source": "Confirmation Code",
+    "text": "رمز التأكيد"
+  },
+  "confirmationCodeHint": {
+    "source": "Enter secret code",
+    "text": "أدخل الرمز السري"
+  },
+  "continueButton": {
+    "source": "Continue",
+    "text": "متابعة"
+  },
+  "invalidLpaClipboard": {
+    "source": "The copied text has no activation code in it. Activation codes start with LPA:1$.",
+    "text": "النص المنسوخ لا يحتوي على رمز تفعيل. تبدأ رموز التفعيل بـ LPA:1$."
+  },
+  "invalidFqdnFormat": {
+    "source": "Enter a server name, such as smdp.io",
+    "text": "أدخل اسم خادم، مثل smdp.io"
+  },
+  "invalidMatchingIdChars": {
+    "source": "Invalid characters in Matching ID",
+    "text": "أحرف غير صالحة في معرّف المطابقة"
+  },
+  "invalidOidFormat": {
+    "source": "Invalid OID format (e.g. 1.2.840...)",
+    "text": "تنسيق OID غير صالح (مثل 1.2.840...)"
+  },
+  "activationCodeRequired": {
+    "source": "Enter your activation code first",
+    "text": "أدخل رمز التفعيل أولاً"
+  },
+  "invalidLpaFormatGeneric": {
+    "source": "This isn't an eSIM activation code. They start with LPA:1$.",
+    "text": "هذا ليس رمز تفعيل eSIM. تبدأ الرموز بـ LPA:1$."
+  },
+  "smdpAddressRequired": {
+    "source": "SM-DP+ address is required",
+    "text": "عنوان SM-DP+ مطلوب"
+  },
+  "loadingNotifications": {
+    "source": "Loading notifications...",
+    "text": "جارٍ تحميل الإشعارات..."
+  },
+  "vowifi": {
+    "source": "VoWiFi",
+    "text": "مكالمات الواي فاي (VoWiFi)"
+  },
+  "vowifiSubtitle": {
+    "source": "Experimental; requires a compatible external reader",
+    "text": "تجريبي؛ يتطلب قارئًا خارجيًا متوافقًا"
+  },
+  "vowifiDisclaimerTitle": {
+    "source": "Enable experimental VoWiFi?",
+    "text": "تمكين مكالمات الواي فاي (VoWiFi) التجريبية؟"
+  },
+  "vowifiDisclaimerBody": {
+    "source": "VoWiFi is experimental. It communicates directly with your mobile network operator and only works with a compatible external SIM/eSIM reader that supports raw APDUs. Carrier and reader compatibility may vary.",
+    "text": "ميزة VoWiFi تجريبية. تتواصل مباشرة مع مشغل شبكة الجوال وتعمل فقط مع قارئ SIM/eSIM خارجي متوافق يدعم أوامر APDU الخام. قد يختلف التوافق حسب المشغل والقارئ."
+  },
+  "vowifiAutoRenewTitle": {
+    "source": "Auto-renew sessions",
+    "text": "تجديد الجلسات تلقائيًا"
+  },
+  "vowifiAutoRenewSubtitle": {
+    "source": "Renew sessions with less than 10% time remaining, switching profiles and authenticating when needed.",
+    "text": "تجديد الجلسات التي يتبقى فيها أقل من 10% من الوقت، مع تبديل الشرائح والمصادقة عند الحاجة."
+  },
+  "vowifiAutoRenewEnabled": {
+    "source": "Auto-renew enabled",
+    "text": "التجديد التلقائي مفعّل"
+  },
+  "vowifiAutoRenewDue": {
+    "source": "Renewal due (<10% remaining)",
+    "text": "التجديد مستحق (أقل من 10% متبقية)"
+  },
+  "processing": {
+    "source": "Processing...",
+    "text": "جارٍ المعالجة..."
+  },
+  "analyzingImage": {
+    "source": "Analyzing image...",
+    "text": "جارٍ تحليل الصورة..."
+  },
+  "noQrFoundInImage": {
+    "source": "No QR code found in image",
+    "text": "لم يتم العثور على رمز QR في الصورة"
+  },
+  "invalidAcInImage": {
+    "source": "Invalid activation code found in image",
+    "text": "تم العثور على رمز تفعيل غير صالح في الصورة"
+  },
+  "invalidAcFormatDetailed": {
+    "source": "Invalid Activation Code format. Must start with LPA:1$...",
+    "text": "تنسيق رمز التفعيل غير صالح. يجب أن يبدأ بـ LPA:1$..."
+  },
+  "downloadProfileTitle": {
+    "source": "Add an eSIM",
+    "text": "إضافة شريحة eSIM"
+  },
+  "connectingToEuicc": {
+    "source": "Connecting to the card...",
+    "text": "جارٍ الاتصال بالبطاقة..."
+  },
+  "gettingChallenge": {
+    "source": "Reading the card...",
+    "text": "جارٍ قراءة البطاقة..."
+  },
+  "authenticatingWithSmdp": {
+    "source": "Contacting your provider...",
+    "text": "جارٍ التواصل مع مزود الخدمة..."
+  },
+  "verifyingSignatures": {
+    "source": "Checking the provider's identity...",
+    "text": "جارٍ التحقق من هوية مزود الخدمة..."
+  },
+  "retrievingMetadata": {
+    "source": "Looking up your eSIM...",
+    "text": "جارٍ البحث عن شريحة eSIM الخاصة بك..."
+  },
+  "preparingDownload": {
+    "source": "Preparing download...",
+    "text": "جارٍ التحضير للتنزيل..."
+  },
+  "preparingEuicc": {
+    "source": "Preparing the card...",
+    "text": "جارٍ تحضير البطاقة..."
+  },
+  "fetchingProfilePackage": {
+    "source": "Downloading the eSIM...",
+    "text": "جارٍ تنزيل شريحة eSIM..."
+  },
+  "installing": {
+    "source": "Installing. Keep the card connected.\n{sent} / {total} bytes",
+    "text": "جارٍ التثبيت. أبقِ البطاقة متصلة.\n{sent} / {total} بايت"
+  },
+  "finalizing": {
+    "source": "Finishing...",
+    "text": "جارٍ الإنهاء..."
+  },
+  "profileInstalledSuccessfully": {
+    "source": "Profile installed successfully!",
+    "text": "تم تثبيت الشريحة بنجاح!"
+  },
+  "provider": {
+    "source": "Provider",
+    "text": "مزود الخدمة"
+  },
+  "iccid": {
+    "source": "ICCID",
+    "text": "ICCID"
+  },
+  "plmn": {
+    "source": "PLMN",
+    "text": "PLMN"
+  },
+  "storage": {
+    "source": "Storage",
+    "text": "التخزين"
+  },
+  "free": {
+    "source": "Free",
+    "text": "متاح"
+  },
+  "nvram": {
+    "source": "NVRAM",
+    "text": "NVRAM"
+  },
+  "exportCertificates": {
+    "source": "Export Certificates",
+    "text": "تصدير الشهادات"
+  },
+  "euiccCert": {
+    "source": "eUICC Cert",
+    "text": "شهادة eUICC"
+  },
+  "eumCert": {
+    "source": "EUM Cert",
+    "text": "شهادة EUM"
+  },
+  "enterConfirmationCode": {
+    "source": "Enter the code required by your carrier",
+    "text": "أدخل الرمز المطلوب من قِبل شركة الاتصالات"
+  },
+  "confirmationCodeRequired": {
+    "source": "Confirmation code is required",
+    "text": "رمز التأكيد مطلوب"
+  },
+  "download": {
+    "source": "Download",
+    "text": "تنزيل"
+  },
+  "installationSuccessful": {
+    "source": "eSIM added",
+    "text": "تمت إضافة شريحة eSIM"
+  },
+  "installationSuccessMessage": {
+    "source": "It is on your card. Turn it on to start using it.",
+    "text": "أصبحت الآن على بطاقتك. قم بتفعيلها لبدء استخدامها."
+  },
+  "consumed": {
+    "source": "Consumed",
+    "text": "مستهلك"
+  },
+  "enableProfileNow": {
+    "source": "Turn it on now",
+    "text": "تفعيلها الآن"
+  },
+  "done": {
+    "source": "Done",
+    "text": "تم"
+  },
+  "profileEnabledSuccessfully": {
+    "source": "Profile enabled successfully",
+    "text": "تم تفعيل الشريحة بنجاح"
+  },
+  "enterNewProfileName": {
+    "source": "Enter a new name for this profile to help you identify it easier.",
+    "text": "أدخل اسمًا جديدًا لهذه الشريحة لمساعدتك في التعرف عليها بسهولة أكبر."
+  },
+  "profileName": {
+    "source": "Profile Name",
+    "text": "اسم الشريحة"
+  },
+  "profileNameHint": {
+    "source": "e.g. Work Travel",
+    "text": "مثل: سفر عمل"
+  },
+  "profileRenamedSuccessfully": {
+    "source": "Profile renamed successfully",
+    "text": "تمت إعادة تسمية الشريحة بنجاح"
+  },
+  "downloadFailed": {
+    "source": "The eSIM was not added",
+    "text": "لم تتم إضافة شريحة eSIM"
+  },
+  "tryAgain": {
+    "source": "Try Again",
+    "text": "إعادة المحاولة"
+  },
+  "savedSuccessfully": {
+    "source": "Saved successfully",
+    "text": "تم الحفظ بنجاح"
+  },
+  "saveCertificate": {
+    "source": "Save Certificate",
+    "text": "حفظ الشهادة"
+  },
+  "searchingForReaders": {
+    "source": "Searching for readers...",
+    "text": "جارٍ البحث عن قارئات..."
+  },
+  "initializationError": {
+    "source": "Initialization Error",
+    "text": "خطأ في التهيئة"
+  },
+  "noReadersFound": {
+    "source": "No Readers Found",
+    "text": "لم يتم العثور على قارئات"
+  },
+  "noReadersFoundMessage": {
+    "source": "Insert a compatible reader or scan for BLE devices to manage your eSIM profiles.",
+    "text": "أدخل قارئًا متوافقًا أو ابحث عن أجهزة BLE لإدارة شرائح eSIM الخاصة بك."
+  },
+  "scanBle": {
+    "source": "Scan BLE",
+    "text": "بحث BLE"
+  },
+  "reminderDetails": {
+    "source": "Reminder Details",
+    "text": "تفاصيل التذكير"
+  },
+  "profileNotFound": {
+    "source": "Profile not found",
+    "text": "لم يتم العثور على الشريحة"
+  },
+  "resending": {
+    "source": "Resending...",
+    "text": "جارٍ إعادة الإرسال..."
+  },
+  "noAddressInNotification": {
+    "source": "No address in notification data",
+    "text": "لا يوجد عنوان في بيانات الإشعار"
+  },
+  "sentSuccessfully": {
+    "source": "Sent successfully",
+    "text": "تم الإرسال بنجاح"
+  },
+  "sendFailed": {
+    "source": "Send failed",
+    "text": "فشل الإرسال"
+  },
+  "copiedCurl": {
+    "source": "Copied cURL command to clipboard",
+    "text": "تم نسخ أمر cURL إلى الحافظة"
+  },
+  "noAddressToExport": {
+    "source": "No address to export",
+    "text": "لا يوجد عنوان للتصدير"
+  },
+  "noHistoryAvailable": {
+    "source": "No history available",
+    "text": "لا يتوفر سجل"
+  },
+  "searchByIccid": {
+    "source": "Search by ICCID...",
+    "text": "البحث برقم ICCID..."
+  },
+  "resendNotification": {
+    "source": "Resend notification",
+    "text": "إعادة إرسال الإشعار"
+  },
+  "exportAsCurl": {
+    "source": "Export as cURL",
+    "text": "تصدير كـ cURL"
+  },
+  "viewDetails": {
+    "source": "View details",
+    "text": "عرض التفاصيل"
+  },
+  "deleteEntry": {
+    "source": "Delete entry",
+    "text": "حذف الإدخال"
+  },
+  "activeReminders": {
+    "source": "{count} active reminders",
+    "text": "{count} تذكيرات نشطة"
+  },
+  "noScheduledReminders": {
+    "source": "No scheduled reminders",
+    "text": "لا توجد تذكيرات مجدولة"
+  },
+  "remindersAppearWhen": {
+    "source": "Reminders appear when you add date tags to profiles.",
+    "text": "تظهر التذكيرات عند إضافة وسوم تاريخ إلى الشرائح."
+  },
+  "activeTagsCount": {
+    "source": "{count} active tags across all profiles",
+    "text": "{count} وسوم نشطة عبر جميع الشرائح"
+  },
+  "searchTagsOrProfiles": {
+    "source": "Search tags or profiles...",
+    "text": "البحث في الوسوم أو الشرائح..."
+  },
+  "noTagsFound": {
+    "source": "No tags found",
+    "text": "لم يتم العثور على وسوم"
+  },
+  "addTagsFromProfileMenu": {
+    "source": "Add tags to your profiles from the profile edit menu to see them here.",
+    "text": "أضف وسومًا إلى شرائحك من قائمة تعديل الشريحة لرؤيتها هنا."
+  },
+  "expired": {
+    "source": "Expired",
+    "text": "منتهي الصلاحية"
+  },
+  "daysLeft": {
+    "source": "{count}d left",
+    "text": "متبقي {count} يوم"
+  },
+  "hoursLeft": {
+    "source": "{count}h left",
+    "text": "متبقي {count} ساعة"
+  },
+  "expiresSoon": {
+    "source": "Expires soon",
+    "text": "تنتهي صلاحيته قريبًا"
+  },
+  "soon": {
+    "source": "soon",
+    "text": "قريبًا"
+  },
+  "activeTags": {
+    "source": "Active Tags",
+    "text": "الوسوم النشطة"
+  },
+  "addNewTag": {
+    "source": "Add New Tag",
+    "text": "إضافة وسم جديد"
+  },
+  "noTagsAssigned": {
+    "source": "No tags assigned to this profile",
+    "text": "لا توجد وسوم معينة لهذه الشريحة"
+  },
+  "textTagHint": {
+    "source": "Text tag (e.g. Work, Travel)",
+    "text": "وسم نصي (مثل: عمل، سفر)"
+  },
+  "addDateExpiryTag": {
+    "source": "Add Date/Expiry Tag",
+    "text": "إضافة وسم تاريخ/انتهاء صلاحية"
+  },
+  "addNoteOptional": {
+    "source": "Add Note (Optional)",
+    "text": "إضافة ملاحظة (اختياري)"
+  },
+  "add": {
+    "source": "Add",
+    "text": "إضافة"
+  },
+  "noteHint": {
+    "source": "e.g. Expiry, 10GB, etc.",
+    "text": "مثل: تاريخ الانتهاء، 10 جيجابايت، إلخ."
+  },
+  "invalidHexString": {
+    "source": "Invalid Hex String",
+    "text": "سلسلة سداسية عشرية (Hex) غير صالحة"
+  },
+  "resetToDefaults": {
+    "source": "Reset to Defaults",
+    "text": "إعادة التعيين إلى الافتراضي"
+  },
+  "resetToDefaultsSuccess": {
+    "source": "Reset to defaults",
+    "text": "تمت إعادة التعيين إلى الافتراضي"
+  },
+  "addAidHex": {
+    "source": "Add AID (Hex)",
+    "text": "إضافة AID (Hex)"
+  },
+  "manageAutoNotif": {
+    "source": "Manage automatic notification processing",
+    "text": "إدارة المعالجة التلقائية للإشعارات"
+  },
+  "automaticProcessing": {
+    "source": "AUTOMATIC PROCESSING",
+    "text": "المعالجة التلقائية"
+  },
+  "notifProcessingInfo": {
+    "source": "Processing notifications helps synchronization between your eUICC and the SM-DP+ server (carrier). Removing sent notifications keeps your card storage clean.",
+    "text": "تساعد معالجة الإشعارات في المزامنة بين بطاقة eUICC وخادم SM-DP+ (شركة الاتصالات). وتحافظ إزالة الإشعارات المرسلة على نظافة مساحة تخزين البطاقة."
+  },
+  "enabling": {
+    "source": "Enabling",
+    "text": "التفعيل"
+  },
+  "afterEnabling": {
+    "source": "After enabling profile",
+    "text": "بعد تفعيل الشريحة"
+  },
+  "disabling": {
+    "source": "Disabling",
+    "text": "التعطيل"
+  },
+  "afterDisabling": {
+    "source": "After disabling profile",
+    "text": "بعد تعطيل الشريحة"
+  },
+  "installation": {
+    "source": "Installation",
+    "text": "التثبيت"
+  },
+  "afterDownload": {
+    "source": "After profile download",
+    "text": "بعد تنزيل الشريحة"
+  },
+  "deletion": {
+    "source": "Deletion",
+    "text": "الحذف"
+  },
+  "afterDeletion": {
+    "source": "After deleting profile",
+    "text": "بعد حذف الشريحة"
+  },
+  "autoSend": {
+    "source": "Auto-Send",
+    "text": "إرسال تلقائي"
+  },
+  "autoSendSubtitle": {
+    "source": "Send to server automatically",
+    "text": "الإرسال إلى الخادم تلقائيًا"
+  },
+  "autoRemove": {
+    "source": "Auto-Remove",
+    "text": "إزالة تلقائية"
+  },
+  "autoRemoveSubtitle": {
+    "source": "Delete from card after sending",
+    "text": "الحذف من البطاقة بعد الإرسال"
+  },
+  "removeWithoutSending": {
+    "source": "Remove Without Sending",
+    "text": "إزالة دون إرسال"
+  },
+  "removeWithoutSendingSubtitle": {
+    "source": "Use with caution: server won't be notified",
+    "text": "استخدم بحذر: لن يتم إخطار الخادم"
+  },
+  "permissionsActive": {
+    "source": "Permissions Active",
+    "text": "الأذونات نشطة"
+  },
+  "permissionsRequired": {
+    "source": "Permissions Required",
+    "text": "الأذونات مطلوبة"
+  },
+  "appCanSendNotif": {
+    "source": "App can send system notifications",
+    "text": "يمكن للتطبيق إرسال إشعارات النظام"
+  },
+  "requiredForReminders": {
+    "source": "Required for reminder alerts",
+    "text": "مطلوب لتنبيهات التذكير"
+  },
+  "unsupportedPlatformCheck": {
+    "source": "Permission checking is not supported on this platform. Please do manual testing.",
+    "text": "التحقق من الأذونات غير مدعوم على هذه المنصة. يرجى إجراء اختبار يدوي."
+  },
+  "couldNotVerifyStatus": {
+    "source": "Could not verify status. Please check Settings manually.",
+    "text": "تعذر التحقق من الحالة. يرجى التحقق من الإعدادات يدويًا."
+  },
+  "testNotificationTitle": {
+    "source": "Test Notification",
+    "text": "إشعار تجريبي"
+  },
+  "seconds": {
+    "source": "seconds",
+    "text": "ثوانٍ"
+  },
+  "startTest": {
+    "source": "Start Test",
+    "text": "بدء الاختبار"
+  },
+  "sendingNotif": {
+    "source": "Sending...",
+    "text": "جارٍ الإرسال..."
+  },
+  "hostIpLabel": {
+    "source": "Hostname / IP",
+    "text": "اسم المضيف / IP"
+  },
+  "portLabel": {
+    "source": "Port",
+    "text": "المنفذ"
+  },
+  "passwordOptionalLabel": {
+    "source": "Password (Optional)",
+    "text": "كلمة المرور (اختياري)"
+  },
+  "configuredServers": {
+    "source": "Configured Servers",
+    "text": "الخوادم المهيأة"
+  },
+  "secureHttps": {
+    "source": "Secure (HTTPS)",
+    "text": "آمن (HTTPS)"
+  },
+  "insecureHttp": {
+    "source": "Insecure (HTTP)",
+    "text": "غير آمن (HTTP)"
+  },
+  "urlCopied": {
+    "source": "URL copied",
+    "text": "تم نسخ الرابط"
+  },
+  "serverAddedSuccessfully": {
+    "source": "Server added successfully",
+    "text": "تمت إضافة الخادم بنجاح"
+  },
+  "authFailedCheckPassword": {
+    "source": "Authentication failed. Check password.",
+    "text": "فشلت المصادقة. تحقق من كلمة المرور."
+  },
+  "addNewServer": {
+    "source": "Add New Server",
+    "text": "إضافة خادم جديد"
+  },
+  "autoLoadRemotes": {
+    "source": "Auto-load Remote Devices",
+    "text": "تحميل الأجهزة البعيدة تلقائيًا"
+  },
+  "autoLoadRemotesSubtitle": {
+    "source": "Automatically connect to configured servers on app startup",
+    "text": "الاتصال تلقائيًا بالخوادم المهيأة عند بدء تشغيل التطبيق"
+  },
+  "getRemoCardGitHub": {
+    "source": "Get RemoCard from GitHub",
+    "text": "الحصول على RemoCard من GitHub"
+  },
+  "instructions": {
+    "source": "Instructions:",
+    "text": "التعليمات:"
+  },
+  "instruction1": {
+    "source": "1. Install RemoCard app on your Android devices.",
+    "text": "1. ثبّت تطبيق RemoCard على أجهزة أندرويد الخاصة بك."
+  },
+  "instruction2": {
+    "source": "2. Start the server in each RemoCard app.",
+    "text": "2. شغّل الخادم في كل تطبيق RemoCard."
+  },
+  "instruction3": {
+    "source": "3. Enter the IP addresses here.",
+    "text": "3. أدخل عناوين IP هنا."
+  },
+  "instruction4": {
+    "source": "4. All remote SIM slots will appear in the device list.",
+    "text": "4. ستظهر جميع منافذ SIM البعيدة في قائمة الأجهزة."
+  },
+  "appLogsCopied": {
+    "source": "Logs copied to clipboard",
+    "text": "تم نسخ السجلات إلى الحافظة"
+  },
+  "aramInfoTitle": {
+    "source": "ARA-M Information",
+    "text": "معلومات ARA-M"
+  },
+  "aramInfoSubtitle": {
+    "source": "Access Rule Applet details",
+    "text": "تفاصيل تطبيق قواعد الوصول (Access Rule Applet)"
+  },
+  "whatIsAram": {
+    "source": "What is ARA-M?",
+    "text": "ما هو ARA-M؟"
+  },
+  "aramDescription": {
+    "source": "Access Rule Applet (ARA-M) is a mechanism on eUICCs (eSIMs) and SIM cards that defines which applications are allowed to manage profiles or perform low-level operations. If the app's hash is not present in the card's ARA-M allowlist, the Android system will block access, resulting in an 'Access Denied' error.",
+    "text": "تطبيق قواعد الوصول (ARA-M) هو آلية في بطاقات eUICC (eSIM) وبطاقات SIM تحدد التطبيقات المسموح لها بإدارة الشرائح أو تنفيذ عمليات منخفضة المستوى. إذا لم يكن تجزئة (Hash) التطبيق موجودًا في قائمة السماح ARA-M الخاصة بالبطاقة، فسيحظر نظام أندرويد الوصول، مما يؤدي إلى ظهور خطأ 'تم رفض الوصول'."
+  },
+  "appCertHashes": {
+    "source": "App Certificate Hashes",
+    "text": "تجزئات شهادة التطبيق"
+  },
+  "aramHashInstruction": {
+    "source": "To grant this app access, you may need to add the following SHA-1 certificate hash to your card's ARA-M rules. This hash is unique to your current app build's certificate.",
+    "text": "لمنح هذا التطبيق حق الوصول، قد تحتاج إلى إضافة تجزئة شهادة SHA-1 التالية إلى قواعد ARA-M الخاصة ببطاقتك. هذه التجزئة فريدة لشهادة بناء التطبيق الحالي."
+  },
+  "aramSigningHistoryInstruction": {
+    "source": "For compatibility across Android versions, add all SHA-1 certificate hashes below to your card's ARA-M rules. After an app signing key upgrade, different Android versions may check different certificates from the verified signing history.",
+    "text": "لضمان التوافق عبر إصدارات أندرويد، أضف جميع تجزئات شهادات SHA-1 أدناه إلى قواعد ARA-M الخاصة ببطاقتك. بعد ترقية مفتاح توقيع التطبيق، قد تتحقق إصدارات أندرويد المختلفة من شهادات مختلفة من سجل التوقيع المعتمد."
+  },
+  "certSha1Hash": {
+    "source": "Certificate SHA-1 Hash",
+    "text": "تجزئة شهادة SHA-1"
+  },
+  "unavailable": {
+    "source": "Unavailable",
+    "text": "غير متوفر"
+  },
+  "troubleshooting": {
+    "source": "Troubleshooting",
+    "text": "استكشاف الأخطاء وإصلاحها"
+  },
+  "troubleStep1": {
+    "source": "Ensure you are using the correct Card Reader.",
+    "text": "تأكد من استخدام قارئ البطاقات الصحيح."
+  },
+  "troubleStep2": {
+    "source": "If using a physical card, check if it's a test card or a production card (production cards often lock ARA-M).",
+    "text": "إذا كنت تستخدم بطاقة فعلية، فتحقق مما إذا كانت بطاقة اختبار أم بطاقة إنتاج (غالبًا ما تقفل بطاقات الإنتاج ARA-M)."
+  },
+  "troubleStep3": {
+    "source": "The hashes above depend on whether you use the Debug, Regular, or Privileged (Magisk) version of the app.",
+    "text": "تعتمد التجزئات أعلاه على ما إذا كنت تستخدم إصدار التصحيح (Debug) أو العادي (Regular) أو ذو الصلاحيات (Magisk) من التطبيق."
+  },
+  "troubleStep4": {
+    "source": "Consider using the Privileged (Magisk) build which can bypass some Android API restrictions.",
+    "text": "فكر في استخدام الإصدار ذو الصلاحيات (Magisk) الذي يمكنه تجاوز بعض قيود واجهة برمجة تطبيقات أندرويد."
+  },
+  "hashCopied": {
+    "source": "Hash copied to clipboard",
+    "text": "تم نسخ التجزئة إلى الحافظة"
+  },
+  "aidCopied": {
+    "source": "AID copied to clipboard",
+    "text": "تم نسخ AID إلى الحافظة"
+  },
+  "lastSeen": {
+    "source": "Last Seen",
+    "text": "آخر ظهور"
+  },
+  "unknownProvider": {
+    "source": "Unknown Provider",
+    "text": "مزود خدمة غير معروف"
+  },
+  "unknownProfile": {
+    "source": "Unknown Profile",
+    "text": "شريحة غير معروفة"
+  },
+  "tags": {
+    "source": "Tags",
+    "text": "الوسوم"
+  },
+  "noTags": {
+    "source": "No tags",
+    "text": "لا توجد وسوم"
+  },
+  "records": {
+    "source": "{count} records",
+    "text": "{count} سجلات"
+  },
+  "bytes": {
+    "source": "bytes",
+    "text": "بايت"
+  },
+  "responseCode": {
+    "source": "Response Code",
+    "text": "رمز الاستجابة"
+  },
+  "responseBody": {
+    "source": "Response Body",
+    "text": "محتوى الاستجابة"
+  },
+  "type": {
+    "source": "Type",
+    "text": "النوع"
+  },
+  "profileCount": {
+    "source": "{count, plural, =1{1 profile} other{{count} profiles}}",
+    "text": "{count, plural, =1{شريحة واحدة} =2{شريحتان} few{{count} شرائح} other{{count} شريحة}}"
+  },
+  "isdrAids": {
+    "source": "ISD-R AIDs",
+    "text": "معرفات ISD-R AID"
+  },
+  "configureDefaultAids": {
+    "source": "Configure default Application IDs",
+    "text": "تهيئة معرفات التطبيق الافتراضية"
+  },
+  "addAidHexHint": {
+    "source": "Add AID (Hex)",
+    "text": "إضافة AID (Hex)"
+  },
+  "notificationProcessing": {
+    "source": "Notifications",
+    "text": "الإشعارات"
+  },
+  "manageAutoNotification": {
+    "source": "Manage automatic notification processing",
+    "text": "إدارة المعالجة التلقائية للإشعارات"
+  },
+  "notificationProcessingHelp": {
+    "source": "Processing notifications helps synchronization between your eUICC and the SM-DP+ server (carrier). Removing sent notifications keeps your card storage clean.",
+    "text": "تساعد معالجة الإشعارات في المزامنة بين بطاقة eUICC وخادم SM-DP+ (شركة الاتصالات). وتحافظ إزالة الإشعارات المرسلة على نظافة مساحة تخزين البطاقة."
+  },
+  "notificationProcessingTimings": {
+    "source": "Processing timings",
+    "text": "أوقات المعالجة"
+  },
+  "notificationProcessingTimingsHelp": {
+    "source": "Choose when automatic notification processing runs. Some safety-critical timings can only be disabled while Developer Mode is enabled.",
+    "text": "اختر متى يتم تشغيل المعالجة التلقائية للإشعارات. لا يمكن تعطيل بعض الأوقات الحرجة للأمان إلا أثناء تمكين وضع المطور."
+  },
+  "afterEnablingProfile": {
+    "source": "After enabling profile",
+    "text": "بعد تفعيل الشريحة"
+  },
+  "afterDisablingProfile": {
+    "source": "After disabling profile",
+    "text": "بعد تعطيل الشريحة"
+  },
+  "afterProfileDownload": {
+    "source": "After profile download",
+    "text": "بعد تنزيل الشريحة"
+  },
+  "afterProfileDeletion": {
+    "source": "After deleting profile",
+    "text": "بعد حذف الشريحة"
+  },
+  "initialLoad": {
+    "source": "Initial load",
+    "text": "التحميل الأولي"
+  },
+  "processNotificationsOnInitialLoad": {
+    "source": "Process notifications after profiles finish loading",
+    "text": "معالجة الإشعارات بعد انتهاء تحميل الشرائح"
+  },
+  "afterSwitchingProfile": {
+    "source": "After switching profile",
+    "text": "بعد تبديل الشريحة"
+  },
+  "processNotificationsAfterSwitchingProfile": {
+    "source": "Process notifications after enabling or disabling a profile",
+    "text": "معالجة الإشعارات بعد تفعيل أو تعطيل شريحة"
+  },
+  "beforeProfileDownload": {
+    "source": "Before profile download",
+    "text": "قبل تنزيل الشريحة"
+  },
+  "processNotificationsBeforeProfileDownload": {
+    "source": "Process notifications before starting a profile download",
+    "text": "معالجة الإشعارات قبل بدء تنزيل شريحة"
+  },
+  "afterProfileInstalled": {
+    "source": "After profile installed",
+    "text": "بعد تثبيت الشريحة"
+  },
+  "processNotificationsAfterProfileInstalled": {
+    "source": "Process notifications after a profile has been installed",
+    "text": "معالجة الإشعارات بعد تثبيت شريحة"
+  },
+  "processNotificationsAfterProfileDeletion": {
+    "source": "Process notifications after deleting a profile",
+    "text": "معالجة الإشعارات بعد حذف شريحة"
+  },
+  "developerModeRequiredToDisableTiming": {
+    "source": "Enable Developer Mode to disable this timing.",
+    "text": "قم بتمكين وضع المطور لتعطيل هذا التوقيت."
+  },
+  "sendToServerAutomatically": {
+    "source": "Send to server automatically",
+    "text": "الإرسال إلى الخادم تلقائيًا"
+  },
+  "removeFromCardAfterSending": {
+    "source": "Delete from card after sending",
+    "text": "الحذف من البطاقة بعد الإرسال"
+  },
+  "removeWithoutSendingCaution": {
+    "source": "Use with caution: server won't be notified",
+    "text": "استخدم بحذر: لن يتم إخطار الخادم"
+  },
+  "reminderSettings": {
+    "source": "Reminder Settings",
+    "text": "إعدادات التذكير"
+  },
+  "appCanSendNotifications": {
+    "source": "App can send system notifications",
+    "text": "يمكن للتطبيق إرسال إشعارات النظام"
+  },
+  "requiredForReminderAlerts": {
+    "source": "Required for reminder alerts",
+    "text": "مطلوب لتنبيهات التذكير"
+  },
+  "enable": {
+    "source": "Enable",
+    "text": "تمكين"
+  },
+  "permissionCheckNotSupported": {
+    "source": "Permission checking is not supported on this platform. Please do manual testing.",
+    "text": "التحقق من الأذونات غير مدعوم على هذه المنصة. يرجى إجراء اختبار يدوي."
+  },
+  "testNotification": {
+    "source": "Test Notification",
+    "text": "إشعار تجريبي"
+  },
+  "notificationsDisabledMessage": {
+    "source": "Notifications are disabled. Please enable them in system settings to receive reminders.",
+    "text": "الإشعارات معطلة. يرجى تمكينها في إعدادات النظام لتلقي التذكيرات."
+  },
+  "openSettings": {
+    "source": "Open Settings",
+    "text": "فتح الإعدادات"
+  },
+  "applicationLogs": {
+    "source": "Application Logs",
+    "text": "سجلات التطبيق"
+  },
+  "refreshReload": {
+    "source": "Refresh/Reload",
+    "text": "تحديث/إعادة تحميل"
+  },
+  "toggleAutoScroll": {
+    "source": "Toggle Auto-scroll",
+    "text": "تبديل التمرير التلقائي"
+  },
+  "refreshDevices": {
+    "source": "Refresh devices",
+    "text": "تحديث الأجهزة"
+  },
+  "scanBluetooth": {
+    "source": "Scan Bluetooth",
+    "text": "البحث عن بلوتوث"
+  },
+  "lessThan1Kb": {
+    "source": "< 1 KB",
+    "text": "< 1 كيلوبايت"
+  },
+  "connectionFailed": {
+    "source": "Connection failed",
+    "text": "فشل الاتصال"
+  },
+  "downloadRemoCard": {
+    "source": "Download RemoCard",
+    "text": "تنزيل RemoCard"
+  },
+  "remoCardAndroidApp": {
+    "source": "Android app for Remote Controllers",
+    "text": "تطبيق أندرويد لوحدات التحكم البعيدة"
+  },
+  "resentSuccessfully": {
+    "source": "Resent successfully",
+    "text": "تمت إعادة الإرسال بنجاح"
+  },
+  "resendFailed": {
+    "source": "Resend failed",
+    "text": "فشلت إعادة الإرسال"
+  },
+  "eid": {
+    "source": "EID",
+    "text": "EID"
+  },
+  "seq": {
+    "source": "Seq",
+    "text": "التسلسل"
+  },
+  "date": {
+    "source": "Date",
+    "text": "التاريخ"
+  },
+  "errorWithDetails": {
+    "source": "Error: {error}",
+    "text": "خطأ: {error}"
+  },
+  "exportFailed": {
+    "source": "Failed to export database: {error}",
+    "text": "فشل تصدير قاعدة البيانات: {error}"
+  },
+  "sasAccreditation": {
+    "source": "SAS Accreditation",
+    "text": "اعتماد SAS"
+  },
+  "firmwareVersion": {
+    "source": "Firmware Version",
+    "text": "إصدار البرنامج الثابت"
+  },
+  "beeSimFirmwareAction": {
+    "source": "Update BeeSIM firmware",
+    "text": "تحديث البرنامج الثابت لـ BeeSIM"
+  },
+  "beeSimFirmwareTitle": {
+    "source": "BeeSIM firmware update",
+    "text": "تحديث البرنامج الثابت لـ BeeSIM"
+  },
+  "beeSimFirmwareWarning": {
+    "source": "A BeeSIM firmware update is available. Keep the card powered, Bluetooth connected, and the app open until it finishes. Interrupting the update may leave the card temporarily unusable.",
+    "text": "يتوفر تحديث للبرنامج الثابت لبطاقة BeeSIM. أبقِ البطاقة متصلة بالطاقة، والبلوتوث متصلاً، والتطبيق مفتوحًا حتى يكتمل التحديث. قد يؤدي قطع التحديث إلى تعطل البطاقة مؤقتًا."
+  },
+  "beeSimFirmwareConfirm": {
+    "source": "Update firmware",
+    "text": "تحديث البرنامج الثابت"
+  },
+  "platformSupport": {
+    "source": "PLATFORM SUPPORT",
+    "text": "دعم المنصة"
+  },
+  "rspVersion": {
+    "source": "RSP Version",
+    "text": "إصدار RSP"
+  },
+  "bppVersion": {
+    "source": "BPP Version",
+    "text": "إصدار BPP"
+  },
+  "gpVersion": {
+    "source": "GlobalPlatform Version",
+    "text": "إصدار GlobalPlatform"
+  },
+  "certInfrastructure": {
+    "source": "CERTIFICATE INFRASTRUCTURE",
+    "text": "البنية التحتية للشهادات"
+  },
+  "configuredAddresses": {
+    "source": "CONFIGURED ADDRESSES",
+    "text": "العناوين المهيأة"
+  },
+  "defaultSmdpAddress": {
+    "source": "Default SM-DP+",
+    "text": "خادم SM-DP+ الافتراضي"
+  },
+  "rootDsAddress": {
+    "source": "Root SM-DS",
+    "text": "خادم Root SM-DS"
+  },
+  "euiccSignCi": {
+    "source": "eUICC Sign CI",
+    "text": "شهادة توقيع eUICC CI"
+  },
+  "euiccVerifyCi": {
+    "source": "eUICC Verify CI",
+    "text": "شهادة تحقق eUICC CI"
+  },
+  "none": {
+    "source": "None",
+    "text": "لا يوجد"
+  },
+  "keysCount": {
+    "source": "{count} key(s)",
+    "text": "{count} مفتاح (مفاتيح)"
+  },
+  "state": {
+    "source": "State",
+    "text": "الحالة"
+  },
+  "profileClass": {
+    "source": "Class",
+    "text": "الفئة"
+  },
+  "aid": {
+    "source": "AID",
+    "text": "AID"
+  },
+  "euiccSpecifications": {
+    "source": "EUICC SPECIFICATIONS",
+    "text": "مواصفات eUICC"
+  },
+  "sending": {
+    "source": "Sending...",
+    "text": "جارٍ الإرسال..."
+  },
+  "failedToSaveTags": {
+    "source": "Failed to save tags",
+    "text": "فشل حفظ الوسوم"
+  },
+  "note": {
+    "source": "Note",
+    "text": "ملاحظة"
+  },
+  "notificationDetails": {
+    "source": "Notification Details",
+    "text": "تفاصيل الإشعار"
+  },
+  "unknown": {
+    "source": "Unknown",
+    "text": "غير معروف"
+  },
+  "status": {
+    "source": "Status",
+    "text": "الحالة"
+  },
+  "sent": {
+    "source": "Sent",
+    "text": "مُرسل"
+  },
+  "pending": {
+    "source": "Pending",
+    "text": "قيد الانتظار"
+  },
+  "notifTypeInstall": {
+    "source": "Install",
+    "text": "تثبيت"
+  },
+  "notifTypeDelete": {
+    "source": "Delete",
+    "text": "حذف"
+  },
+  "notifTypeEnable": {
+    "source": "Enable",
+    "text": "تفعيل"
+  },
+  "notifTypeDisable": {
+    "source": "Disable",
+    "text": "تعطيل"
+  },
+  "notifTypeRpmEnable": {
+    "source": "RPM Enable",
+    "text": "تفعيل RPM"
+  },
+  "notifTypeRpmDisable": {
+    "source": "RPM Disable",
+    "text": "تعطيل RPM"
+  },
+  "notifTypeRpmDelete": {
+    "source": "RPM Delete",
+    "text": "حذف RPM"
+  },
+  "notifTypeLoadRpm": {
+    "source": "Load RPM",
+    "text": "تحميل RPM"
+  },
+  "confirmDeleteNotification": {
+    "source": "Are you sure you want to delete notification #{seq}?",
+    "text": "هل أنت متأكد من رغبتك في حذف الإشعار رقم #{seq}؟"
+  },
+  "notificationRemoved": {
+    "source": "Notification removed",
+    "text": "تمت إزالة الإشعار"
+  },
+  "failedToRemove": {
+    "source": "Failed to remove: {error}",
+    "text": "فشلت الإزالة: {error}"
+  },
+  "curlCopied": {
+    "source": "cURL command extracted to clipboard",
+    "text": "تم استخراج أمر cURL إلى الحافظة"
+  },
+  "failedToGenerateCurl": {
+    "source": "Failed to generate cURL: {error}",
+    "text": "فشل إنشاء أمر cURL: {error}"
+  },
+  "noNotificationAddress": {
+    "source": "No notification address available",
+    "text": "لا يتوفر عنوان للإشعار"
+  },
+  "sendingNotification": {
+    "source": "Sending notification...",
+    "text": "جارٍ إرسال الإشعار..."
+  },
+  "notifSentSuccessfully": {
+    "source": "Notification sent successfully",
+    "text": "تم إرسال الإشعار بنجاح"
+  },
+  "failedToSendNotification": {
+    "source": "Failed to send notification",
+    "text": "فشل إرسال الإشعار"
+  },
+  "errorSendingNotification": {
+    "source": "Error sending notification: {error}",
+    "text": "خطأ أثناء إرسال الإشعار: {error}"
+  },
+  "pendingCount": {
+    "source": "{count} pending",
+    "text": "{count} قيد الانتظار"
+  },
+  "currentReader": {
+    "source": "Current Reader",
+    "text": "القارئ الحالي"
+  },
+  "errorLoadingNotifications": {
+    "source": "Error loading notifications",
+    "text": "خطأ في تحميل الإشعارات"
+  },
+  "allCaughtUp": {
+    "source": "You're all caught up",
+    "text": "تم إنجاز كل شيء"
+  },
+  "sequence": {
+    "source": "Sequence",
+    "text": "التسلسل"
+  },
+  "operation": {
+    "source": "Operation",
+    "text": "العملية"
+  },
+  "profileNameLabel": {
+    "source": "Profile Name",
+    "text": "اسم الشريحة"
+  },
+  "failedToSend": {
+    "source": "Failed to send",
+    "text": "فشل الإرسال"
+  },
+  "onCard": {
+    "source": "On card",
+    "text": "على البطاقة"
+  },
+  "sendNotification": {
+    "source": "Send notification",
+    "text": "إرسال الإشعار"
+  },
+  "deleteNotification": {
+    "source": "Delete notification",
+    "text": "حذف الإشعار"
+  },
+  "noNotifications": {
+    "source": "No notifications",
+    "text": "لا توجد إشعارات"
+  },
+  "batchDownloadTitle": {
+    "source": "Batch Download",
+    "text": "التنزيل الجماعي"
+  },
+  "batchDownloadHint": {
+    "source": "Paste multiple LPA codes here (one per line, max 20)",
+    "text": "ألصق رموز LPA متعددة هنا (رمز واحد في كل سطر، بحد أقصى 20)"
+  },
+  "foundLpaCodes": {
+    "source": "{count} LPA codes found",
+    "text": "تم العثور على {count} رموز LPA"
+  },
+  "startBatch": {
+    "source": "Start Batch",
+    "text": "بدء التنزيل الجماعي"
+  },
+  "noLpaCodesFound": {
+    "source": "No valid LPA codes found",
+    "text": "لم يتم العثور على رموز LPA صالحة"
+  },
+  "insufficientSpaceStoppingBatch": {
+    "source": "Insufficient space. Stopping batch download.",
+    "text": "مساحة التخزين غير كافية. جارٍ إيقاف التنزيل الجماعي."
+  },
+  "exportCsv": {
+    "source": "Export to CSV",
+    "text": "تصدير إلى CSV"
+  },
+  "exportedSuccessfully": {
+    "source": "Exported successfully",
+    "text": "تم التصدير بنجاح"
+  },
+  "exportResults": {
+    "source": "Export Results",
+    "text": "تصدير النتائج"
+  },
+  "lpa": {
+    "source": "LPA",
+    "text": "LPA"
+  },
+  "smdp": {
+    "source": "SM-DP+",
+    "text": "SM-DP+"
+  },
+  "confirmationCode": {
+    "source": "Confirmation Code",
+    "text": "رمز التأكيد"
+  },
+  "size": {
+    "source": "Size",
+    "text": "الحجم"
+  },
+  "message": {
+    "source": "Message",
+    "text": "الرسالة"
+  },
+  "remainingSpace": {
+    "source": "Remaining Space",
+    "text": "المساحة المتبقية"
+  },
+  "stopBatch": {
+    "source": "Stop Batch",
+    "text": "إيقاف التنزيل الجماعي"
+  },
+  "stopping": {
+    "source": "Stopping...",
+    "text": "جارٍ الإيقاف..."
+  },
+  "remove": {
+    "source": "Remove",
+    "text": "إزالة"
+  },
+  "updateAvailable": {
+    "source": "Update Available",
+    "text": "يتوفر تحديث"
+  },
+  "updateAvailableSubtitle": {
+    "source": "A new version of {appName} is available (v{version} b{build}). Would you like to update now?",
+    "text": "يتوفر إصدار جديد من {appName} (v{version} b{build}). هل ترغب في التحديث الآن؟"
+  },
+  "updateAction": {
+    "source": "Update",
+    "text": "تحديث"
+  },
+  "later": {
+    "source": "Later",
+    "text": "لاحقًا"
+  },
+  "changelog": {
+    "source": "Changelog",
+    "text": "سجل التغييرات"
+  },
+  "sortBy": {
+    "source": "Sort by",
+    "text": "ترتيب حسب"
+  },
+  "sortIccid": {
+    "source": "ICCID",
+    "text": "ICCID"
+  },
+  "sortCountry": {
+    "source": "Country",
+    "text": "الدولة"
+  },
+  "sortAscending": {
+    "source": "Ascending",
+    "text": "تصاعدي"
+  },
+  "sortDescending": {
+    "source": "Descending",
+    "text": "تنازلي"
+  },
+  "searchProfiles": {
+    "source": "Search profiles...",
+    "text": "البحث في الشرائح..."
+  },
+  "noProfilesMatch": {
+    "source": "No profiles match your search.",
+    "text": "لا توجد شرائح تطابق بحثك."
+  },
+  "sortDefault": {
+    "source": "Default",
+    "text": "الافتراضي"
+  },
+  "sortNickname": {
+    "source": "Nickname",
+    "text": "الاسم المستعار"
+  },
+  "showProfileSearch": {
+    "source": "Show Profile Search",
+    "text": "إظهار البحث في الشرائح"
+  },
+  "showProfileSearchSubtitle": {
+    "source": "Show search and sort bar in profile list",
+    "text": "إظهار شريط البحث والترتيب في قائمة الشرائح"
+  },
+  "noReaderFound": {
+    "source": "No reader found. Please connect your eUICC adapter.",
+    "text": "لم يتم العثور على قارئ. يرجى توصيل محول eUICC الخاص بك."
+  },
+  "readyToInstallProfile": {
+    "source": "Ready to install profile.",
+    "text": "جاهز لتثبيت الشريحة."
+  },
+  "downloadHere": {
+    "source": "Download Here",
+    "text": "التنزيل هنا"
+  },
+  "manage": {
+    "source": "Manage",
+    "text": "إدارة"
+  },
+  "buyCard": {
+    "source": "Card",
+    "text": "البطاقة"
+  },
+  "buyData": {
+    "source": "Data",
+    "text": "البيانات"
+  },
+  "selectDevice": {
+    "source": "Select Device",
+    "text": "اختر الجهاز"
+  },
+  "selectReaderTitle": {
+    "source": "Select Card",
+    "text": "اختر البطاقة"
+  },
+  "authorizeSigning": {
+    "source": "Authorize Signing",
+    "text": "تفويض التوقيع"
+  },
+  "signingDescription": {
+    "source": "A website is requesting a secure signature from your eUICC.",
+    "text": "يطلب موقع ويب توقيعًا آمنًا من بطاقة eUICC الخاصة بك."
+  },
+  "smdpAddress": {
+    "source": "SM-DP+ Address",
+    "text": "عنوان SM-DP+"
+  },
+  "sign": {
+    "source": "Sign",
+    "text": "توقيع"
+  },
+  "profilesInstalled": {
+    "source": "{count, plural, =1{1 profile installed} other{{count} profiles installed}}",
+    "text": "{count, plural, =1{تم تثبيت شريحة واحدة} =2{تم تثبيت شريحتين} few{تم تثبيت {count} شرائح} other{تم تثبيت {count} شريحة}}"
+  },
+  "estimatedDownloadSize": {
+    "source": "Estimated download size",
+    "text": "حجم التنزيل المقدر"
+  },
+  "phoneFormatInternationalOnly": {
+    "source": "E.164 Int'l Only",
+    "text": "تنسيق E.164 الدولي فقط"
+  },
+  "phoneFormatInternationalAndMobile": {
+    "source": "Int'l & Mobile",
+    "text": "الدولي والجوال"
+  },
+  "phoneFormatInternationalAndAll": {
+    "source": "Int'l & National",
+    "text": "الدولي والمحلي"
+  },
+  "phoneFormatOff": {
+    "source": "Off",
+    "text": "إيقاف"
+  },
+  "settings_item_unit_b": {
+    "source": "Bytes",
+    "text": "بايت (Bytes)"
+  },
+  "settings_item_unit_kb": {
+    "source": "kB (1,000 Bytes)",
+    "text": "كيلوبايت kB (1,000 بايت)"
+  },
+  "settings_item_unit_kib": {
+    "source": "kiB (1,024 Bytes)",
+    "text": "كيبيبايت kiB (1,024 بايت)"
+  },
+  "settings_item_unit_adaptive_si": {
+    "source": "B / kB Adaptive",
+    "text": "تكيفي B / kB"
+  },
+  "settings_item_unit_adaptive_bi": {
+    "source": "B / kiB Adaptive",
+    "text": "تكيفي B / kiB"
+  },
+  "insufficientStorageWarning": {
+    "source": "Insufficient storage for installation. Installation might fail.",
+    "text": "مساحة التخزين غير كافية للتثبيت. قد يفشل التثبيت."
+  },
+  "estimateProfileSize": {
+    "source": "Estimate Profile Size",
+    "text": "تقدير حجم الشريحة"
+  },
+  "estimateProfileSizeSubtitle": {
+    "source": "Estimate size of profile metadata before download",
+    "text": "تقدير حجم البيانات الوصفية للشريحة قبل التنزيل"
+  },
+  "customize": {
+    "source": "Customize",
+    "text": "تخصيص"
+  },
+  "customizeDescription": {
+    "source": "Specify a new 6-character hex name and password for your writer.",
+    "text": "حدد اسمًا سداسي عشريًا جديدًا مكونًا من 6 أحرف وكلمة مرور لجهاز الكتابة الخاص بك."
+  },
+  "customizeSuccess": {
+    "source": "Writer customized. Please re-pair the device.",
+    "text": "تم تخصيص جهاز الكتابة. يرجى إعادة إقران الجهاز."
+  },
+  "customizeFailed": {
+    "source": "Failed to customize writer: {error}",
+    "text": "فشل تخصيص جهاز الكتابة: {error}"
+  },
+  "defaultPasswordWillChangeTitle": {
+    "source": "Default password will change",
+    "text": "ستتغير كلمة المرور الافتراضية"
+  },
+  "defaultPasswordWillChangeMessage": {
+    "source": "This device is connected with its default password. Renaming it will set the password to {password}. Save this password before reconnecting.",
+    "text": "هذا الجهاز متصل بكلمة المرور الافتراضية. ستؤدي إعادة تسميته إلى تعيين كلمة المرور إلى {password}. احفظ كلمة المرور هذه قبل إعادة الاتصال."
+  },
+  "savedBleDevices": {
+    "source": "Previously connected BLE devices",
+    "text": "أجهزة BLE المتصلة سابقًا"
+  },
+  "savedBleDevicesSubtitle": {
+    "source": "View device names and passwords saved on this device",
+    "text": "عرض أسماء الأجهزة وكلمات المرور المحفوظة على هذا الجهاز"
+  },
+  "savedBleDevicesDescription": {
+    "source": "Each entry is a locally saved NBLESim password. Default passwords are saved too.",
+    "text": "يمثل كل إدخال كلمة مرور NBLESim محفوظة محليًا، بما في ذلك كلمات المرور الافتراضية."
+  },
+  "noSavedBleDevices": {
+    "source": "No previously connected BLE devices.",
+    "text": "لا توجد أجهزة BLE متصلة سابقًا."
+  },
+  "deviceName": {
+    "source": "Device Name",
+    "text": "اسم الجهاز"
+  },
+  "success": {
+    "source": "Success",
+    "text": "نجاح"
+  },
+  "devicePasswordHint": {
+    "source": "6 hex chars or password string",
+    "text": "6 أحرف سداسية عشرية أو نص كلمة مرور"
+  },
+  "sixHexChars": {
+    "source": "6 hex chars",
+    "text": "6 أحرف سداسية عشرية"
+  },
+  "database": {
+    "source": "Database",
+    "text": "قاعدة البيانات"
+  },
+  "exportSuccess": {
+    "source": "Database exported to {path}",
+    "text": "تم تصدير قاعدة البيانات إلى {path}"
+  },
+  "importDatabase": {
+    "source": "Import Database",
+    "text": "استيراد قاعدة البيانات"
+  },
+  "importDatabaseSubtitle": {
+    "source": "Merge rows from another database file",
+    "text": "دمج الصفوف من ملف قاعدة بيانات آخر"
+  },
+  "importDatabaseDialogTitle": {
+    "source": "Select database file to import",
+    "text": "اختر ملف قاعدة البيانات للاستيراد"
+  },
+  "importDatabaseTitle": {
+    "source": "Import Database",
+    "text": "استيراد قاعدة البيانات"
+  },
+  "importDatabaseContent": {
+    "source": "This will merge rows from the selected database into your current database. Existing rows with the same keys will be overwritten. Continue?",
+    "text": "سيؤدي هذا إلى دمج الصفوف من قاعدة البيانات المحددة في قاعدة بياناتك الحالية، واستبدال الصفوف الموجودة ذات المفاتيح المتطابقة. هل تريد المتابعة؟"
+  },
+  "import": {
+    "source": "Import",
+    "text": "استيراد"
+  },
+  "importSuccess": {
+    "source": "Database imported successfully",
+    "text": "تم استيراد قاعدة البيانات بنجاح"
+  },
+  "importFailed": {
+    "source": "Failed to import database: {error}",
+    "text": "فشل استيراد قاعدة البيانات: {error}"
+  },
+  "resetDatabase": {
+    "source": "Reset Database",
+    "text": "إعادة تعيين قاعدة البيانات"
+  },
+  "resetDatabaseSubtitle": {
+    "source": "Clear all application data and restart",
+    "text": "مسح جميع بيانات التطبيق وإعادة التشغيل"
+  },
+  "resetDatabaseTitle": {
+    "source": "Reset Application Database",
+    "text": "إعادة تعيين قاعدة بيانات التطبيق"
+  },
+  "resetDatabaseContent": {
+    "source": "This will completely delete all locally stored data, configurations, and logs. The application will close. Do you want to proceed?",
+    "text": "سيؤدي هذا إلى حذف جميع البيانات والتكوينات والسجلات المخزنة محليًا نهائيًا، وسيتم إغلاق التطبيق. هل تريد المتابعة؟"
+  },
+  "deleteDatabase": {
+    "source": "Delete Database",
+    "text": "حذف قاعدة البيانات"
+  },
+  "resetFailed": {
+    "source": "Failed to reset database: {error}",
+    "text": "فشلت إعادة تعيين قاعدة البيانات: {error}"
+  },
+  "deviceImei": {
+    "source": "Device TAC",
+    "text": "رمز TAC للجهاز"
+  },
+  "deviceImeiSubtitle": {
+    "source": "Used for profile downloads",
+    "text": "يُستخدم لتنزيل الشرائح"
+  },
+  "editDeviceImei": {
+    "source": "Edit Device TAC",
+    "text": "تعديل رمز TAC للجهاز"
+  },
+  "editDeviceImeiInfo": {
+    "source": "Enter an 8-digit TAC, or a 15-digit IMEI. Default TAC: 35383741.",
+    "text": "أدخل رمز TAC مكونًا من 8 أرقام، أو رقم IMEI مكونًا من 15 رقمًا. رمز TAC الافتراضي: 35383741."
+  },
+  "imeiDigits": {
+    "source": "TAC or IMEI digits",
+    "text": "أرقام TAC أو IMEI"
+  },
+  "importAction": {
+    "source": "Import",
+    "text": "استيراد"
+  },
+  "transferTitle": {
+    "source": "Transfer eSIM",
+    "text": "نقل شريحة eSIM"
+  },
+  "transferAction": {
+    "source": "Transfer to this device",
+    "text": "نقل إلى هذا الجهاز"
+  },
+  "transferCheckingEligibility": {
+    "source": "Checking eligibility…",
+    "text": "جارٍ التحقق من الأهلية…"
+  },
+  "transferReadingSource": {
+    "source": "Reading source SIM…",
+    "text": "جارٍ قراءة الشريحة المصدر…"
+  },
+  "transferContactingCarrier": {
+    "source": "Contacting carrier…",
+    "text": "جارٍ التواصل مع شركة الاتصالات…"
+  },
+  "transferIneligibleReader": {
+    "source": "This profile cannot be transferred on this reader. The source SIM's authentication (EAP-AKA) is not reachable here.",
+    "text": "لا يمكن نقل هذه الشريحة عبر هذا القارئ. تعذر الوصول إلى مصادقة الشريحة المصدر (EAP-AKA) هنا."
+  },
+  "transferNoEntitlement": {
+    "source": "No carrier transfer configuration was found for this profile. You can enter the entitlement server manually.",
+    "text": "لم يتم العثور على إعدادات نقل لشركة الاتصالات لهذه الشريحة. يمكنك إدخال خادم التفويض (Entitlement) يدويًا."
+  },
+  "transferSourceCarrier": {
+    "source": "Source carrier: {carrier}",
+    "text": "شركة الاتصالات المصدر: {carrier}"
+  },
+  "transferConfirmTitle": {
+    "source": "Transfer this subscription?",
+    "text": "نقل هذا الاشتراك؟"
+  },
+  "transferConfirmBody": {
+    "source": "The carrier will re-issue this subscription onto this eUICC. The source profile may be deleted as part of the transfer.",
+    "text": "ستعيد شركة الاتصالات إصدار هذا الاشتراك على بطاقة eUICC هذه. قد يتم حذف الشريحة المصدر كجزء من عملية النقل."
+  },
+  "transferStart": {
+    "source": "Start transfer",
+    "text": "بدء النقل"
+  },
+  "transferDownloadingProfile": {
+    "source": "Downloading transferred profile…",
+    "text": "جارٍ تنزيل الشريحة المنقولة…"
+  },
+  "transferDeleteSourceTitle": {
+    "source": "Delete source profile",
+    "text": "حذف الشريحة المصدر"
+  },
+  "transferDeleteSourceBody": {
+    "source": "The carrier requires the source profile {iccid} to be deleted before activation. Delete it now?",
+    "text": "تتطلب شركة الاتصالات حذف الشريحة المصدر {iccid} قبل التفعيل. هل تريد حذفها الآن؟"
+  },
+  "transferDeleteSourceConfirm": {
+    "source": "Delete and continue",
+    "text": "حذف ومتابعة"
+  },
+  "transferUserInputSubmit": {
+    "source": "Submit",
+    "text": "إرسال"
+  },
+  "transferAccept": {
+    "source": "Accept",
+    "text": "قبول"
+  },
+  "transferReject": {
+    "source": "Decline",
+    "text": "رفض"
+  },
+  "transferPendingActivation": {
+    "source": "The carrier is still activating this subscription. It will finish shortly; you can close this and check again later.",
+    "text": "لا تزال شركة الاتصالات تقوم بتفعيل هذا الاشتراك. سيكتمل قريبًا؛ يمكنك إغلاق هذه النافذة والتحقق مرة أخرى لاحقًا."
+  },
+  "transferDismissed": {
+    "source": "The carrier dismissed the transfer.",
+    "text": "رفضت شركة الاتصالات عملية النقل."
+  },
+  "transferDelayedDownload": {
+    "source": "The carrier will deliver the profile shortly. Once you have installed it, enter the installed ICCID to finish.",
+    "text": "ستقوم شركة الاتصالات بتسليم الشريحة قريبًا. بمجرد تثبيتها، أدخل رقم ICCID المثبت للإنهاء."
+  },
+  "transferInstalledIccid": {
+    "source": "Installed ICCID",
+    "text": "رقم ICCID المثبت"
+  },
+  "transferSuccess": {
+    "source": "Transfer complete",
+    "text": "اكتمل النقل"
+  },
+  "transferFailed": {
+    "source": "Transfer failed: {error}",
+    "text": "فشل النقل: {error}"
+  },
+  "transferManualServerTitle": {
+    "source": "Entitlement server (advanced)",
+    "text": "خادم التفويض (متقدم)"
+  },
+  "transferManualServerHint": {
+    "source": "https://entitlement.example.com",
+    "text": "https://example.com"
+  },
+  "transferEnablingSource": {
+    "source": "Preparing source profile…",
+    "text": "جارٍ تحضير الشريحة المصدر…"
+  },
+  "transferSwitchSourceTitle": {
+    "source": "Enable this profile first?",
+    "text": "تفعيل هذه الشريحة أولاً؟"
+  },
+  "transferSwitchSourceBody": {
+    "source": "The transfer has to enable this profile first. On some cards, a profile's access rules block this app once it is enabled. If that happens, switch back to your previous profile with SIM Toolkit to regain access.",
+    "text": "يتطلب النقل تفعيل هذه الشريحة أولاً. في بعض البطاقات، تحظر قواعد الوصول الخاصة بالشريحة هذا التطبيق بمجرد تفعيلها. إذا حدث ذلك، ارجع إلى شريحتك السابقة عبر تطبيق SIM Toolkit لاستعادة الوصول."
+  },
+  "transferSwitchSourceConfirm": {
+    "source": "Enable and continue",
+    "text": "تفعيل ومتابعة"
+  },
+  "transferSwitchSourceLostAccess": {
+    "source": "The app may have lost access to the card after enabling this profile, because its access rules can block this app. Switch back to your previous profile with SIM Toolkit, then reopen the app.\n\n{error}",
+    "text": "ربما فقد التطبيق الوصول إلى البطاقة بعد تفعيل هذه الشريحة، لأن قواعد الوصول الخاصة بها قد تحظر هذا التطبيق. ارجع إلى شريحتك السابقة عبر SIM Toolkit، ثم أعد فتح التطبيق.\n\n{error}"
+  },
+  "transferClose": {
+    "source": "Close",
+    "text": "إغلاق"
+  },
+  "transferContinue": {
+    "source": "Continue",
+    "text": "متابعة"
+  },
+  "transferSmdsDiscovering": {
+    "source": "Discovering profiles via SM-DS…",
+    "text": "جارٍ اكتشاف الشرائح عبر SM-DS…"
+  },
+  "transferSmdsNoProfiles": {
+    "source": "No pending profiles were found via SM-DS discovery.",
+    "text": "لم يتم العثور على شرائح معلقة عبر اكتشاف SM-DS."
+  },
+  "transferSelectProfile": {
+    "source": "Select a profile to download",
+    "text": "اختر شريحة لتنزيلها"
+  },
+  "discoverProfiles": {
+    "source": "Find eSIMs waiting for this card (SM-DS)",
+    "text": "البحث عن شرائح eSIM بانتظار هذه البطاقة (SM-DS)"
+  },
+  "discoveringProfiles": {
+    "source": "Discovering profiles…",
+    "text": "جارٍ اكتشاف الشرائح…"
+  },
+  "discoveryNoProfiles": {
+    "source": "No eSIM is waiting for this card. Your provider may have given you a QR code or an activation code instead.",
+    "text": "لا توجد شريحة eSIM بانتظار هذه البطاقة. ربما زودك مزود الخدمة برمز QR أو رمز تفعيل بدلاً من ذلك."
+  },
+  "transferSmdsServerTitle": {
+    "source": "SM-DS server",
+    "text": "خادم SM-DS"
+  },
+  "transferProfileOnServer": {
+    "source": "{eventId} on {address}",
+    "text": "{eventId} على {address}"
+  },
+  "downloadBusyCannotLeave": {
+    "source": "Please wait for the current operation to finish.",
+    "text": "يرجى الانتظار حتى تكتمل العملية الحالية."
+  },
+  "qrtrReaderTitle": {
+    "source": "Qualcomm modem (QRTR)",
+    "text": "مودم كوالكوم (QRTR)"
+  },
+  "qrtrReaderSubtitle": {
+    "source": "Qualcomm's low-level modem protocol (requires Shizuku)",
+    "text": "بروتوكول مودم كوالكوم منخفض المستوى (يتطلب Shizuku)"
+  },
+  "qrtrReaderSocketDenied": {
+    "source": "Blocked by this firmware's SELinux policy: Shizuku started over ADB may not open the modem bus. QRTR needs Shizuku started with root on this device.",
+    "text": "محظور بموجب سياسة SELinux لهذا النظام: قد لا يتمكن Shizuku الذي تم تشغيله عبر ADB من فتح ناقل المودم. يتطلب QRTR تشغيل Shizuku بصلاحيات الروت على هذا الجهاز."
+  },
+  "voWifiCallHistory": {
+    "source": "Call history",
+    "text": "سجل المكالمات"
+  },
+  "voWifiRefreshCallHistory": {
+    "source": "Refresh call history",
+    "text": "تحديث سجل المكالمات"
+  },
+  "voWifiKeypad": {
+    "source": "Keypad",
+    "text": "لوحة المفاتيح"
+  },
+  "voWifiAllCalls": {
+    "source": "All calls",
+    "text": "جميع المكالمات"
+  },
+  "voWifiMissed": {
+    "source": "Missed",
+    "text": "فائتة"
+  },
+  "voWifiCouldNotLoadCallHistoryPullDownToRetry": {
+    "source": "Could not load call history. Pull down to retry.",
+    "text": "تعذر تحميل سجل المكالمات. اسحب للأسفل لإعادة المحاولة."
+  },
+  "voWifiNoCallHistoryYet": {
+    "source": "No call history yet",
+    "text": "لا يوجد سجل مكالمات بعد"
+  },
+  "voWifiCompleted": {
+    "source": "Completed",
+    "text": "مكتملة"
+  },
+  "voWifiInCall": {
+    "source": "In call",
+    "text": "في مكالمة"
+  },
+  "voWifiFailed": {
+    "source": "Failed",
+    "text": "فشلت"
+  },
+  "voWifiDeclinedBusy": {
+    "source": "Declined / busy",
+    "text": "مرفوضة / مشغول"
+  },
+  "voWifiNotAnswered": {
+    "source": "Not answered",
+    "text": "لم يتم الرد"
+  },
+  "voWifiInterruptedFinalStateUnknown": {
+    "source": "Interrupted · final state unknown",
+    "text": "مقطوعة · الحالة النهائية غير معروفة"
+  },
+  "voWifiConnecting": {
+    "source": "Connecting",
+    "text": "جارٍ الاتصال"
+  },
+  "voWifiIncoming": {
+    "source": "Incoming",
+    "text": "واردة"
+  },
+  "voWifiOutgoing": {
+    "source": "Outgoing",
+    "text": "صادرة"
+  },
+  "voWifiUnknownCaller": {
+    "source": "Unknown caller",
+    "text": "متصل غير معروف"
+  },
+  "voWifiDuration": {
+    "source": "Duration",
+    "text": "المدة"
+  },
+  "voWifiUseNumberInDialer": {
+    "source": "Use number in dialer",
+    "text": "استخدام الرقم في لوحة الاتصال"
+  },
+  "voWifiFilterMessages": {
+    "source": "Filter messages",
+    "text": "تصفية الرسائل"
+  },
+  "voWifiAll": {
+    "source": "All",
+    "text": "الكل"
+  },
+  "voWifiInbox": {
+    "source": "Inbox",
+    "text": "الوارد"
+  },
+  "voWifiSent": {
+    "source": "Sent",
+    "text": "المرسل"
+  },
+  "voWifiUnhideToSearch": {
+    "source": "Unhide to search",
+    "text": "إلغاء الإخفاء للبحث"
+  },
+  "voWifiSearch": {
+    "source": "Search",
+    "text": "بحث"
+  },
+  "voWifiNewMessage": {
+    "source": "New message",
+    "text": "رسالة جديدة"
+  },
+  "voWifiMessages": {
+    "source": "Messages",
+    "text": "الرسائل"
+  },
+  "voWifiCouldNotLoadMessagesPullDownToRetry": {
+    "source": "Could not load messages. Pull down to retry.",
+    "text": "تعذر تحميل الرسائل. اسحب للأسفل لإعادة المحاولة."
+  },
+  "voWifiNoConversations": {
+    "source": "No conversations",
+    "text": "لا توجد محادثات"
+  },
+  "voWifiNoReceivedMessagesYet": {
+    "source": "No received messages yet",
+    "text": "لا توجد رسائل واردة بعد"
+  },
+  "voWifiNoSentMessagesYet": {
+    "source": "No sent messages yet",
+    "text": "لا توجد رسائل مرسلة بعد"
+  },
+  "voWifiConnectWiFiCallingAndKeepTheAppIn": {
+    "source": "Connect Wi-Fi calling and keep the app in the foreground to receive calls and SMS.",
+    "text": "اتصل بمكالمات الواي فاي وأبقِ التطبيق في المقدمة لاستقبال المكالمات والرسائل النصية."
+  },
+  "voWifiMessageHidden": {
+    "source": "Message hidden",
+    "text": "الرسالة مخفية"
+  },
+  "voWifiYesterday": {
+    "source": "Yesterday",
+    "text": "أمس"
+  },
+  "voWifiConversations": {
+    "source": "Conversations",
+    "text": "المحادثات"
+  },
+  "voWifiReply": {
+    "source": "Reply",
+    "text": "رد"
+  },
+  "voWifiReceived": {
+    "source": "Received",
+    "text": "مُستلمة"
+  },
+  "voWifiSubmittedDeliveryUnconfirmed": {
+    "source": "Submitted, delivery unconfirmed",
+    "text": "تم الإرسال، التسليم غير مؤكد"
+  },
+  "voWifiSubmitting": {
+    "source": "Submitting",
+    "text": "جارٍ الإرسال"
+  },
+  "voWifiRecents": {
+    "source": "Recents",
+    "text": "الأخيرة"
+  },
+  "voWifiCall": {
+    "source": "Call",
+    "text": "اتصال"
+  },
+  "voWifiDeleteDigit": {
+    "source": "Delete digit",
+    "text": "حذف رقم"
+  },
+  "voWifiIdle": {
+    "source": "Idle",
+    "text": "خامل"
+  },
+  "voWifiCalling": {
+    "source": "Calling",
+    "text": "جارٍ الاتصال"
+  },
+  "voWifiRinging": {
+    "source": "Ringing",
+    "text": "يرن"
+  },
+  "voWifiIncomingCall": {
+    "source": "Incoming call",
+    "text": "مكالمة واردة"
+  },
+  "voWifiEndingCall": {
+    "source": "Ending call",
+    "text": "جارٍ إنهاء المكالمة"
+  },
+  "voWifiCallEnded": {
+    "source": "Call ended",
+    "text": "انتهت المكالمة"
+  },
+  "voWifiDeclined": {
+    "source": "Declined",
+    "text": "مرفوضة"
+  },
+  "voWifiBusy": {
+    "source": "Busy",
+    "text": "مشغول"
+  },
+  "voWifiSubmitted": {
+    "source": "Submitted",
+    "text": "تم الإرسال"
+  },
+  "voWifiWiFiCalling": {
+    "source": "Wi-Fi calling",
+    "text": "مكالمات الواي فاي"
+  },
+  "voWifiDial": {
+    "source": "Dial",
+    "text": "طلب"
+  },
+  "voWifiBack": {
+    "source": "Back",
+    "text": "رجوع"
+  },
+  "voWifiConnectionSettings": {
+    "source": "Connection settings",
+    "text": "إعدادات الاتصال"
+  },
+  "voWifiConnectionOverview": {
+    "source": "Connection overview",
+    "text": "نظرة عامة على الاتصال"
+  },
+  "voWifiOverview": {
+    "source": "Overview",
+    "text": "نظرة عامة"
+  },
+  "voWifiRecentCalls": {
+    "source": "Recent calls",
+    "text": "المكالمات الأخيرة"
+  },
+  "voWifiIncomingOutgoingAndMissed": {
+    "source": "Incoming, outgoing and missed",
+    "text": "الواردة والصادرة والفائتة"
+  },
+  "voWifiGroupedBySIMAndNumber": {
+    "source": "Grouped by SIM and number",
+    "text": "مجمعة حسب الشريحة والرقم"
+  },
+  "voWifiUSBCCIDSmartCardReader": {
+    "source": "USB CCID smart-card reader",
+    "text": "قارئ البطاقات الذكية USB CCID"
+  },
+  "voWifiBluetoothSIMReader": {
+    "source": "Bluetooth SIM reader",
+    "text": "قارئ شرائح SIM عبر البلوتوث"
+  },
+  "voWifiMyNumber": {
+    "source": "My number",
+    "text": "رقمي"
+  },
+  "voWifiCopied": {
+    "source": "Copied",
+    "text": "تم النسخ"
+  },
+  "voWifiCopyMyNumber": {
+    "source": "Copy my number",
+    "text": "نسخ رقمي"
+  },
+  "voWifiTheCarrierHasNotSuppliedAPhoneNumber": {
+    "source": "The carrier has not supplied a phone number",
+    "text": "لم تزود شركة الاتصالات برقم هاتف"
+  },
+  "voWifiConnectionDetails": {
+    "source": "Connection details",
+    "text": "تفاصيل الاتصال"
+  },
+  "voWifiStoppingWiFiCalling": {
+    "source": "Stopping Wi-Fi calling…",
+    "text": "جارٍ إيقاف مكالمات الواي فاي…"
+  },
+  "voWifiPleaseWait": {
+    "source": "Please wait…",
+    "text": "يرجى الانتظار…"
+  },
+  "voWifiStopWiFiCalling": {
+    "source": "Stop Wi-Fi calling",
+    "text": "إيقاف مكالمات الواي فاي"
+  },
+  "voWifiConnect": {
+    "source": "Connect",
+    "text": "اتصال"
+  },
+  "voWifiCarrierSettingsAreDetectedFromTheActiveSIM": {
+    "source": "Carrier settings are detected from the active SIM",
+    "text": "يتم اكتشاف إعدادات شركة الاتصالات من الشريحة النشطة"
+  },
+  "voWifiEPDGHostOptional": {
+    "source": "ePDG host (optional)",
+    "text": "مضيف ePDG (اختياري)"
+  },
+  "voWifiProxyURLOptional": {
+    "source": "Proxy URL (optional)",
+    "text": "رابط الوكيل (اختياري)"
+  },
+  "voWifi127001RefersToThisIPhoneNot": {
+    "source": "127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.",
+    "text": "يشير 127.0.0.1 إلى جهاز iPhone هذا، وليس إلى جهاز Mac الخاص بك. لاستخدام وكيل على جهاز Mac، أدخل عنوانه على الشبكة المحلية (LAN)."
+  },
+  "voWifiIMEIOptional": {
+    "source": "IMEI (optional)",
+    "text": "رقم IMEI (اختياري)"
+  },
+  "voWifiSipBridge": {
+    "source": "SIP bridge",
+    "text": "جسر SIP"
+  },
+  "voWifiSipBridgeDescription": {
+    "source": "Make and receive this SIM's calls from your own SIP server",
+    "text": "إجراء واستقبال مكالمات هذه الشريحة من خادم SIP الخاص بك"
+  },
+  "voWifiSipServer": {
+    "source": "SIP server",
+    "text": "خادم SIP"
+  },
+  "voWifiSipTransport": {
+    "source": "Transport",
+    "text": "بروتوكول النقل"
+  },
+  "voWifiSipUserName": {
+    "source": "User name",
+    "text": "اسم المستخدم"
+  },
+  "voWifiSipAuthUserOptional": {
+    "source": "Authentication name (optional)",
+    "text": "اسم المصادقة (اختياري)"
+  },
+  "voWifiSipPassword": {
+    "source": "Password",
+    "text": "كلمة المرور"
+  },
+  "voWifiSipForwardTo": {
+    "source": "Extension to ring for incoming calls (optional)",
+    "text": "التحويلة المطلوب رنينها للمكالمات الواردة (اختياري)"
+  },
+  "voWifiSipAllowOutgoing": {
+    "source": "Let the SIP server call out on this SIM",
+    "text": "السماح لخادم SIP بإجراء مكالمات صادرة عبر هذه الشريحة"
+  },
+  "voWifiSipAllowOutgoingWarning": {
+    "source": "Anyone who can place calls on your SIP server can then call at this SIM's cost. Emergency calls are not supported.",
+    "text": "سيتمكن أي شخص يمكنه إجراء مكالمات على خادم SIP الخاص بك من الاتصال على نفقة هذه الشريحة. مكالمات الطوارئ غير مدعومة."
+  },
+  "voWifiSipBridgeNote": {
+    "source": "Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.",
+    "text": "أبقِ التطبيق مفتوحًا مع توصيل القارئ. ستبقى الشاشة قيد التشغيل، ويوقف نظام iOS الجسر عند وضع التطبيق في الخلفية. صوت المكالمات بين جهاز iPhone هذا وخادم SIP غير مشفر."
+  },
+  "voWifiSipConnecting": {
+    "source": "Connecting to the SIP server…",
+    "text": "جارٍ الاتصال بخادم SIP…"
+  },
+  "voWifiSipRegistered": {
+    "source": "Connected to the SIP server",
+    "text": "متصل بخادم SIP"
+  },
+  "voWifiSipCallBridged": {
+    "source": "This call is on your SIP server",
+    "text": "هذه المكالمة على خادم SIP الخاص بك"
+  },
+  "voWifiSipServerInvalid": {
+    "source": "SIP server must be a host name or host:port",
+    "text": "يجب أن يكون خادم SIP اسم مضيف أو مضيف:منفذ"
+  },
+  "voWifiSipUserNameInvalid": {
+    "source": "SIP user name is missing or invalid",
+    "text": "اسم مستخدم SIP مفقود أو غير صالح"
+  },
+  "voWifiSipForwardToInvalid": {
+    "source": "SIP extension to ring is invalid",
+    "text": "تحويلة SIP المطلوب رنينها غير صالحة"
+  },
+  "voWifiSipCredentialsRefused": {
+    "source": "The SIP server refused the user name or password",
+    "text": "رفض خادم SIP اسم المستخدم أو كلمة المرور"
+  },
+  "voWifiSipServerNotResolved": {
+    "source": "The SIP server name could not be resolved",
+    "text": "تعذر حل اسم خادم SIP"
+  },
+  "voWifiSipCertificateNotTrusted": {
+    "source": "The SIP server's certificate is not trusted",
+    "text": "شهادة خادم SIP غير موثوقة"
+  },
+  "voWifiSipServerDidNotAnswer": {
+    "source": "The SIP server did not answer",
+    "text": "لم يستجب خادم SIP"
+  },
+  "voWifiSipCouldNotSavePassword": {
+    "source": "Could not save the SIP password",
+    "text": "تعذر حفظ كلمة مرور SIP"
+  },
+  "voWifiStopWiFiCallingBeforeManagingProfilesOrChanging": {
+    "source": "Stop Wi-Fi calling before managing profiles or changing readers.",
+    "text": "أوقف مكالمات الواي فاي قبل إدارة الشرائح أو تغيير القارئات."
+  },
+  "voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS": {
+    "source": "Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.",
+    "text": "تستخدم المكالمات شاشة اتصال نظام iPhone، وتُخزن رسائل القارئ بشكل منفصل عن رسائل Apple. قد يوقف نظام iOS الاتصال الخامل مؤقتًا بعد الانتقال للخلفية أو قفل الشاشة؛ وتؤدي العودة للتطبيق أو تغيير الشبكة إلى فحص الاتصال وإعادة وصله عند الحاجة، بينما تنتظر المكالمات والرسائل الجديدة التحقق. يؤدي الإغلاق الإجباري للتطبيق إلى إنهاء الجلسة، لذا أعد الاتصال يدويًا بعد إعادة فتحه."
+  },
+  "voWifiPhoneNumber": {
+    "source": "Phone number",
+    "text": "رقم الهاتف"
+  },
+  "voWifiCountryCodeAndNumber": {
+    "source": "+ country code and number",
+    "text": "+ رمز الدولة والرقم"
+  },
+  "voWifiHideKeyboard": {
+    "source": "Hide keyboard",
+    "text": "إخفاء لوحة المفاتيح"
+  },
+  "voWifiCalls": {
+    "source": "Calls",
+    "text": "المكالمات"
+  },
+  "voWifiReadyForIncomingCallsSystemAnswerDecline": {
+    "source": "Ready for incoming calls · system Answer / Decline",
+    "text": "جاهز للمكالمات الواردة · رد / رفض عبر النظام"
+  },
+  "voWifiConnectWiFiCallingToReceiveCalls": {
+    "source": "Connect Wi-Fi calling to receive calls",
+    "text": "اتصل بمكالمات الواي فاي لاستقبال المكالمات"
+  },
+  "voWifiCallHistoryCouldNotBeSavedOnThisDevice": {
+    "source": "Call history could not be saved on this device",
+    "text": "تعذر حفظ سجل المكالمات على هذا الجهاز"
+  },
+  "voWifiIncomingOutgoingAndMissedCalls": {
+    "source": "Incoming, outgoing and missed calls",
+    "text": "المكالمات الواردة والصادرة والفائتة"
+  },
+  "voWifiAllMessages": {
+    "source": "All messages",
+    "text": "جميع الرسائل"
+  },
+  "voWifiYourRecentReaderMessagesWillAppearHere": {
+    "source": "Your recent reader messages will appear here.",
+    "text": "ستظهر رسائل القارئ الأخيرة هنا."
+  },
+  "voWifiStoredOnThisDeviceSubmittedMessagesAreNotConfirmed": {
+    "source": "Stored on this device. Submitted messages are not confirmed delivered.",
+    "text": "مخزنة على هذا الجهاز. الرسائل المرسلة غير مؤكدة التسليم."
+  },
+  "voWifiMessage": {
+    "source": "Message",
+    "text": "الرسالة"
+  },
+  "voWifiWriteAMessage": {
+    "source": "Write a message…",
+    "text": "اكتب رسالة…"
+  },
+  "voWifiSending": {
+    "source": "Sending…",
+    "text": "جارٍ الإرسال…"
+  },
+  "voWifiSendSMS": {
+    "source": "Send SMS",
+    "text": "إرسال رسالة نصية (SMS)"
+  },
+  "voWifiTo": {
+    "source": "To",
+    "text": "إلى"
+  },
+  "voWifiFrom": {
+    "source": "From",
+    "text": "من"
+  },
+  "voWifiAudioConnected": {
+    "source": "Audio connected",
+    "text": "تم توصيل الصوت"
+  },
+  "voWifiAnswer": {
+    "source": "Answer",
+    "text": "رد"
+  },
+  "voWifiDecline": {
+    "source": "Decline",
+    "text": "رفض"
+  },
+  "voWifiHangUp": {
+    "source": "Hang up",
+    "text": "إنهاء المكالمة"
+  },
+  "voWifiReader": {
+    "source": "Reader",
+    "text": "القارئ"
+  },
+  "voWifiReady": {
+    "source": "Ready",
+    "text": "جاهز"
+  },
+  "voWifiComplete": {
+    "source": "complete",
+    "text": "مكتمل"
+  },
+  "voWifiFailed2": {
+    "source": "failed",
+    "text": "فشل"
+  },
+  "voWifiInProgress": {
+    "source": "in progress",
+    "text": "قيد التنفيذ"
+  },
+  "voWifiWaiting": {
+    "source": "waiting",
+    "text": "في الانتظار"
+  },
+  "voWifiWiFiCallingConnectionProgress": {
+    "source": "Wi-Fi calling connection progress",
+    "text": "تقدم اتصال مكالمات الواي فاي"
+  },
+  "voWifiCheckingConnection": {
+    "source": "Checking connection…",
+    "text": "جارٍ فحص الاتصال…"
+  },
+  "voWifiReadingTheActiveSIM": {
+    "source": "Reading the active SIM…",
+    "text": "جارٍ قراءة الشريحة النشطة…"
+  },
+  "voWifiPreparingEPDGNetworkPath": {
+    "source": "Preparing ePDG network path…",
+    "text": "جارٍ تحضير مسار شبكة ePDG…"
+  },
+  "voWifiWaitingForTheFirstEPDGResponse": {
+    "source": "Waiting for the first ePDG response…",
+    "text": "في انتظار استجابة ePDG الأولى…"
+  },
+  "voWifiWaitingForCarrierAuthentication": {
+    "source": "Waiting for carrier authentication…",
+    "text": "في انتظار مصادقة شركة الاتصالات…"
+  },
+  "voWifiRespondingToCarrierIdentityRequest": {
+    "source": "Responding to carrier identity request…",
+    "text": "جارٍ الاستجابة لطلب هوية شركة الاتصالات…"
+  },
+  "voWifiProcessingSIMAKAAuthentication": {
+    "source": "Processing SIM AKA authentication…",
+    "text": "جارٍ معالجة مصادقة SIM AKA…"
+  },
+  "voWifiWaitingForCarrierAuthenticationResult": {
+    "source": "Waiting for carrier authentication result…",
+    "text": "في انتظار نتيجة مصادقة شركة الاتصالات…"
+  },
+  "voWifiConfirmingTheAuthenticatedTunnel": {
+    "source": "Confirming the authenticated tunnel…",
+    "text": "جارٍ تأكيد النفق المصادق عليه…"
+  },
+  "voWifiPreparingTheEncryptedTunnel": {
+    "source": "Preparing the encrypted tunnel…",
+    "text": "جارٍ تحضير النفق المشفر…"
+  },
+  "voWifiConnectingToTheCarrierEPDG": {
+    "source": "Connecting to the carrier ePDG…",
+    "text": "جارٍ الاتصال بخادم ePDG لشركة الاتصالات…"
+  },
+  "voWifiRegisteringWithIMS": {
+    "source": "Registering with IMS…",
+    "text": "جارٍ التسجيل في IMS…"
+  },
+  "voWifiIMSRegistered": {
+    "source": "IMS registered",
+    "text": "تم التسجيل في IMS"
+  },
+  "voWifiWaitingForIMSRegistration": {
+    "source": "Waiting for IMS registration…",
+    "text": "في انتظار التسجيل في IMS…"
+  },
+  "voWifiConnectionInterruptedRetrying": {
+    "source": "Connection interrupted; retrying…",
+    "text": "انقطع الاتصال؛ جارٍ إعادة المحاولة…"
+  },
+  "voWifiConnectionFailed": {
+    "source": "Connection failed",
+    "text": "فشل الاتصال"
+  },
+  "voWifiSessionStoppedWhileTheAppWasInTheBackground": {
+    "source": "Session stopped while the app was in the background",
+    "text": "توقفت الجلسة أثناء وجود التطبيق في الخلفية"
+  },
+  "voWifiDisconnected": {
+    "source": "Disconnected",
+    "text": "غير متصل"
+  },
+  "voWifiReadyToConnectWithTheActiveSIM": {
+    "source": "Ready to connect with the active SIM",
+    "text": "جاهز للاتصال بالشريحة النشطة"
+  },
+  "voWifiShowSensitiveInformation": {
+    "source": "Show sensitive information",
+    "text": "إظهار المعلومات الحساسة"
+  },
+  "voWifiHideSensitiveInformation": {
+    "source": "Hide sensitive information",
+    "text": "إخفاء المعلومات الحساسة"
+  },
+  "voWifiTheActionCouldNotBeCompletedTryAgain": {
+    "source": "The action could not be completed. Try again.",
+    "text": "تعذر إكمال الإجراء. حاول مرة أخرى."
+  },
+  "voWifiSpeaker": {
+    "source": "Speaker",
+    "text": "مكبر الصوت"
+  },
+  "voWifiMute": {
+    "source": "Mute",
+    "text": "كتم الصوت"
+  },
+  "voWifiHideKeypad": {
+    "source": "Hide keypad",
+    "text": "إخفاء لوحة المفاتيح"
+  },
+  "voWifiEndCall": {
+    "source": "End call",
+    "text": "إنهاء المكالمة"
+  },
+  "voWifiDeleteRecords": {
+    "source": "Delete records?",
+    "text": "حذف السجلات؟"
+  },
+  "voWifiCancel": {
+    "source": "Cancel",
+    "text": "إلغاء"
+  },
+  "voWifiDelete": {
+    "source": "Delete",
+    "text": "حذف"
+  },
+  "voWifiCouldNotUpdateRecordsTryAgain": {
+    "source": "Could not update records. Try again.",
+    "text": "تعذر تحديث السجلات. حاول مرة أخرى."
+  },
+  "voWifiDone": {
+    "source": "Done",
+    "text": "تم"
+  },
+  "voWifiEdit": {
+    "source": "Edit",
+    "text": "تعديل"
+  },
+  "voWifiDeselectAll": {
+    "source": "Deselect all",
+    "text": "إلغاء تحديد الكل"
+  },
+  "voWifiSelectAll": {
+    "source": "Select all",
+    "text": "تحديد الكل"
+  },
+  "voWifiDeleteSelected": {
+    "source": "Delete selected",
+    "text": "حذف المحدد"
+  },
+  "voWifiRead": {
+    "source": "Read",
+    "text": "مقروء"
+  },
+  "voWifiDeleteRecordCount": {
+    "source": "Delete the {count} selected records from this device? This cannot be undone.",
+    "text": "حذف السجلات الـ {count} المحددة من هذا الجهاز؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "voWifiSelectedRecordCount": {
+    "source": "{count} records selected",
+    "text": "تم تحديد {count} سجل (سجلات)"
+  },
+  "voWifiIMEIMustContain15Digits": {
+    "source": "IMEI must contain 15 digits",
+    "text": "يجب أن يحتوي رقم IMEI على 15 رقمًا"
+  },
+  "voWifiIMEIMustHave15DigitsAndAValidCheck": {
+    "source": "IMEI must have 15 digits and a valid check digit",
+    "text": "يجب أن يتكون رقم IMEI من 15 رقمًا وأن يحتوي على رقم تحقق صالح"
+  },
+  "voWifiCouldNotSaveWiFiCallingSettings": {
+    "source": "Could not save Wi-Fi calling settings",
+    "text": "تعذر حفظ إعدادات مكالمات الواي فاي"
+  },
+  "voWifiTheNativeWiFiCallingEngineIsUnavailableIn": {
+    "source": "The native Wi-Fi calling engine is unavailable in this build",
+    "text": "محرك مكالمات الواي فاي الأصلي غير متوفر في هذا الإصدار"
+  },
+  "voWifiCallKitRejectedTheTransactionBecauseTheAppNeedsThe": {
+    "source": "CallKit rejected the transaction because the app needs the VoIP background mode.",
+    "text": "رفض CallKit العملية لأن التطبيق يحتاج إلى وضع VoIP في الخلفية."
+  },
+  "voWifiAWiFiCallingSessionIsAlreadyActive": {
+    "source": "A Wi-Fi calling session is already active",
+    "text": "توجد جلسة مكالمات واي فاي نشطة بالفعل"
+  },
+  "voWifiThisReaderDoesNotSupportWiFiCalling": {
+    "source": "This reader does not support Wi-Fi calling",
+    "text": "هذا القارئ لا يدعم مكالمات الواي فاي"
+  },
+  "voWifiConnectThisReaderInManageBeforeStartingWiFi": {
+    "source": "Connect this reader in Manage before starting Wi-Fi calling",
+    "text": "وصّل هذا القارئ في قسم الإدارة قبل بدء مكالمات الواي فاي"
+  },
+  "voWifiTheSIMReaderDisconnected": {
+    "source": "The SIM reader disconnected",
+    "text": "انقطع اتصال قارئ شريحة SIM"
+  },
+  "voWifiTheActiveSIMDidNotProvideAnIMSI": {
+    "source": "The active SIM did not provide an IMSI",
+    "text": "لم توفر الشريحة النشطة رقم IMSI"
+  },
+  "voWifiWiFiCallingIsNotReady": {
+    "source": "Wi-Fi calling is not ready",
+    "text": "مكالمات الواي فاي غير جاهزة"
+  },
+  "voWifiIMSMessagingIsNotRegistered": {
+    "source": "IMS messaging is not registered",
+    "text": "رسائل IMS غير مسجلة"
+  },
+  "voWifiSIMSessionChanged": {
+    "source": "SIM session changed",
+    "text": "تغيرت جلسة شريحة SIM"
+  },
+  "voWifiSIMSessionHasEnded": {
+    "source": "SIM session has ended",
+    "text": "انتهت جلسة شريحة SIM"
+  },
+  "voWifiSIMSessionWasCancelled": {
+    "source": "SIM session was cancelled.",
+    "text": "تم إلغاء جلسة شريحة SIM."
+  },
+  "voWifiIncomingSMSCouldNotBeSavedOnThisDevice": {
+    "source": "Incoming SMS could not be saved on this device",
+    "text": "تعذر حفظ الرسالة النصية الواردة على هذا الجهاز"
+  },
+  "voWifiMicrophonePermissionIsRequiredToMakeACall": {
+    "source": "Microphone permission is required to make a call.",
+    "text": "مطلوب إذن الميكروفون لإجراء مكالمة."
+  },
+  "voWifiOpenTheAppToConnectVoWiFi": {
+    "source": "Open the app to connect VoWiFi.",
+    "text": "افتح التطبيق للاتصال بمكالمات الواي فاي (VoWiFi)."
+  },
+  "voWifiStopTheCurrentVoWiFiSessionBeforeConnecting": {
+    "source": "Stop the current VoWiFi session before connecting.",
+    "text": "أوقف جلسة VoWiFi الحالية قبل الاتصال."
+  },
+  "voWifiConnectionCancelled": {
+    "source": "Connection cancelled.",
+    "text": "تم إلغاء الاتصال."
+  },
+  "voWifiTheSIMReaderDidNotAnswerWithin30Seconds": {
+    "source": "The SIM reader did not answer within 30 seconds.",
+    "text": "لم يستجب قارئ شريحة SIM خلال 30 ثانية."
+  },
+  "voWifiNewWiFiSMS": {
+    "source": "New Wi-Fi SMS",
+    "text": "رسالة SMS جديدة عبر الواي فاي"
+  },
+  "voWifiOpenToReadYourMessage": {
+    "source": "Open the app to read your message.",
+    "text": "افتح التطبيق لقراءة رسالتك."
+  },
+  "voWifiReaderInUse": {
+    "source": "Wi-Fi calling is using the reader. Stop it before managing profiles.",
+    "text": "مكالمات الواي فاي تستخدم القارئ حاليًا. أوقفها قبل إدارة الشرائح."
+  },
+  "voWifiCouldNotConfirmConnectionState": {
+    "source": "Could not confirm the current connection state",
+    "text": "تعذر تأكيد حالة الاتصال الحالية"
+  },
+  "voWifiCannotCorrectSIMCommandLength": {
+    "source": "Cannot correct SIM command length",
+    "text": "تعذر تصحيح طول أمر شريحة SIM"
+  },
+  "voWifiIncompleteSIMResponse": {
+    "source": "Incomplete SIM response",
+    "text": "استجابة شريحة SIM غير مكتملة"
+  },
+  "voWifiInvalidSIMCommandBatch": {
+    "source": "Invalid SIM command batch",
+    "text": "مجموعة أوامر شريحة SIM غير صالحة"
+  },
+  "voWifiInvalidSIMCommandBatchSize": {
+    "source": "Invalid SIM command batch size",
+    "text": "حجم مجموعة أوامر شريحة SIM غير صالح"
+  },
+  "voWifiInvalidSIMCommandEncoding": {
+    "source": "Invalid SIM command encoding",
+    "text": "ترميز أمر شريحة SIM غير صالح"
+  },
+  "voWifiInvalidWiFiCallingResponse": {
+    "source": "Invalid Wi-Fi calling response",
+    "text": "استجابة مكالمات واي فاي غير صالحة"
+  },
+  "voWifiInvalidIncomingSMSSegments": {
+    "source": "Invalid incoming SMS segments",
+    "text": "أجزاء الرسائل النصية الواردة غير صالحة"
+  },
+  "voWifiSIMResponseExceedsSizeLimit": {
+    "source": "SIM response exceeds size limit",
+    "text": "تتجاوز استجابة شريحة SIM الحد الأقصى للحجم"
+  },
+  "voWifiTheSIMReaderDidNotReconnectPleaseRetry": {
+    "source": "The SIM reader did not reconnect. Please retry.",
+    "text": "لم يُعد قارئ شريحة SIM الاتصال. يرجى إعادة المحاولة."
+  },
+  "voWifiTheSIMReaderDisconnectedReconnectItAndTryWi": {
+    "source": "The SIM reader disconnected. Reconnect it and try Wi-Fi calling again.",
+    "text": "انقطع اتصال قارئ شريحة SIM. أعد توصيله وحاول تشغيل مكالمات الواي فاي مرة أخرى."
+  },
+  "voWifiTheNativeEngineReportedAnError": {
+    "source": "The native engine reported an error",
+    "text": "أبلغ المحرك الأصلي عن وجود خطأ"
+  },
+  "voWifiTooManySIMResponseContinuations": {
+    "source": "Too many SIM response continuations",
+    "text": "عدد كبير جدًا من استكمالات استجابة شريحة SIM"
+  },
+  "voWifiUnknownWiFiCallingCallback": {
+    "source": "Unknown Wi-Fi calling callback",
+    "text": "استدعاء مكالمات واي فاي غير معروف"
+  },
+  "voWifiActiveSessions": {
+    "source": "{count, plural, =0{No active sessions} =1{1 active session} other{{count} active sessions}}",
+    "text": "{count, plural, =0{لا توجد جلسات نشطة} =1{جلسة واحدة نشطة} =2{جلستان نشطتان} few{{count} جلسات نشطة} other{{count} جلسة نشطة}}"
+  },
+  "voWifiDisconnectAll": {
+    "source": "Disconnect all",
+    "text": "قطع اتصال الكل"
+  },
+  "voWifiNoActiveSessions": {
+    "source": "No active VoWiFi sessions",
+    "text": "لا توجد جلسات VoWiFi نشطة"
+  },
+  "voWifiLoadSimFromDevicePage": {
+    "source": "Load a SIM into VoWiFi from the device page.",
+    "text": "حمّل شريحة SIM إلى VoWiFi من صفحة الجهاز."
+  },
+  "voWifiLoadCurrentSim": {
+    "source": "Load current SIM to VoWiFi",
+    "text": "تحميل الشريحة الحالية إلى VoWiFi"
+  },
+  "voWifiSessions": {
+    "source": "Sessions",
+    "text": "الجلسات"
+  },
+  "voWifiMessagesSubtitle": {
+    "source": "Messages on this SIM, with delivery updates from the network.",
+    "text": "الرسائل الموجودة على هذه الشريحة، مع تحديثات التسليم من الشبكة."
+  },
+  "voWifiNoMessagesFor": {
+    "source": "No messages for {number}",
+    "text": "لا توجد رسائل للرقم {number}"
+  },
+  "voWifiIdentityCount": {
+    "source": "{count, plural, =1{1 number} other{{count} numbers}}",
+    "text": "{count, plural, =1{رقم واحد} =2{رقمان} few{{count} أرقام} other{{count} رقم}}"
+  },
+  "voWifiCarrierServiceSms": {
+    "source": "Carrier service SMS",
+    "text": "رسالة خدمة من شركة الاتصالات"
+  },
+  "voWifiBinaryPayloadHidden": {
+    "source": "Binary content hidden",
+    "text": "المحتوى الثنائي مخفي"
+  },
+  "voWifiTapSenderToReply": {
+    "source": "Tap a sender to reply",
+    "text": "اضغط على المرسل للرد"
+  },
+  "voWifiRecipient": {
+    "source": "Recipient",
+    "text": "المستلم"
+  },
+  "voWifiRecipientFormat": {
+    "source": "Use the full number with + and country code, like {example}.",
+    "text": "استخدم الرقم الكامل مع علامة + ورمز الدولة، مثل {example}."
+  },
+  "voWifiRecipientInvalid": {
+    "source": "Enter the full number with + and country code, like {example}",
+    "text": "أدخل الرقم الكامل مع علامة + ورمز الدولة، مثل {example}"
+  },
+  "voWifiSelectSendingNumber": {
+    "source": "Choose the number to send from",
+    "text": "اختر الرقم المراد الإرسال منه"
+  },
+  "voWifiSelectSendingNumberHint": {
+    "source": "Phone numbers are listed first.",
+    "text": "تُعرض أرقام الهواتف أولاً."
+  },
+  "voWifiConnected": {
+    "source": "Connected",
+    "text": "متصل"
+  },
+  "voWifiRegistered": {
+    "source": "Registered",
+    "text": "مسجل"
+  },
+  "voWifiError": {
+    "source": "Error",
+    "text": "خطأ"
+  },
+  "voWifiSessionSummary": {
+    "source": "Ready for SMS over {reader} · ICCID {iccid}",
+    "text": "جاهز للرسائل النصية عبر {reader} · رقم ICCID {iccid}"
+  },
+  "voWifiAcceptedByNetwork": {
+    "source": "Message accepted by the network.",
+    "text": "تم قبول الرسالة من قِبل الشبكة."
+  },
+  "voWifiSubmissionFailed": {
+    "source": "The message could not be sent.",
+    "text": "تعذر إرسال الرسالة."
+  },
+  "voWifiSubmitReportReceived": {
+    "source": "Carrier submit report received.",
+    "text": "تم استلام تقرير الإرسال من شركة الاتصالات."
+  },
+  "voWifiUpdate": {
+    "source": "Update",
+    "text": "تحديث"
+  },
+  "voWifiDeliveryUpdate": {
+    "source": "Delivery update",
+    "text": "تحديث التسليم"
+  },
+  "voWifiToRecipient": {
+    "source": "To {number}",
+    "text": "إلى {number}"
+  },
+  "voWifiSimStatus": {
+    "source": "SIM status {status}",
+    "text": "حالة الشريحة {status}"
+  },
+  "adbBridgeTitle": {
+    "source": "Connect using computer",
+    "text": "الاتصال باستخدام الكمبيوتر"
+  },
+  "adbBridgeSubtitle": {
+    "source": "Reach the card over a one-time ADB session — no root, no Shizuku",
+    "text": "الوصول إلى البطاقة عبر جلسة ADB لمرة واحدة — بدون روت، وبدون Shizuku"
+  },
+  "adbBridgeDescription": {
+    "source": "Opening a channel to the card needs a caller the system trusts, which the app is not. The shell user is, and a computer can start a helper as shell over ADB.\n\nWith the phone plugged in and USB debugging on, open the connection, copy the command, and run it on the computer while the timer is going. Keep that terminal open — closing it ends the session. Reconnect after a reboot or an app update.",
+    "text": "يتطلب فتح قناة للبطاقة جهة اتصال يثق بها النظام، وهو ما لا يتوفر للتطبيق مباشرة. لكن مستخدم shell يملك هذه الثقة، ويمكن للكمبيوتر تشغيل أداة مساعدة بصلاحية shell عبر ADB.\n\nأثناء توصيل الهاتف وتفعيل تصحيح أخطاء USB، افتح الاتصال وانسخ الأمر وشغّله على الكمبيوتر قبل انتهاء المؤقت. أبقِ نافذة الأوامر مفتوحة — فإغلاقها ينهي الجلسة. أعد الاتصال بعد إعادة تشغيل الهاتف أو تحديث التطبيق."
+  },
+  "adbBridgeStart": {
+    "source": "Start connection",
+    "text": "بدء الاتصال"
+  },
+  "adbBridgeRestart": {
+    "source": "Start connection again",
+    "text": "إعادة بدء الاتصال"
+  },
+  "adbBridgeDisconnect": {
+    "source": "Disconnect",
+    "text": "قطع الاتصال"
+  },
+  "adbBridgeCopy": {
+    "source": "Copy ADB command",
+    "text": "نسخ أمر ADB"
+  },
+  "adbBridgeCopied": {
+    "source": "Command copied",
+    "text": "تم نسخ الأمر"
+  },
+  "adbBridgeConnected": {
+    "source": "Connected",
+    "text": "متصل"
+  },
+  "adbBridgeWaiting": {
+    "source": "Waiting for the computer…",
+    "text": "في انتظار الكمبيوتر…"
+  },
+  "adbBridgeDisconnected": {
+    "source": "Not connected",
+    "text": "غير متصل"
+  },
+  "adbBridgeWindow": {
+    "source": "Run the command within {seconds}s.",
+    "text": "شغّل الأمر خلال {seconds} ثانية."
+  },
+  "seHalReaderTitle": {
+    "source": "SE HAL (direct access)",
+    "text": "واجهة SE HAL (وصول مباشر)"
+  },
+  "seHalReaderSubtitle": {
+    "source": "SIM cards and built-in eSIMs through the Secure Element HAL (requires Shizuku)",
+    "text": "بطاقات SIM وشرائح eSIM المدمجة عبر واجهة Secure Element HAL (يتطلب Shizuku)"
+  },
+  "seHalAdvancedSettings": {
+    "source": "SE HAL advanced settings",
+    "text": "إعدادات SE HAL المتقدمة"
+  },
+  "seHalBorrowSlot": {
+    "source": "SIM{slot}: borrow channel 1",
+    "text": "SIM{slot}: استعارة القناة 1"
+  },
+  "seHalBorrowHint": {
+    "source": "Off opens a new channel. Turn on only if channel 1 already has ISD-R selected.",
+    "text": "إيقاف التشغيل يفتح قناة جديدة. فعّل هذا الخيار فقط إذا كانت القناة 1 قد اختارت ISD-R بالفعل."
+  },
+  "seHalBorrowTitle": {
+    "source": "Borrow channel 1?",
+    "text": "استعارة القناة 1؟"
+  },
+  "seHalBorrowWarning": {
+    "source": "Turn this on only if channel 1 on SIM{slot} has ISD-R selected right now; commands sent to another application can have unpredictable effects. Turn it off again after changing the card.",
+    "text": "فعّل هذا الخيار فقط إذا كانت القناة 1 في SIM{slot} قد اختارت ISD-R الآن؛ إرسال أوامر إلى تطبيق آخر قد يسبب آثارًا غير متوقعة. أوقف تشغيله مرة أخرى بعد تغيير البطاقة."
+  },
+  "seHalBorrowConfirm": {
+    "source": "Borrow",
+    "text": "استعارة"
+  },
+  "seHalDownloadTitle": {
+    "source": "SE HAL: experimental download",
+    "text": "SE HAL: تنزيل تجريبي"
+  },
+  "seHalInstallWarning": {
+    "source": "This installs the profile and keeps the existing ones. Do not use another LPA or remove the SIM until it finishes. If it fails, check the profile list before using the activation code again.",
+    "text": "سيؤدي هذا إلى تثبيت الشريحة مع الاحتفاظ بالشرائح الحالية. لا تستخدم تطبيق LPA آخر ولا تُخرج شريحة SIM حتى يكتمل التثبيت. إذا فشل، تحقق من قائمة الشرائح قبل استخدام رمز التفعيل مرة أخرى."
+  },
+  "seHalPreviewWarning": {
+    "source": "The preview talks to the server and the card but installs nothing; you confirm again before installing. Do not use another LPA meanwhile.",
+    "text": "تتواصل المعاينة مع الخادم والبطاقة دون تثبيت أي شيء؛ وستؤكد مرة أخرى قبل التثبيت. لا تستخدم تطبيق LPA آخر في هذه الأثناء."
+  },
+  "seHalAcceptInstall": {
+    "source": "Install",
+    "text": "تثبيت"
+  },
+  "seHalContinuePreview": {
+    "source": "Continue to preview",
+    "text": "متابعة إلى المعاينة"
+  },
+  "seHalDownloadUnusedQr": {
+    "source": "Download (unused QR only)",
+    "text": "تنزيل (لرموز QR غير المستخدمة فقط)"
+  },
+  "seHalReturnToEnable": {
+    "source": "Return to profiles to enable",
+    "text": "العودة إلى الشرائح للتفعيل"
+  },
+  "seHalSwitchTitle": {
+    "source": "SE HAL: enable profile",
+    "text": "SE HAL: تفعيل الشريحة"
+  },
+  "seHalDisableTitle": {
+    "source": "SE HAL: disable profile",
+    "text": "SE HAL: تعطيل الشريحة"
+  },
+  "seHalEnableWarning": {
+    "source": "The currently enabled profile will be disabled, and the connection may drop for a moment. If the result is unclear, restart the device and check before trying again.",
+    "text": "سيتم تعطيل الشريحة المفعلة حاليًا، وقد ينقطع الاتصال للحظة. إذا كانت النتيجة غير واضحة، أعد تشغيل الجهاز وتحقق قبل المحاولة مرة أخرى."
+  },
+  "seHalDisableWarning": {
+    "source": "Calls and data through this profile will stop. If the result is unclear, restart the device and check before trying again.",
+    "text": "ستتوقف المكالمات والبيانات عبر هذه الشريحة. إذا كانت النتيجة غير واضحة، أعد تشغيل الجهاز وتحقق قبل المحاولة مرة أخرى."
+  },
+  "seHalAcceptSwitch": {
+    "source": "Enable",
+    "text": "تفعيل"
+  },
+  "seHalAcceptDisable": {
+    "source": "Disable",
+    "text": "تعطيل"
+  },
+  "seHalStateChanged": {
+    "source": "Profile state changed. Restart the device if the connection does not come back.",
+    "text": "تغيرت حالة الشريحة. أعد تشغيل الجهاز إذا لم يعد الاتصال."
+  },
+  "seHalStateUnknown": {
+    "source": "SE HAL: {error}\nThe result is unknown. Refresh to check the profile state before trying again.",
+    "text": "SE HAL: {error}\nالنتيجة غير معروفة. حدّث للتحقق من حالة الشريحة قبل المحاولة مرة أخرى."
+  },
+  "seHalInstallNotVerified": {
+    "source": "SE HAL: the installation could not be confirmed. Check the profile list before using the activation code again.",
+    "text": "SE HAL: تعذر تأكيد التثبيت. تحقق من قائمة الشرائح قبل استخدام رمز التفعيل مرة أخرى."
+  },
+  "seHalDeleteUnknown": {
+    "source": "The deletion could not be confirmed: {error}\nRefresh the profile list to check.",
+    "text": "تعذر تأكيد الحذف: {error}\nحدّث قائمة الشرائح للتحقق."
+  },
+  "pluginEsimCcRewards": {
+    "source": "eSIM.cc Rewards",
+    "text": "مكافآت eSIM.cc"
+  },
+  "pluginEsimCcPortal": {
+    "source": "eSIM.cc Portal",
+    "text": "بوابة eSIM.cc"
+  },
+  "pluginEsimGgProfile": {
+    "source": "eSIM.gg Profile",
+    "text": "شريحة eSIM.gg"
+  },
+  "pluginEsimGgPortal": {
+    "source": "eSIM.gg Portal",
+    "text": "بوابة eSIM.gg"
+  },
+  "pluginEsimGgWelcome": {
+    "source": "Welcome to eSIM.gg Portal",
+    "text": "مرحبًا بك في بوابة eSIM.gg"
+  },
+  "pluginVisitWebsite": {
+    "source": "Visit Website",
+    "text": "زيارة الموقع الإلكتروني"
+  },
+  "omapiEuiccDetectedTitle": {
+    "source": "Keep this eUICC available",
+    "text": "أبقِ بطاقة eUICC هذه متاحة"
+  },
+  "omapiEuiccSystemDisableWarning": {
+    "source": "Disabling this SIM/eSIM slot in Android system settings may stop OMAPI from detecting it. Enable or switch profiles in this app instead. If the slot is already disabled, re-enable it in system settings and refresh the reader list.",
+    "text": "قد يؤدي تعطيل منفذ SIM/eSIM هذا في إعدادات نظام أندرويد إلى منع OMAPI من اكتشافه. قم بتفعيل الشرائح أو تبديلها في هذا التطبيق بدلاً من ذلك. إذا كان المنفذ معطلاً بالفعل، فأعد تمكينه في إعدادات النظام وحدّث قائمة القارئات."
+  },
+  "deleteNotificationHistoryEntry": {
+    "source": "Delete local history entry",
+    "text": "حذف إدخال السجل المحلي"
+  },
+  "sendErrorReport": {
+    "source": "Send report",
+    "text": "إرسال تقرير"
+  },
+  "sendErrorReportTitle": {
+    "source": "Send error report?",
+    "text": "إرسال تقرير بالخطأ؟"
+  },
+  "sendErrorReportMessage": {
+    "source": "This sends the error, your device model and the app's recent log to the developers for review. The log can include your eSIM's EID and profile ICCIDs.",
+    "text": "يرسل هذا التقرير الخطأ وطراز جهازك وسجل التطبيق الأخير إلى المطورين للمراجعة. قد يتضمن السجل رقم EID لبطاقة eSIM وأرقام ICCID للشرائح."
+  },
+  "errorReportSent": {
+    "source": "Report sent. Reference: {reference}",
+    "text": "تم إرسال التقرير. المرجع: {reference}"
+  },
+  "errorReportFailed": {
+    "source": "Couldn't send the report. Check your connection and try again.",
+    "text": "تعذر إرسال التقرير. تحقق من اتصالك وحاول مرة أخرى."
+  },
+  "linklanPasswordHint": {
+    "source": "6-digit card password (default: last six digits of the EID)",
+    "text": "كلمة مرور البطاقة المكونة من 6 أرقام (الافتراضية: آخر ستة أرقام من EID)"
+  },
+  "omapiSwitchOutcomeUnknown": {
+    "source": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.",
+    "text": "أعادت الشريحة التحميل أثناء تبديل الملف التعريفي وتعذرت قراءة النتيجة. ربما تم التبديل بالفعل؛ حدّث قائمة الشرائح قبل المحاولة مرة أخرى."
+  },
+  "scanQrCodeButton": {
+    "source": "Scan QR code",
+    "text": "مسح رمز QR"
+  },
+  "chooseQrPicture": {
+    "source": "Choose a picture",
+    "text": "اختيار صورة"
+  },
+  "pasteActivationCode": {
+    "source": "Paste code",
+    "text": "لصق الرمز"
+  },
+  "enterServerDetails": {
+    "source": "Enter the details by hand",
+    "text": "إدخال التفاصيل يدويًا"
+  },
+  "notAnEsimCode": {
+    "source": "That QR code isn't for an eSIM. Look for the one from your mobile provider.",
+    "text": "رمز QR هذا ليس مخصصًا لشريحة eSIM. ابحث عن الرمز الذي قدمه لك مشغل شبكة الجوال."
+  },
+  "clearServerOid": {
+    "source": "Remove the server ID",
+    "text": "إزالة معرّف الخادم (OID)"
+  },
+  "usePresetServer": {
+    "source": "My provider said no code is needed",
+    "text": "أخبرني مزود الخدمة أنه لا حاجة لرمز"
+  },
+  "usePresetServerSubtitle": {
+    "source": "Look for an eSIM on {server}, the server stored on this card.",
+    "text": "البحث عن شريحة eSIM على {server}، الخادم المخزن على هذه البطاقة."
+  },
+  "restrictionsTitle": {
+    "source": "Limits set by this provider",
+    "text": "القيود التي وضعها مزود الخدمة هذا"
+  },
+  "restrictionCannotDisable": {
+    "source": "Once turned on, this eSIM can't be turned off. You won't be able to switch to another eSIM on this card.",
+    "text": "بمجرد تفعيل شريحة eSIM هذه، لا يمكن إيقاف تشغيلها. لن تتمكن من التبديل إلى شريحة eSIM أخرى على هذه البطاقة."
+  },
+  "restrictionCannotDelete": {
+    "source": "This eSIM can't be deleted from the card.",
+    "text": "لا يمكن حذف شريحة eSIM هذه من البطاقة."
+  },
+  "restrictionsAccept": {
+    "source": "I understand and still want this eSIM",
+    "text": "أفهم ذلك وما زلت أريد شريحة eSIM هذه"
+  },
+  "restrictionsAcceptFirst": {
+    "source": "Accept the provider's limits first",
+    "text": "اقبل قيود مزود الخدمة أولاً"
+  },
+  "restrictionsNotAllowed": {
+    "source": "This eSIM comes with limits that your card doesn't allow this provider to set, so it can't be installed. Ask your provider for an eSIM without them.",
+    "text": "تأتي شريحة eSIM هذه بقيود لا تسمح بطاقتك لمزود الخدمة هذا بفرضها، لذا لا يمكن تثبيتها. اطلب من مزود الخدمة شريحة eSIM بدون هذه القيود."
+  },
+  "serverIdentityMismatch": {
+    "source": "The server that answered is not the one named in your activation code. Nothing was downloaded. Check the code with your provider.",
+    "text": "الخادم الذي استجاب ليس الخادم المذكور في رمز التفعيل الخاص بك. لم يتم تنزيل أي شيء. تحقق من الرمز مع مزود الخدمة."
+  },
+  "downloadDeclined": {
+    "source": "You didn't accept the provider's limits, so the eSIM was not added.",
+    "text": "لم تقبل قيود مزود الخدمة، لذا لم تتم إضافة شريحة eSIM."
+  },
+  "technicalDetails": {
+    "source": "Technical details",
+    "text": "التفاصيل التقنية"
+  },
+  "copyDetails": {
+    "source": "Copy details",
+    "text": "نسخ التفاصيل"
+  },
+  "copiedToClipboardShort": {
+    "source": "Copied",
+    "text": "تم النسخ"
+  },
+  "errorCodeRefused": {
+    "source": "Your provider didn't accept this code. It may have been used already, expired or been mistyped. Ask your provider for a new one.",
+    "text": "لم يقبل مزود الخدمة هذا الرمز. ربما تم استخدامه بالفعل أو انتهت صلاحيته أو أُدخل بشكل خاطئ. اطلب رمزًا جديدًا من مزود الخدمة."
+  },
+  "errorNothingWaiting": {
+    "source": "That server has no eSIM waiting for this card. Ask your provider for a QR code or an activation code.",
+    "text": "لا توجد شريحة eSIM بانتظار هذه البطاقة على ذلك الخادم. اطلب من مزود الخدمة رمز QR أو رمز تفعيل."
+  },
+  "errorWrongCard": {
+    "source": "This eSIM is reserved for a different card. Ask your provider to issue it for this one.",
+    "text": "شريحة eSIM هذه محجوزة لبطاقة مختلفة. اطلب من مزود الخدمة إصدارها لهذه البطاقة."
+  },
+  "errorConfirmationCodeWrong": {
+    "source": "The confirmation code is wrong. Check it with your provider and try again.",
+    "text": "رمز التأكيد غير صحيح. تحقق منه مع مزود الخدمة وحاول مرة أخرى."
+  },
+  "errorTooManyTries": {
+    "source": "This code has been tried too many times and no longer works. Ask your provider for a new one.",
+    "text": "تمت تجربة هذا الرمز مرات عديدة جدًا ولم يعد يعمل. اطلب رمزًا جديدًا من مزود الخدمة."
+  },
+  "errorCodeExpired": {
+    "source": "This code has expired. Ask your provider for a new one.",
+    "text": "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا من مزود الخدمة."
+  },
+  "errorNotReleased": {
+    "source": "Your provider hasn't released this eSIM yet. Try again later, or contact them.",
+    "text": "لم يُصدر مزود الخدمة شريحة eSIM هذه بعد. حاول مرة أخرى لاحقًا، أو تواصل معهم."
+  },
+  "errorCardNotAccepted": {
+    "source": "Your provider doesn't accept this kind of card. Ask them whether they support removable eSIM cards.",
+    "text": "لا يقبل مزود الخدمة هذا النوع من البطاقات. اسألهم عما إذا كانوا يدعمون بطاقات eSIM القابلة للإزالة."
+  },
+  "errorProviderRefused": {
+    "source": "Your provider's server refused the request. Try again later, or contact your provider.",
+    "text": "رفض خادم مزود الخدمة الطلب. حاول مرة أخرى لاحقًا، أو تواصل مع مزود الخدمة."
+  },
+  "errorProviderUnreachable": {
+    "source": "Couldn't reach your provider's server. Check your internet connection and try again.",
+    "text": "تعذر الوصول إلى خادم مزود الخدمة. تحقق من اتصالك بالإنترنت وحاول مرة أخرى."
+  },
+  "errorCardFull": {
+    "source": "There isn't enough space on the card. Delete an eSIM you no longer need, then try again.",
+    "text": "لا توجد مساحة كافية على البطاقة. احذف شريحة eSIM لم تعد بحاجة إليها، ثم حاول مرة أخرى."
+  },
+  "errorAlreadyInstalled": {
+    "source": "This eSIM is already on the card.",
+    "text": "شريحة eSIM هذه مثبتة بالفعل على البطاقة."
+  },
+  "errorInstallInterrupted": {
+    "source": "The installation was interrupted. Keep the card connected and try again.",
+    "text": "انقطع التثبيت. أبقِ البطاقة متصلة وحاول مرة أخرى."
+  },
+  "errorSomethingWrong": {
+    "source": "Something went wrong. Try again.",
+    "text": "حدث خطأ ما. حاول مرة أخرى."
+  },
+  "networkCode": {
+    "source": "Network code",
+    "text": "رمز الشبكة"
+  },
+  "cardInformation": {
+    "source": "Card information",
+    "text": "معلومات البطاقة"
+  },
+  "noCardReplugHint": {
+    "source": "If you changed the card and it isn't found, unplug the reader and plug it in again.",
+    "text": "إذا قمت بتغيير البطاقة ولم يتم العثور عليها، فافصل القارئ وأعد توصيله مرة أخرى."
+  },
+  "profileSwitchLabel": {
+    "source": "{name}, turn on or off",
+    "text": "{name}، تشغيل أو إيقاف"
+  },
+  "identifiersShowAll": {
+    "source": "Show all",
+    "text": "إظهار الكل"
+  },
+  "identifiersMask": {
+    "source": "Mask as configured",
+    "text": "إخفاء جزئي حسب الإعدادات"
+  },
+  "identifiersHideAll": {
+    "source": "Hide all",
+    "text": "إخفاء الكل"
+  },
+  "redactionTitle": {
+    "source": "Redaction",
+    "text": "التعتيم (إخفاء البيانات)"
+  },
+  "redactionSubtitle": {
+    "source": "Control what the app shows on screen",
+    "text": "التحكم فيما يعرضه التطبيق على الشاشة"
+  },
+  "redactionIdentifiers": {
+    "source": "Identifiers",
+    "text": "المعرّفات"
+  },
+  "redactionFirst": {
+    "source": "First {count}",
+    "text": "أول {count}"
+  },
+  "redactionMiddle": {
+    "source": "Mid {count}",
+    "text": "وسط {count}"
+  },
+  "redactionLast": {
+    "source": "Last {count}",
+    "text": "آخر {count}"
+  },
+  "redactionProfileContent": {
+    "source": "Profile content",
+    "text": "محتوى الشريحة"
+  },
+  "redactionFakeProfile": {
+    "source": "Fake profile",
+    "text": "شريحة وهمية"
+  },
+  "redactionUseFakeProfile": {
+    "source": "Use fake local profile",
+    "text": "استخدام شريحة محلية وهمية"
+  },
+  "redactionNone": {
+    "source": "No redaction",
+    "text": "بدون تعتيم"
+  },
+  "redactionNickname": {
+    "source": "Nickname",
+    "text": "الاسم المستعار"
+  },
+  "redactionPhoneNumbers": {
+    "source": "Redact phone numbers",
+    "text": "إخفاء أرقام الهواتف"
+  },
+  "redactionHideNickname": {
+    "source": "Don't show nickname",
+    "text": "عدم إظهار الاسم المستعار"
+  },
+  "redactionCarrier": {
+    "source": "Redact carrier",
+    "text": "إخفاء شركة الاتصالات"
+  },
+  "redactionCountryOnly": {
+    "source": "Display country only",
+    "text": "عرض الدولة فقط"
+  },
+  "redactionTags": {
+    "source": "Tags",
+    "text": "الوسوم"
+  },
+  "redactionHideTags": {
+    "source": "Hide tags",
+    "text": "إخفاء الوسوم"
+  },
+  "redactionIcon": {
+    "source": "Icon",
+    "text": "الأيقونة"
+  },
+  "redactionHideIcon": {
+    "source": "Hide icon",
+    "text": "إخفاء الأيقونة"
+  },
+  "redactionRandomIcon": {
+    "source": "Use random icon",
+    "text": "استخدام أيقونة عشوائية"
+  },
+  "cloudSubtitle": {
+    "source": "Help improve compatibility and size prediction",
+    "text": "المساعدة في تحسين التوافق وتقدير الحجم"
+  },
+  "cloudStatistics": {
+    "source": "Statistics collection",
+    "text": "جمع الإحصائيات"
+  },
+  "cloudExplanation": {
+    "source": "Nekoko Cloud collects anonymized installation statistics to better predict profile sizes and compatibility issues. Only installation data is collected, without personal information. Size prediction is not available when this is turned off.",
+    "text": "تجمع سحابة Nekoko إحصائيات تثبيت مجهولة الهوية للتنبؤ بشكل أفضل بأحجام الشرائح ومشكلات التوافق. يتم جمع بيانات التثبيت فقط، دون أي معلومات شخصية. لن يتوفر تقدير الحجم عند إيقاف تشغيل هذا الخيار."
+  },
+  "cloudEnable": {
+    "source": "Enable Nekoko Cloud",
+    "text": "تمكين سحابة Nekoko"
+  },
+  "cloudEnableSubtitle": {
+    "source": "Contribute to database improvement",
+    "text": "المساهمة في تحسين قاعدة البيانات"
+  },
+  "cloudEstimateSize": {
+    "source": "Estimate profile size",
+    "text": "تقدير حجم الشريحة"
+  },
+  "cloudEstimateSizeSubtitle": {
+    "source": "Predict storage usage for installed profiles",
+    "text": "التنبؤ باستخدام التخزين للشرائح المثبتة"
+  },
+  "clearIconCache": {
+    "source": "Clear icon cache",
+    "text": "مسح ذاكرة التخزين المؤقت للأيقونات"
+  },
+  "clearIconCacheSubtitle": {
+    "source": "Remove all cached operator icons",
+    "text": "إزالة جميع أيقونات المشغلين المخزنة مؤقتًا"
+  },
+  "clearIconCacheConfirmation": {
+    "source": "This removes all cached operator icons. They are downloaded again when needed.",
+    "text": "سيؤدي هذا إلى إزالة جميع أيقونات المشغلين المخزنة مؤقتًا، وسيتم تنزيلها مرة أخرى عند الحاجة."
+  },
+  "clearAction": {
+    "source": "Clear",
+    "text": "مسح"
+  },
+  "iconCacheCleared": {
+    "source": "Icon cache cleared",
+    "text": "تم مسح ذاكرة التخزين المؤقت للأيقونات"
+  },
+  "iconCacheClearFailed": {
+    "source": "Couldn't clear the icon cache: {error}",
+    "text": "تعذر مسح ذاكرة التخزين المؤقت للأيقونات: {error}"
+  },
+  "notificationPermission": {
+    "source": "Notification permission",
+    "text": "إذن الإشعارات"
+  },
+  "defaultPasswordSaved": {
+    "source": "Default password saved",
+    "text": "تم حفظ كلمة المرور الافتراضية"
+  },
+  "databaseFileNotFound": {
+    "source": "Database file not found.",
+    "text": "ملف قاعدة البيانات غير موجود."
+  },
+  "databaseFolderNotFound": {
+    "source": "Database folder not found.",
+    "text": "مجلد قاعدة البيانات غير موجود."
+  },
+  "databaseFolderOpenFailed": {
+    "source": "Couldn't open the database folder: {error}",
+    "text": "تعذر فتح مجلد قاعدة البيانات: {error}"
+  },
+  "tagsLoadFailed": {
+    "source": "Couldn't load tags: {error}",
+    "text": "تعذر تحميل الوسوم: {error}"
+  },
+  "toggleTorch": {
+    "source": "Turn the light on or off",
+    "text": "تشغيل أو إيقاف الفلاش"
+  },
+  "resetToDefault": {
+    "source": "Reset to default",
+    "text": "إعادة التعيين إلى الافتراضي"
+  },
+  "clearSearch": {
+    "source": "Clear search",
+    "text": "مسح البحث"
+  },
+  "deleteReminder": {
+    "source": "Delete reminder",
+    "text": "حذف التذكير"
+  },
+  "readerWebBluetooth": {
+    "source": "Through your browser",
+    "text": "عبر متصفحك"
+  },
+  "readerBluetooth": {
+    "source": "Wireless card reader",
+    "text": "قارئ بطاقات لاسلكي"
+  },
+  "readerUsbConnect": {
+    "source": "Connect USB reader",
+    "text": "توصيل قارئ USB"
+  },
+  "readerUsbConnectSubtitle": {
+    "source": "Through your browser (SCRP readers)",
+    "text": "عبر متصفحك (قارئات SCRP)"
+  },
+  "readerExtensionSubtitle": {
+    "source": "For other USB card readers",
+    "text": "لقارئات البطاقات الذكية USB الأخرى"
+  },
+  "readerRemoteSubtitle": {
+    "source": "A card reader on another device",
+    "text": "قارئ بطاقات على جهاز آخر"
+  },
+  "errorBluetoothLost": {
+    "source": "The Bluetooth card reader isn't responding. Turn it on, keep it close and try again.",
+    "text": "قارئ البطاقات عبر البلوتوث لا يستجيب. قم بتشغيله وأبقه قريبًا وحاول مرة أخرى."
+  },
+  "copyAddress": {
+    "source": "Copy address",
+    "text": "نسخ العنوان"
+  },
+  "showOrHidePassword": {
+    "source": "Show or hide password",
+    "text": "إظهار أو إخفاء كلمة المرور"
+  },
+  "addAidTooltip": {
+    "source": "Add AID",
+    "text": "إضافة AID"
+  }
+}
