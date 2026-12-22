@@ -119,6 +119,7 @@ class _AidSettingsPageState extends State<AidSettingsPage> {
                 ),
                 const SizedBox(width: 8),
                 IconButton(
+                  tooltip: AppLocalizations.of(context)!.addAidTooltip,
                   onPressed: _addAid,
                   icon: const Icon(Icons.add_circle, size: 28),
                   color: theme.colorScheme.primary,
@@ -171,6 +172,7 @@ class _AidSettingsPageState extends State<AidSettingsPage> {
                         );
                       },
                       trailing: IconButton(
+                        tooltip: AppLocalizations.of(context)!.remove,
                         icon: const Icon(Icons.delete_outline),
                         onPressed: () => _removeAid(index),
                         color: AppTheme.onSurfaceSubtle(context),

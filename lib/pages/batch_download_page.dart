@@ -25,6 +25,9 @@ import 'package:file_picker/file_picker.dart';
 import '../services/profile_size_prediction_service.dart';
 import '../plugins/plugin_base.dart';
 import '../plugins/plugin_manager.dart';
+import '../logic/download_checks.dart';
+import '../utils/friendly_error.dart';
+import '../widgets/restriction_notice.dart';
 
 class BatchDownloadItem {
   final String lpa;
@@ -34,6 +37,9 @@ class BatchDownloadItem {
   bool isSuccess = false;
   bool isError = false;
   String? message;
+
+  /// The original error text, for the exported results.
+  String? errorDetails;
 
   BatchDownloadItem({required this.lpa});
 }
@@ -195,7 +201,11 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
         setState(() {
           _items[i].status = 'Error';
           _items[i].isError = true;
-          _items[i].message = e.toString();
+          _items[i].errorDetails = e.toString();
+          _items[i].message = FriendlyError.from(
+            e,
+            AppLocalizations.of(context)!,
+          ).message;
         });
 
         // Reporting failure happens inside _downloadSingle or via specialized handler soon
@@ -395,6 +405,8 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       final serverCert = base64Decode(initAuthResp['serverCertificate']);
       final txnId = initAuthResp['transactionId'] as String;
 
+      verifyServerOid(serverCert, ac.smdpOid);
+
       session.processInitiateAuthenticationResponse(
         'Executed-Success',
         txnId,
@@ -449,12 +461,54 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
           'Executed-Success',
           authClientResponse,
         );
+        await _acceptRestrictions(ac, txnId, metadata, channel, authServerResp);
         return _AuthResult(session, initialFree, authBefore, info1Bytes);
       } else {
         throw Exception("No profile metadata returned.");
       }
     } finally {
       await channel.close();
+    }
+  }
+
+  /// Checks the profile's policy rules and asks the user to accept them.
+  /// Ends the session and throws when either says no.
+  Future<void> _acceptRestrictions(
+    ActivationCode ac,
+    String transactionId,
+    StoreMetadataRequest metadata,
+    Channel channel,
+    AuthenticateResponseOk card,
+  ) async {
+    Future<void> cancel(CancelSessionReason reason) => cancelDownloadSession(
+      manager: widget.profileManager,
+      channel: channel,
+      smdpAddress: ac.smdpAddress,
+      transactionId: transactionId,
+      reason: reason,
+    );
+    try {
+      final restrictions = await checkProfilePolicy(
+        manager: widget.profileManager,
+        channel: channel,
+        metadata: metadata,
+        forbidden: card.euiccSigned1?.euiccInfo2?.forbiddenProfilePolicyRules,
+      );
+      if (!restrictions.any) return;
+      final accepted =
+          mounted &&
+          await confirmRestrictions(
+            context,
+            restrictions,
+            profileName: metadata.profileName,
+          );
+      if (!accepted) {
+        await cancel(CancelSessionReason.endUserRejection);
+        throw RestrictionsDeclinedException(restrictions);
+      }
+    } on ProfileNotAllowedException {
+      await cancel(CancelSessionReason.pprNotAllowed);
+      rethrow;
     }
   }
 
@@ -705,7 +759,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
     for (int i = 0; i < _items.length; i++) {
       final item = _items[i];
       csv.writeln(
-        "${i + 1},\"${item.lpa}\",\"${item.status}${item.message != null ? ': ${item.message}' : ''}\",\"${item.iccid ?? ''}\",${item.size ?? ''}",
+        "${i + 1},\"${item.lpa}\",\"${item.status}${item.message != null ? ': ${item.errorDetails ?? item.message}' : ''}\",\"${item.iccid ?? ''}\",${item.size ?? ''}",
       );
     }
 

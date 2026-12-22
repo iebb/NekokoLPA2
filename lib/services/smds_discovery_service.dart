@@ -8,7 +8,7 @@ import '../logic/profile_download_session.dart';
 import '../logic/profile_manager.dart';
 import 'es9plus_service.dart';
 
-/// The GSMA root SM-DS, used when the eUICC has no configured discovery server.
+/// The GSMA root SM-DS, asked in addition to the one configured on the card.
 const String kRootSmdsAddress = 'lpa.ds.gsma.com';
 
 /// A profile-availability event discovered from an SM-DS (ES11), pointing at the
@@ -44,6 +44,45 @@ class SmdsDiscoveryService {
     required this.adapter,
     required this.reader,
   });
+
+  /// Asks the card's own discovery server, then the GSMA root when that is a
+  /// different one: many cards are delivered with a test server configured,
+  /// where no operator registers anything. Fails only when no server answered.
+  Future<List<DiscoveredEvent>> discoverAll({Uint8List? imei}) async {
+    await adapter.connect(reader);
+    String? configured;
+    try {
+      configured = (await manager.getEuiccConfiguredData()).rootDsAddress;
+    } catch (e) {
+      _log.warning('The configured SM-DS could not be read: $e');
+    }
+
+    final found = <String, DiscoveredEvent>{};
+    Object? failure;
+    StackTrace? failureTrace;
+    var answered = false;
+    for (final host in smdsHosts(configured)) {
+      try {
+        for (final event in await discover(smdsAddress: host, imei: imei)) {
+          found[event.activationCode] = event;
+        }
+        answered = true;
+      } catch (e, stackTrace) {
+        _log.warning('Discovery at $host failed: $e');
+        failure = e;
+        failureTrace = stackTrace;
+      }
+    }
+    if (!answered) Error.throwWithStackTrace(failure!, failureTrace!);
+    return found.values.toList();
+  }
+
+  /// The servers to ask, given the address configured on the card.
+  static List<String> smdsHosts(String? configured) => {
+    if (configured != null && configured.trim().isNotEmpty)
+      _hostOf(configured).toLowerCase(),
+    kRootSmdsAddress,
+  }.toList();
 
   /// Discovers pending profile events from [smdsAddress] (host only, e.g.
   /// `lpa.ds.gsma.com`). [imei] is the target device IMEI (BCD bytes).
@@ -136,7 +175,7 @@ class SmdsDiscoveryService {
     return out;
   }
 
-  String _hostOf(String address) {
+  static String _hostOf(String address) {
     var a = address.trim();
     if (!a.contains('://')) a = 'https://$a';
     final uri = Uri.tryParse(a);

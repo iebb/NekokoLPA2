@@ -38,7 +38,10 @@ import '../utils/zxing_decoder.dart' if (dart.library.js_interop) '../utils/zxin
 import '../widgets/lpa_text_editing_controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../services/profile_size_prediction_service.dart';
-import '../utils/error_codes.dart';
+import '../utils/friendly_error.dart';
+import '../logic/download_checks.dart';
+import '../widgets/common/error_details.dart';
+import '../widgets/restriction_notice.dart';
 import '../plugins/plugin_base.dart';
 import '../plugins/plugin_manager.dart';
 
@@ -51,6 +54,9 @@ class DownloadProfilePage extends StatefulWidget {
   final String? initialCode;
   final bool autoStart;
 
+  /// The SM-DP+ stored on the card, for a download without an activation code.
+  final String? defaultSmdpAddress;
+
   const DownloadProfilePage({
     super.key,
     required this.profileManager,
@@ -58,6 +64,7 @@ class DownloadProfilePage extends StatefulWidget {
     required this.reader,
     this.initialCode,
     this.autoStart = false,
+    this.defaultSmdpAddress,
   });
 
   @override
@@ -75,13 +82,18 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
   bool _isLoading = false;
   bool _isFinished = false;
   String? _statusMessage;
-  String? _error;
+  FriendlyError? _error;
   StoreMetadataRequest? _metadata;
   ProfileDownloadSession? _session;
   String? _installedIccid;
   String? _actualConfirmationCode;
   bool _showCcInput = false;
   bool _showValidationErrors = false;
+  bool _showManualEntry = false;
+
+  /// What the profile's policy rules take away, and whether the user agreed.
+  ProfileRestrictions _restrictions = ProfileRestrictions.none;
+  bool _restrictionsAccepted = false;
   final Set<String> _touchedFields = {};
   
   final FocusNode _fullFocusNode = FocusNode();
@@ -125,23 +137,23 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
   /// Waits for background card work that is already running to finish.
   ///
   /// Claiming the foreground session stops new background passes starting, but
-  /// one already in flight spends seconds on the network between its card
-  /// reads and still owns a logical channel. Opening ours alongside it gives
-  /// two sessions on one adapter, and whichever finishes first closes the
-  /// channel under the other -- the card answers 6881.
+  /// one that is reading or removing notifications still owns a logical
+  /// channel. Opening ours alongside it gives two sessions on one adapter, and
+  /// whichever finishes first closes the channel under the other -- the card
+  /// answers 6881. A pass that is only sending holds no channel.
   ///
   /// Bounded: if the flag were ever left set, a download must still proceed
   /// rather than hang.
   Future<void> _waitForBackgroundCardWork() async {
     final service = NotificationService();
-    if (!service.isProcessing.value) return;
+    if (!service.isUsingCard.value) return;
 
     _log.info('Waiting for background notification processing to release the card');
     final deadline = DateTime.now().add(const Duration(seconds: 20));
-    while (service.isProcessing.value && DateTime.now().isBefore(deadline)) {
+    while (service.isUsingCard.value && DateTime.now().isBefore(deadline)) {
       await Future.delayed(const Duration(milliseconds: 100));
     }
-    if (service.isProcessing.value) {
+    if (service.isUsingCard.value) {
       _log.warning('Background card work still running; continuing anyway');
     } else {
       _log.info('Background card work finished; taking the card');
@@ -179,14 +191,11 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
   void _onFullCodeChanged() {
     if (_isInternalUpdating) return;
-    _touchedFields.add('full');
     _updateSplitFromFull();
   }
 
   void _onAddressOrMatchingIdChanged() {
     if (_isInternalUpdating) return;
-    _touchedFields.add('smdp');
-    _touchedFields.add('matchingId');
     _updateFullFromSplit();
   }
 
@@ -276,7 +285,12 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     if (!_showValidationErrors && !_touchedFields.contains('smdp')) return null;
     final l10n = AppLocalizations.of(context)!;
     final val = _smdpController.text.trim();
-    if (val.isEmpty) return l10n.smdpAddressRequired;
+    // An empty form is reported once, at the activation code.
+    if (val.isEmpty) {
+      return _showValidationErrors && _matchingIdController.text.isNotEmpty
+          ? l10n.smdpAddressRequired
+          : null;
+    }
     if (!ActivationCode.smdpFqdnPattern.hasMatch(val)) return l10n.invalidFqdnFormat;
     return null;
   }
@@ -300,7 +314,9 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     if (!_showValidationErrors && !_touchedFields.contains('full')) return null;
     final l10n = AppLocalizations.of(context)!;
     final code = _controller.text.trim();
-    if (code.isEmpty) return l10n.activationCodeRequired;
+    if (code.isEmpty) {
+      return _showValidationErrors ? l10n.activationCodeRequired : null;
+    }
     if (ActivationCode.parse(code) == null) return l10n.invalidLpaFormatGeneric;
     return null;
   }
@@ -484,7 +500,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
      
      if (ac == null) {
        if (mounted) {
-         setState(() => _error = AppLocalizations.of(context)!.invalidAcFormatDetailed);
+         setState(() => _error = FriendlyError(AppLocalizations.of(context)!.invalidAcFormatDetailed));
        }
        return null;
      }
@@ -607,6 +623,9 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
           final serverCert = _decodeEs9Base64(initAuthResp['serverCertificate'], 'serverCertificate');
           final txnId = initAuthResp['transactionId'] as String;
 
+          // Checked before the card opens a session with this server.
+          verifyServerOid(serverCert, ac.smdpOid);
+
           // Store transaction ID and server certificate in session
           session.processInitiateAuthenticationResponse(
             'Executed-Success',
@@ -670,8 +689,26 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                 }
                 final metadata = session.getProfileMetadata();
                 _log.info("Profile metadata: $metadata");
+
+                // The server and the card both hold the session from here on.
+                _sessionChannel = channel;
+                _pendingCancelTransactionIdHex = session.getTransactionIdHex();
+                _pendingCancelSmdpAddress = ac.smdpAddress;
+                final restrictions = await _checkRestrictions(
+                  metadata!,
+                  channel,
+                  authServerResp,
+                  retryingInstall: retryingInstall,
+                );
+                if (!mounted) {
+                  throw StateError('Download page disposed during authentication');
+                }
                 setState(() {
                   _metadata = metadata;
+                  if (!retryingInstall) {
+                    _restrictions = restrictions;
+                    _restrictionsAccepted = false;
+                  }
                   if (_metadata?.estimatedProfileSize != null && _metadata!.estimatedProfileSize! > 0) {
                     _predictedSize = _metadata!.estimatedProfileSize;
                   } else {
@@ -697,9 +734,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                   _isConfirmationCodeRequired = ccRequired;
                   _authServerResponse = authServerResp; // Store for preview
                   if (!retryingInstall) _isLoading = false;
-                  _sessionChannel = channel;
-                  _pendingCancelTransactionIdHex = session.getTransactionIdHex();
-                  _pendingCancelSmdpAddress = ac.smdpAddress;
                 });
               } else {
                 throw Exception("Client authentication failed");
@@ -720,30 +754,45 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
        if (mounted) {
          setState(() {
            _isLoading = false;
-           _error = (e is AppException) ? e.toString() : e.toString();
-           if (e is AppException) {
-              final local = AppLocalizations.of(context)!;
-              switch (e.code) {
-                 case AppErrorCode.ERROR_BLUETOOTH_TIMEOUT:
-                   _error = local.errorBluetoothTimeout;
-                   break;
-                 case AppErrorCode.ERROR_OMAPI_SECURITYEXCEPTION:
-                 case AppErrorCode.ERROR_OMAPI_PERMISSION_DENIED:
-                   _error = local.errorOmapiSecurity;
-                   break;
-                 case AppErrorCode.ERROR_APPLICATION_NOT_FOUND:
-                   _error = local.errorApplicationNotFound;
-                   break;
-                 default:
-                   if (e.message != null) _error = e.message;
-              }
-           }
+           _error = FriendlyError.from(
+             e,
+             AppLocalizations.of(context)!,
+             withoutCode: ac.matchingId.isEmpty,
+           );
          });
        }
      } finally {
        // Keep connection alive between transactions
      }
      return null;
+  }
+
+  /// Checks the profile's policy rules against the card, and against what the
+  /// user agreed to when this is a retry. Ends the session if they do not pass.
+  Future<ProfileRestrictions> _checkRestrictions(
+    StoreMetadataRequest metadata,
+    Channel channel,
+    AuthenticateResponseOk card, {
+    required bool retryingInstall,
+  }) async {
+    try {
+      final restrictions = await checkProfilePolicy(
+        manager: widget.profileManager,
+        channel: channel,
+        metadata: metadata,
+        forbidden: card.euiccSigned1?.euiccInfo2?.forbiddenProfilePolicyRules,
+      );
+      if (retryingInstall && !restrictions.isWithin(_restrictions)) {
+        throw RestrictionsDeclinedException(restrictions);
+      }
+      return restrictions;
+    } on ProfileNotAllowedException {
+      await _cancelRspSession(reason: CancelSessionReason.pprNotAllowed);
+      rethrow;
+    } on RestrictionsDeclinedException {
+      await _cancelRspSession(reason: CancelSessionReason.endUserRejection);
+      rethrow;
+    }
   }
 
   Future<void> _downloadProfile() async {
@@ -1171,13 +1220,13 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     final notifications = NotificationService();
     return ListenableBuilder(
       listenable: Listenable.merge([
-        notifications.isProcessing,
+        notifications.isUsingCard,
         notifications.isFetching,
       ]),
       builder: (context, _) => PopScope(
         canPop: !_isLoading &&
             !_isInternalUpdating &&
-            !notifications.isProcessing.value &&
+            !notifications.isUsingCard.value &&
             !notifications.isFetching.value,
         onPopInvokedWithResult: (didPop, _) {
           if (didPop || !mounted) return;
@@ -1271,7 +1320,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                ),
              ),
            const SizedBox(height: 24),
-           Text(isFetching ? AppLocalizations.of(context)!.loadingNotifications : (_statusMessage ?? AppLocalizations.of(context)!.processing), style: TextStyle(fontSize: 16, color: AppTheme.onSurface(context).withValues(alpha: 0.6))),
+           Text(isFetching ? AppLocalizations.of(context)!.loadingNotifications : (_statusMessage ?? AppLocalizations.of(context)!.processing), textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: AppTheme.onSurface(context).withValues(alpha: 0.6))),
          ],
        ),
     );
@@ -1280,6 +1329,9 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     Widget _buildInput(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final manualHasErrors =
+        _smdpErrorText != null || _matchingIdErrorText != null || _oidErrorText != null;
+    final showManual = _showManualEntry || manualHasErrors;
     return DropTarget(
       onDragDone: (detail) async {
         if (detail.files.isNotEmpty) {
@@ -1298,74 +1350,79 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                   Text(l10n.activationCodeTitle, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, letterSpacing: -0.5, color: theme.colorScheme.onSurface)),
                   const SizedBox(height: 12),
                   Text(l10n.activationCodeSubtitle, style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface.withValues(alpha: 0.6), height: 1.4)),
-                  const SizedBox(height: 32),
-                    TextField(
-                     controller: _controller,
-                     focusNode: _fullFocusNode,
-                     autofocus: true,
-                     maxLines: null,
-                     keyboardType: TextInputType.multiline,
-                     style: AppTheme.mono(TextStyle(color: theme.colorScheme.onSurface, fontWeight: FontWeight.w400)),
+                  const SizedBox(height: 24),
+                  if (!PlatformX.isWindows && !PlatformX.isLinux) ...[
+                    FilledButton.icon(
+                      onPressed: _scanQrCode,
+                      icon: const Icon(Icons.qr_code_scanner),
+                      label: Text(l10n.scanQrCodeButton),
+                      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  FilledButton.tonalIcon(
+                    onPressed: _choosePicture,
+                    icon: const Icon(Icons.image_outlined),
+                    label: Text(l10n.chooseQrPicture),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.tonalIcon(
+                    onPressed: _pasteCode,
+                    icon: const Icon(Icons.content_paste_outlined),
+                    label: Text(l10n.pasteActivationCode),
+                  ),
+                  const SizedBox(height: 24),
+                  TextField(
+                    controller: _controller,
+                    focusNode: _fullFocusNode,
+                    // On a phone the keyboard would cover the buttons above.
+                    autofocus: PlatformX.isDesktop,
+                    maxLines: null,
+                    keyboardType: TextInputType.multiline,
+                    style: AppTheme.mono(TextStyle(color: theme.colorScheme.onSurface, fontWeight: FontWeight.w400)),
                     decoration: InputDecoration(
                       labelText: l10n.fullActivationCodeLabel,
                       hintText: l10n.fullActivationCodeHint,
                       errorText: _fullErrorText,
+                      errorMaxLines: 3,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
                       ),
-                      suffixIcon: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            tooltip: l10n.pasteFromClipboardTooltip,
-                            icon: const Icon(Icons.content_paste_outlined),
-                            onPressed: () async {
-                              final data = await Clipboard.getData(Clipboard.kTextPlain);
-                              final text = data?.text;
-                              if (text != null && mounted) {
-                                // Paste only if it begins with LPA:1$
-                                if (text.startsWith('LPA:1\$')) {
-                                  _controller.text = text;
-                                } else {
-                                  setState(() => _error = l10n.invalidLpaClipboard);
-                                }
-                              }
-                            },
-                          ),
-                          IconButton(
-                            tooltip: l10n.selectFromGalleryTooltip,
-                            icon: const Icon(Icons.image_outlined),
-                            onPressed: () async {
-                                final result = await FilePicker.platform.pickFiles(type: FileType.image);
-                                if (result != null && result.files.single.path != null) {
-                                   await _handleImageFile(result.files.single.path!);
-                                }
-                            },
-                          ),
-                          if (!PlatformX.isWindows && !PlatformX.isLinux)
-                          IconButton(
-                            tooltip: l10n.scanQrCodeTooltip,
-                            icon: const Icon(Icons.qr_code_scanner),
-                            onPressed: () async {
-                              final code = await Navigator.push<String>(
-                                context,
-                                MaterialPageRoute(builder: (context) => const QrScannerPage()),
-                              );
-                              if (code != null && mounted) {
-                                _controller.text = code;
-                              }
-                            },
-                          ),
-                        ],
-                      ),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  if (_presetServer case final server?) ...[
+                    const SizedBox(height: 12),
+                    Card(
+                      margin: EdgeInsets.zero,
+                      child: ListTile(
+                        leading: const Icon(Icons.sim_card_download_outlined),
+                        title: Text(l10n.usePresetServer),
+                        subtitle: Text(l10n.usePresetServerSubtitle(server)),
+                        onTap: () {
+                          _controller.text = 'LPA:1\$$server\$';
+                          _startPreview();
+                        },
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: manualHasErrors
+                          ? null
+                          : () => setState(() => _showManualEntry = !_showManualEntry),
+                      icon: Icon(showManual ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+                      label: Text(l10n.enterServerDetails),
+                    ),
+                  ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (showManual) ...[
+                      const SizedBox(height: 8),
                       TextField(
                         controller: _smdpController,
                         focusNode: _smdpFocusNode,
@@ -1430,6 +1487,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                             ),
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                             suffixIcon: IconButton(
+                              tooltip: l10n.clearServerOid,
                               icon: const Icon(Icons.clear, size: 20),
                               onPressed: () {
                                 setState(() {
@@ -1441,6 +1499,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                             ),
                           ),
                         ),
+                      ],
                       ],
                       if (_showCcInput) ...[
                         const SizedBox(height: 12),
@@ -1475,6 +1534,48 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         ),
       ),
     );
+  }
+
+  /// The card's default SM-DP+, when it is one the form accepts.
+  String? get _presetServer {
+    final address = widget.defaultSmdpAddress?.trim() ?? '';
+    return ActivationCode.smdpFqdnPattern.hasMatch(address) ? address : null;
+  }
+
+  Future<void> _scanQrCode() async {
+    final code = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (context) => const QrScannerPage()),
+    );
+    if (code != null && mounted) _useScannedCode(code);
+  }
+
+  Future<void> _choosePicture() async {
+    final result = await FilePicker.platform.pickFiles(type: FileType.image);
+    final path = result?.files.single.path;
+    if (path != null && mounted) await _handleImageFile(path);
+  }
+
+  Future<void> _pasteCode() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    if (!mounted) return;
+    _useCode(
+      data?.text ?? '',
+      otherwise: AppLocalizations.of(context)!.invalidLpaClipboard,
+    );
+  }
+
+  void _useScannedCode(String text) =>
+      _useCode(text, otherwise: AppLocalizations.of(context)!.notAnEsimCode);
+
+  /// Fills the form from [text], or says why it cannot.
+  void _useCode(String text, {required String otherwise}) {
+    final code = ActivationCode.findIn(text);
+    if (code != null) {
+      _controller.text = code;
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(otherwise)));
   }
 
   Future<void> _handleImageFile(String path) async {
@@ -1514,24 +1615,22 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         }
         
         if (code != null && mounted) {
-           setState(() {
-              _controller.text = code!;
-              _isLoading = false;
-           });
+           setState(() => _isLoading = false);
+           _useScannedCode(code);
            return;
         }
         
         if (mounted) {
            setState(() {
               _isLoading = false;
-              _error = l10n.noQrFoundInImage;
+              _error = FriendlyError(l10n.noQrFoundInImage);
            });
         }
      } catch (e) {
         if (mounted) {
            setState(() {
               _isLoading = false;
-              _error = "${l10n.invalidAcInImage}: $e";
+              _error = FriendlyError(l10n.failedToProcessImage, e.toString());
            });
         }
      }
@@ -1601,6 +1700,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                 child: Text(
                   name, 
                   style: TextStyle(fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: -0.8, color: theme.colorScheme.onSurface),
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -1629,7 +1729,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
               children: [
                 _buildElegantInfoRow(Icons.business_rounded, AppLocalizations.of(context)!.provider, provider, context),
                 _buildElegantInfoRow(Icons.sim_card_rounded, AppLocalizations.of(context)!.iccid, iccidDisplay, context),
-                _buildElegantInfoRow(Icons.public_rounded, AppLocalizations.of(context)!.plmn, "$mcc $mnc", context),
+                _buildElegantInfoRow(Icons.public_rounded, AppLocalizations.of(context)!.networkCode, "$mcc $mnc", context),
                 
                 if (_authServerResponse?.euiccSigned1?.euiccInfo2?.extCardResource != null) ...[
                   Padding(
@@ -1658,6 +1758,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                             ),
                             const SizedBox(width: 6),
                             IconButton(
+                              tooltip: l10n.cardInformation,
                               onPressed: () => EuiccInfoDialog.show(context, _authServerResponse!.euiccSigned1!.euiccInfo2!),
                               icon: Icon(Icons.info_outline_rounded, size: 18, color: theme.colorScheme.primary.withValues(alpha: 0.6)),
                               visualDensity: VisualDensity.compact,
@@ -1834,6 +1935,15 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             ),
           ],
           
+          if (_restrictions.any) ...[
+            const SizedBox(height: 24),
+            RestrictionNotice(
+              restrictions: _restrictions,
+              accepted: _restrictionsAccepted,
+              onChanged: (value) => setState(() => _restrictionsAccepted = value),
+            ),
+          ],
+
           if (_isConfirmationCodeRequired) ...[
             const SizedBox(height: 32),
             Container(
@@ -1856,6 +1966,12 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             child: _buildInlineFilledButton(
               context,
               onPressed: () {
+                if (_restrictions.any && !_restrictionsAccepted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.restrictionsAcceptFirst)),
+                  );
+                  return;
+                }
                 if (_isConfirmationCodeRequired) {
                   final code = _confirmationCodeController.text.trim();
                   if (code.isEmpty) {
@@ -2133,7 +2249,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         Navigator.pop(context, true);
       }
     } catch (e) {
-      setState(() => _error = e.toString());
+      setState(() => _error = FriendlyError.from(e, AppLocalizations.of(context)!));
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -2193,7 +2309,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
           Navigator.pop(context, true);
         }
       } catch (e) {
-        setState(() => _error = e.toString());
+        setState(() => _error = FriendlyError.from(e, AppLocalizations.of(context)!));
       } finally {
         if (mounted) setState(() => _isLoading = false);
       }
@@ -2226,7 +2342,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                   ),
                   SizedBox(height: isSmall ? 24 : 32),
                   Text(
-                    AppLocalizations.of(context)!.downloadFailed, 
+                    AppLocalizations.of(context)!.downloadFailed,
+                    textAlign: TextAlign.center,
                     style: TextStyle(fontSize: isSmall ? 24 : 28, fontWeight: FontWeight.w600, letterSpacing: -0.8, color: theme.colorScheme.onSurface),
                   ),
                   const SizedBox(height: 16),
@@ -2239,11 +2356,16 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                       border: Border.all(color: theme.colorScheme.error.withValues(alpha: 0.2)),
                     ),
                     child: Text(
-                      _error!,
+                      _error!.message,
                       style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface.withValues(alpha: 0.8), height: 1.5),
                       textAlign: TextAlign.center,
                     ),
                   ),
+                  if (_error!.details != null &&
+                      _error!.details != _error!.message) ...[
+                    const SizedBox(height: 8),
+                    ErrorDetails(_error!.details!),
+                  ],
                   SizedBox(height: isSmall ? 32 : 48),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -2342,25 +2464,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     if (mounted) {
       setState(() {
         _isLoading = false;
-        String errMsg = e.toString();
-        if (e is AppException) {
-          final local = AppLocalizations.of(context)!;
-          switch (e.code) {
-            case AppErrorCode.ERROR_BLUETOOTH_TIMEOUT:
-              errMsg = local.errorBluetoothTimeout;
-              break;
-            case AppErrorCode.ERROR_OMAPI_SECURITYEXCEPTION:
-            case AppErrorCode.ERROR_OMAPI_PERMISSION_DENIED:
-              errMsg = local.errorOmapiSecurity;
-              break;
-            case AppErrorCode.ERROR_APPLICATION_NOT_FOUND:
-              errMsg = local.errorApplicationNotFound;
-              break;
-            default:
-              if (e.message != null) errMsg = e.message!;
-          }
-        }
-        _error = errMsg;
+        _error = FriendlyError.from(e, AppLocalizations.of(context)!);
       });
     }
 

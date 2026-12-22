@@ -66,27 +66,23 @@ class StyledHeaderScaffold extends StatelessWidget {
                     const SizedBox(width: 12),
                   ] else if (showBackButton) ...[
                     // Back button
-                    Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(10),
-                        onTap: () => Navigator.pop(context),
-                        child: Ink(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Container(
-                            padding: const EdgeInsets.all(10),
-                            child: Icon(
-                              Icons.arrow_back,
-                              color: AppTheme.onSurfaceSubtle(context),
-                              size: 20,
-                            ),
-                          ),
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
+                      onPressed: () => Navigator.pop(context),
+                      style: IconButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
+                      icon: Icon(
+                        Icons.arrow_back,
+                        color: AppTheme.onSurfaceSubtle(context),
+                        size: 20,
+                      ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 4),
                   ] else
                     const SizedBox(width: 4),
                   // Title

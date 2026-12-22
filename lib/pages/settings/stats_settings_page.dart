@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/styled_header_scaffold.dart';
 import '../../services/database_service.dart';
 import '../../services/operator_icon_service.dart';
+import '../../l10n/app_localizations.dart';
 
 class StatsSettingsPage extends StatefulWidget {
   const StatsSettingsPage({super.key});
@@ -19,24 +20,25 @@ class _StatsSettingsPageState extends State<StatsSettingsPage> {
       listenable: AppSettings(),
       builder: (context, _) {
         final settings = AppSettings();
+        final l10n = AppLocalizations.of(context)!;
         return StyledHeaderScaffold(
-          title: 'Nekoko Cloud',
-          subtitle: 'Help improve compatibility and size prediction',
+          title: l10n.nekokoCloud,
+          subtitle: l10n.cloudSubtitle,
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildSectionHeader(context, "STATISTICS COLLECTION"),
+                _buildSectionHeader(
+                  context,
+                  l10n.cloudStatistics.toUpperCase(),
+                ),
                 const SizedBox(height: 16),
                 _buildMainToggle(context, settings),
                 const SizedBox(height: 16),
                 _buildSecondaryOptions(context, settings),
                 const SizedBox(height: 24),
-                _buildInfoBox(
-                  context,
-                  "Nekoko Cloud collect anonymized installation statistics to help better predict the profile size and compatibility issues. Size prediction will no longer be available when this is turned off. Only installation-related data will be collected, and it does not contain any personal information and will be anonymized.",
-                ),
+                _buildInfoBox(context, l10n.cloudExplanation),
               ],
             ),
           ),
@@ -70,8 +72,8 @@ class _StatsSettingsPageState extends State<StatsSettingsPage> {
       ),
       child: _buildSwitchRow(
         context,
-        title: "Enable Nekoko Cloud",
-        subtitle: "Contribute to database improvement",
+        title: AppLocalizations.of(context)!.cloudEnable,
+        subtitle: AppLocalizations.of(context)!.cloudEnableSubtitle,
         value: settings.enableNekokoStats,
         onChanged: (v) => settings.setEnableNekokoStats(v),
       ),
@@ -92,8 +94,8 @@ class _StatsSettingsPageState extends State<StatsSettingsPage> {
         children: [
           _buildSwitchRow(
             context,
-            title: "Estimate Profile Size",
-            subtitle: "Predict storage usage for installed profiles",
+            title: AppLocalizations.of(context)!.cloudEstimateSize,
+            subtitle: AppLocalizations.of(context)!.cloudEstimateSizeSubtitle,
             value: settings.estimateProfileSize,
             onChanged: (v) => settings.setEstimateProfileSize(v),
             isDisabled: !enabled,
@@ -165,16 +167,16 @@ class _StatsSettingsPageState extends State<StatsSettingsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      "Clear Icon Cache",
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.clearIconCache,
+                      style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      "Remove all cached operator icons",
+                      AppLocalizations.of(context)!.clearIconCacheSubtitle,
                       style: TextStyle(
                         fontSize: 12,
                         color: AppTheme.onSurfaceSubtle(context),
@@ -200,19 +202,17 @@ class _StatsSettingsPageState extends State<StatsSettingsPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Clear Icon Cache'),
-        content: const Text(
-          'This will remove all cached operator icons. They will be re-downloaded when needed.',
-        ),
+        title: Text(AppLocalizations.of(context)!.clearIconCache),
+        content: Text(AppLocalizations.of(context)!.clearIconCacheConfirmation),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             child: Text(
-              'Clear',
+              AppLocalizations.of(context)!.clearAction,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
@@ -227,9 +227,9 @@ class _StatsSettingsPageState extends State<StatsSettingsPage> {
 
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Icon cache cleared successfully'),
-              duration: Duration(seconds: 2),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.iconCacheCleared),
+              duration: const Duration(seconds: 2),
             ),
           );
         }
@@ -237,7 +237,11 @@ class _StatsSettingsPageState extends State<StatsSettingsPage> {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Failed to clear cache: $e'),
+              content: Text(
+                AppLocalizations.of(
+                  context,
+                )!.iconCacheClearFailed(e.toString()),
+              ),
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
           );

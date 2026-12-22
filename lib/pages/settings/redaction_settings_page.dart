@@ -4,6 +4,7 @@ import '../../settings/app_settings.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/profile_redaction.dart';
 import '../../widgets/styled_header_scaffold.dart';
+import '../../l10n/app_localizations.dart';
 
 class RedactionSettingsPage extends StatelessWidget {
   const RedactionSettingsPage({super.key});
@@ -16,15 +17,16 @@ class RedactionSettingsPage extends StatelessWidget {
     return ListenableBuilder(
       listenable: AppSettings(),
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context)!;
         return StyledHeaderScaffold(
-          title: 'Redaction',
-          subtitle: 'Control what the app reveals on screen',
+          title: l10n.redactionTitle,
+          subtitle: l10n.redactionSubtitle,
           body: ListView(
             padding: const EdgeInsets.all(20),
             children: [
               _buildSection(
                 context,
-                title: 'Identifiers',
+                title: l10n.redactionIdentifiers,
                 children: [
                   _buildSegmentPreviewTile(
                     context,
@@ -32,17 +34,17 @@ class RedactionSettingsPage extends StatelessWidget {
                     preview: ProfileRedaction.redactEidPreview(_sampleEid),
                     toggles: [
                       _SegmentToggle(
-                        label: 'First 8',
+                        label: l10n.redactionFirst(8),
                         value: AppSettings().redactEidFirst,
                         onChanged: AppSettings().setRedactEidFirst,
                       ),
                       _SegmentToggle(
-                        label: 'Mid 22',
+                        label: l10n.redactionMiddle(22),
                         value: AppSettings().redactEidMiddle,
                         onChanged: AppSettings().setRedactEidMiddle,
                       ),
                       _SegmentToggle(
-                        label: 'Last 2',
+                        label: l10n.redactionLast(2),
                         value: AppSettings().redactEidLast,
                         onChanged: AppSettings().setRedactEidLast,
                       ),
@@ -54,17 +56,17 @@ class RedactionSettingsPage extends StatelessWidget {
                     preview: ProfileRedaction.redactIccidPreview(_sampleIccid),
                     toggles: [
                       _SegmentToggle(
-                        label: 'First 8',
+                        label: l10n.redactionFirst(8),
                         value: AppSettings().redactIccidFirst,
                         onChanged: AppSettings().setRedactIccidFirst,
                       ),
                       _SegmentToggle(
-                        label: 'Mid 6',
+                        label: l10n.redactionMiddle(6),
                         value: AppSettings().redactIccidMiddle,
                         onChanged: AppSettings().setRedactIccidMiddle,
                       ),
                       _SegmentToggle(
-                        label: 'Last 6',
+                        label: l10n.redactionLast(6),
                         value: AppSettings().redactIccidLast,
                         onChanged: AppSettings().setRedactIccidLast,
                       ),
@@ -75,58 +77,61 @@ class RedactionSettingsPage extends StatelessWidget {
               const SizedBox(height: 24),
               _buildSection(
                 context,
-                title: 'Profile Content',
+                title: l10n.redactionProfileContent,
                 children: [
                   _buildDropdownTile<FlagRedactionMode>(
                     context,
-                    title: 'Fake Profile',
+                    title: l10n.redactionFakeProfile,
                     value: AppSettings().flagRedactionMode,
-                    items: const {
-                      FlagRedactionMode.none: 'No redaction',
-                      FlagRedactionMode.shuffledFlags: 'Use fake local profile',
+                    items: {
+                      FlagRedactionMode.none: l10n.redactionNone,
+                      FlagRedactionMode.shuffledFlags:
+                          l10n.redactionUseFakeProfile,
                     },
                     onChanged: AppSettings().setFlagRedactionMode,
                   ),
                   _buildDropdownTile<NicknameRedactionMode>(
                     context,
-                    title: 'Nickname',
+                    title: l10n.redactionNickname,
                     value: AppSettings().nicknameRedactionMode,
-                    items: const {
-                      NicknameRedactionMode.none: 'No redaction',
+                    items: {
+                      NicknameRedactionMode.none: l10n.redactionNone,
                       NicknameRedactionMode.redactPhoneNumbers:
-                          'Redact phone numbers',
-                      NicknameRedactionMode.hideNickname: "Don't show nickname",
+                          l10n.redactionPhoneNumbers,
+                      NicknameRedactionMode.hideNickname:
+                          l10n.redactionHideNickname,
                     },
                     onChanged: AppSettings().setNicknameRedactionMode,
                   ),
                   _buildDropdownTile<OperatorRedactionMode>(
                     context,
-                    title: 'Redact Carrier',
+                    title: l10n.redactionCarrier,
                     value: AppSettings().operatorRedactionMode,
-                    items: const {
-                      OperatorRedactionMode.none: 'No redaction',
-                      OperatorRedactionMode.countryName: 'Display country only',
+                    items: {
+                      OperatorRedactionMode.none: l10n.redactionNone,
+                      OperatorRedactionMode.countryName:
+                          l10n.redactionCountryOnly,
                     },
                     onChanged: AppSettings().setOperatorRedactionMode,
                   ),
                   _buildDropdownTile<TagsRedactionMode>(
                     context,
-                    title: 'Tags',
+                    title: l10n.redactionTags,
                     value: AppSettings().tagsRedactionMode,
-                    items: const {
-                      TagsRedactionMode.none: 'No redaction',
-                      TagsRedactionMode.hideTags: 'Hide tags',
+                    items: {
+                      TagsRedactionMode.none: l10n.redactionNone,
+                      TagsRedactionMode.hideTags: l10n.redactionHideTags,
                     },
                     onChanged: AppSettings().setTagsRedactionMode,
                   ),
                   _buildDropdownTile<IconRedactionMode>(
                     context,
-                    title: 'Icon',
+                    title: l10n.redactionIcon,
                     value: AppSettings().iconRedactionMode,
-                    items: const {
-                      IconRedactionMode.none: 'No redaction',
-                      IconRedactionMode.hideIcon: 'Hide icon',
-                      IconRedactionMode.randomIcon: 'Use random icon',
+                    items: {
+                      IconRedactionMode.none: l10n.redactionNone,
+                      IconRedactionMode.hideIcon: l10n.redactionHideIcon,
+                      IconRedactionMode.randomIcon: l10n.redactionRandomIcon,
                     },
                     onChanged: AppSettings().setIconRedactionMode,
                   ),

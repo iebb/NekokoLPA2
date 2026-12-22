@@ -66,9 +66,13 @@ class _TagManagerPageState extends State<TagManagerPage> {
       });
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text("Failed to load tags: $e")));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.tagsLoadFailed(e.toString()),
+            ),
+          ),
+        );
       }
       setState(() => _isLoading = false);
     }
@@ -113,6 +117,9 @@ class _TagManagerPageState extends State<TagManagerPage> {
                       prefixIcon: const Icon(Icons.search),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
+                              tooltip: AppLocalizations.of(
+                                context,
+                              )!.clearSearch,
                               icon: const Icon(Icons.clear),
                               onPressed: () {
                                 _searchController.clear();

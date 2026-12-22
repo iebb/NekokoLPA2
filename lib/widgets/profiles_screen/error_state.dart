@@ -6,6 +6,8 @@ import '../../theme/app_theme.dart';
 import '../../utils/apdu_exception.dart';
 import '../../utils/error_codes.dart';
 import 'state_messages.dart';
+import '../../utils/friendly_error.dart';
+import '../common/error_details.dart';
 
 /// Whether an error means the card needs to be physically re-seated.
 ///
@@ -41,6 +43,7 @@ class ErrorState extends StatelessWidget {
     String? subtitle;
     IconData icon;
     Color iconColor;
+    String? details;
 
     if (_needsReplug(error)) {
       // 6985/6999 from the ISD-R mean the eUICC will not hand over its
@@ -95,14 +98,18 @@ class ErrorState extends StatelessWidget {
         default:
           // Generic error with custom message if available
           title = l10n.failed;
-          subtitle = appError.message ?? error.toString();
+          final friendly = FriendlyError.from(error, l10n);
+          subtitle = friendly.message;
+          details = friendly.details;
           icon = Icons.error_outline;
           iconColor = theme.colorScheme.error;
       }
     } else {
       // Generic non-AppException error
       title = l10n.failed;
-      subtitle = error.toString();
+      final friendly = FriendlyError.from(error, l10n);
+      subtitle = friendly.message;
+      details = friendly.details;
       icon = Icons.error_outline;
       iconColor = theme.colorScheme.error;
     }
@@ -112,6 +119,7 @@ class ErrorState extends StatelessWidget {
       iconContainerColor: iconColor.withValues(alpha: 0.1),
       title: title,
       subtitle: subtitle,
+      footer: details == null ? null : ErrorDetails(details),
       actions: [
         ElevatedButton.icon(
           onPressed: onRetry,

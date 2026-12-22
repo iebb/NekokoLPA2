@@ -21,6 +21,8 @@ import '../ts43/ts43_client.dart';
 import '../ts43/types.dart';
 import '../ts43/websheet.dart';
 import '../utils/imei_codec.dart';
+import '../widgets/restriction_notice.dart';
+import '../utils/friendly_error.dart';
 
 /// Multi-step wizard driving a TS.43 carrier-managed eSIM transfer of an
 /// eligible (enabled) source profile onto the managed eUICC.
@@ -171,7 +173,9 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
       await _drive(result);
     } catch (e, st) {
       _log.severe('Transfer failed: $e', e, st);
-      _terminalError(_l10n.transferFailed(e.toString()));
+      if (!mounted) return;
+      final friendly = FriendlyError.from(e, _l10n);
+      _terminalError('${friendly.message}\n\n${friendly.details}');
     }
   }
 
@@ -416,6 +420,9 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
       onStatus: (m) => _setStatus(m, progress: _progress),
       onProgress: (p) =>
           _setStatus(_l10n.transferDownloadingProfile, progress: p),
+      acceptRestrictions: (restrictions, name) async =>
+          mounted &&
+          await confirmRestrictions(context, restrictions, profileName: name),
     );
     return (result.iccid?.isNotEmpty ?? false)
         ? result.iccid
@@ -468,10 +475,7 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
       adapter: widget.adapter,
       reader: widget.reader,
     );
-    final events = await service.discover(
-      smdsAddress: kRootSmdsAddress,
-      imei: imei,
-    );
+    final events = await service.discoverAll(imei: imei);
     if (events.isEmpty) {
       _terminalInfo(_l10n.transferSmdsNoProfiles);
       return null;
@@ -701,6 +705,7 @@ class _WebsheetPageState extends State<_WebsheetPage> {
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.transferTitle),
         leading: IconButton(
+          tooltip: AppLocalizations.of(context)!.close,
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.pop(context),
         ),

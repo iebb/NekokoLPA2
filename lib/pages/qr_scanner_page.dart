@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:file_picker/file_picker.dart';
 
@@ -93,6 +94,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
             child: CircleAvatar(
               backgroundColor: Colors.black38,
               child: IconButton(
+                tooltip: AppLocalizations.of(context)!.toggleTorch,
                 color: Colors.white,
                 icon: ValueListenableBuilder(
                   valueListenable: controller,
@@ -138,15 +140,17 @@ class _QrScannerPageState extends State<QrScannerPage> {
                     } else {
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("No QR code found in selected image."),
+                        SnackBar(
+                          content: Text(
+                            AppLocalizations.of(context)!.noQrFoundInImage,
+                          ),
                         ),
                       );
                     }
                   }
                 },
                 icon: const Icon(Icons.image),
-                label: const Text("Select from Gallery"),
+                label: Text(AppLocalizations.of(context)!.chooseQrPicture),
                 style: FilledButton.styleFrom(
                   backgroundColor: theme.colorScheme.primary.withValues(
                     alpha: 0.8,

@@ -1013,6 +1013,43 @@ class ProfileManager {
     );
   }
 
+  /// ES10b GetRAT: which operators may set which profile policy rules.
+  Future<List<ProfilePolicyAuthorisationRule>> getRulesAuthorisationTable({
+    Channel? useChannel,
+  }) async {
+    return _runOnChannel(useChannel, (channel) async {
+      final request = GetRatRequest();
+      _logAsn1Request(request);
+      final resp = GetRatResponse.decode(
+        await transmitLogicalApdu(channel, request.encode()),
+      );
+      _logAsn1Response(resp);
+      return resp.rat ?? const [];
+    });
+  }
+
+  /// ES10a SetDefaultDpAddress: the SM-DP+ the card offers when a download has
+  /// no activation code. An empty [address] clears it.
+  Future<void> setDefaultSmdpAddress(
+    String address, {
+    Channel? useChannel,
+  }) async {
+    await _runOnChannel(useChannel, (channel) async {
+      final request = SetDefaultDpAddressRequest(defaultDpAddress: address);
+      _logAsn1Request(request);
+      final resp = SetDefaultDpAddressResponse.decode(
+        await transmitLogicalApdu(channel, request.encode()),
+      );
+      _logAsn1Response(resp);
+      final result = resp.setDefaultDpAddressResult;
+      if (result != SetDefaultDpAddressResponse_setDefaultDpAddressResult.ok) {
+        throw Exception(
+          'SET_DEFAULT_SMDP_FAILED:${result?.name ?? 'noResult'}',
+        );
+      }
+    });
+  }
+
   Future<EUICCInfo2> getEuiccInfo2({Channel? useChannel}) async {
     return _retrySafeCommand(
       () async {

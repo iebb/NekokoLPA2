@@ -73,8 +73,16 @@ native app for Bluetooth discovery.
 These features require an external reader and a carrier that supports Wi-Fi
 calling for your subscription.
 
-- **iOS** — Open **Manage** to use Wi-Fi calling with a USB CCID or supported RED Bluetooth reader.
+- **iOS** — Open **Manage** to use Wi-Fi calling with a USB CCID or supported RED Bluetooth reader. A [SIP bridge](docs/sip-bridge.md) can link the line to your own SIP server.
 - **Windows, macOS, and Linux** — Enable **VoWiFi** in **Settings**, then choose **Load current SIM to VoWiFi** on the reader page. Send and receive SMS in the **VoWiFi** tab. The reader must support raw APDUs on the basic channel.
+
+### Developer tools
+
+**Developer Mode** in **Settings** adds an APDU console, a card report, a trace of
+the messages exchanged with the card and SM-DP+, and a TLV decoder. See
+[Developer tools](docs/developer-tools.md).
+
+How a profile is checked and installed: [Adding a profile](docs/profile-download.md).
 
 ## Run and build from source
 

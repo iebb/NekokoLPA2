@@ -158,6 +158,7 @@ class _ScheduledNotificationsPageState
           ],
         ),
         trailing: IconButton(
+          tooltip: AppLocalizations.of(context)!.deleteReminder,
           icon: Icon(Icons.delete_outline, color: theme.colorScheme.error),
           onPressed: () async {
             await TagNotificationService().deleteNotification(

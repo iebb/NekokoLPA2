@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:logging/logging.dart';
 
 import '../adapter/euicc_adapter.dart';
+import '../logic/download_checks.dart';
 import '../logic/profile_download_session.dart';
 import '../logic/profile_manager.dart';
 import '../models/activation_code.dart';
@@ -43,11 +44,18 @@ class TransferDownloader {
   /// Downloads the profile described by [activationCode] (an `LPA:1$...`
   /// string), installs it, enables it, and processes notifications. Returns the
   /// installed ICCID. [onStatus]/[onProgress] surface progress to the UI.
+  /// [acceptRestrictions] is asked when the profile cannot be disabled or
+  /// deleted: the carrier's authorization does not cover the user's consent.
   Future<TransferDownloadResult> downloadInstallEnable({
     required String activationCode,
     String? confirmationCode,
     void Function(String message)? onStatus,
     void Function(double progress)? onProgress,
+    required Future<bool> Function(
+      ProfileRestrictions restrictions,
+      String? profileName,
+    )
+    acceptRestrictions,
   }) async {
     final ac = ActivationCode.parse(activationCode);
     if (ac == null) {
@@ -104,6 +112,8 @@ class TransferDownloader {
       final serverCert = base64Decode(initAuthResp['serverCertificate']);
       final txnId = initAuthResp['transactionId'] as String;
 
+      verifyServerOid(serverCert, ac.smdpOid);
+
       session.processInitiateAuthenticationResponse(
         'Executed-Success',
         txnId,
@@ -157,6 +167,33 @@ class TransferDownloader {
       );
       if (!session.isClientAuthenticatedSuccessfully()) {
         throw Exception('Client authentication failed');
+      }
+
+      Future<void> cancel(CancelSessionReason reason) => cancelDownloadSession(
+        manager: manager,
+        channel: channel,
+        smdpAddress: ac.smdpAddress,
+        transactionId: txnId,
+        reason: reason,
+      );
+      try {
+        final restrictions = await checkProfilePolicy(
+          manager: manager,
+          channel: channel,
+          metadata: metadata,
+          forbidden: authServerResp
+              .euiccSigned1
+              ?.euiccInfo2
+              ?.forbiddenProfilePolicyRules,
+        );
+        if (restrictions.any &&
+            !await acceptRestrictions(restrictions, metadata.profileName)) {
+          await cancel(CancelSessionReason.endUserRejection);
+          throw RestrictionsDeclinedException(restrictions);
+        }
+      } on ProfileNotAllowedException {
+        await cancel(CancelSessionReason.pprNotAllowed);
+        rethrow;
       }
 
       // --- Prepare download + fetch BPP + install ---

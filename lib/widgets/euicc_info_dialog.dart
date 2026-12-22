@@ -125,6 +125,7 @@ class EuiccInfoDialog {
                           ),
                         ),
                         IconButton(
+                          tooltip: l10n.close,
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.close),
                           iconSize: 20,

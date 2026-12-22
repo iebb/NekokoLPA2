@@ -21,6 +21,32 @@ class ActivationCode {
     this.smdpOid,
   });
 
+  static final RegExp _embedded = RegExp(
+    r'''LPA:(1\$[^\s$&"'<>]+\$[^\s&"'<>]*)''',
+    caseSensitive: false,
+  );
+
+  /// The activation code inside [text], which may be a message or a setup link
+  /// around it, with or without percent encoding.
+  static String? findIn(String text) {
+    var match = _embedded.firstMatch(text);
+    if (match == null && text.contains('%')) {
+      try {
+        match = _embedded.firstMatch(Uri.decodeFull(text));
+        match ??= _embedded.firstMatch(Uri.decodeComponent(text));
+      } catch (_) {
+        // Not percent encoding after all.
+      }
+    }
+    if (match != null) {
+      // Punctuation of the sentence around the code is not part of it.
+      return 'LPA:${match[1]!.replaceFirst(RegExp(r'[.,;:!?)\]]+$'), '')}';
+    }
+    // Some providers print the code without its prefix.
+    final bare = text.trim();
+    return RegExp(r'^1\$[^\s$]+\$\S*$').hasMatch(bare) ? 'LPA:$bare' : null;
+  }
+
   static ActivationCode? parse(String code) {
     // Format: LPA:1$<SMDP>$<MatchingId>[$<SMDP_OID>][$<CC>]
     if (!code.startsWith('LPA:1\$')) return null;

@@ -468,14 +468,18 @@ class _RemoteSettingsPageState extends State<RemoteSettingsPage> {
                             AppSettings().setRemoCardPassword(val);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text("Default password saved"),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.defaultPasswordSaved,
+                                ),
                                 backgroundColor: Colors.green,
                               ),
                             );
                             FocusScope.of(context).unfocus();
                           },
                           icon: const Icon(Icons.save_rounded),
-                          tooltip: "Save",
+                          tooltip: AppLocalizations.of(context)!.save,
                         ),
                       ],
                     ),
@@ -673,6 +677,7 @@ class _RemoteSettingsPageState extends State<RemoteSettingsPage> {
             ),
           ),
           IconButton(
+            tooltip: AppLocalizations.of(context)!.copyAddress,
             icon: Icon(
               Icons.copy_rounded,
               color: AppTheme.onSurfaceSubtle(context),
@@ -689,6 +694,7 @@ class _RemoteSettingsPageState extends State<RemoteSettingsPage> {
             },
           ),
           IconButton(
+            tooltip: AppLocalizations.of(context)!.deleteConnection,
             icon: const Icon(Icons.delete_outline, color: Colors.red, size: 20),
             onPressed: () => AppSettings().removeRemoCardUrl(url),
           ),
