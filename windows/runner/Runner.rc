@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "ee.nekoko" "\0"
-            VALUE "FileDescription", "NekokoLPA 2" "\0"
+            VALUE "FileDescription", "NLPA Pro" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "nlpa2" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 ee.nekoko. All rights reserved." "\0"
             VALUE "OriginalFilename", "nlpa2.exe" "\0"
-            VALUE "ProductName", "NekokoLPA 2" "\0"
+            VALUE "ProductName", "NLPA Pro" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

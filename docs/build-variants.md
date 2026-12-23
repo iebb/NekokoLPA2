@@ -1,6 +1,17 @@
 # Android variants and desktop builds
 
-Current source/build comparison, 2026-10-31. **Community** is the name of the public Android variant. Windows, macOS, Linux and web are **NekokoLPA 2**; their application code is maintained in this public repository. Kasutera supplies branding, signing and release configuration.
+Current source/build comparison, 2026-12-24. **Community** is the name of the public Android variant. Windows, macOS, Linux and web are **NLPA Pro**; their application code is maintained in this public repository. Kasutera supplies branding, signing and release configuration.
+
+## Editions
+
+| | NLPA Pro | NekokoLPA | 9eSIM |
+| --- | --- | --- | --- |
+| Wi-Fi calling, VoWiFi SMS, SIP bridge | Yes | No | No |
+| eSIM transfers (TS.43) | Yes | No | No |
+| Browser tabs | Discover | None | esim.cc and 9eSIM Store |
+| Everything else, including every reader | Yes | Yes | Yes |
+
+NekokoLPA and 9eSIM are the lite edition. `--dart-define=LITE_BUILD=true` (implied by `ESIM9_BUILD=true`) sets `kIsLite`, and the compiler drops the code behind it. `scripts/prepare_flavor.py` handles the native side for flavors marked `"lite": true`: it replaces `proletarius_vowifi` with the empty package in `local_packages/lite/` through `pubspec_overrides.yaml`, and removes the microphone text and calling background modes from the iOS `Info.plist`. Preparing a full flavor puts them back. `scripts/check_lite_bundle.py` fails a Play bundle that still contains any of it. A plugin marked `// registry: not in lite` stays out of the lite registry.
 
 ## Shared application features
 
@@ -11,8 +22,8 @@ All provider plugins are public: eSIM.cc rewards/portal actions, eSIM.gg number/
 | Download, enable, disable, rename and delete profiles | Shared core | Same |
 | Reader transports, including TYBLE/B0 Plus, CCID, OMAPI, bridges, SE HAL and remote readers | Public, subject to OS/hardware support | Same |
 | Plain-SIM probing | Included on eligible raw-APDU readers | Same |
-| Experimental desktop IMS/SMS | Opt-in on Windows/macOS/Linux | Disabled in the 9eSIM variant |
-| Reader-backed calling and SIP bridge on iOS and Android | Public source with its source-built engine | Same |
+| Experimental desktop IMS/SMS | Opt-in on Windows/macOS/Linux | Not in the lite edition |
+| Reader-backed calling and SIP bridge on iOS and Android | Public source with its source-built engine | Not in the lite edition |
 | VoWiFi over OMAPI | Not available: OMAPI does not open the basic channel | Same |
 | OTBridge and full rooted app/module | Public source and builds | Vendor-signed full rooted build also retained |
 | eSIM.cc, eSIM.gg and 3HK profile extras | Included in current source | Same plugins |
@@ -28,7 +39,8 @@ OS limits apply equally: the app has no Linux BLE transport. Desktop IMS provide
 | --- | --- | --- |
 | Community | `ee.nekoko.nlpa2.open` | Public community certificate; public GitHub APK is multi-ABI |
 | Standard GitHub APK | `ee.nekoko.nlpa2.std` | 9eSIM certificate; current APK targets ARM64 |
-| Standard Google Play | `ee.nekoko.nlpa` | Store app identity and Play distribution |
+| NLPA Pro on Google Play | `ee.nekoko.nlpa` | Store app identity and Play distribution |
+| NekokoLPA on Google Play | `ee.nekoko.lpa` | Lite edition; 9eSIM certificate |
 | Multi-signer | `ee.nekoko.nlpa2.multi` | Multiple vendor/community certificates; ARM64 and ARMv7 |
 | Community/sekiu | `ee.nekoko.nlpa2.sekiu` | Community certificate and its flavor assets |
 | 9eSIM | `ee.nekoko.nlpa.flavor1` | 9eSIM branding/certificate and build restrictions |
@@ -41,7 +53,7 @@ The vendor Android scripts pass `ENABLE_ZXING=false`, while Community uses the d
 
 ## Desktop naming and app data
 
-Desktop builds are named NekokoLPA 2, without a Community suffix. Canonical downloads use `ee.nekoko.nlpa2.windows-<version>-setup.exe`, `ee.nekoko.nlpa2.windows-<version>-x64.zip`, and `ee.nekoko.nlpa2.linux-<version>-x64.AppImage` / `.tar.gz`. Web archives use `ee.nekoko.nlpa2.web-<version>.zip`. Historical `.open-` download names are retained for existing links; they do not designate another desktop product.
+Desktop builds are named NLPA Pro, without a Community suffix. Canonical downloads use `ee.nekoko.nlpa2.windows-<version>-setup.exe`, `ee.nekoko.nlpa2.windows-<version>-x64.zip`, and `ee.nekoko.nlpa2.linux-<version>-x64.AppImage` / `.tar.gz`. Web archives use `ee.nekoko.nlpa2.web-<version>.zip`. Historical `.open-` download names are retained for existing links; they do not designate another desktop product.
 
 Windows uses `%LOCALAPPDATA%/NekokoLPA2/databases/nekokolpa2.db`. Earlier installers use different installer IDs but the same default `%ProgramFiles%/NekokoLPA2` directory. These naming changes preserve the current installer ID and database location. Do not treat old and new download names as isolated installations. Database import/export is available in the shared app.
 

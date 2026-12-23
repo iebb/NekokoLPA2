@@ -1,6 +1,6 @@
-![NekokoLPA 2 — cross-platform eSIM manager](docs/assets/readme-banner.png)
+![NLPA Pro — cross-platform eSIM manager](docs/assets/readme-banner.png)
 
-# NekokoLPA 2
+# NLPA Pro
 
 [![GitHub downloads](https://img.shields.io/github/downloads/iebb/NekokoLPA2/total?logo=github&label=downloads&color=2563eb)](https://github.com/iebb/NekokoLPA2/releases)
 [![MIT license](https://img.shields.io/badge/license-MIT-16845b)](LICENSE)

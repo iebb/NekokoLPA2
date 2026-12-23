@@ -1,11 +1,11 @@
 {
-    "name": "NekokoLPA 2",
-    "short_name": "NekokoLPA 2",
+    "name": "NLPA Pro",
+    "short_name": "NLPA Pro",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "NekokoLPA 2, now works with Web Bluetooth",
+    "description": "NLPA Pro, now works with Web Bluetooth",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

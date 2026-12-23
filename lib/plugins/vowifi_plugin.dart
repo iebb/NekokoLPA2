@@ -14,6 +14,7 @@ import '../vowifi/privacy_redaction.dart';
 import 'plugin_base.dart';
 import '../theme/app_theme.dart';
 
+// registry: not in lite
 class VowifiPlugin extends ProfilePlugin {
   @override
   String get id => 'vowifi';

@@ -196,7 +196,7 @@ jobs:
           cp -r "$BUNDLE"/. "$APPDIR/"
           cat > "$APPDIR/${DESKTOP_PACKAGE_ID}.desktop" <<EOF
           [Desktop Entry]
-          Name=NekokoLPA 2
+          Name=NLPA Pro
           Exec=nlpa2
           Icon=${DESKTOP_PACKAGE_ID}
           Type=Application
@@ -303,7 +303,7 @@ jobs:
           fi
           release_notes="$(awk -v ver="[$VERSION]" 'index($0, "## " ver) == 1 {p=1; next} p && /^## \[/ {p=0} p' CHANGELOG.md | sed '/^$/d' | head -n 20)"
           if [ -z "$release_notes" ]; then
-            release_notes="Public builds for NekokoLPA2 v$VERSION"
+            release_notes="Public builds for NLPA Pro v$VERSION"
           fi
 
           artifact_table="$(cat <<EOF
@@ -330,10 +330,10 @@ jobs:
 
           if gh release view "$tag_name" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release edit "$tag_name" --repo "$GITHUB_REPOSITORY" \
-              --title "NekokoLPA2 $tag_name" --notes "$full_notes"
+              --title "NLPA Pro $tag_name" --notes "$full_notes"
           else
             gh release create "$tag_name" --repo "$GITHUB_REPOSITORY" \
-              --title "NekokoLPA2 $tag_name" --notes "$full_notes"
+              --title "NLPA Pro $tag_name" --notes "$full_notes"
           fi
 
           shopt -s nullglob

@@ -1,6 +1,6 @@
 # Translations
 
-NekokoLPA 2 is translated on [Crowdin](https://crowdin.com/project/nekokolpa2).
+NLPA Pro is translated on [Crowdin](https://crowdin.com/project/nekokolpa2).
 Only edit `l10n/app_en.arb` by hand. Crowdin owns the other ten ARB files;
 Flutter generates `lib/l10n/`. Missing translations fall back to English.
 

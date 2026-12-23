@@ -38,11 +38,11 @@ class BuildCapabilities {
 
   /// The desktop SMS service. Phones run the calling engine in lib/vowifi/.
   static bool isVowifiAvailable({
-    required bool isEsim9Build,
+    required bool isLite,
     required bool isAndroid,
     required bool isIOS,
   }) {
-    return !isEsim9Build && !isAndroid && !isIOS;
+    return !isLite && !isAndroid && !isIOS;
   }
 
   static bool isVowifiEnabled({

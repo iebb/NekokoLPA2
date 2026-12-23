@@ -4,7 +4,7 @@ The Wi-Fi calling session on iPhone and Android can register with a SIP server o
 that a softphone or PBX makes and receives calls on the SIM in the reader.
 
 ```
-softphone ── SIP server ── NekokoLPA 2 (phone + reader) ── carrier VoWiFi
+softphone ── SIP server ── NLPA Pro (phone + reader) ── carrier VoWiFi
 ```
 
 The app is an ordinary SIP account to the server. It needs no public address

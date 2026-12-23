@@ -59,14 +59,14 @@ android {
         create("community") {
             dimension = "version"
             applicationId = "ee.nekoko.nlpa2.open"
-            manifestPlaceholders["appName"] = "NekokoLPA 2 Community"
+            manifestPlaceholders["appName"] = "NLPA Pro Community"
             signingConfig = signingConfigs.getByName("community")
         }
 
         create("privileged") {
             dimension = "version"
             applicationId = "ee.nekoko.nlpa2"
-            manifestPlaceholders["appName"] = "NekokoLPA 2 Community Rooted"
+            manifestPlaceholders["appName"] = "NLPA Pro Community Rooted"
             signingConfig = signingConfigs.getByName("community")
         }
 

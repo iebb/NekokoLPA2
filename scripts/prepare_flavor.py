@@ -110,6 +110,60 @@ def remove_associated_domains(path):
     except Exception as e:
         print(f"Warning: Failed to remove associated domains from {path}: {e}")
 
+PUBSPEC_OVERRIDES = """# Written by scripts/prepare_flavor.py for lite builds; do not commit.
+dependency_overrides:
+  proletarius_vowifi:
+    path: local_packages/lite/proletarius_vowifi
+"""
+
+# What iOS is told about Wi-Fi calling: the full edition's text, then lite's.
+MICROPHONE_USAGE = "Use the microphone for Wi-Fi calls through your connected SIM reader."
+LOCAL_NETWORK_USAGE = (
+    "Connect Wi-Fi calling to a local proxy or SIP server when you configure one.",
+    "Connect to a SIM reader on your local network when you configure one.",
+)
+CALL_BACKGROUND_MODES = ("audio", "voip")
+
+def set_native_vowifi(lite):
+    """Leave the Wi-Fi calling engine out of lite builds, or put it back."""
+    path = "pubspec_overrides.yaml"
+    current = open(path).read() if os.path.exists(path) else None
+    if current is not None and current != PUBSPEC_OVERRIDES:
+        sys.exit(f"{path} has other overrides; remove it before preparing a flavor.")
+    if lite == (current is not None):
+        return
+    if lite:
+        with open(path, "w") as f:
+            f.write(PUBSPEC_OVERRIDES)
+    else:
+        os.remove(path)
+    # Builds run with --no-pub, so the plugin list has to be right by now.
+    subprocess.run(["flutter", "pub", "get"], check=True)
+
+def set_ios_vowifi_plist(path, lite):
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        content = f.read()
+    content = re.sub(r"\t<key>NSMicrophoneUsageDescription</key>\s*<string>[^<]*</string>\n", "", content)
+    content = re.sub(r"(<key>NSLocalNetworkUsageDescription</key>\s*<string>)[^<]*",
+                     lambda m: m[1] + LOCAL_NETWORK_USAGE[lite], content)
+    modes = re.search(r"<key>UIBackgroundModes</key>\s*<array>\n(.*?)\t</array>", content, re.S)
+    if modes is None:
+        sys.exit(f"{path} has no UIBackgroundModes")
+    names = [m for m in re.findall(r"<string>([^<]*)</string>", modes[1]) if m not in CALL_BACKGROUND_MODES]
+    if not lite:
+        names = sorted([*names, *CALL_BACKGROUND_MODES])
+    listed = "".join(f"\t\t<string>{name}</string>\n" for name in names)
+    content = content[:modes.start(1)] + listed + content[modes.end(1):]
+    if not lite:
+        content = content.replace(
+            "\t<key>NSLocalNetworkUsageDescription</key>",
+            "\t<key>NSMicrophoneUsageDescription</key>\n"
+            f"\t<string>{MICROPHONE_USAGE}</string>\n\t<key>NSLocalNetworkUsageDescription</key>", 1)
+    with open(path, "w") as f:
+        f.write(content)
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ("--help", "-h"):
         print("Usage: python3 prepare_flavor.py <flavor>")
@@ -246,6 +300,10 @@ def main():
         
     if app_name and bundle_id:
         update_macos_xcconfig("macos/Runner/Configs/AppInfo.xcconfig", app_name, bundle_id)
+
+    lite = bool(config.get("lite"))
+    set_native_vowifi(lite)
+    set_ios_vowifi_plist("ios/Runner/Info.plist", lite)
 
     # 7. Specific flavor tweaks
     if flavor == "esim9":

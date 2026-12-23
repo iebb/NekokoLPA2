@@ -1,7 +1,7 @@
 ; Inno Setup Installer Script for nlpa2
 ; Compile this script using Inno Setup Compiler (ISCC.exe)
 
-#define AppName "NekokoLPA 2"
+#define AppName "NLPA Pro"
 #define AppShortName "nlpa2"
 #define AppPublisher "ee.nekoko"
 #define AppURL "https://github.com/iebb/NekokoLPA2"

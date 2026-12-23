@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nlpa2/config.dart';
 import 'package:nlpa2/plugins/plugin_manager.dart';
 import 'package:nlpa2/settings/app_settings.dart';
 import 'package:nlpa2/settings/build_capabilities.dart';
@@ -107,7 +108,7 @@ void main() {
     test('The desktop SMS service excludes phones and 9eSIM builds', () {
       expect(
         BuildCapabilities.isVowifiAvailable(
-          isEsim9Build: false,
+          isLite: false,
           isAndroid: false,
           isIOS: false,
         ),
@@ -115,7 +116,7 @@ void main() {
       );
       expect(
         BuildCapabilities.isVowifiAvailable(
-          isEsim9Build: false,
+          isLite: false,
           isAndroid: true,
           isIOS: false,
         ),
@@ -123,7 +124,7 @@ void main() {
       );
       expect(
         BuildCapabilities.isVowifiAvailable(
-          isEsim9Build: true,
+          isLite: true,
           isAndroid: false,
           isIOS: false,
         ),
@@ -131,7 +132,7 @@ void main() {
       );
       expect(
         BuildCapabilities.isVowifiAvailable(
-          isEsim9Build: false,
+          isLite: false,
           isAndroid: false,
           isIOS: true,
         ),
@@ -180,7 +181,7 @@ void main() {
       expect(
         AppSettings().vowifiAvailable,
         BuildCapabilities.isVowifiAvailable(
-          isEsim9Build: expectedEsim9,
+          isLite: kIsLite || expectedEsim9,
           isAndroid: PlatformX.isAndroid,
           isIOS: PlatformX.isIOS,
         ),

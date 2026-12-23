@@ -9,6 +9,8 @@ All notable changes to NekokoLPA2 will be documented in this file.
 - Wi-Fi calling works with every reader that opens the SIM's basic channel, not only USB and RED readers. OMAPI does not.
 
 ### Changed
+- NekokoLPA 2 is now called NLPA Pro. It is the same app: updates install over it and keep your data.
+- 9eSIM no longer includes Wi-Fi calling or eSIM transfers. It keeps its browser tabs.
 - An eSIM whose provider sets limits is no longer stopped before installing when the card's rules don't list them. The app still asks first, and the card decides during installation.
 
 ### Fixed

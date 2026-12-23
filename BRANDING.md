@@ -93,24 +93,32 @@ Please avoid:
 
 For Android App support, vendors may add the following ARA-M values to their eUICC, card, or related device.
 
-#### NekokoLPA 2 Community / NekokoLPA 1
+#### NLPA Pro Community / NLPA 1 Classic
 
-To support **NekokoLPA 2 Community** or **NekokoLPA 1**, use:
+To support **NLPA Pro Community** or **NLPA 1 Classic**, use:
 
 ```text
 c47350c7ba682b34a3e584a0d58463ea42b1ad73
 ```
 
-#### NekokoLPA 2 Standard
+#### NLPA Pro
 
-To support **NekokoLPA 2 Standard**, use:
+To support **NLPA Pro**, use:
 
 ```text
 c47350c7ba682b34a3e584a0d58463ea42b1ad73
 d1c0f48b370e74d4ea4770ed4c3cd70a3198d31f
 ```
 
-NekokoLPA 2 Standard uses a verified signing-key history on Google Play. Android 16 and earlier commonly check the original `c473...` certificate for ARA-M access, while newer Android implementations may check the current `d1c0...` certificate. Add both rules when compatibility across Android versions is required.
+NLPA Pro uses a verified signing-key history on Google Play. Android 16 and earlier commonly check the original `c473...` certificate for ARA-M access, while newer Android implementations may check the current `d1c0...` certificate. Add both rules when compatibility across Android versions is required.
+
+#### NekokoLPA / 9eSIM
+
+To support **NekokoLPA** or **9eSIM**, use:
+
+```text
+d1c0f48b370e74d4ea4770ed4c3cd70a3198d31f
+```
 
 Adding these ARA-M values only means the relevant Android App version may be able to access or use the product, depending on the product’s technical implementation. It does not mean the product is official, authorized, certified, sponsored, or endorsed by NekokoLPA.
 
@@ -229,24 +237,32 @@ NekokoLPA 猫猫吉祥物美术作品由 @sanzennami 创作。
 
 对于 Android App 支持，厂商可以将以下 ARA-M 添加到其 eUICC、卡片或相关设备中。
 
-#### NekokoLPA 2 Community / NekokoLPA 1
+#### NLPA Pro Community / NLPA 1 Classic
 
-如需支持 **NekokoLPA 2 Community** 或 **NekokoLPA 1**，请使用：
+如需支持 **NLPA Pro Community** 或 **NLPA 1 Classic**，请使用：
 
 ```text
 c47350c7ba682b34a3e584a0d58463ea42b1ad73
 ```
 
-#### NekokoLPA 2 Standard
+#### NLPA Pro
 
-如需支持 **NekokoLPA 2 Standard**，请使用：
+如需支持 **NLPA Pro**，请使用：
 
 ```text
 c47350c7ba682b34a3e584a0d58463ea42b1ad73
 d1c0f48b370e74d4ea4770ed4c3cd70a3198d31f
 ```
 
-Google Play 上的 NekokoLPA 2 Standard 使用已验证的签名密钥历史。Android 16 及更早版本通常会检查原始的 `c473...` 证书来进行 ARA-M 访问控制，而更新的 Android 实现可能会检查当前的 `d1c0...` 证书。如需兼容不同 Android 版本，请同时添加这两条规则。
+Google Play 上的 NLPA Pro 使用已验证的签名密钥历史。Android 16 及更早版本通常会检查原始的 `c473...` 证书来进行 ARA-M 访问控制，而更新的 Android 实现可能会检查当前的 `d1c0...` 证书。如需兼容不同 Android 版本，请同时添加这两条规则。
+
+#### NekokoLPA / 9eSIM
+
+如需支持 **NekokoLPA** 或 **9eSIM**，请使用：
+
+```text
+d1c0f48b370e74d4ea4770ed4c3cd70a3198d31f
+```
 
 添加这些 ARA-M 仅表示相关 Android App 版本可能可以访问或使用该产品，具体仍取决于产品自身的技术实现。这并不表示该产品是 NekokoLPA 官方产品、授权产品、认证产品、赞助产品或背书产品。
 

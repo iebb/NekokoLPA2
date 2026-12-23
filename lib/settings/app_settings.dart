@@ -151,9 +151,9 @@ class AppSettings extends ChangeNotifier {
   String get appName {
     final v = variant;
     if (v == 'esim9') return '9eSIM';
-    if (v == 'community') return 'NekokoLPA 2 Community';
-    if (v == 'community-rooted') return 'NekokoLPA 2 Community Rooted';
-    return 'NekokoLPA 2';
+    if (v == 'community') return 'NLPA Pro Community';
+    if (v == 'community-rooted') return 'NLPA Pro Community Rooted';
+    return AppConfig.appName;
   }
 
   String get userAgent {
@@ -463,7 +463,7 @@ class AppSettings extends ChangeNotifier {
   int? _vowifiConsentVersion;
   bool _vowifiAutoRenew = false;
   bool get vowifiAvailable => BuildCapabilities.isVowifiAvailable(
-    isEsim9Build: isEsim9Build,
+    isLite: kIsLite || isEsim9Build,
     isAndroid: PlatformX.isAndroid,
     isIOS: PlatformX.isIOS,
   );

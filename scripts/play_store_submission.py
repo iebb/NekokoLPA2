@@ -97,6 +97,13 @@ if __name__ == "__main__":
         default=[],
         help="Upload target in the form package_name=/path/to/file.aab",
     )
+    parser.add_argument(
+        "--skip-missing",
+        action="append",
+        default=[],
+        metavar="PACKAGE",
+        help="Skip this package while it does not exist on Google Play",
+    )
     args = parser.parse_args()
 
     targets = []
@@ -114,4 +121,12 @@ if __name__ == "__main__":
 
     service = create_service()
     for package_name, aab_file_path in targets:
-        upload_aab(package_name, aab_file_path, service=service)
+        try:
+            upload_aab(package_name, aab_file_path, service=service)
+        except HttpError as e:
+            if e.resp.status != 404 or package_name not in args.skip_missing:
+                raise
+            print(
+                f"::warning::{package_name} is not on Google Play yet. Create it in "
+                f"Play Console and upload {aab_file_path} there first."
+            )

@@ -7,6 +7,12 @@ bool get kIsPrivileged =>
 bool get kIsEsim9 =>
     const bool.fromEnvironment('ESIM9_BUILD', defaultValue: false);
 
+/// The lite edition: NekokoLPA and 9eSIM. It leaves out Wi-Fi calling and
+/// eSIM transfers. A compile-time constant, so their code is dropped from the
+/// binary; scripts/prepare_flavor.py drops the native Wi-Fi calling engine.
+const bool kIsLite =
+    bool.fromEnvironment('LITE_BUILD') || bool.fromEnvironment('ESIM9_BUILD');
+
 /// Sentry is part of the 9eSIM build only. Both are compile-time constants, so
 /// every other build drops the reporting code and ignores a DSN it is given.
 const String kSentryDsn = bool.fromEnvironment('ESIM9_BUILD')
@@ -15,5 +21,5 @@ const String kSentryDsn = bool.fromEnvironment('ESIM9_BUILD')
 const bool kSentryEnabled = kSentryDsn != '';
 
 class AppConfig {
-  static const String appName = 'NekokoLPA 2';
+  static const String appName = kIsLite ? 'NekokoLPA' : 'NLPA Pro';
 }

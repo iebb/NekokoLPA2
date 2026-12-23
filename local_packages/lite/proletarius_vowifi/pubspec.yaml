@@ -1,0 +1,6 @@
+name: proletarius_vowifi
+description: Empty stand-in for the Wi-Fi calling engine, used by lite builds.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.10.0 <4.0.0'

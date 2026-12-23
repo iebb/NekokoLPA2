@@ -240,7 +240,7 @@ class _MyAppState extends State<MyApp> {
   void _handleNotificationPayload(String payload) {
     try {
       final Map<String, dynamic> data = jsonDecode(payload);
-      if (data['type'] == 'vowifi_sms') {
+      if (!kIsLite && data['type'] == 'vowifi_sms') {
         if (PlatformX.isIOS) {
           final lineKey = data['lineKey'];
           if (lineKey is! String || lineKey.isEmpty) return;

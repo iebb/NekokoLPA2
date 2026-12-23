@@ -43,6 +43,7 @@ void main(List<String> arguments) {
   List<String> imports = [];
   List<String> profilePlugins = [];
   List<String> sessionPlugins = [];
+  var usesLite = false;
 
   final profileRegex = RegExp(
     r'class\s+([A-Za-z0-9_]+)\s+(?:extends|implements)[^{]*ProfilePlugin',
@@ -65,16 +66,20 @@ void main(List<String> arguments) {
     final sessionMatch = sessionRegex.firstMatch(content);
 
     if (profileMatch != null || sessionMatch != null) {
+      // Marked plugins are dropped from the lite edition at compile time.
+      final notInLite = content.contains('// registry: not in lite');
+      usesLite |= notInLite;
+      final condition = notInLite ? 'if (!kIsLite) ' : '';
       imports.add("import '$filename';");
 
       if (profileMatch != null) {
         profilePlugins.add(
-          "        '${profileMatch.group(1)}': ${profileMatch.group(1)}.new,",
+          "        $condition'${profileMatch.group(1)}': ${profileMatch.group(1)}.new,",
         );
       }
       if (sessionMatch != null) {
         sessionPlugins.add(
-          "        '${sessionMatch.group(1)}': ${sessionMatch.group(1)}.new,",
+          "        $condition'${sessionMatch.group(1)}': ${sessionMatch.group(1)}.new,",
         );
       }
     }
@@ -87,7 +92,7 @@ void main(List<String> arguments) {
 // GENERATED FILE - DO NOT EDIT
 // Run `dart run scripts/generate_plugin_registry.dart` to update.
 
-${imports.join('\n')}
+${usesLite ? "import '../config.dart';\n" : ''}${imports.join('\n')}
 import 'plugin_base.dart';
 import 'session_plugin.dart';
 

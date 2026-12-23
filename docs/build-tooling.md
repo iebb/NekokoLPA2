@@ -22,6 +22,6 @@ python3 scripts/build.py community android
 # "open" is a compatibility alias; "community-rooted" and "open-rooted" select the rooted APK.
 ```
 
-Those Community entry points invoke [the reproducible recipe](reproducible-community.md) and do not load private signing credentials or brand configuration into the build container. Public desktop/web builds use the normal Flutter build commands and the NekokoLPA 2 name.
+Those Community entry points invoke [the reproducible recipe](reproducible-community.md) and do not load private signing credentials or brand configuration into the build container. Public desktop/web builds use the normal Flutter build commands and the NLPA Pro name.
 
 The update/config backend source, schema, local tests and development configs are in [services/update-service](../services/update-service/README.md). Deployment settings can remain in an operator's private repository.

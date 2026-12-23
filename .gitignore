@@ -63,3 +63,6 @@ release/
 outputs/
 store/
 signer/
+
+# Written by scripts/prepare_flavor.py for lite builds
+pubspec_overrides.yaml
