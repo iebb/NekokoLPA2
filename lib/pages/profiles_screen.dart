@@ -2591,23 +2591,25 @@ class _ProfilesScreenState extends State<ProfilesScreen>
             clearError: true,
           );
         });
-        unawaited(
-          NotificationService().processPendingNotifications(
-            _manager,
-            null,
-            readerName: reader.id,
-            autoSendInstall: true,
-            autoRemoveInstall: false,
-            autoSendEnable: true,
-            autoRemoveEnable: false,
-            deleteWithoutSendingEnable: false,
-            autoSendDisable: true,
-            autoRemoveDisable: false,
-            deleteWithoutSendingDisable: false,
-            autoSendDelete: false,
-            autoRemoveDelete: false,
-          ),
-        );
+        if (AppSettings().notifHalAfterSwitch) {
+          unawaited(
+            NotificationService().processPendingNotifications(
+              _manager,
+              null,
+              readerName: reader.id,
+              autoSendInstall: true,
+              autoRemoveInstall: false,
+              autoSendEnable: AppSettings().notifHalSendEnable,
+              autoRemoveEnable: false,
+              deleteWithoutSendingEnable: false,
+              autoSendDisable: AppSettings().notifHalSendDisable,
+              autoRemoveDisable: false,
+              deleteWithoutSendingDisable: false,
+              autoSendDelete: false,
+              autoRemoveDelete: false,
+            ),
+          );
+        }
         if (mounted) {
           ScaffoldMessenger.of(
             context,
@@ -3257,10 +3259,10 @@ class _ProfilesScreenState extends State<ProfilesScreen>
             null,
             autoSendInstall: true,
             autoRemoveInstall: false,
-            autoSendEnable: true,
+            autoSendEnable: AppSettings().notifHalSendEnable,
             autoRemoveEnable: false,
             deleteWithoutSendingEnable: false,
-            autoSendDisable: true,
+            autoSendDisable: AppSettings().notifHalSendDisable,
             autoRemoveDisable: false,
             deleteWithoutSendingDisable: false,
             autoSendDelete: true,

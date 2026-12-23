@@ -2,6 +2,8 @@
 
 Profile installation, enabling, disabling and deletion can create signed notifications for the operator’s SM-DP+ server. Automatic sending and automatic card removal are separate settings for each operation.
 
+Every app sends all four kinds by default, on launch and after each operation. 9eSIM is the exception: by default it sends only installation and deletion notifications, around downloads and after a removal, and nothing on launch or after a switch. Its enable and disable notifications stay on the card until the user sends or removes them. Settings the user has changed are kept.
+
 A successfully delivered notification stays visible in the card’s notification list when automatic removal is off. Its status is **Sent**. Use the card entry’s delete action to remove it from the eUICC without sending it again. Removal is reported as successful only after the card confirms the entry is absent.
 
 **Delete local history entry** removes the saved payload and response from this app’s history. It does not remove anything from the eUICC. The app retains only the EID, ICCID, sequence number and a SHA-256 hash as a delivery receipt, so later automatic processing does not resend the deleted history entry. Receipts are included in database exports; resetting the database clears them.

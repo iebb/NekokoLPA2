@@ -9,6 +9,7 @@ Current source/build comparison, 2026-12-24. **Community** is the name of the pu
 | Wi-Fi calling, VoWiFi SMS, SIP bridge | Yes | No | No |
 | eSIM transfers (TS.43) | Yes | No | No |
 | Browser tabs | Discover | None | esim.cc and 9eSIM Store |
+| Notifications sent automatically by default | All | All | Downloads and removals |
 | Everything else, including every reader | Yes | Yes | Yes |
 
 NekokoLPA and 9eSIM are the lite edition. `--dart-define=LITE_BUILD=true` (implied by `ESIM9_BUILD=true`) sets `kIsLite`, and the compiler drops the code behind it. `scripts/prepare_flavor.py` handles the native side for flavors marked `"lite": true`: it replaces `proletarius_vowifi` with the empty package in `local_packages/lite/` through `pubspec_overrides.yaml`, and removes the microphone text and calling background modes from the iOS `Info.plist`. Preparing a full flavor puts them back. `scripts/check_lite_bundle.py` fails a Play bundle that still contains any of it. A plugin marked `// registry: not in lite` stays out of the lite registry.

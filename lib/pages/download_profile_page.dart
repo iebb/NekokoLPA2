@@ -1140,8 +1140,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
           try {
             await NotificationService().processPendingNotifications(widget.profileManager, channel,
               autoSendInstall: true, autoRemoveInstall: false,
-              autoSendEnable: true, autoRemoveEnable: false, deleteWithoutSendingEnable: false,
-              autoSendDisable: true, autoRemoveDisable: false, deleteWithoutSendingDisable: false,
+              autoSendEnable: settings.notifHalSendEnable, autoRemoveEnable: false, deleteWithoutSendingEnable: false,
+              autoSendDisable: settings.notifHalSendDisable, autoRemoveDisable: false, deleteWithoutSendingDisable: false,
               autoSendDelete: false, autoRemoveDelete: false);
           } catch (e) { _log.warning('HAL installation notification reporting failed; send manually: $e'); }
         }

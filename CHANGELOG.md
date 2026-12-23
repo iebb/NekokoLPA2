@@ -11,6 +11,7 @@ All notable changes to NekokoLPA2 will be documented in this file.
 ### Changed
 - NekokoLPA 2 is now called NLPA Pro. It is the same app: updates install over it and keep your data.
 - 9eSIM no longer includes Wi-Fi calling or eSIM transfers. It keeps its browser tabs.
+- 9eSIM sends notifications automatically only for downloads and removals by default, no longer on launch or when an eSIM is switched, enabled or disabled. Settings you have changed stay as they are.
 - An eSIM whose provider sets limits is no longer stopped before installing when the card's rules don't list them. The app still asks first, and the card decides during installation.
 
 ### Fixed
