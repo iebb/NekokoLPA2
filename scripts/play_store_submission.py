@@ -47,39 +47,54 @@ def upload_aab(package_name, aab_file_path, *, service):
     print(f"AAB uploaded: Version Code {aab_response['versionCode']}")
 
     # Step 3: Assign release to a track
-    release = {
-        "releases": [
-            {
-                "name": aab_response['versionCode'],
-                "versionCodes": [str(aab_response['versionCode'])],
-                "status": "completed"
+    def assign(status):
+        service.edits().tracks().update(
+            editId=edit_id,
+            packageName=package_name,
+            track=TRACK,
+            body={
+                "releases": [
+                    {
+                        "name": aab_response['versionCode'],
+                        "versionCodes": [str(aab_response['versionCode'])],
+                        "status": status
+                    }
+                ]
             }
-        ]
-    }
-
-    track_update_request = service.edits().tracks().update(
-        editId=edit_id,
-        packageName=package_name,
-        track=TRACK,
-        body=release
-    )
-    track_update_response = track_update_request.execute()
-    print(f"Track '{TRACK}' updated.")
+        ).execute()
+        print(f"Track '{TRACK}' updated: {status} release.")
 
     # Step 4: Validate or commit the edit
-    if VALIDATE_ONLY:
-        validate_request = service.edits().validate(editId=edit_id, packageName=package_name)
-        validate_response = validate_request.execute()
-        print(f"Edit validated: {validate_response}")
-        return
+    def finish():
+        if VALIDATE_ONLY:
+            response = service.edits().validate(editId=edit_id, packageName=package_name).execute()
+            print(f"Edit validated: {response}")
+            return
+        try:
+            response = service.edits().commit(editId=edit_id, packageName=package_name).execute()
+        except Exception as e:
+            if isinstance(e, HttpError) and _is_draft_app_error(e):
+                raise
+            response = service.edits().commit(editId=edit_id, packageName=package_name).execute()
+        print(f"Edit committed: {response}")
 
+    assign("completed")
     try:
-        commit_request = service.edits().commit(editId=edit_id, packageName=package_name)
-        commit_response = commit_request.execute()
-    except:
-        commit_request = service.edits().commit(editId=edit_id, packageName=package_name)
-        commit_response = commit_request.execute()
-    print(f"Edit committed: {commit_response}")
+        finish()
+    except HttpError as e:
+        if not _is_draft_app_error(e):
+            raise
+        assign("draft")
+        finish()
+        print(
+            f"::warning::{package_name} has not been published on Google Play yet, "
+            f"so this is a draft release. Send it for review in Play Console."
+        )
+
+def _is_draft_app_error(error):
+    """An app that was never published takes only draft releases."""
+    content = error.content.decode("utf-8", errors="replace")
+    return error.resp.status == 400 and "on draft app" in content
 
 def _is_duplicate_version_code_error(error):
     content = error.content.decode("utf-8", errors="replace")
@@ -128,5 +143,5 @@ if __name__ == "__main__":
                 raise
             print(
                 f"::warning::{package_name} is not on Google Play yet. Create it in "
-                f"Play Console and upload {aab_file_path} there first."
+                f"Play Console, then run this again for {aab_file_path}."
             )
