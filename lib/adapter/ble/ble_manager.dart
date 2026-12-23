@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:ble/ble.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 // import 'package:shared_preferences/shared_preferences.dart'; // Unused
 import 'package:permission_handler/permission_handler.dart';
 import 'package:logging/logging.dart';
@@ -88,6 +89,16 @@ class BleManager extends ChangeNotifier {
     // Persistence disabled as per user request
   }
 
+  /// The permissions a scan needs. Location is only for Android 11 and older,
+  /// which return no scan results without it; the manifest does not declare it
+  /// for later versions, so asking there would always be refused.
+  @visibleForTesting
+  static List<Permission> scanPermissions({required int? androidSdk}) => [
+    Permission.bluetoothScan,
+    Permission.bluetoothConnect,
+    if (androidSdk != null && androidSdk <= 30) Permission.location,
+  ];
+
   Future<void> startScan() async {
     if (_isScanning) {
       _log.info("Scan already in progress, skipping.");
@@ -99,11 +110,14 @@ class BleManager extends ChangeNotifier {
     // Permissions check - only pertinent for mobile platforms
     if (!kIsWeb && (PlatformX.isAndroid || PlatformX.isIOS)) {
       try {
-        if (await Permission.bluetoothScan.request().isDenied ||
-            await Permission.bluetoothConnect.request().isDenied ||
-            await Permission.location.request().isDenied) {
-          _log.warning("Bluetooth/Location permissions denied");
-          return;
+        final androidSdk = PlatformX.isAndroid
+            ? (await DeviceInfoPlugin().androidInfo).version.sdkInt
+            : null;
+        for (final permission in scanPermissions(androidSdk: androidSdk)) {
+          if (await permission.request().isDenied) {
+            _log.warning("Bluetooth scan stopped: $permission denied");
+            return;
+          }
         }
       } catch (e) {
         _log.warning("Permission check failed: $e");
