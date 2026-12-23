@@ -12,15 +12,15 @@ All provider plugins are public: eSIM.cc rewards/portal actions, eSIM.gg number/
 | Reader transports, including TYBLE/B0 Plus, CCID, OMAPI, bridges, SE HAL and remote readers | Public, subject to OS/hardware support | Same |
 | Plain-SIM probing | Included on eligible raw-APDU readers | Same |
 | Experimental desktop IMS/SMS | Opt-in on Windows/macOS/Linux | Disabled in the 9eSIM variant |
-| Reader-backed iOS calling | Public source with its source-built framework | Same implementation where enabled |
-| Android/OMAPI VoWiFi | Disabled, including rooted/bridge configurations | Same |
+| Reader-backed calling and SIP bridge on iOS and Android | Public source with its source-built engine | Same |
+| VoWiFi over OMAPI | Not available: OMAPI does not open the basic channel | Same |
 | OTBridge and full rooted app/module | Public source and builds | Vendor-signed full rooted build also retained |
 | eSIM.cc, eSIM.gg and 3HK profile extras | Included in current source | Same plugins |
 | Extra navigation and artwork | Public defaults | Optional brand/provider web tabs and flavor assets |
 
 The 2.4.2+602 release includes all three public provider integrations. The 2.4.1+601 binaries include eSIM.cc/eSIM.gg and the OMAPI restart fix. They predate the 3HK promotion: the public 3HK plugin is included from the next build. Adding canonical desktop filenames to the 601 release does not change those binaries. The original 2.4.0+600 public binaries predate all three provider promotions and the OMAPI restart fix.
 
-OS limits apply equally: the app has no Linux BLE transport. Desktop IMS provides experimental SMS; the separate iOS implementation provides reader-backed calling.
+OS limits apply equally: the app has no Linux BLE transport. Desktop IMS provides experimental SMS; the separate iOS and Android implementation provides reader-backed calling.
 
 ## Android identity, signing and packaging
 

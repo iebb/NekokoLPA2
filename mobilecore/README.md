@@ -1,7 +1,7 @@
-# In-process iOS VoWiFi core
+# In-process VoWiFi core for iOS and Android
 
 This module embeds the existing Proletarius reader networking stack. The host
-owns the Bluetooth/CCID reader, SQLite history, UI, CallKit and native audio.
+owns the Bluetooth/CCID reader, SQLite history, UI, call screen and native audio.
 It must acquire a reader/profile lease before any card probe and retain it
 until `Stop` and all outstanding host APDU operations have completed.
 
@@ -14,7 +14,9 @@ copied from the Mac source, including MVNO selectors.
 ## Host ABI
 
 `NewEngine(host)` returns an engine. The generated Objective-C interface is
-available from `build/Mobilecore.xcframework` after binding.
+available from `build/Mobilecore.xcframework` after binding. For Android,
+`../scripts/build_android_vowifi.sh` produces the Java binding and libraries;
+the Gradle build runs it.
 
 - `ExchangeAPDUs(requestJSON) (responseJSON,error)` executes all commands in one
   serialized batch. Request: `{"commands":["00A4...","0088..."],"generation":1}`.

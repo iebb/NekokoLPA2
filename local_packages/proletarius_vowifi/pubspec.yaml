@@ -1,5 +1,5 @@
 name: proletarius_vowifi
-description: Native iOS bridge for the embedded reader-backed IMS engine.
+description: Native iOS and Android bridge for the embedded reader-backed IMS engine.
 version: 0.1.0
 publish_to: none
 environment:
@@ -11,5 +11,8 @@ dependencies:
 flutter:
   plugin:
     platforms:
+      android:
+        package: proletarius.vowifi
+        pluginClass: ProletariusVowifiPlugin
       ios:
         pluginClass: ProletariusVowifiPlugin

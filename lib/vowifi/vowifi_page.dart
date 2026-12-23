@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../adapter/euicc_adapter.dart';
+import '../adapter/ble/ble_adapter.dart';
 import '../adapter/ccid/ccid_adapter.dart';
 import 'vowifi_service.dart';
 import 'session_owner.dart';
@@ -18,6 +19,7 @@ import 'call_history_page.dart';
 import 'privacy_redaction.dart';
 import '../settings/app_settings.dart';
 import '../utils/bidi.dart';
+import '../utils/platform_adapter.dart';
 
 class VoWifiPage extends StatefulWidget {
   const VoWifiPage({
@@ -157,6 +159,12 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
     _ => -1,
   };
 
+  String? _readerKind(BuildContext context) => switch (_service.reader.source) {
+    CcidAdapter() => voWifiL10n(context).voWifiUSBCCIDSmartCardReader,
+    BleAdapter() => voWifiL10n(context).voWifiBluetoothSIMReader,
+    _ => null,
+  };
+
   void _dismissKeyboard() {
     _peerFocus.unfocus();
     FocusManager.instance.primaryFocus?.unfocus();
@@ -233,7 +241,17 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
       _actionError = null;
       _preparingStart = true;
     });
+    final l10n = voWifiL10n(context);
     try {
+      if (PlatformX.isAndroid) {
+        await _service.setCallLabels({
+          'title': l10n.voWifiWiFiCalling,
+          'incoming': l10n.voWifiIncomingCall,
+          'answer': l10n.voWifiAnswer,
+          'decline': l10n.voWifiDecline,
+          'hangUp': l10n.voWifiHangUp,
+        });
+      }
       // Permission denial must never prevent IMS registration or SMS storage.
       await _service.requestSmsNotifications();
       if (!mounted || _leaving) return;
@@ -699,15 +717,15 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                       VoWifiPrivacy.identifiers(_service.reader.name),
                       style: theme.textTheme.bodyMedium,
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      _service.reader.source is CcidAdapter
-                          ? voWifiL10n(context).voWifiUSBCCIDSmartCardReader
-                          : voWifiL10n(context).voWifiBluetoothSIMReader,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                    if (_readerKind(context) case final kind?) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        kind,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),
@@ -908,7 +926,9 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
-                  voWifiL10n(context).voWifi127001RefersToThisIPhoneNot,
+                  PlatformX.isAndroid
+                      ? voWifiL10n(context).voWifiProxyLoopbackAndroid
+                      : voWifiL10n(context).voWifi127001RefersToThisIPhoneNot,
                   style: theme.textTheme.bodySmall,
                 ),
               ),
@@ -942,9 +962,11 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                   const SizedBox(height: 8),
                 ],
                 Text(
-                  voWifiL10n(
-                    context,
-                  ).voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS,
+                  PlatformX.isAndroid
+                      ? voWifiL10n(context).voWifiCallsNoteAndroid
+                      : voWifiL10n(
+                          context,
+                        ).voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -1038,7 +1060,9 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                l10n.voWifiSipBridgeNote,
+                PlatformX.isAndroid
+                    ? l10n.voWifiSipBridgeNoteAndroid
+                    : l10n.voWifiSipBridgeNote,
                 style: theme.textTheme.bodySmall,
               ),
             ),
@@ -1120,9 +1144,11 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
           if (!_service.inCall) ...[
             Text(
               _service.callReady
-                  ? voWifiL10n(
-                      context,
-                    ).voWifiReadyForIncomingCallsSystemAnswerDecline
+                  ? PlatformX.isAndroid
+                        ? voWifiL10n(context).voWifiReadyForIncomingCallsAndroid
+                        : voWifiL10n(
+                            context,
+                          ).voWifiReadyForIncomingCallsSystemAnswerDecline
                   : voWifiL10n(context).voWifiConnectWiFiCallingToReceiveCalls,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

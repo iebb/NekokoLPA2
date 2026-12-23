@@ -1,11 +1,18 @@
 {
   "schema_version": 1,
   "generator": "scripts/generate_vowifi_notices.py",
-  "target": {
-    "GOOS": "ios",
-    "GOARCH": "arm64",
-    "CGO_ENABLED": "1"
-  },
+  "targets": [
+    {
+      "GOOS": "ios",
+      "GOARCH": "arm64",
+      "CGO_ENABLED": "1"
+    },
+    {
+      "GOOS": "android",
+      "GOARCH": "arm64",
+      "CGO_ENABLED": "1"
+    }
+  ],
   "go_list_packages": [
     ".",
     "golang.org/x/mobile/bind/seq"
@@ -14,7 +21,7 @@
   "limitations": [
     "This inventory is not a legal determination or a file-level license audit.",
     "Module membership is based on go list, not a link-map or dead-code analysis.",
-    "Apple system frameworks, Flutter/Dart packages and their notices are outside this Go/native-source inventory."
+    "Apple and Android system frameworks, Flutter/Dart packages and their notices are outside this Go/native-source inventory."
   ],
   "warnings": [],
   "modules": [
@@ -189,6 +196,26 @@
       ]
     },
     {
+      "path": "github.com/iniwex5/netlink",
+      "version": "v1.3.3",
+      "replace": null,
+      "sum": "h1:Dk6b7Wao+v4leIqv9xnUSLCxpA7wzm664+adY+KD8Z0=",
+      "go_mod_sum": "h1:M6EXj3HTbyuWsUmVXRqPNH+Oai3Rwf8CYyWqd7RoRHQ=",
+      "source": {
+        "module_zip": "https://proxy.golang.org/github.com/iniwex5/netlink/@v/v1.3.3.zip"
+      },
+      "packages": [
+        "github.com/iniwex5/netlink",
+        "github.com/iniwex5/netlink/nl"
+      ],
+      "notices": [
+        {
+          "file": "github.com/iniwex5/netlink@v1.3.3/LICENSE",
+          "sha256": "04cf148229e562c643203d1ee8c43aae2022e5130e95ceb8ba8357a27c1a9abe"
+        }
+      ]
+    },
+    {
       "path": "github.com/songgao/water",
       "version": "v0.0.0-20200317203138-2b4b6d7c09d8",
       "replace": null,
@@ -204,6 +231,25 @@
         {
           "file": "github.com/songgao/water@v0.0.0-20200317203138-2b4b6d7c09d8/LICENSE",
           "sha256": "cc2fcf72a8fbf5ded025d3b0c7ae4a410e1cee3d8c3fd6f100ccb50893cd71b3"
+        }
+      ]
+    },
+    {
+      "path": "github.com/vishvananda/netns",
+      "version": "v0.0.5",
+      "replace": null,
+      "sum": "h1:DfiHV+j8bA32MFM7bfEunvT8IAqQ/NzSJHtcmW5zdEY=",
+      "go_mod_sum": "h1:SpkAiCQRtJ6TvvxPnOSyH3BMl6unz3xZlaprSwhNNJM=",
+      "source": {
+        "module_zip": "https://proxy.golang.org/github.com/vishvananda/netns/@v/v0.0.5.zip"
+      },
+      "packages": [
+        "github.com/vishvananda/netns"
+      ],
+      "notices": [
+        {
+          "file": "github.com/vishvananda/netns@v0.0.5/LICENSE",
+          "sha256": "04cf148229e562c643203d1ee8c43aae2022e5130e95ceb8ba8357a27c1a9abe"
         }
       ]
     },
@@ -345,7 +391,8 @@
         "module_zip": "https://proxy.golang.org/golang.org/x/sys/@v/v0.48.0.zip"
       },
       "packages": [
-        "golang.org/x/sys/cpu"
+        "golang.org/x/sys/cpu",
+        "golang.org/x/sys/unix"
       ],
       "notices": [
         {
@@ -613,6 +660,7 @@
       "internal/reflectlite",
       "internal/routebsd",
       "internal/runtime/atomic",
+      "internal/runtime/cgroup",
       "internal/runtime/exithook",
       "internal/runtime/gc",
       "internal/runtime/gc/scan",
@@ -620,6 +668,7 @@
       "internal/runtime/math",
       "internal/runtime/pprof/label",
       "internal/runtime/sys",
+      "internal/runtime/syscall/linux",
       "internal/saferio",
       "internal/singleflight",
       "internal/strconv",
@@ -719,7 +768,7 @@
       ]
     },
     {
-      "name": "iOS Flutter/native bridge",
+      "name": "Flutter/native bridge",
       "source": {
         "kind": "local-contribution",
         "license": "local_packages/proletarius_vowifi/LICENSE"

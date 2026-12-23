@@ -112,7 +112,8 @@ Use Chrome for local web development. Build each desktop app on its target OS.
 
 ### Android Community
 
-Install JDK 17, the Android SDK and NDK, and Rust 1.89 or later.
+Install JDK 17, the Android SDK and NDK, Rust 1.89 or later, and Go 1.26.3 or later.
+Gradle builds the Rust and Go parts.
 
 ```sh
 # Run on a device

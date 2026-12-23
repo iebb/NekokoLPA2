@@ -1,0 +1,62 @@
+// Builds the Go engine from mobilecore/ with scripts/build_android_vowifi.sh,
+// so an Android build needs Go as well as the NDK.
+
+group 'proletarius.vowifi'
+version '0.1.0'
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+def appRoot = file('../../..')
+def engineOutput = new File(buildDir, 'mobilecore')
+// Flutter passes the architectures of this build, such as android-arm64.
+def architectures = (project.findProperty('target-platform') ?: 'android-arm,android-arm64,android-x64')
+        .toString().split(',')
+        .collect { ['android-arm': 'arm', 'android-arm64': 'arm64', 'android-x64': 'amd64'][it.trim()] }
+        .findAll { it != null }.unique().sort().join(',')
+
+android {
+    namespace 'proletarius.vowifi'
+    compileSdkVersion 36
+    // The first NDK that links for 16 KB pages by default.
+    ndkVersion '28.2.13676358'
+
+    defaultConfig {
+        minSdkVersion 24
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+    sourceSets {
+        main.jniLibs.srcDirs = [new File(engineOutput, 'jni')]
+        main.assets.srcDirs = ['../ios/Resources']
+    }
+}
+
+def buildEngine = tasks.register('buildVowifiEngine', Exec) {
+    inputs.files(fileTree("$appRoot/mobilecore") {
+        exclude 'build/**', '**/prebuilt/**', '**/*_test.go'
+    }).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file("$appRoot/scripts/build_android_vowifi.sh")
+    inputs.property('architectures', architectures)
+    outputs.dir(engineOutput)
+    environment 'ANDROID_HOME', android.sdkDirectory.path
+    environment 'ANDROID_NDK_HOME', "${android.sdkDirectory.path}/ndk/${android.ndkVersion}"
+    environment 'JAVA_HOME', System.getProperty('java.home')
+    commandLine 'bash', "$appRoot/scripts/build_android_vowifi.sh", engineOutput.path, architectures
+}
+tasks.named('preBuild').configure { dependsOn buildEngine }
+
+dependencies {
+    implementation files(new File(engineOutput, 'mobilecore.jar')) { builtBy buildEngine }
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+}

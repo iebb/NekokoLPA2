@@ -36,6 +36,7 @@ class BuildCapabilities {
         packageName.endsWith('.flavor1');
   }
 
+  /// The desktop SMS service. Phones run the calling engine in lib/vowifi/.
   static bool isVowifiAvailable({
     required bool isEsim9Build,
     required bool isAndroid,
@@ -52,9 +53,9 @@ class BuildCapabilities {
     return available && storedEnabled && consentVersion == vowifiConsentVersion;
   }
 
+  /// SIM authentication needs the basic channel, which OMAPI never opens.
   static bool isVowifiReaderAvailable({
-    required bool isAndroid,
     required bool isOmapi,
     required bool supportsRawApdu,
-  }) => !isAndroid && !isOmapi && supportsRawApdu;
+  }) => !isOmapi && supportsRawApdu;
 }

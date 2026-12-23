@@ -2602,6 +2602,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'يشير 127.0.0.1 إلى جهاز iPhone هذا، وليس إلى جهاز Mac الخاص بك. لاستخدام وكيل على جهاز Mac، أدخل عنوانه على الشبكة المحلية (LAN).';
 
   @override
+  String get voWifiProxyLoopbackAndroid =>
+      '127.0.0.1 refers to this phone, not your computer. To use a proxy on your computer, enter its LAN address.';
+
+  @override
   String get voWifiIMEIOptional => 'رقم IMEI (اختياري)';
 
   @override
@@ -2641,6 +2645,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get voWifiSipBridgeNote =>
       'أبقِ التطبيق مفتوحًا مع توصيل القارئ. ستبقى الشاشة قيد التشغيل، ويوقف نظام iOS الجسر عند وضع التطبيق في الخلفية. صوت المكالمات بين جهاز iPhone هذا وخادم SIP غير مشفر.';
+
+  @override
+  String get voWifiSipBridgeNoteAndroid =>
+      'Keep the app open with the reader connected. The screen stays on, and Android can stop the bridge when the app is in the background. Call audio between this phone and the SIP server is not encrypted.';
 
   @override
   String get voWifiSipConnecting => 'جارٍ الاتصال بخادم SIP…';
@@ -2686,6 +2694,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تستخدم المكالمات شاشة اتصال نظام iPhone، وتُخزن رسائل القارئ بشكل منفصل عن رسائل Apple. قد يوقف نظام iOS الاتصال الخامل مؤقتًا بعد الانتقال للخلفية أو قفل الشاشة؛ وتؤدي العودة للتطبيق أو تغيير الشبكة إلى فحص الاتصال وإعادة وصله عند الحاجة، بينما تنتظر المكالمات والرسائل الجديدة التحقق. يؤدي الإغلاق الإجباري للتطبيق إلى إنهاء الجلسة، لذا أعد الاتصال يدويًا بعد إعادة فتحه.';
 
   @override
+  String get voWifiCallsNoteAndroid =>
+      'Keep the app open to receive calls and during a call: Android turns the microphone off, and can pause the connection, when the app is in the background. Reader SMS is stored in this app, not in Messages. Returning to the app or changing networks checks the connection.';
+
+  @override
   String get voWifiPhoneNumber => 'رقم الهاتف';
 
   @override
@@ -2700,6 +2712,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
       'جاهز للمكالمات الواردة · رد / رفض عبر النظام';
+
+  @override
+  String get voWifiReadyForIncomingCallsAndroid =>
+      'Ready for incoming calls while the app is open';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>

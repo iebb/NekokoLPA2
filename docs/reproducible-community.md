@@ -19,11 +19,12 @@ python3 scripts/reproduce_community.py --ref HEAD --variant privileged --verify 
 
 ## Pinned inputs
 
-- Public Linux amd64 Flutter/Android and Rust base images are pinned by manifest digest.
+- Public Linux amd64 Flutter/Android, Rust and Go base images are pinned by manifest digest.
 - Flutter is pinned to commit `d3b14c876900e553bc736ca19295fc09e3853e8e` (3.47.2).
 - The JDK and Android command-line tools come from the pinned base image.
 - Android platform 36, build-tools 36.0.0 and NDK 28.2.13676358 are selected explicitly.
 - Rust is pinned to 1.99.1, including the Android targets. Cargokit honors that explicit version and uses `--locked`.
+- Go is pinned to 1.26.7 for the Wi-Fi calling engine, whose modules are checked against `mobilecore/go.sum`.
 - Pub dependencies must match `pubspec.lock`; Cargo dependencies use the committed lockfile.
 - Optional encrypted SDK-dependency records are disabled in the public Gradle configuration. The [AGP documentation](https://developer.android.com/build/dependencies#dependency-info) describes this signing-block metadata. In the initial four-build test, only record `0x504b4453` differed; all APK payload files, ZIP metadata and v2 signatures matched.
 - Container source/cache paths and locale are fixed. `SOURCE_DATE_EPOCH` comes from the source commit.

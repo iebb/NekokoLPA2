@@ -4849,6 +4849,12 @@ abstract class AppLocalizations {
   /// **'127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.'**
   String get voWifi127001RefersToThisIPhoneNot;
 
+  /// No description provided for @voWifiProxyLoopbackAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'127.0.0.1 refers to this phone, not your computer. To use a proxy on your computer, enter its LAN address.'**
+  String get voWifiProxyLoopbackAndroid;
+
   /// No description provided for @voWifiIMEIOptional.
   ///
   /// In en, this message translates to:
@@ -4920,6 +4926,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.'**
   String get voWifiSipBridgeNote;
+
+  /// No description provided for @voWifiSipBridgeNoteAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open with the reader connected. The screen stays on, and Android can stop the bridge when the app is in the background. Call audio between this phone and the SIP server is not encrypted.'**
+  String get voWifiSipBridgeNoteAndroid;
 
   /// No description provided for @voWifiSipConnecting.
   ///
@@ -4999,6 +5011,12 @@ abstract class AppLocalizations {
   /// **'Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.'**
   String get voWifiCallsUseTheIPhoneSystemCallScreenReaderSMS;
 
+  /// No description provided for @voWifiCallsNoteAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open to receive calls and during a call: Android turns the microphone off, and can pause the connection, when the app is in the background. Reader SMS is stored in this app, not in Messages. Returning to the app or changing networks checks the connection.'**
+  String get voWifiCallsNoteAndroid;
+
   /// No description provided for @voWifiPhoneNumber.
   ///
   /// In en, this message translates to:
@@ -5028,6 +5046,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready for incoming calls · system Answer / Decline'**
   String get voWifiReadyForIncomingCallsSystemAnswerDecline;
+
+  /// No description provided for @voWifiReadyForIncomingCallsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for incoming calls while the app is open'**
+  String get voWifiReadyForIncomingCallsAndroid;
 
   /// No description provided for @voWifiConnectWiFiCallingToReceiveCalls.
   ///

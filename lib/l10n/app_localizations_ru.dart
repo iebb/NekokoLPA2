@@ -2625,6 +2625,10 @@ class AppLocalizationsRu extends AppLocalizations {
       '127.0.0.1 указывает на этот iPhone, а не на Mac. Чтобы использовать прокси на Mac, введите его адрес в локальной сети.';
 
   @override
+  String get voWifiProxyLoopbackAndroid =>
+      '127.0.0.1 refers to this phone, not your computer. To use a proxy on your computer, enter its LAN address.';
+
+  @override
   String get voWifiIMEIOptional => 'IMEI (необязательно)';
 
   @override
@@ -2665,6 +2669,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get voWifiSipBridgeNote =>
       'Не закрывайте приложение и не отключайте считыватель. Экран остаётся включённым, а при переходе приложения в фон iOS останавливает мост. Звук вызовов между этим iPhone и SIP-сервером не шифруется.';
+
+  @override
+  String get voWifiSipBridgeNoteAndroid =>
+      'Keep the app open with the reader connected. The screen stays on, and Android can stop the bridge when the app is in the background. Call audio between this phone and the SIP server is not encrypted.';
 
   @override
   String get voWifiSipConnecting => 'Подключение к SIP-серверу…';
@@ -2713,6 +2721,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Для вызовов используется системный экран iPhone. SMS считывателя хранятся отдельно от «Сообщений» Apple. В фоне или при блокировке iOS может приостановить неактивное подключение. При возврате в приложение или смене сети подключение проверяется и при необходимости восстанавливается; новые вызовы и SMS ждут проверки. Принудительное закрытие завершает сеанс, поэтому после открытия подключитесь снова вручную.';
 
   @override
+  String get voWifiCallsNoteAndroid =>
+      'Keep the app open to receive calls and during a call: Android turns the microphone off, and can pause the connection, when the app is in the background. Reader SMS is stored in this app, not in Messages. Returning to the app or changing networks checks the connection.';
+
+  @override
   String get voWifiPhoneNumber => 'Номер телефона';
 
   @override
@@ -2727,6 +2739,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
       'Готово к входящим вызовам · системные «Ответить» / «Отклонить»';
+
+  @override
+  String get voWifiReadyForIncomingCallsAndroid =>
+      'Ready for incoming calls while the app is open';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>

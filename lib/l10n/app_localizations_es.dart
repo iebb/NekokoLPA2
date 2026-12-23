@@ -2636,6 +2636,10 @@ class AppLocalizationsEs extends AppLocalizations {
       '127.0.0.1 se refiere a este iPhone, no a tu Mac. Para usar un proxy en tu Mac, introduce su dirección LAN.';
 
   @override
+  String get voWifiProxyLoopbackAndroid =>
+      '127.0.0.1 refers to this phone, not your computer. To use a proxy on your computer, enter its LAN address.';
+
+  @override
   String get voWifiIMEIOptional => 'IMEI (opcional)';
 
   @override
@@ -2675,6 +2679,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get voWifiSipBridgeNote =>
       'Mantén la app abierta con el lector conectado. La pantalla permanece encendida e iOS detiene el puente cuando la app pasa a segundo plano. El audio entre este iPhone y el servidor SIP no está cifrado.';
+
+  @override
+  String get voWifiSipBridgeNoteAndroid =>
+      'Keep the app open with the reader connected. The screen stays on, and Android can stop the bridge when the app is in the background. Call audio between this phone and the SIP server is not encrypted.';
 
   @override
   String get voWifiSipConnecting => 'Conectando con el servidor SIP…';
@@ -2725,6 +2733,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las llamadas usan la pantalla de llamada del iPhone. Los SMS del lector se guardan aparte de Mensajes de Apple. iOS puede pausar una conexión inactiva en segundo plano o con el dispositivo bloqueado. Al volver al primer plano o cambiar de red, se comprueba la conexión y se restablece si hace falta; las llamadas y SMS nuevos esperan a esa comprobación. Forzar el cierre termina la sesión, así que vuelve a conectar manualmente al abrir la app.';
 
   @override
+  String get voWifiCallsNoteAndroid =>
+      'Keep the app open to receive calls and during a call: Android turns the microphone off, and can pause the connection, when the app is in the background. Reader SMS is stored in this app, not in Messages. Returning to the app or changing networks checks the connection.';
+
+  @override
   String get voWifiPhoneNumber => 'Número de teléfono';
 
   @override
@@ -2739,6 +2751,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
       'Listo para llamadas entrantes · Responder / Rechazar del sistema';
+
+  @override
+  String get voWifiReadyForIncomingCallsAndroid =>
+      'Ready for incoming calls while the app is open';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>

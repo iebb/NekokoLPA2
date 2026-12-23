@@ -1,4 +1,4 @@
-//go:build (!ios && (!darwin || !arm64 || !amrcodec)) || (ios && !arm64)
+//go:build !((ios && arm64) || (android && (arm64 || arm || amd64)) || (darwin && arm64 && amrcodec && !ios))
 
 package imscore
 
@@ -9,7 +9,7 @@ type amrNBCodec struct{}
 func AMRNBAvailable() bool { return false }
 
 func newAMRNBCodec() (*amrNBCodec, error) {
-	return nil, fmt.Errorf("imscore: AMR-NB is available only in the macOS ARM64 build")
+	return nil, fmt.Errorf("imscore: AMR-NB is not part of this build")
 }
 
 func (c *amrNBCodec) encode([]byte) ([]byte, error) {

@@ -4,11 +4,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import '../adapter/ble/red_ble_adapter.dart';
-import '../adapter/ble/red_ble2_adapter.dart';
-import '../adapter/ccid/ccid_adapter.dart';
 import '../adapter/euicc_adapter.dart';
 import '../utils/mcc_mapper.dart';
+import '../utils/platform_adapter.dart';
 import '../utils/vowifi_reader_support.dart';
 import 'apdu_exchange.dart';
 import 'call_store.dart';
@@ -74,12 +72,11 @@ class VoWifiService extends ChangeNotifier {
   DateTime? _callHistoryAt;
   String? callHistoryError;
 
-  static bool supports(Reader? reader) =>
-      supportsVowifiReader(reader) &&
-      reader != null &&
-      (reader.source is CcidAdapter ||
-          reader.source is RedBleAdapter ||
-          reader.source is RedBle2Adapter);
+  /// The calling engine is part of the iOS and Android apps.
+  static bool get available => PlatformX.isIOS || PlatformX.isAndroid;
+
+  /// Any reader that opens the basic channel can authenticate the SIM.
+  static bool supports(Reader? reader) => supportsVowifiReader(reader);
 
   bool get active => _lease != null || _startingDone != null;
   bool get stopping => _stopping != null;
@@ -200,7 +197,7 @@ class VoWifiService extends ChangeNotifier {
     return password;
   }
 
-  /// Invoke from Connect so iOS can ask permission before the first message.
+  /// Invoke from Connect so the system can ask permission before the first message.
   /// Denial or an unavailable notification plugin never blocks IMS or storage.
   Future<bool> requestSmsNotifications() async {
     try {
@@ -213,6 +210,10 @@ class VoWifiService extends ChangeNotifier {
       return false;
     }
   }
+
+  /// Texts for the Android call notification; iOS has its own call screen.
+  Future<void> setCallLabels(Map<String, String> labels) =>
+      _channel.invokeMethod<void>('callLabels', labels);
 
   Future<void> start(Map<String, dynamic> configuration) async {
     if (active || busy) {

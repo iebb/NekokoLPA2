@@ -1,14 +1,26 @@
 # SIP bridge
 
-The iOS Wi-Fi calling session can register with a SIP server of your own, so
+The Wi-Fi calling session on iPhone and Android can register with a SIP server of your own, so
 that a softphone or PBX makes and receives calls on the SIM in the reader.
 
 ```
-softphone ── SIP server ── NekokoLPA 2 (iPhone + reader) ── carrier VoWiFi
+softphone ── SIP server ── NekokoLPA 2 (phone + reader) ── carrier VoWiFi
 ```
 
 The app is an ordinary SIP account to the server. It needs no public address
 or port forwarding.
+
+## Where it works
+
+| Platform | SIP bridge | Calls | SMS over Wi-Fi |
+| --- | --- | --- | --- |
+| iOS, iPadOS | Yes | Yes | Yes |
+| Android | Yes | Yes | Yes |
+| macOS, Windows, Linux | No | No | Yes, a separate opt-in feature ([desktop IMS](desktop-ims.md)) |
+| Web | No | No | No |
+
+The reader must open the SIM's basic channel. OMAPI, LinkLan, QRTR and the
+rooted Telephony and SE HAL paths cannot be used.
 
 ## Set up
 
@@ -16,7 +28,8 @@ or port forwarding.
 2. In the app, open **Wi-Fi calling → Connection settings → SIP bridge**, turn
    it on and enter the server, transport, user name and password. The server is
    a host name, `host:port` or an IP address. Without a port, UDP and TCP use
-   SRV records and then 5060; TLS uses 5061.
+   SRV records and then 5060; TLS uses 5061. Android does not look up SRV
+   records: enter the port if your server depends on them.
 3. To receive calls, enter the extension to ring. The app rings too, and
    whichever side answers first takes the call. The SIP side shows the caller's
    number as the display name.
@@ -24,7 +37,8 @@ or port forwarding.
    number through the app's account.
 5. Connect. The connection card shows the state of the SIP account.
 
-Settings are kept per SIM. The password is kept in the iOS Keychain.
+Settings are kept per SIM. The password is kept in the iOS Keychain, or
+encrypted with an Android Keystore key.
 
 Example for Asterisk (`pjsip.conf` and `extensions.conf`). Dialling 9 and a
 number calls out; calls from the SIM ring extension 100:
@@ -62,10 +76,11 @@ exten => _9.,1,Dial(PJSIP/${EXTEN:1}@gateway)
 ## Limits
 
 - The app must stay open in the foreground with the reader attached. It keeps
-  the screen on while the bridge runs. iOS suspends it in the background.
+  the screen on while the bridge runs. The system suspends it in the
+  background.
 - One call at a time, as on the SIM's line. A second call gets 486 Busy Here.
 - G.711 (A-law or mu-law) and RFC 4733 or SIP INFO DTMF on the SIP side.
-- TLS protects signalling only. Audio between the iPhone and the SIP server is
+- TLS protects signalling only. Audio between the phone and the SIP server is
   plain RTP, so use a trusted network or a VPN.
 - SIP traffic does not use the SOCKS5 proxy configured for the carrier.
 - Emergency calls are refused.

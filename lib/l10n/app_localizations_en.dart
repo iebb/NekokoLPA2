@@ -2603,6 +2603,10 @@ class AppLocalizationsEn extends AppLocalizations {
       '127.0.0.1 refers to this iPhone, not your Mac. To use a proxy on your Mac, enter its LAN address.';
 
   @override
+  String get voWifiProxyLoopbackAndroid =>
+      '127.0.0.1 refers to this phone, not your computer. To use a proxy on your computer, enter its LAN address.';
+
+  @override
   String get voWifiIMEIOptional => 'IMEI (optional)';
 
   @override
@@ -2642,6 +2646,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get voWifiSipBridgeNote =>
       'Keep the app open with the reader connected. The screen stays on, and iOS stops the bridge when the app is in the background. Call audio between this iPhone and the SIP server is not encrypted.';
+
+  @override
+  String get voWifiSipBridgeNoteAndroid =>
+      'Keep the app open with the reader connected. The screen stays on, and Android can stop the bridge when the app is in the background. Call audio between this phone and the SIP server is not encrypted.';
 
   @override
   String get voWifiSipConnecting => 'Connecting to the SIP server…';
@@ -2689,6 +2697,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Calls use the iPhone system call screen. Reader SMS is stored separately from Apple Messages. iOS may pause an idle connection after backgrounding or locking. Returning to the foreground or changing networks checks the connection and reconnects when needed; new calls and SMS wait for verification. Force-quitting ends the session, so reconnect manually after reopening.';
 
   @override
+  String get voWifiCallsNoteAndroid =>
+      'Keep the app open to receive calls and during a call: Android turns the microphone off, and can pause the connection, when the app is in the background. Reader SMS is stored in this app, not in Messages. Returning to the app or changing networks checks the connection.';
+
+  @override
   String get voWifiPhoneNumber => 'Phone number';
 
   @override
@@ -2703,6 +2715,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
       'Ready for incoming calls · system Answer / Decline';
+
+  @override
+  String get voWifiReadyForIncomingCallsAndroid =>
+      'Ready for incoming calls while the app is open';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>

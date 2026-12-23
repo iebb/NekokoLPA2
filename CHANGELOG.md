@@ -4,6 +4,10 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Android: Wi-Fi calling, with calls, SMS and the SIP bridge, using the SIM in a reader. Keep the app open: Android turns the microphone off in the background.
+- Wi-Fi calling works with every reader that opens the SIM's basic channel, not only USB and RED readers. OMAPI does not.
+
 ### Changed
 - An eSIM whose provider sets limits is no longer stopped before installing when the card's rules don't list them. The app still asks first, and the card decides during installation.
 

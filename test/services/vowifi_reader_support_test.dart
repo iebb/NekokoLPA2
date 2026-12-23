@@ -17,25 +17,29 @@ import 'package:nlpa2/vowifi_sms/vowifi_sms_plugin.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test(
-    'Android and OMAPI are always excluded from VoWiFi reader eligibility',
-    () {
-      for (final android in [false, true]) {
-        for (final omapi in [false, true]) {
-          for (final raw in [false, true]) {
-            expect(
-              BuildCapabilities.isVowifiReaderAvailable(
-                isAndroid: android,
-                isOmapi: omapi,
-                supportsRawApdu: raw,
-              ),
-              !android && !omapi && raw,
-            );
-          }
-        }
+  test('a reader needs the basic channel, which OMAPI never opens', () {
+    for (final omapi in [false, true]) {
+      for (final raw in [false, true]) {
+        expect(
+          BuildCapabilities.isVowifiReaderAvailable(
+            isOmapi: omapi,
+            supportsRawApdu: raw,
+          ),
+          !omapi && raw,
+        );
       }
-    },
-  );
+    }
+  });
+
+  test('calling accepts any basic-channel reader', () {
+    Reader reader(Adapter source) =>
+        Reader(id: 'r', name: 'Reader', source: source);
+    expect(VoWifiService.supports(null), isFalse);
+    expect(VoWifiService.supports(reader(_RawAdapter())), isTrue);
+    expect(VoWifiService.supports(reader(CcidAdapter())), isTrue);
+    expect(VoWifiService.supports(reader(_LogicalOnlyAdapter())), isFalse);
+    expect(VoWifiService.supports(reader(OmapiAdapter())), isFalse);
+  });
 
   test(
     'rejects direct, wrapped and capability-spoofed OMAPI readers',
@@ -75,7 +79,7 @@ void main() {
   );
 
   test(
-    'iOS calling service rejects an OMAPI execution adapter before native I/O',
+    'calling service rejects an OMAPI execution adapter before native I/O',
     () async {
       final adapter = _RawOmapi();
       final reader = Reader(
@@ -185,6 +189,11 @@ class _AkaSim extends VowifiSimService {
 class _RawOmapi extends OmapiAdapter {
   @override
   bool get supportsRawApdu => true;
+}
+
+class _LogicalOnlyAdapter extends _RawAdapter {
+  @override
+  bool get supportsRawApdu => false;
 }
 
 class _RawAdapter extends BaseAdapter {

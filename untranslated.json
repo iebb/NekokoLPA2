@@ -1,1 +1,71 @@
-{}
+{
+  "ar": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "de": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "es": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "fr": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "it": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "ja": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "ko": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "ru": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "zh": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ],
+
+  "zh_TW": [
+    "voWifiProxyLoopbackAndroid",
+    "voWifiSipBridgeNoteAndroid",
+    "voWifiCallsNoteAndroid",
+    "voWifiReadyForIncomingCallsAndroid"
+  ]
+}

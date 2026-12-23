@@ -1,14 +1,14 @@
 # Desktop VoWiFi / IMS
 
-The public Dart implementation under `lib/vowifi_sms/` provides experimental SMS over IMS on Windows, macOS and Linux, backed by an external SIM/eUICC reader. The reader supplies AKA authentication; the app does not extract the SIM's long-term authentication key. The separate iOS calling stack is documented in [ios-vowifi.txt](ios-vowifi.txt).
+The public Dart implementation under `lib/vowifi_sms/` provides experimental SMS over IMS on Windows, macOS and Linux, backed by an external SIM/eUICC reader. The reader supplies AKA authentication; the app does not extract the SIM's long-term authentication key. Phones use a separate calling engine, documented in [ios-vowifi.txt](ios-vowifi.txt) and the [plugin README](../local_packages/proletarius_vowifi/README.md).
 
 ## Platform and reader policy
 
-- Android VoWiFi is disabled. A capable external adapter does not bypass this restriction.
+- This SMS stack runs on desktop only. Android and iOS run the calling engine instead.
 - OMAPI adapters are ineligible even if a wrapper advertises raw APDUs. Both the selected reader and the adapter executing its APDUs are checked before the session or AKA operation begins.
 - Desktop VoWiFi requires explicit opt-in and is disabled in 9eSIM-branded builds.
 - Generic plain-SIM probing is separate from enabling a VoWiFi session. It remains available on compatible raw-APDU readers; the basic-channel probe rejects OMAPI.
-- The iOS Manage entry retains its existing external CCID / RED BLE allowlist. It also uses the shared Android/OMAPI restriction.
+- On phones, Wi-Fi calling is offered for every reader that opens the basic channel, under the same OMAPI restriction.
 
 ## IMS behavior
 
@@ -45,4 +45,4 @@ The local SIP peer exercises provisional/stray responses, fragmented compact hea
 
 ## Remaining limits
 
-This change does not establish carrier interoperability. Real reader/SIM/carrier testing is still required. The desktop implementation remains SMS-focused and does not gain the iOS voice/audio stack. Existing ePDG certificate behavior, IMS IPsec profile negotiation, UDP retransmission policy, automatic long-duration refresh and handover need separate validation; the local TCP SIP tests do not establish those properties. AKAv2 and unimplemented Digest algorithms are rejected rather than treated as MD5. A session reporting a SIP success is distinct from end-to-end SMS delivery.
+This change does not establish carrier interoperability. Real reader/SIM/carrier testing is still required. The desktop implementation remains SMS-focused and has no voice or SIP bridge. Existing ePDG certificate behavior, IMS IPsec profile negotiation, UDP retransmission policy, automatic long-duration refresh and handover need separate validation; the local TCP SIP tests do not establish those properties. AKAv2 and unimplemented Digest algorithms are rejected rather than treated as MD5. A session reporting a SIP success is distinct from end-to-end SMS delivery.

@@ -541,7 +541,9 @@ class _ProfilesScreenState extends State<ProfilesScreen>
   void _openVoWifi() {
     final active = VoWifiSessionOwner.instance.activeService;
     final reader = active?.reader ?? _selectedReader;
-    if (!PlatformX.isIOS || reader == null || !VoWifiService.supports(reader)) {
+    if (!VoWifiService.available ||
+        reader == null ||
+        !VoWifiService.supports(reader)) {
       return;
     }
     String? iccid;
@@ -2117,7 +2119,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
 
     // Define all actions in order (right to left folding priority)
     final allActions = <Map<String, dynamic>>[
-      if (PlatformX.isIOS &&
+      if (VoWifiService.available &&
           (_voWifiOwnsReader || VoWifiService.supports(_selectedReader)))
         {
           'icon': Icons.wifi_calling_3,

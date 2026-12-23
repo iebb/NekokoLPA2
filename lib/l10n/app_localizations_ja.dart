@@ -2534,6 +2534,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '127.0.0.1 は Mac ではなくこの iPhone を指します。Mac のプロキシを使うには、Mac の LAN アドレスを入力してください。';
 
   @override
+  String get voWifiProxyLoopbackAndroid =>
+      '127.0.0.1 refers to this phone, not your computer. To use a proxy on your computer, enter its LAN address.';
+
+  @override
   String get voWifiIMEIOptional => 'IMEI (任意)';
 
   @override
@@ -2570,6 +2574,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get voWifiSipBridgeNote =>
       'リーダーを接続し、アプリを開いたままにしてください。画面は点灯したままになり、アプリがバックグラウンドになると iOS がブリッジを停止します。この iPhone と SIP サーバー間の通話音声は暗号化されません。';
+
+  @override
+  String get voWifiSipBridgeNoteAndroid =>
+      'Keep the app open with the reader connected. The screen stays on, and Android can stop the bridge when the app is in the background. Call audio between this phone and the SIP server is not encrypted.';
 
   @override
   String get voWifiSipConnecting => 'SIP サーバーに接続中…';
@@ -2613,6 +2621,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '通話には iPhone のシステム通話画面を使用します。リーダーの SMS は Apple の「メッセージ」とは別に保存されます。バックグラウンドやロック中は、iOS が待機中の接続を一時停止することがあります。前面に戻すかネットワークが変わると接続を確認し、必要に応じて再接続します。その間、新しい通話と SMS は確認を待ちます。アプリを強制終了するとセッションが終了するため、開き直してから手動で再接続してください。';
 
   @override
+  String get voWifiCallsNoteAndroid =>
+      'Keep the app open to receive calls and during a call: Android turns the microphone off, and can pause the connection, when the app is in the background. Reader SMS is stored in this app, not in Messages. Returning to the app or changing networks checks the connection.';
+
+  @override
   String get voWifiPhoneNumber => '電話番号';
 
   @override
@@ -2627,6 +2639,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
       '着信の準備完了 · システム画面で応答 / 拒否';
+
+  @override
+  String get voWifiReadyForIncomingCallsAndroid =>
+      'Ready for incoming calls while the app is open';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls =>

@@ -1,10 +1,18 @@
-//go:build darwin && arm64 && amrcodec && !ios
+//go:build (ios && arm64) || (android && (arm64 || arm || amd64)) || (darwin && arm64 && amrcodec && !ios)
 
 package imscore
 
 /*
-#cgo CFLAGS: -I${SRCDIR}/../../../third_party/opencore-amr/prebuilt/macos-arm64/include
-#cgo LDFLAGS: ${SRCDIR}/../../../third_party/opencore-amr/prebuilt/macos-arm64/lib/libopencore-amrnb.a -lc++
+#cgo ios,arm64 CFLAGS: -I${SRCDIR}/../../../third_party/opencore-amr/prebuilt/ios-arm64/include
+#cgo ios,arm64 LDFLAGS: ${SRCDIR}/../../../third_party/opencore-amr/prebuilt/ios-arm64/lib/libopencore-amrnb.a -lc++
+#cgo darwin,!ios,arm64 CFLAGS: -I${SRCDIR}/../../../third_party/opencore-amr/prebuilt/macos-arm64/include
+#cgo darwin,!ios,arm64 LDFLAGS: ${SRCDIR}/../../../third_party/opencore-amr/prebuilt/macos-arm64/lib/libopencore-amrnb.a -lc++
+#cgo android,arm64 CFLAGS: -I${SRCDIR}/../../../third_party/opencore-amr/prebuilt/android-arm64/include
+#cgo android,arm64 LDFLAGS: ${SRCDIR}/../../../third_party/opencore-amr/prebuilt/android-arm64/lib/libopencore-amrnb.a
+#cgo android,arm CFLAGS: -I${SRCDIR}/../../../third_party/opencore-amr/prebuilt/android-arm/include
+#cgo android,arm LDFLAGS: ${SRCDIR}/../../../third_party/opencore-amr/prebuilt/android-arm/lib/libopencore-amrnb.a
+#cgo android,amd64 CFLAGS: -I${SRCDIR}/../../../third_party/opencore-amr/prebuilt/android-amd64/include
+#cgo android,amd64 LDFLAGS: ${SRCDIR}/../../../third_party/opencore-amr/prebuilt/android-amd64/lib/libopencore-amrnb.a
 #include <stdlib.h>
 #include <opencore-amrnb/interf_enc.h>
 #include <opencore-amrnb/interf_dec.h>
@@ -27,6 +35,7 @@ type amrNBCodec struct {
 	decoder unsafe.Pointer
 }
 
+// AMRNBAvailable reports a codec compiled for this exact target.
 func AMRNBAvailable() bool { return true }
 
 func newAMRNBCodec() (*amrNBCodec, error) {

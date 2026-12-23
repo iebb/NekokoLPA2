@@ -1,4 +1,4 @@
-//go:build darwin && arm64 && amrcodec && !ios
+//go:build (ios && arm64) || (android && (arm64 || arm || amd64)) || (darwin && arm64 && amrcodec && !ios)
 
 package imscore
 

@@ -104,7 +104,7 @@ void main() {
       expect(BuildCapabilities.isEsim9Variant(''), isFalse);
     });
 
-    test('VoWiFi availability excludes mobile and 9eSIM builds', () {
+    test('The desktop SMS service excludes phones and 9eSIM builds', () {
       expect(
         BuildCapabilities.isVowifiAvailable(
           isEsim9Build: false,
