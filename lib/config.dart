@@ -13,6 +13,12 @@ bool get kIsEsim9 =>
 const bool kIsLite =
     bool.fromEnvironment('LITE_BUILD') || bool.fromEnvironment('ESIM9_BUILD');
 
+/// Where NekokoLPA sends people who still need an eSIM card or a reader. It has
+/// no browser tabs, unlike 9eSIM and NLPA Pro, so this opens the system browser.
+const String kBuyDevicesUrl = kIsLite && !bool.fromEnvironment('ESIM9_BUILD')
+    ? 'https://n.lpa.ee/products'
+    : '';
+
 /// Sentry is part of the 9eSIM build only. Both are compile-time constants, so
 /// every other build drops the reporting code and ignores a DSN it is given.
 const String kSentryDsn = bool.fromEnvironment('ESIM9_BUILD')

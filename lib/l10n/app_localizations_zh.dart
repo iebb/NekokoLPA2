@@ -819,6 +819,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportedDevices => '支持的设备';
 
   @override
+  String get buyDevices => 'Buy compatible devices';
+
+  @override
+  String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
+
+  @override
   String get aboutAram => '关于 ARA-M';
 
   @override

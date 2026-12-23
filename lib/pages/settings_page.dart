@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../config.dart';
 import '../settings/app_settings.dart';
 import '../plugins/plugin_base.dart';
 import '../plugins/plugin_manager.dart';
@@ -317,6 +319,8 @@ class SettingsPage extends StatelessWidget {
                   children: [
                     _buildReaderTypesLink(context, width),
                     _buildBleDevicesLink(context, width),
+                    if (kBuyDevicesUrl != '')
+                      _buildBuyDevicesLink(context, width),
                     if (PlatformX.isAndroid && AppSettings().rootDetected)
                       _buildOtBridgeHintTile(context, width),
                     if (PlatformX.isAndroid)
@@ -1684,6 +1688,38 @@ class SettingsPage extends StatelessWidget {
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => const BleDevicesSettingsPage()),
+      ),
+    );
+  }
+
+  Widget _buildBuyDevicesLink(BuildContext context, double screenWidth) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return _buildResponsiveTile(
+      context,
+      screenWidth: screenWidth,
+      icon: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.teal.withValues(alpha: 0.1),
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(
+          Icons.shopping_cart_outlined,
+          size: 20,
+          color: Colors.teal,
+        ),
+      ),
+      title: l10n.buyDevices,
+      subtitle: l10n.buyDevicesSubtitle,
+      child: Icon(
+        Icons.open_in_new,
+        size: 18,
+        color: AppTheme.onSurfaceVerySubtle(context),
+      ),
+      onTap: () => launchUrl(
+        Uri.parse(kBuyDevicesUrl),
+        mode: LaunchMode.externalApplication,
       ),
     );
   }

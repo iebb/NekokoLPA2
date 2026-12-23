@@ -1,5 +1,7 @@
 {
   "ar": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -7,6 +9,8 @@
   ],
 
   "de": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -14,6 +18,8 @@
   ],
 
   "es": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -21,6 +27,8 @@
   ],
 
   "fr": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -28,6 +36,8 @@
   ],
 
   "it": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -35,6 +45,8 @@
   ],
 
   "ja": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -42,6 +54,8 @@
   ],
 
   "ko": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -49,6 +63,8 @@
   ],
 
   "ru": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -56,6 +72,8 @@
   ],
 
   "zh": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",
@@ -63,6 +81,8 @@
   ],
 
   "zh_TW": [
+    "buyDevices",
+    "buyDevicesSubtitle",
     "voWifiProxyLoopbackAndroid",
     "voWifiSipBridgeNoteAndroid",
     "voWifiCallsNoteAndroid",

@@ -831,6 +831,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportedDevices => '지원되는 기기';
 
   @override
+  String get buyDevices => 'Buy compatible devices';
+
+  @override
+  String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
+
+  @override
   String get aboutAram => 'ARA-M 정보';
 
   @override

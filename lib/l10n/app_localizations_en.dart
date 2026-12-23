@@ -870,6 +870,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportedDevices => 'Supported Devices';
 
   @override
+  String get buyDevices => 'Buy compatible devices';
+
+  @override
+  String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
+
+  @override
   String get aboutAram => 'About ARA-M';
 
   @override

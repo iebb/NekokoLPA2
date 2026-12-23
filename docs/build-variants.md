@@ -9,6 +9,7 @@ Current source/build comparison, 2026-12-24. **Community** is the name of the pu
 | Wi-Fi calling, VoWiFi SMS, SIP bridge | Yes | No | No |
 | eSIM transfers (TS.43) | Yes | No | No |
 | Browser tabs | Discover | None | esim.cc and 9eSIM Store |
+| Link to buy compatible devices, [n.lpa.ee/products](https://n.lpa.ee/products) | No | Settings and the no-reader screen | No |
 | Notifications sent automatically by default | All | All | Downloads and removals |
 | Everything else, including every reader | Yes | Yes | Yes |
 

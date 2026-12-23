@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/foundation.dart';
+import '../../config.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../settings/app_settings.dart';
@@ -405,6 +406,19 @@ class NoReadersState extends StatelessWidget {
                           subtitle: l10n.readerRemoteSubtitle,
                           colors: const [Color(0xFF9C27B0), Color(0xFF7B1FA2)],
                           onTap: onConnectRemote,
+                        ),
+                      ],
+                      if (kBuyDevicesUrl != '') ...[
+                        const SizedBox(height: 16),
+                        _ConnectOptionCard(
+                          icon: Icons.shopping_cart_outlined,
+                          title: l10n.buyDevices,
+                          subtitle: l10n.buyDevicesSubtitle,
+                          colors: const [Color(0xFF26A69A), Color(0xFF00897B)],
+                          onTap: () => launchUrl(
+                            Uri.parse(kBuyDevicesUrl),
+                            mode: LaunchMode.externalApplication,
+                          ),
                         ),
                       ],
                     ],

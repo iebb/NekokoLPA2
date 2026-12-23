@@ -872,6 +872,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supportedDevices => 'Поддерживаемые устройства';
 
   @override
+  String get buyDevices => 'Buy compatible devices';
+
+  @override
+  String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
+
+  @override
   String get aboutAram => 'Об ARA-M';
 
   @override

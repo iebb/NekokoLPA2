@@ -269,6 +269,8 @@
   "cardUnsupportedSubtitle": "This may be an ordinary SIM card, which can't hold eSIMs, or a card this reader can't use. If another app is using the card, close that app and try again.",
   "omapiWelcome": "One good thing — your device does have OMAPI support and is highly likely to be compatible with removable cards!",
   "supportedDevices": "Supported Devices",
+  "buyDevices": "Buy compatible devices",
+  "buyDevicesSubtitle": "eSIM cards and readers, on n.lpa.ee",
   "aboutAram": "About ARA-M",
   "accessDenied": "Access Denied",
   "accessDeniedSubtitle": "The card's maker chooses which apps may manage it, and this app is not on the card's list. The card may still work in an external card reader.",

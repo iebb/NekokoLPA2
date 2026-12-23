@@ -865,6 +865,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportedDevices => 'الأجهزة المدعومة';
 
   @override
+  String get buyDevices => 'Buy compatible devices';
+
+  @override
+  String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
+
+  @override
   String get aboutAram => 'حول ARA-M';
 
   @override

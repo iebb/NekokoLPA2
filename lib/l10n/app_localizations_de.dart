@@ -883,6 +883,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supportedDevices => 'Unterstützte Geräte';
 
   @override
+  String get buyDevices => 'Buy compatible devices';
+
+  @override
+  String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
+
+  @override
   String get aboutAram => 'Über ARA-M';
 
   @override

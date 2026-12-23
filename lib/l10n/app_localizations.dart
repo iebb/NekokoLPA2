@@ -1675,6 +1675,18 @@ abstract class AppLocalizations {
   /// **'Supported Devices'**
   String get supportedDevices;
 
+  /// No description provided for @buyDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy compatible devices'**
+  String get buyDevices;
+
+  /// No description provided for @buyDevicesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'eSIM cards and readers, on n.lpa.ee'**
+  String get buyDevicesSubtitle;
+
   /// No description provided for @aboutAram.
   ///
   /// In en, this message translates to:
