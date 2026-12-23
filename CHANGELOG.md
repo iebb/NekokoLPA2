@@ -2,7 +2,7 @@
 
 All notable changes to NekokoLPA2 will be documented in this file.
 
-## [3.0.0+614] - Unreleased
+## [3.0.0+615] - Unreleased
 
 ### Added
 - Android: Wi-Fi calling, with calls, SMS and the SIP bridge, using the SIM in a reader. Keep the app open: Android turns the microphone off in the background.
