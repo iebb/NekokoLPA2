@@ -4323,6 +4323,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get supportedDevices => '支援的設備';
 
   @override
+  String get buyDevices => 'Buy compatible devices';
+
+  @override
+  String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
+
+  @override
   String get aboutAram => '關於 ARA-M';
 
   @override
@@ -5998,6 +6004,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '127.0.0.1 指的是這部 iPhone，不是您的 Mac。若要使用 Mac 上的 Proxy，請輸入其區域網路位址。';
 
   @override
+  String get voWifiProxyLoopbackAndroid =>
+      '127.0.0.1 refers to this phone, not your computer. To use a proxy on your computer, enter its LAN address.';
+
+  @override
   String get voWifiIMEIOptional => 'IMEI（選填）';
 
   @override
@@ -6034,6 +6044,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get voWifiSipBridgeNote =>
       '請保持應用程式開啟並連接讀卡機。螢幕會保持開啟；應用程式進入背景後，iOS 會停止橋接。這部 iPhone 與 SIP 伺服器之間的通話音訊未加密。';
+
+  @override
+  String get voWifiSipBridgeNoteAndroid =>
+      'Keep the app open with the reader connected. The screen stays on, and Android can stop the bridge when the app is in the background. Call audio between this phone and the SIP server is not encrypted.';
 
   @override
   String get voWifiSipConnecting => '正在連接 SIP 伺服器…';
@@ -6077,6 +6091,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '通話使用 iPhone 系統通話畫面。讀卡機簡訊與 Apple「訊息」分開儲存。應用程式進入背景或鎖定後，iOS 可能會暫停閒置的連線。返回前景或切換網路時，會檢查連線並在需要時重新連線；新的通話和簡訊會等待檢查完成。強制結束會終止工作階段，重新開啟後請手動連線。';
 
   @override
+  String get voWifiCallsNoteAndroid =>
+      'Keep the app open to receive calls and during a call: Android turns the microphone off, and can pause the connection, when the app is in the background. Reader SMS is stored in this app, not in Messages. Returning to the app or changing networks checks the connection.';
+
+  @override
   String get voWifiPhoneNumber => '電話號碼';
 
   @override
@@ -6091,6 +6109,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get voWifiReadyForIncomingCallsSystemAnswerDecline =>
       '已可接聽來電 · 使用系統的接聽 / 拒絕';
+
+  @override
+  String get voWifiReadyForIncomingCallsAndroid =>
+      'Ready for incoming calls while the app is open';
 
   @override
   String get voWifiConnectWiFiCallingToReceiveCalls => '連接 Wi-Fi 通話以接聽來電';
