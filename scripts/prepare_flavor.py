@@ -39,6 +39,8 @@ def update_pbxproj(path, config):
     new_content = set_kv(new_content, "PRODUCT_BUNDLE_IDENTIFIER", config.get("bundle_id"))
     new_content = set_kv(new_content, "DEVELOPMENT_TEAM", config.get("development_team"))
     new_content = set_kv(new_content, "INFOPLIST_KEY_CFBundleDisplayName", config.get("app_name"))
+    # Reset the primary icon too when switching back from an Icon Composer flavor.
+    new_content = set_kv(new_content, "ASSETCATALOG_COMPILER_APPICON_NAME", config.get("apple_icon", "AppIcon"))
     new_content = set_kv(new_content, "IPHONEOS_DEPLOYMENT_TARGET", "15.6")
 
     with open(path, "w") as f:
@@ -190,16 +192,12 @@ def main():
         json.dump({"flavor": flavor}, f)
 
     # 2. Swap logo.png
-    if flavor == "std":
-        print("Restoring standard logo...")
-        shutil.copy2("assets/logo-std.png", "assets/logo.png")
+    src_logo = config.get("logo", "assets/logo-std.png")
+    if os.path.exists(src_logo):
+        print(f"Swapping logo: {src_logo} -> assets/logo.png")
+        shutil.copy2(src_logo, "assets/logo.png")
     else:
-        src_logo = config["logo"]
-        if os.path.exists(src_logo):
-            print(f"Swapping logo: {src_logo} -> assets/logo.png")
-            shutil.copy2(src_logo, "assets/logo.png")
-        else:
-            print(f"Warning: Source logo {src_logo} not found.")
+        print(f"Warning: Source logo {src_logo} not found.")
 
     # 3. Update iOS assets
     if "icon_path" in config:
@@ -319,7 +317,7 @@ def main():
 
     # 8. Update Web assets
     print("Updating Web assets (Enforcing std)...")
-    std_icon_path = FLAVORS["std"]["icon_path"] # ../icons/icon-blue
+    std_icon_path = FLAVORS["std"]["icon_path"]
     web_src_dir = os.path.join(std_icon_path, "web")
     web_dest_root = "web"
     web_dest_icons = "web/icons"
