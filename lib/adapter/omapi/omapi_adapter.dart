@@ -61,6 +61,7 @@ class OmapiAdapter extends BaseAdapter {
   String? _internalReaderName;
   String? _lastAtr;
   final Map<int, String> _channelMappings = {};
+  final Map<int, String> _selectResponses = {};
   final Map<String, int> _nextChannelIds = {};
   final Map<int, int> _refCounts = {};
   final Map<int, Timer> _pendingCloses = {};
@@ -79,6 +80,7 @@ class OmapiAdapter extends BaseAdapter {
     _pendingCloses.clear();
     _refCounts.clear();
     _channelMappings.clear();
+    _selectResponses.clear();
     _channelOwnership.clear();
   }
 
@@ -129,7 +131,7 @@ class OmapiAdapter extends BaseAdapter {
     _lastListTime = null;
   }
 
-  /// Flush only released handles before Android can suspend Dart timers.
+  /// Flush only released handles before the OS can suspend Dart timers.
   /// Live references (including downloads/profile operations) remain untouched.
   Future<void> setAppInBackground(bool value) async {
     _appInBackground = value;
@@ -321,7 +323,7 @@ class OmapiAdapter extends BaseAdapter {
     bool skipCleanup = false,
   }) async {
     // In OMAPI, we must not send raw MANAGE CHANNEL (0070) or SELECT (00A4)
-    // We must use openChannel which uses higher-level Kotlin APIs
+    // We must use openChannel which uses native OMAPI APIs
     return await openChannel(aids: aids);
   }
 
@@ -418,6 +420,7 @@ class OmapiAdapter extends BaseAdapter {
           final String? selectedAid = resultMap['aid'] as String?;
           if (selectedAid != null) {
             _channelMappings[internalId] = selectedAid;
+            _cacheSelectResponse(internalId, resultMap);
             final ownershipToken = _channelOwnership.claim(internalId);
             _refCounts[internalId] = (_refCounts[internalId] ?? 0) + 1;
             return _OmapiChannel(this, internalId, selectedAid, ownershipToken);
@@ -431,22 +434,7 @@ class OmapiAdapter extends BaseAdapter {
               originalError: e,
             );
           }
-          if (e is PlatformException &&
-              (e.code == 'AccessControlException' ||
-                  e.message == 'no APDU access allowed')) {
-            throw AppException(
-              AppErrorCode.ERROR_OMAPI_PERMISSION_DENIED,
-              message: 'ARA-M permissions not allowed',
-              originalError: e,
-            );
-          }
-          if (e is PlatformException && _isPermissionDenial(e)) {
-            throw AppException(
-              AppErrorCode.ERROR_OMAPI_SECURITYEXCEPTION,
-              message: e.message,
-              originalError: e,
-            );
-          }
+          _throwIfDeniedOrBusy(e);
           throw AppException(
             AppErrorCode.ERROR_OMAPI_CHANNEL_OPEN_FAILED,
             originalError: e,
@@ -488,11 +476,7 @@ class OmapiAdapter extends BaseAdapter {
         if (isOmapiProfileSwitchResponseLost(e)) {
           _clearChannelTracking();
         }
-        if (e is PlatformException && e.code == 'BUSY') {
-          throw CardBusyException(
-            e.message ?? 'Card busy - session unavailable',
-          );
-        }
+        _throwIfDeniedOrBusy(e);
         rethrow;
       }
     });
@@ -574,6 +558,7 @@ class OmapiAdapter extends BaseAdapter {
 
       if (_channelOwnership.releaseIfOwned(channelId, ownershipToken)) {
         _channelMappings.remove(channelId);
+        _selectResponses.remove(channelId);
         _refCounts.remove(channelId);
       }
     });
@@ -599,7 +584,39 @@ class OmapiAdapter extends BaseAdapter {
   static bool _isPermissionDenial(PlatformException e) =>
       e.code == 'SECURITY_EXCEPTION' || e.code == 'SecurityException';
 
-  Future<Map<dynamic, dynamic>> _openChannelInKotlin(
+  // Reused Dart handles share one native SELECT and its response.
+  void _cacheSelectResponse(int id, Object? result) {
+    final response = result is Map ? result['selectResponse'] : null;
+    _selectResponses[id] = response is String && response.isNotEmpty
+        ? response
+        : '9000';
+  }
+
+  static void _throwIfDeniedOrBusy(Object error) {
+    if (error is! PlatformException) return;
+    if (error.code == 'BUSY') {
+      throw CardBusyException(
+        error.message ?? 'Card busy - session unavailable',
+      );
+    }
+    if (error.code == 'AccessControlException' ||
+        error.message == 'no APDU access allowed') {
+      throw AppException(
+        AppErrorCode.ERROR_OMAPI_PERMISSION_DENIED,
+        message: 'ARA-M permissions not allowed',
+        originalError: error,
+      );
+    }
+    if (_isPermissionDenial(error)) {
+      throw AppException(
+        AppErrorCode.ERROR_OMAPI_SECURITYEXCEPTION,
+        message: error.message,
+        originalError: error,
+      );
+    }
+  }
+
+  Future<Map<dynamic, dynamic>> _openNativeChannel(
     String aidHex,
     int channelId,
     int? ownershipToken,
@@ -631,14 +648,8 @@ class OmapiAdapter extends BaseAdapter {
         return resultMap;
       } catch (e) {
         if (isOmapiSessionCorruptedError(e)) rethrow;
-        // A refusal is final; cleaning up other channels would not change it.
-        if (e is PlatformException && _isPermissionDenial(e)) {
-          throw AppException(
-            AppErrorCode.ERROR_OMAPI_SECURITYEXCEPTION,
-            message: e.message,
-            originalError: e,
-          );
-        }
+        // A rejected applet cannot be fixed by closing other live channels.
+        _throwIfDeniedOrBusy(e);
         // If first attempt fails, try heavy cleanup and retry once.
         log.warning(
           'Initial openChannel for $aidHex failed ($e). Retrying after cleanup...',
@@ -669,15 +680,7 @@ class OmapiAdapter extends BaseAdapter {
           }
           log.severe('Retry openChannel failed for $aidHex: $retryE');
           if (isOmapiSessionCorruptedError(retryE)) rethrow;
-          if (retryE is PlatformException &&
-              (retryE.code == 'AccessControlException' ||
-                  retryE.message == 'no APDU access allowed')) {
-            throw AppException(
-              AppErrorCode.ERROR_OMAPI_PERMISSION_DENIED,
-              message: 'ARA-M permissions not allowed',
-              originalError: retryE,
-            );
-          }
+          _throwIfDeniedOrBusy(retryE);
           throw AppException(
             AppErrorCode.ERROR_OMAPI_CHANNEL_OPEN_FAILED,
             originalError: retryE,
@@ -700,8 +703,8 @@ class _OmapiChannel extends BaseChannel {
   final int _internalId;
   String? _aidHex;
   int? _ownershipToken;
-  Uint8List? _lastSelectResponse;
   bool _closed = false;
+  int _completedApdus = 0;
 
   _OmapiChannel(
     this._adapter,
@@ -751,12 +754,14 @@ class _OmapiChannel extends BaseChannel {
   Future<Uint8List> sendRawApdu(Uint8List apdu) async {
     _ensureUsable();
     if (_aidHex == null) throw Exception('AID not selected');
-    return await _adapter._transmitOnChannel(
+    final response = await _adapter._transmitOnChannel(
       _aidHex!,
       apdu,
       _internalId,
       _ownershipToken,
     );
+    _completedApdus++;
+    return response;
   }
 
   @override
@@ -772,11 +777,11 @@ class _OmapiChannel extends BaseChannel {
 
     // If SELECT AID (INS=A4, P1=04)
     if (ins == 0xA4 && p1 == 0x04 && data != null) {
-      final targetAid = HexUtils.bytesToHex(data);
+      final targetAid = HexUtils.bytesToHex(data).toUpperCase();
 
       // If we already have a channel open but for a DIFFERENT aid, we must switch.
       // Logical channels are usually pinned to the AID they were opened with.
-      if (_aidHex != null && _aidHex != targetAid) {
+      if (_aidHex != null && _aidHex!.toUpperCase() != targetAid) {
         if ((_adapter._refCounts[_internalId] ?? 1) > 1) {
           throw AppException(
             AppErrorCode.ERROR_OMAPI_CHANNEL_OPEN_FAILED,
@@ -814,7 +819,7 @@ class _OmapiChannel extends BaseChannel {
         );
 
         try {
-          final result = await _adapter._openChannelInKotlin(
+          final result = await _adapter._openNativeChannel(
             targetAid,
             _internalId,
             _ownershipToken,
@@ -822,57 +827,44 @@ class _OmapiChannel extends BaseChannel {
           _aidHex = targetAid;
           _ownershipToken = result['_ownershipToken'] as int?;
 
-          // Return the actual select response if provided by plugin
-          final String? selectResp = result['selectResponse'];
-          if (selectResp != null) {
-            _lastSelectResponse = HexUtils.hexToBytes(selectResp);
-            return _lastSelectResponse!;
-          }
-          _lastSelectResponse = Uint8List.fromList([0x90, 0x00]);
-          return _lastSelectResponse!;
+          _adapter._cacheSelectResponse(_internalId, result);
         } catch (e) {
           _adapter.log.severe(
             'Failed to open logical channel for AID $targetAid: $e',
           );
           rethrow;
         }
-      } else if (_aidHex == targetAid) {
-        // Already selected, return cached response
-        return _lastSelectResponse ?? Uint8List.fromList([0x90, 0x00]);
       }
+      return HexUtils.hexToBytes(
+        _adapter._selectResponses[_internalId] ?? '9000',
+      );
     }
 
-    try {
-      return await super.transmit(cla, ins, p1, p2, data, le);
-    } catch (e) {
-      final bool isChannelLost =
-          (e is PlatformException && e.code == 'CHANNEL_NOT_FOUND');
-
-      if (isChannelLost) {
-        _adapter.log.warning(
-          'Recovery trigger for error (lost=true) on AID $_aidHex, cleaning up and re-opening...',
-        );
-        try {
-          _ensureUsable();
-          _adapter._ensureAidNotOwnedByAnotherChannel(_aidHex!, _internalId);
-          // Simple re-open if just channel lost. The same handle keeps ownership.
-          await OmapiAdapter._invoke('openChannel', {
-            'reader': _adapter._internalReaderName,
-            'aid': _aidHex,
-          });
-          _adapter._channelMappings[_internalId] = _aidHex!;
-
-          // Otherwise just retry the raw transmission
-          return await super.transmit(cla, ins, p1, p2, data, le);
-        } catch (recoveryErr) {
-          if (isOmapiSessionCorruptedError(recoveryErr)) rethrow;
-          _adapter.log.warning(
-            'Failed to recover from error on AID $_aidHex: $recoveryErr',
-          );
-          throw e; // Throw original error if recovery fails
+    return _adapter.runExclusive(() async {
+      // A command can span several blocks or GET RESPONSE calls. Reopening
+      // after any completed APDU could repeat a change already made on the SIM.
+      final before = _completedApdus;
+      try {
+        return await super.transmit(cla, ins, p1, p2, data, le);
+      } on PlatformException catch (error) {
+        if (error.code != 'CHANNEL_NOT_FOUND' || _completedApdus != before) {
+          rethrow;
         }
       }
-      rethrow;
-    }
+
+      _ensureUsable();
+      _adapter._ensureAidNotOwnedByAnotherChannel(_aidHex!, _internalId);
+      try {
+        final result = await OmapiAdapter._invoke('openChannel', {
+          'reader': _adapter._internalReaderName,
+          'aid': _aidHex,
+        });
+        _adapter._cacheSelectResponse(_internalId, result);
+      } on PlatformException catch (error) {
+        OmapiAdapter._throwIfDeniedOrBusy(error);
+        rethrow;
+      }
+      return super.transmit(cla, ins, p1, p2, data, le);
+    });
   }
 }

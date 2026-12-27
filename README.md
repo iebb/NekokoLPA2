@@ -32,6 +32,7 @@ or built-in eSIM.
 | Platform | Supported connections |
 | --- | --- |
 | Android | USB CCID, Bluetooth LE, remote readers, and compatible SIM slots |
+| [HarmonyOS](ohos/README.md) | Compatible SIM slots through OMAPI (experimental) |
 | iOS and macOS | USB CCID, Bluetooth LE, and remote readers |
 | Windows | USB CCID, Bluetooth LE, [Phoenix/Smartmouse serial readers](docs/phoenix-card-reader.md), and remote readers |
 | Linux | USB CCID and remote readers |

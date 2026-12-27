@@ -427,10 +427,10 @@ class AppSettings extends ChangeNotifier {
       _notifAutoSendDelete;
 
   bool _enableBleConnector = true;
-  bool get enableBleConnector => _enableBleConnector;
+  bool get enableBleConnector => !PlatformX.isOhos && _enableBleConnector;
 
   bool _enableCcidConnector = true;
-  bool get enableCcidConnector => _enableCcidConnector;
+  bool get enableCcidConnector => !PlatformX.isOhos && _enableCcidConnector;
 
   /// Phoenix / Smartmouse style RS-232 readers. Off by default: they are
   /// desktop-only and enumerate every COM port.
@@ -472,6 +472,7 @@ class AppSettings extends ChangeNotifier {
     isLite: kIsLite || isEsim9Build,
     isAndroid: PlatformX.isAndroid,
     isIOS: PlatformX.isIOS,
+    isOhos: PlatformX.isOhos,
   );
   bool get vowifiEnabled => BuildCapabilities.isVowifiEnabled(
     available: vowifiAvailable,

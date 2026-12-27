@@ -32,10 +32,12 @@ class ReaderTypesSettingsPage extends StatelessWidget {
                   title: l10n.enabledReaderTypes,
                   subtitle: l10n.enabledReaderTypesSubtitle,
                   children: [
-                    if (!PlatformX.isWeb) _buildCcidConnectorSwitcher(context),
+                    if (!PlatformX.isWeb && !PlatformX.isOhos)
+                      _buildCcidConnectorSwitcher(context),
                     if (PlatformX.isWindows)
                       _buildPhoenixReaderSwitcher(context),
-                    if (!PlatformX.isLinux) _buildBleConnectorSwitcher(context),
+                    if (!PlatformX.isLinux && !PlatformX.isOhos)
+                      _buildBleConnectorSwitcher(context),
                     _buildRemoteConnectorSwitcher(context),
                     if (PlatformX.isAndroid) ...[
                       _buildQrtrConnectorSwitcher(context),
@@ -84,9 +86,11 @@ class ReaderTypesSettingsPage extends StatelessWidget {
                               ),
                           ],
                         ),
-                      _buildOmapiConnectorSwitcher(context),
-                      if (kIsPrivileged) _buildTmapiConnectorSwitcher(context),
                     ],
+                    if (PlatformX.supportsOmapi)
+                      _buildOmapiConnectorSwitcher(context),
+                    if (PlatformX.isAndroid && kIsPrivileged)
+                      _buildTmapiConnectorSwitcher(context),
                   ],
                 ),
                 if (AppSettings().enableRemoteConnector)

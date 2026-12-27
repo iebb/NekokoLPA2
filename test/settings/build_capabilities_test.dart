@@ -111,6 +111,15 @@ void main() {
           isLite: false,
           isAndroid: false,
           isIOS: false,
+          isOhos: true,
+        ),
+        isFalse,
+      );
+      expect(
+        BuildCapabilities.isVowifiAvailable(
+          isLite: false,
+          isAndroid: false,
+          isIOS: false,
         ),
         isTrue,
       );

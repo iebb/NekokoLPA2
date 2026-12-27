@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 class PlatformX {
   static bool get isAndroid => false;
+  static bool get isOhos => false;
   static bool get isIOS => false;
   static bool get isMacOS => false;
   static bool get isWindows => false;
@@ -19,6 +20,7 @@ class PlatformX {
       defaultTargetPlatform == TargetPlatform.iOS;
 
   // Capability checks
+  static bool get supportsOmapi => false;
   static bool get supportsBle => true; // Web Bluetooth support in some browsers
 
   // IO specific helpers (stubs for web)

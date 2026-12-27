@@ -41,8 +41,9 @@ class BuildCapabilities {
     required bool isLite,
     required bool isAndroid,
     required bool isIOS,
+    bool isOhos = false,
   }) {
-    return !isLite && !isAndroid && !isIOS;
+    return !isLite && !isAndroid && !isIOS && !isOhos;
   }
 
   static bool isVowifiEnabled({

@@ -57,7 +57,7 @@ class CompositeAdapter extends BaseAdapter {
   Future<Reader?> scanScrp() => _scrpAdapter.scanScrp();
 
   Future<void> setAppInBackground(bool value) async {
-    if (PlatformX.isAndroid) await _omapiAdapter.setAppInBackground(value);
+    if (PlatformX.supportsOmapi) await _omapiAdapter.setAppInBackground(value);
   }
 
   final Map<String, RemoCardAdapter> _remoteAdapters = {};
@@ -259,7 +259,7 @@ class CompositeAdapter extends BaseAdapter {
     }
 
     // 6. Built-in OMAPI
-    if (PlatformX.isAndroid && AppSettings().enableOmapiConnector) {
+    if (PlatformX.supportsOmapi && AppSettings().enableOmapiConnector) {
       try {
         addReaders(await _omapiAdapter.listReaders(force: force));
       } catch (e) {
@@ -710,8 +710,10 @@ class CompositeAdapter extends BaseAdapter {
   }
 
   void _setupSimChangeListeners() {
-    if (PlatformX.isAndroid) {
+    if (PlatformX.supportsOmapi) {
       _omapiAdapter.simStateStream.listen((event) => _handleSimEvent(event));
+    }
+    if (PlatformX.isAndroid) {
       _telephonyAdapter.simStateStream.listen(
         (event) => _handleSimEvent(event),
       );
@@ -737,6 +739,20 @@ class CompositeAdapter extends BaseAdapter {
 
     // Only process actual SIM state change events
     if (type == 'sim_state_changed') {
+      _omapiAdapter.invalidateReaderCache();
+      final reader = event['reader'];
+      if (reader is String) {
+        // HarmonyOS reports per-slot changes. Refresh discovery without
+        // resetting the other slot or clearing its active profile list.
+        if (_currentReader?.id != 'omapi:$reader') {
+          _readerCache.clear();
+          _simChangeEventController.add({'type': 'readers_changed'});
+          return;
+        }
+        // The native observer filters duplicates. A reset can finish in
+        // LOADED again after NOT_READY was coalesced by the debounce timer.
+        _lastSimState = null;
+      }
       final state = event['state'] ?? 'N/A';
       _log.info('SIM/SE event: $type, state: $state');
 
@@ -755,7 +771,7 @@ class CompositeAdapter extends BaseAdapter {
 
           // Set a new debounce timer
           _simChangeDebounceTimer = Timer(_simChangeDebounceDelay, () {
-            _processSimChangeEvent(type, state);
+            _processSimChangeEvent(type, state, reader);
           });
           return;
         }
@@ -765,12 +781,13 @@ class CompositeAdapter extends BaseAdapter {
 
       // Set a debounce timer - only process if no new events come in
       _simChangeDebounceTimer = Timer(_simChangeDebounceDelay, () {
-        _processSimChangeEvent(type, state);
+        _processSimChangeEvent(type, state, reader);
       });
     }
   }
 
-  void _processSimChangeEvent(String type, String state) {
+  void _processSimChangeEvent(String type, String state, String? reader) {
+    if (reader != null && _currentReader?.id != 'omapi:$reader') return;
     _log.info('Processing debounced SIM event: $type, state: $state');
 
     // Check if this is actually a new state
@@ -792,6 +809,7 @@ class CompositeAdapter extends BaseAdapter {
       _log.info('SIM change while connected, requesting reconnect...');
       // Small delay to let system stabilize
       Future.delayed(const Duration(milliseconds: 1500), () {
+        if (reader != null && _currentReader?.id != 'omapi:$reader') return;
         reconnect(resetService: false).catchError(
           (e) => _log.warning('Auto-reconnect after SIM change failed: $e'),
         );
