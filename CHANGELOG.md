@@ -2,14 +2,14 @@
 
 All notable changes to NekokoLPA2 will be documented in this file.
 
-## [3.0.0+615] - Unreleased
+## [3.0.0+615] - 2026-12-27
 
 ### Added
 - Android: Wi-Fi calling, with calls, SMS and the SIP bridge, using the SIM in a reader. Keep the app open: Android turns the microphone off in the background.
 - Wi-Fi calling works with every reader that opens the SIM's basic channel, not only USB and RED readers. OMAPI does not.
 
 ### Changed
-- NekokoLPA 2 is now called NLPA Pro. It is the same app: updates install over it and keep your data.
+- NekokoLPA 2 is now called NLPA Pro. On Android, Windows and Linux it is the same app: updates install over it and keep your data. On iPhone, iPad and Mac, NLPA Pro is a separate app and does not update NekokoLPA 2.
 - 9eSIM no longer includes Wi-Fi calling or eSIM transfers. It keeps its browser tabs.
 - 9eSIM sends notifications automatically only for downloads and removals by default, no longer on launch or when an eSIM is switched, enabled or disabled. Settings you have changed stay as they are.
 - Android 12 and later: the app no longer asks for location. Finding Bluetooth readers needs it only on Android 11 and older.
