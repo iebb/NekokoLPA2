@@ -1334,24 +1334,28 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                crossAxisAlignment: CrossAxisAlignment.stretch,
                children: [
                   Text(l10n.activationCodeTitle, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, letterSpacing: -0.5, color: theme.colorScheme.onSurface)),
-                  const SizedBox(height: 12),
-                  Text(l10n.activationCodeSubtitle, style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface.withValues(alpha: 0.6), height: 1.4)),
+                  if (!PlatformX.isOhos) ...[
+                    const SizedBox(height: 12),
+                    Text(l10n.activationCodeSubtitle, style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface.withValues(alpha: 0.6), height: 1.4)),
+                  ],
                   const SizedBox(height: 24),
-                  if (!PlatformX.isWindows && !PlatformX.isLinux) ...[
-                    FilledButton.icon(
-                      onPressed: _scanQrCode,
-                      icon: const Icon(Icons.qr_code_scanner),
-                      label: Text(l10n.scanQrCodeButton),
-                      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                  if (!PlatformX.isOhos) ...[
+                    if (!PlatformX.isWindows && !PlatformX.isLinux) ...[
+                      FilledButton.icon(
+                        onPressed: _scanQrCode,
+                        icon: const Icon(Icons.qr_code_scanner),
+                        label: Text(l10n.scanQrCodeButton),
+                        style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    FilledButton.tonalIcon(
+                      onPressed: _choosePicture,
+                      icon: const Icon(Icons.image_outlined),
+                      label: Text(l10n.chooseQrPicture),
                     ),
                     const SizedBox(height: 12),
                   ],
-                  FilledButton.tonalIcon(
-                    onPressed: _choosePicture,
-                    icon: const Icon(Icons.image_outlined),
-                    label: Text(l10n.chooseQrPicture),
-                  ),
-                  const SizedBox(height: 12),
                   FilledButton.tonalIcon(
                     onPressed: _pasteCode,
                     icon: const Icon(Icons.content_paste_outlined),

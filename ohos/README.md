@@ -25,8 +25,8 @@ preserves the original pubspec and lockfile, and verifies the ARM64 release
 at `build/ohos/entry-default-unsigned.hap`. The host targets phones and uses
 the bundle ID `ee.nekoko.nlpa2`. The current port covers OMAPI and the
 dependencies needed for startup. Bluetooth, USB CCID and VoWiFi are disabled
-on this platform. Camera scanning and system notifications have no native
-port here.
+on this platform. Enter or paste an activation code to install a profile. Camera scanning,
+image import and system notifications have no native port here.
 
 ## Verify
 

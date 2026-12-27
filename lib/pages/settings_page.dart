@@ -318,7 +318,7 @@ class SettingsPage extends StatelessWidget {
                   title: l10n.connectivity,
                   children: [
                     _buildReaderTypesLink(context, width),
-                    _buildBleDevicesLink(context, width),
+                    if (!PlatformX.isOhos) _buildBleDevicesLink(context, width),
                     if (kBuyDevicesUrl != '')
                       _buildBuyDevicesLink(context, width),
                     if (PlatformX.isAndroid && AppSettings().rootDetected)
