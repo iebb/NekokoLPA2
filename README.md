@@ -11,7 +11,8 @@
 
 Manage eSIM profiles on a compatible eSIM card (eUICC) with a USB, Bluetooth,
 or remote reader. On supported Android devices, you can also use the phone’s SIM slots
-or built-in eSIM.
+or built-in eSIM. On [HarmonyOS](ohos/README.md), **NekokoLPA** supports
+removable eSIM cards in compatible SIM slots through OMAPI.
 
 [![App Store](https://img.shields.io/badge/App_Store-0D76DB?style=for-the-badge&logo=appstore&logoColor=white)](https://apps.apple.com/en/app/nekokolpa-2/id6757540723)
 [![Google Play](https://img.shields.io/badge/Google_Play-137A45?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=ee.nekoko.nlpa)
@@ -32,7 +33,7 @@ or built-in eSIM.
 | Platform | Supported connections |
 | --- | --- |
 | Android | USB CCID, Bluetooth LE, remote readers, and compatible SIM slots |
-| [HarmonyOS](ohos/README.md) | Compatible SIM slots through OMAPI (experimental) |
+| [HarmonyOS](ohos/README.md) | SIM slots through OMAPI (experimental) and remote readers |
 | iOS and macOS | USB CCID, Bluetooth LE, and remote readers |
 | Windows | USB CCID, Bluetooth LE, [Phoenix/Smartmouse serial readers](docs/phoenix-card-reader.md), and remote readers |
 | Linux | USB CCID and remote readers |
@@ -47,6 +48,14 @@ privileged app](docs/android-root.md) can provide Telephony API access.
 1. In **Settings → Reader Types**, enable your connection type if needed.
 2. Plug in your reader, scan for a Bluetooth device, or configure a remote reader. Grant any requested device permissions.
 3. Select the reader or SIM slot to see its profiles. To install a new one, choose **Download Profile** and scan the carrier’s QR code or enter the activation code.
+
+### HarmonyOS
+
+Insert a removable eSIM card, open **NekokoLPA** and select its SIM slot.
+Tap **Refresh** to see installed profiles and free space. The phone must
+support OMAPI and the card must allow access by the app. To add a profile,
+enter or paste your carrier’s activation code. This build does not support
+QR scanning or external USB and Bluetooth readers.
 
 ### Supported Bluetooth readers
 

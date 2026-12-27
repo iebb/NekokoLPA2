@@ -13,22 +13,24 @@ NLPA Pro 是一款跨平台 eSIM 管理应用，可操作本机 eUICC、外置�
 
 ## 亮点
 
-- 支持 Android、iOS、macOS、Linux、Windows 和 Chrome
+- 支持 Android、HarmonyOS、iOS、macOS、Linux、Windows 和 Chrome
 - 支持 BLE 读卡器、USB CCID 读卡器、OMAPI、Telephony/TMAPI、远程读卡器，以及浏览器侧的 WebUSB 通道
 - 提供自定义图标、备注、标签和定时通知等配置文件管理工具
 - 在已 root 的 Android 设备上，`OTBridge` 可启用 Telephony 支持并绕过 OMAPI ARA-M 限制，而无需将 NLPA Pro 本身安装为特权应用
 
 ## 平台支持
 
-| 连接方式 | Android | iOS | macOS | Linux | Windows | Chrome |
-| --- | --- | --- | --- | --- | --- | --- |
-| BLE 读卡器 | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| USB CCID 读卡器 | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| 远程读卡器 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| OMAPI | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Telephony / TMAPI | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| `OTBridge` 提供方 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| WebUSB SCRP / WebCard | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| 连接方式 | Android | HarmonyOS | iOS | macOS | Linux | Windows | Chrome |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| BLE 读卡器 | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| USB CCID 读卡器 | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| 远程读卡器 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| OMAPI | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Telephony / TMAPI | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| `OTBridge` 提供方 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| WebUSB SCRP / WebCard | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+
+**[HarmonyOS（鸿蒙）](ohos/README.md) 目前为实验性支持。** 在支持 OMAPI 的手机上，插入允许 NekokoLPA 访问的可插拔 eSIM 卡，选择对应的 SIM 卡槽并刷新，即可查看配置文件和剩余空间。添加配置文件时，请输入或粘贴运营商提供的激活码。鸿蒙版暂不支持扫码、USB 读卡器或蓝牙读卡器。
 
 说明：
 - `Telephony / TMAPI` 和 `OTBridge` 仅适用于 Android。

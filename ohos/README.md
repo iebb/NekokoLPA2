@@ -1,7 +1,12 @@
 # NekokoLPA on HarmonyOS
 
-The phone host uses the Flutter app's built-in OMAPI reader. The ArkTS
-[plugin](entry/src/main/ets/omapi/OmapiPlugin.ets) shares the Android method
+NekokoLPA requires an ARM64 phone with HarmonyOS 5.0.5 (API 17) or later.
+To use the SIM slot, insert a removable eSIM card that allows OMAPI access,
+select the slot and tap **Refresh**. On a Huawei phone running HarmonyOS 7,
+we verified that SIM 1 showed both installed profiles and the available space
+after refresh and after returning to the app. This test left the profiles unchanged.
+
+The [ArkTS plugin](entry/src/main/ets/omapi/OmapiPlugin.ets) shares the Android method
 and event channels. [OmapiReader](entry/src/main/ets/omapi/OmapiReader.ets)
 uses Connectivity Kit to open logical channels. The system selects the applet
 and assigns the real channel number. The Flutter handle is local to the app.
