@@ -826,65 +826,61 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get harmonyCardSetup =>
-      'Insert a removable eSIM card in an active SIM slot, then tap Refresh. The phone and card must allow OMAPI access.';
+      '请将可插拔 eSIM 卡插入已启用的 SIM 卡槽，然后点按刷新。手机和卡片都需要允许通过 OMAPI 访问。';
 
   @override
-  String get harmonyAramTitle => 'About ARA-M on HarmonyOS NEXT';
+  String get harmonyAramTitle => '关于 HarmonyOS NEXT 上的 ARA-M';
 
   @override
   String get harmonyAramBody =>
-      'ARA-M is the access rule applet on a SIM card. When NekokoLPA opens a channel through OMAPI, HarmonyOS NEXT checks the card’s rules to see whether this app may access the eSIM management applet.';
+      'ARA-M 是 SIM 卡上的访问规则小程序。NekokoLPA 通过 OMAPI 打开通道时，HarmonyOS NEXT 会根据卡内规则检查本应用是否可以访问 eSIM 管理小程序。';
 
   @override
   String get harmonyAramDenied =>
-      'The card denied OMAPI access. Ask your card issuer whether it allows NekokoLPA on HarmonyOS NEXT. An Android signing rule alone does not establish access on HarmonyOS.';
+      '卡片拒绝了 OMAPI 访问。请向发卡方确认卡片是否允许 HarmonyOS NEXT 版 NekokoLPA 访问。仅有 Android 签名规则不能保证在鸿蒙上可用。';
 
   @override
   String get harmonyAramCheck =>
-      'Check that the card is a removable eUICC. An ordinary SIM cannot store eSIM profiles. Close other card managers, select the correct SIM slot and refresh.';
+      '请确认使用的是可插拔 eUICC，普通 SIM 卡无法存储 eSIM 配置文件。请关闭其他卡片管理应用，选择正确的 SIM 卡槽并刷新。';
 
   @override
   String get harmonyAramIssuer =>
-      'If access is denied, ask the card issuer to check the rules for the HarmonyOS NEXT release of NekokoLPA (ee.nekoko.nlpa2). Only the issuer can confirm which app signatures the card accepts.';
+      '如访问被拒绝，请联系发卡方核对 HarmonyOS NEXT 正式版 NekokoLPA（ee.nekoko.nlpa2）的访问规则。请以发卡方确认的应用签名支持情况为准。';
 
   @override
-  String get harmonyAramSettings =>
-      'In Settings → Reader Types, check that OMAPI is enabled. You can also use a compatible remote reader that you configure yourself.';
+  String get harmonyAramSettings => '请在设置的读卡器类型中确认已启用 OMAPI。也可以使用自己配置的兼容远程读卡器。';
 
   @override
-  String get privacyPolicy => 'Privacy policy';
+  String get privacyPolicy => '隐私政策';
 
   @override
-  String get privacyReadPolicy => 'Read the privacy policy';
+  String get privacyReadPolicy => '阅读隐私政策';
 
   @override
   String get harmonyPrivacyIntro =>
-      'Please read the privacy policy before using NekokoLPA. We read the SIM slot and card identifiers to show your profiles. Your preferences and profile details are stored on this device. Downloads contact the eSIM provider you select.';
+      '使用 NekokoLPA 前，请先阅读隐私政策。应用会读取 SIM 卡槽和卡片标识以显示配置文件，并将偏好设置和配置文件信息保存在本机。下载时会连接您选择的 eSIM 服务商。';
 
   @override
-  String get harmonyPrivacyCloud =>
-      'Send optional installation reports to Nekoko Cloud';
+  String get harmonyPrivacyCloud => '向 Nekoko Cloud 发送安装报告（可选）';
 
   @override
   String get harmonyPrivacyReports =>
-      'Reports include EID, ICCID, card authentication data, IP address and installation results. They are processed in Japan for diagnostics. You can change this in Settings.';
+      '报告包含 EID、ICCID、卡片认证数据、IP 地址和安装结果，在日本处理，用于故障诊断。您可以随时在设置中更改此选项。';
 
   @override
-  String get privacyAccept => 'Agree and continue';
+  String get privacyAccept => '同意并继续';
 
   @override
-  String get privacyDecline => 'Decline and exit';
+  String get privacyDecline => '不同意并退出';
 
   @override
-  String get privacySaveFailed =>
-      'Could not save your choice. Please try again.';
+  String get privacySaveFailed => '未能保存您的选择，请重试。';
 
   @override
-  String get customerSupport => 'Contact support';
+  String get customerSupport => '联系客服';
 
   @override
-  String get supportHint =>
-      'Email us with your phone model and HarmonyOS version. Keep activation codes and full card numbers private.';
+  String get supportHint => '请通过电子邮件联系我们，并注明手机型号和 HarmonyOS 版本。请勿发送激活码或完整卡号。';
 
   @override
   String get aboutAram => '关于 ARA-M';
