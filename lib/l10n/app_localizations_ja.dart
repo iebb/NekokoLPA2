@@ -837,6 +837,68 @@ class AppLocalizationsJa extends AppLocalizations {
   String get buyDevicesSubtitle => 'eSIM cards and readers, on n.lpa.ee';
 
   @override
+  String get harmonyCardSetup =>
+      'Insert a removable eSIM card in an active SIM slot, then tap Refresh. The phone and card must allow OMAPI access.';
+
+  @override
+  String get harmonyAramTitle => 'About ARA-M on HarmonyOS NEXT';
+
+  @override
+  String get harmonyAramBody =>
+      'ARA-M is the access rule applet on a SIM card. When NekokoLPA opens a channel through OMAPI, HarmonyOS NEXT checks the card’s rules to see whether this app may access the eSIM management applet.';
+
+  @override
+  String get harmonyAramDenied =>
+      'The card denied OMAPI access. Ask your card issuer whether it allows NekokoLPA on HarmonyOS NEXT. An Android signing rule alone does not establish access on HarmonyOS.';
+
+  @override
+  String get harmonyAramCheck =>
+      'Check that the card is a removable eUICC. An ordinary SIM cannot store eSIM profiles. Close other card managers, select the correct SIM slot and refresh.';
+
+  @override
+  String get harmonyAramIssuer =>
+      'If access is denied, ask the card issuer to check the rules for the HarmonyOS NEXT release of NekokoLPA (ee.nekoko.nlpa2). Only the issuer can confirm which app signatures the card accepts.';
+
+  @override
+  String get harmonyAramSettings =>
+      'In Settings → Reader Types, check that OMAPI is enabled. You can also use a compatible remote reader that you configure yourself.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacyReadPolicy => 'Read the privacy policy';
+
+  @override
+  String get harmonyPrivacyIntro =>
+      'Please read the privacy policy before using NekokoLPA. We read the SIM slot and card identifiers to show your profiles. Your preferences and profile details are stored on this device. Downloads contact the eSIM provider you select.';
+
+  @override
+  String get harmonyPrivacyCloud =>
+      'Send optional installation reports to Nekoko Cloud';
+
+  @override
+  String get harmonyPrivacyReports =>
+      'Reports include EID, ICCID, card authentication data, IP address and installation results. They are processed in Japan for diagnostics. You can change this in Settings.';
+
+  @override
+  String get privacyAccept => 'Agree and continue';
+
+  @override
+  String get privacyDecline => 'Decline and exit';
+
+  @override
+  String get privacySaveFailed =>
+      'Could not save your choice. Please try again.';
+
+  @override
+  String get customerSupport => 'Contact support';
+
+  @override
+  String get supportHint =>
+      'Email us with your phone model and HarmonyOS version. Keep activation codes and full card numbers private.';
+
+  @override
   String get aboutAram => 'ARA-M について';
 
   @override

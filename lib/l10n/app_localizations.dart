@@ -1687,6 +1687,108 @@ abstract class AppLocalizations {
   /// **'eSIM cards and readers, on n.lpa.ee'**
   String get buyDevicesSubtitle;
 
+  /// No description provided for @harmonyCardSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert a removable eSIM card in an active SIM slot, then tap Refresh. The phone and card must allow OMAPI access.'**
+  String get harmonyCardSetup;
+
+  /// No description provided for @harmonyAramTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About ARA-M on HarmonyOS NEXT'**
+  String get harmonyAramTitle;
+
+  /// No description provided for @harmonyAramBody.
+  ///
+  /// In en, this message translates to:
+  /// **'ARA-M is the access rule applet on a SIM card. When NekokoLPA opens a channel through OMAPI, HarmonyOS NEXT checks the card’s rules to see whether this app may access the eSIM management applet.'**
+  String get harmonyAramBody;
+
+  /// No description provided for @harmonyAramDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The card denied OMAPI access. Ask your card issuer whether it allows NekokoLPA on HarmonyOS NEXT. An Android signing rule alone does not establish access on HarmonyOS.'**
+  String get harmonyAramDenied;
+
+  /// No description provided for @harmonyAramCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the card is a removable eUICC. An ordinary SIM cannot store eSIM profiles. Close other card managers, select the correct SIM slot and refresh.'**
+  String get harmonyAramCheck;
+
+  /// No description provided for @harmonyAramIssuer.
+  ///
+  /// In en, this message translates to:
+  /// **'If access is denied, ask the card issuer to check the rules for the HarmonyOS NEXT release of NekokoLPA (ee.nekoko.nlpa2). Only the issuer can confirm which app signatures the card accepts.'**
+  String get harmonyAramIssuer;
+
+  /// No description provided for @harmonyAramSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings → Reader Types, check that OMAPI is enabled. You can also use a compatible remote reader that you configure yourself.'**
+  String get harmonyAramSettings;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyReadPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the privacy policy'**
+  String get privacyReadPolicy;
+
+  /// No description provided for @harmonyPrivacyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read the privacy policy before using NekokoLPA. We read the SIM slot and card identifiers to show your profiles. Your preferences and profile details are stored on this device. Downloads contact the eSIM provider you select.'**
+  String get harmonyPrivacyIntro;
+
+  /// No description provided for @harmonyPrivacyCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Send optional installation reports to Nekoko Cloud'**
+  String get harmonyPrivacyCloud;
+
+  /// No description provided for @harmonyPrivacyReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports include EID, ICCID, card authentication data, IP address and installation results. They are processed in Japan for diagnostics. You can change this in Settings.'**
+  String get harmonyPrivacyReports;
+
+  /// No description provided for @privacyAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and continue'**
+  String get privacyAccept;
+
+  /// No description provided for @privacyDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline and exit'**
+  String get privacyDecline;
+
+  /// No description provided for @privacySaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your choice. Please try again.'**
+  String get privacySaveFailed;
+
+  /// No description provided for @customerSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get customerSupport;
+
+  /// No description provided for @supportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us with your phone model and HarmonyOS version. Keep activation codes and full card numbers private.'**
+  String get supportHint;
+
   /// No description provided for @aboutAram.
   ///
   /// In en, this message translates to:
