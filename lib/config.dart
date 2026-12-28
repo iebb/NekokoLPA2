@@ -13,6 +13,10 @@ bool get kIsEsim9 =>
 const bool kIsLite =
     bool.fromEnvironment('LITE_BUILD') || bool.fromEnvironment('ESIM9_BUILD');
 
+/// HarmonyOS shows SIM compatibility guidance locally. The web catalog
+/// includes prices and purchase links for external hardware.
+bool get showDeviceCatalog => !PlatformX.isOhos && kBuyDevicesUrl.isNotEmpty;
+
 /// Where NekokoLPA sends people who still need an eSIM card or a reader. It has
 /// no browser tabs, unlike 9eSIM and NLPA Pro, so this opens the system browser.
 const String kBuyDevicesUrl = kIsLite && !bool.fromEnvironment('ESIM9_BUILD')

@@ -2,6 +2,12 @@
 
 All notable changes to NekokoLPA2 will be documented in this file.
 
+## [3.0.0+616] - 2026-12-28
+
+### HarmonyOS
+- Review the privacy policy before connecting to a card. Installation reports are optional and off until you enable them.
+- Find SIM slot setup, HarmonyOS NEXT access rules and customer support in the app, even without a card.
+
 ## [3.0.0+615] - 2026-12-27
 
 ### Added

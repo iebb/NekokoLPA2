@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/foundation.dart';
 import '../../config.dart';
+import '../../pages/aram_info_page.dart';
+import '../../pages/harmony_privacy.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../settings/app_settings.dart';
@@ -287,8 +289,10 @@ class NoReadersState extends StatelessWidget {
                             ),
                           ],
                         ),
-                        child: const Icon(
-                          Icons.cast_connected_rounded,
+                        child: Icon(
+                          PlatformX.isOhos
+                              ? Icons.sim_card_outlined
+                              : Icons.cast_connected_rounded,
                           size: 48,
                           color: Colors.white,
                         ),
@@ -306,8 +310,10 @@ class NoReadersState extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        PlatformX.supportsBle &&
-                                AppSettings().enableBleConnector
+                        PlatformX.isOhos
+                            ? l10n.harmonyCardSetup
+                            : PlatformX.supportsBle &&
+                                  AppSettings().enableBleConnector
                             ? l10n.connectReaderSubtitleBle
                             : (PlatformX.isWindows
                                   ? (AppSettings().enablePhoenixReader
@@ -408,7 +414,29 @@ class NoReadersState extends StatelessWidget {
                           onTap: onConnectRemote,
                         ),
                       ],
-                      if (kBuyDevicesUrl != '') ...[
+                      if (PlatformX.isOhos) ...[
+                        _ConnectOptionCard(
+                          icon: Icons.sim_card_outlined,
+                          title: l10n.aboutAram,
+                          subtitle: 'HarmonyOS NEXT',
+                          colors: const [Color(0xFF3276CD), Color(0xFF24559B)],
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const AramInfoPage(),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        _ConnectOptionCard(
+                          icon: Icons.support_agent,
+                          title: l10n.customerSupport,
+                          subtitle: supportAddress,
+                          colors: const [Color(0xFF26A69A), Color(0xFF00897B)],
+                          onTap: () => showCustomerSupport(context),
+                        ),
+                      ],
+                      if (showDeviceCatalog) ...[
                         const SizedBox(height: 16),
                         _ConnectOptionCard(
                           icon: Icons.shopping_cart_outlined,
@@ -621,14 +649,15 @@ class UnsupportedCardState extends StatelessWidget {
       title: l10n.cardUnsupported,
       subtitle: subtitle,
       actions: [
-        OutlinedButton.icon(
-          onPressed: () async {
-            final uri = Uri.parse("https://nekoko.lpa.ee/products");
-            await launchUrl(uri, mode: LaunchMode.externalApplication);
-          },
-          icon: const Icon(Icons.devices_other_outlined, size: 18),
-          label: Text(l10n.supportedDevices),
-        ),
+        if (!PlatformX.isOhos)
+          OutlinedButton.icon(
+            onPressed: () async {
+              final uri = Uri.parse("https://nekoko.lpa.ee/products");
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            },
+            icon: const Icon(Icons.devices_other_outlined, size: 18),
+            label: Text(l10n.supportedDevices),
+          ),
         if (!isTelephony)
           OutlinedButton.icon(
             onPressed: onAboutAram,
@@ -668,16 +697,19 @@ class AramFailedState extends StatelessWidget {
       icon: Icon(Icons.lock_person_outlined, size: 64, color: Colors.orange),
       iconContainerColor: Colors.orange.withValues(alpha: 0.1),
       title: l10n.accessDenied,
-      subtitle: l10n.accessDeniedSubtitle,
+      subtitle: PlatformX.isOhos
+          ? l10n.harmonyAramDenied
+          : l10n.accessDeniedSubtitle,
       actions: [
-        OutlinedButton.icon(
-          onPressed: () async {
-            final uri = Uri.parse("https://nekoko.lpa.ee/products");
-            await launchUrl(uri, mode: LaunchMode.externalApplication);
-          },
-          icon: const Icon(Icons.devices_other_outlined, size: 18),
-          label: Text(l10n.supportedDevices),
-        ),
+        if (!PlatformX.isOhos)
+          OutlinedButton.icon(
+            onPressed: () async {
+              final uri = Uri.parse("https://nekoko.lpa.ee/products");
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            },
+            icon: const Icon(Icons.devices_other_outlined, size: 18),
+            label: Text(l10n.supportedDevices),
+          ),
         OutlinedButton.icon(
           onPressed: onAboutAram,
           icon: const Icon(Icons.info_outline, size: 18),
@@ -717,7 +749,9 @@ class NoCardDetectedState extends StatelessWidget {
         alpha: 0.5,
       ),
       title: l10n.noCardDetected,
-      subtitle: '${l10n.noCardDetectedSubtitle}\n\n${l10n.noCardReplugHint}',
+      subtitle: PlatformX.isOhos
+          ? l10n.harmonyCardSetup
+          : '${l10n.noCardDetectedSubtitle}\n\n${l10n.noCardReplugHint}',
       actions: [
         ElevatedButton.icon(
           onPressed: onRefresh,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'pages/harmony_privacy.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -43,6 +45,28 @@ final double _sentryTracesSampleRate =
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (PlatformX.isOhos && !await HarmonyPrivacy.accepted()) {
+    runApp(
+      MaterialApp(
+        title: AppConfig.appName,
+        theme: AppTheme.theme(false, AppThemeType.stock),
+        darkTheme: AppTheme.theme(true, AppThemeType.stock),
+        debugShowCheckedModeBanner: false,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localeResolutionCallback: resolveSupportedLocale,
+        home: const HarmonyPrivacyPrompt(
+          onAccepted: _startApp,
+          onDeclined: SystemNavigator.pop,
+        ),
+      ),
+    );
+    return;
+  }
+  await _startApp();
+}
+
+Future<void> _startApp() async {
   await _initRust();
 
   final packageInfo = await PackageInfo.fromPlatform();

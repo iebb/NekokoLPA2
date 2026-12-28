@@ -14,6 +14,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import 'notification_history_page.dart';
+import 'aram_info_page.dart';
+import 'harmony_privacy.dart';
 import 'settings/aid_settings_page.dart';
 import 'settings/notifications_settings_page.dart';
 import 'settings/stats_settings_page.dart';
@@ -319,8 +321,7 @@ class SettingsPage extends StatelessWidget {
                   children: [
                     _buildReaderTypesLink(context, width),
                     if (!PlatformX.isOhos) _buildBleDevicesLink(context, width),
-                    if (kBuyDevicesUrl != '')
-                      _buildBuyDevicesLink(context, width),
+                    if (showDeviceCatalog) _buildBuyDevicesLink(context, width),
                     if (PlatformX.isAndroid && AppSettings().rootDetected)
                       _buildOtBridgeHintTile(context, width),
                     if (PlatformX.isAndroid)
@@ -385,6 +386,30 @@ class SettingsPage extends StatelessWidget {
                   context,
                   title: l10n.about,
                   children: [
+                    if (PlatformX.isOhos) ...[
+                      ListTile(
+                        leading: const Icon(Icons.sim_card_outlined),
+                        title: Text(l10n.aboutAram),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const AramInfoPage(),
+                          ),
+                        ),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.privacy_tip_outlined),
+                        title: Text(l10n.privacyPolicy),
+                        trailing: const Icon(Icons.open_in_new, size: 18),
+                        onTap: () => readPrivacyPolicy(context),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.support_agent),
+                        title: Text(l10n.customerSupport),
+                        subtitle: const Text(supportAddress),
+                        onTap: () => showCustomerSupport(context),
+                      ),
+                    ],
                     _buildVersionTile(context, width),
                     _buildUpdateCheckSwitcher(context, width),
                   ],
