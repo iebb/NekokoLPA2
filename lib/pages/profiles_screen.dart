@@ -60,7 +60,6 @@ import 'package:logging/logging.dart';
 import 'download_profile_page.dart';
 import 'batch_download_page.dart';
 import 'esim_transfer_page.dart';
-import 'aram_info_page.dart';
 import '../widgets/common/adaptive_context_menu.dart';
 import '../widgets/common/loading_spinner.dart';
 import '../widgets/profiles_screen/connect_step_message.dart';
@@ -5241,19 +5240,9 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                   _unsupportedFallbackDetails!,
                 ),
           onRetry: _listProfiles,
-          onAboutAram: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AramInfoPage()),
-          ),
         );
       case ReaderStatus.araMFailed:
-        return AramFailedState(
-          onRetry: _listProfiles,
-          onAboutAram: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AramInfoPage()),
-          ),
-        );
+        return AramFailedState(onRetry: _listProfiles);
       case ReaderStatus.noCard:
         return NoCardDetectedState(onRefresh: _listProfiles);
       case ReaderStatus.bleError:

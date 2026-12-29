@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/foundation.dart';
 import '../../config.dart';
 import '../../pages/aram_info_page.dart';
+import '../../pages/harmony_omapi_help.dart';
 import '../../pages/harmony_privacy.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
@@ -417,15 +418,10 @@ class NoReadersState extends StatelessWidget {
                       if (PlatformX.isOhos) ...[
                         _ConnectOptionCard(
                           icon: Icons.sim_card_outlined,
-                          title: l10n.aboutAram,
-                          subtitle: 'HarmonyOS NEXT',
+                          title: l10n.omapiReaderTitle,
+                          subtitle: l10n.troubleshooting,
                           colors: const [Color(0xFF3276CD), Color(0xFF24559B)],
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const AramInfoPage(),
-                            ),
-                          ),
+                          onTap: () => HarmonyOmapiHelp.open(context),
                         ),
                         const SizedBox(height: 16),
                         _ConnectOptionCard(
@@ -576,10 +572,23 @@ class _ConnectOptionCardState extends State<_ConnectOptionCard> {
   }
 }
 
+Widget _readerHelpButton(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+  return OutlinedButton.icon(
+    onPressed: PlatformX.isAndroid
+        ? () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const AramInfoPage()),
+          )
+        : () => HarmonyOmapiHelp.open(context),
+    icon: const Icon(Icons.info_outline, size: 18),
+    label: Text(PlatformX.isAndroid ? l10n.aboutAram : l10n.troubleshooting),
+  );
+}
+
 class UnsupportedCardState extends StatelessWidget {
   final bool isTelephony;
   final VoidCallback onRetry;
-  final VoidCallback onAboutAram;
   final String? operatorIconBase64;
   final String? fallbackDetails;
 
@@ -587,7 +596,6 @@ class UnsupportedCardState extends StatelessWidget {
     super.key,
     required this.isTelephony,
     required this.onRetry,
-    required this.onAboutAram,
     this.operatorIconBase64,
     this.fallbackDetails,
   });
@@ -658,12 +666,7 @@ class UnsupportedCardState extends StatelessWidget {
             icon: const Icon(Icons.devices_other_outlined, size: 18),
             label: Text(l10n.supportedDevices),
           ),
-        if (!isTelephony)
-          OutlinedButton.icon(
-            onPressed: onAboutAram,
-            icon: const Icon(Icons.info_outline, size: 18),
-            label: Text(l10n.aboutAram),
-          ),
+        if (!isTelephony && PlatformX.supportsOmapi) _readerHelpButton(context),
         ElevatedButton.icon(
           onPressed: onRetry,
           icon: const Icon(Icons.refresh, size: 18),
@@ -680,13 +683,8 @@ class UnsupportedCardState extends StatelessWidget {
 
 class AramFailedState extends StatelessWidget {
   final VoidCallback onRetry;
-  final VoidCallback onAboutAram;
 
-  const AramFailedState({
-    super.key,
-    required this.onRetry,
-    required this.onAboutAram,
-  });
+  const AramFailedState({super.key, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -697,9 +695,11 @@ class AramFailedState extends StatelessWidget {
       icon: Icon(Icons.lock_person_outlined, size: 64, color: Colors.orange),
       iconContainerColor: Colors.orange.withValues(alpha: 0.1),
       title: l10n.accessDenied,
-      subtitle: PlatformX.isOhos
-          ? l10n.harmonyAramDenied
-          : l10n.accessDeniedSubtitle,
+      subtitle: PlatformX.isAndroid
+          ? l10n.accessDeniedSubtitle
+          : PlatformX.isOhos
+          ? l10n.harmonyAramCheck
+          : null,
       actions: [
         if (!PlatformX.isOhos)
           OutlinedButton.icon(
@@ -710,11 +710,7 @@ class AramFailedState extends StatelessWidget {
             icon: const Icon(Icons.devices_other_outlined, size: 18),
             label: Text(l10n.supportedDevices),
           ),
-        OutlinedButton.icon(
-          onPressed: onAboutAram,
-          icon: const Icon(Icons.info_outline, size: 18),
-          label: Text(l10n.aboutAram),
-        ),
+        if (PlatformX.supportsOmapi) _readerHelpButton(context),
         ElevatedButton.icon(
           onPressed: onRetry,
           icon: const Icon(Icons.refresh, size: 18),

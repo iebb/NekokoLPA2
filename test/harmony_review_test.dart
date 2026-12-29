@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nlpa2/l10n/app_localizations.dart';
-import 'package:nlpa2/pages/aram_info_page.dart';
+import 'package:nlpa2/pages/harmony_omapi_help.dart';
 import 'package:nlpa2/pages/harmony_privacy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -98,24 +98,38 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'HarmonyOS help explains access and exposes support without a SIM',
-    (tester) async {
-      await tester.pumpWidget(_app(const HarmonyAramHelp()));
+  for (final (language, heading, support) in [
+    ('en', 'Troubleshooting', 'Contact support'),
+    ('zh', '故障排除', '联系客服'),
+  ]) {
+    testWidgets('HarmonyOS shows OMAPI help without ARA-M rules ($language)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _app(const HarmonyOmapiHelp(), language: language),
+      );
       await tester.pumpAndSettle();
       expect(find.textContaining('HarmonyOS NEXT'), findsWidgets);
-      expect(find.textContaining('ee.nekoko.nlpa2'), findsOneWidget);
-      expect(find.textContaining('Android'), findsNothing);
-      expect(find.textContaining('Magisk'), findsNothing);
-      expect(find.textContaining('SHA-1'), findsNothing);
+      expect(find.text('OMAPI'), findsOneWidget);
+      expect(find.text(heading), findsOneWidget);
+      for (final term in [
+        'ARA-M',
+        'Android',
+        'Magisk',
+        'SHA-1',
+        'signatures',
+        '签名',
+      ]) {
+        expect(find.textContaining(term), findsNothing);
+      }
       await tester.scrollUntilVisible(
-        find.text('Contact support'),
+        find.text(support),
         150,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(find.text('Contact support'));
+      await tester.tap(find.text(support));
       await tester.pumpAndSettle();
       expect(find.text(supportAddress), findsOneWidget);
-    },
-  );
+    });
+  }
 }

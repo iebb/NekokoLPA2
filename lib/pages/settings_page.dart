@@ -14,7 +14,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import 'notification_history_page.dart';
-import 'aram_info_page.dart';
+import 'harmony_omapi_help.dart';
 import 'harmony_privacy.dart';
 import 'settings/aid_settings_page.dart';
 import 'settings/notifications_settings_page.dart';
@@ -389,13 +389,9 @@ class SettingsPage extends StatelessWidget {
                     if (PlatformX.isOhos) ...[
                       ListTile(
                         leading: const Icon(Icons.sim_card_outlined),
-                        title: Text(l10n.aboutAram),
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const AramInfoPage(),
-                          ),
-                        ),
+                        title: Text(l10n.omapiReaderTitle),
+                        subtitle: Text(l10n.troubleshooting),
+                        onTap: () => HarmonyOmapiHelp.open(context),
                       ),
                       ListTile(
                         leading: const Icon(Icons.privacy_tip_outlined),

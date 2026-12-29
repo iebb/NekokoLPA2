@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nlpa2/l10n/app_localizations.dart';
 import 'package:nlpa2/pages/aram_info_page.dart';
+import 'package:nlpa2/utils/platform_adapter.dart';
+import 'package:nlpa2/widgets/profiles_screen/state_messages.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -25,7 +27,7 @@ void main() {
       const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: AramInfoPage(),
+        home: AndroidAramInfo(),
       ),
     );
     await tester.pumpAndSettle();
@@ -34,6 +36,46 @@ void main() {
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
+  });
+
+  testWidgets(
+    'non-Android routes never request signing certificates',
+    (tester) async {
+      var calls = 0;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls++;
+            return {
+              'sha1': [currentSha1],
+            };
+          });
+      await tester.pumpWidget(const MaterialApp(home: AramInfoPage()));
+      await tester.pumpAndSettle();
+      expect(calls, 0);
+      expect(find.byType(AndroidAramInfo), findsNothing);
+      expect(find.textContaining('SHA-1'), findsNothing);
+    },
+    skip: PlatformX.isAndroid,
+  );
+
+  testWidgets('card errors offer ARA-M help only on Android', (tester) async {
+    for (final state in [
+      UnsupportedCardState(isTelephony: false, onRetry: () {}),
+      AramFailedState(onRetry: () {}),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: state),
+        ),
+      );
+      expect(
+        find.textContaining('ARA-M'),
+        PlatformX.isAndroid ? findsOneWidget : findsNothing,
+      );
+      expect(find.text('Retry'), findsOneWidget);
+    }
   });
 
   testWidgets('shows every ARA-M signing-history hash', (tester) async {

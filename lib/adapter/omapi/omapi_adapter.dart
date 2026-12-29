@@ -603,7 +603,7 @@ class OmapiAdapter extends BaseAdapter {
         error.message == 'no APDU access allowed') {
       throw AppException(
         AppErrorCode.ERROR_OMAPI_PERMISSION_DENIED,
-        message: 'ARA-M permissions not allowed',
+        message: 'OMAPI access denied',
         originalError: error,
       );
     }
