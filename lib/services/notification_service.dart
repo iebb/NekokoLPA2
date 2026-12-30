@@ -284,6 +284,9 @@ class NotificationService {
         endpoint: 'handleNotification',
         bodyData: {'pendingNotification': content},
         notificationConnection: connection,
+        // A receipt does not build a profile package. Bound a silent endpoint
+        // separately from the longer authentication and download exchanges.
+        timeout: const Duration(seconds: 12),
         onResponse: (status, body) {
           httpStatus = status;
           responseBody = body;
@@ -396,17 +399,19 @@ class NotificationService {
     if (_cardTakenElsewhere) return false;
     var ran = false;
     (Object, StackTrace)? failure;
-    await _usingCard(
-      () => _queue.run(() async {
-        // The queue runs jobs in the root zone, and an error cannot leave it
-        // for a caller in another error zone. Carry it out as a value.
-        try {
-          await manager.adapter.runExclusive(() async {
-            if (_cardTakenElsewhere ||
-                (readerId != null &&
-                    manager.adapter.connectedReader?.id != readerId)) {
-              return;
-            }
+    await _queue.run(() async {
+      // The queue runs jobs in the root zone, and an error cannot leave it
+      // for a caller in another error zone. Carry it out as a value.
+      try {
+        await manager.adapter.runExclusive(() async {
+          if (_cardTakenElsewhere ||
+              (readerId != null &&
+                  manager.adapter.connectedReader?.id != readerId)) {
+            return;
+          }
+          // Waiting for another owner is not card use. In particular, do
+          // not make the owner wait for the notification job queued behind it.
+          await _usingCard(() async {
             final channel = await manager.openSession();
             try {
               ran = true;
@@ -415,11 +420,11 @@ class NotificationService {
               await channel.close();
             }
           });
-        } catch (error, stack) {
-          failure = (error, stack);
-        }
-      }),
-    );
+        });
+      } catch (error, stack) {
+        failure = (error, stack);
+      }
+    });
     if (failure case (final error, final stack)) {
       Error.throwWithStackTrace(error, stack);
     }
@@ -440,10 +445,16 @@ class NotificationService {
   ) async {
     _Plan? prepared;
     await _inOwnSession(manager, readerName, (channel) async {
-      final plan = await _prepare(manager, channel, rules, eid);
+      final plan = await _prepare(
+        manager,
+        channel,
+        rules,
+        eid,
+        background: true,
+      );
       // Nothing to wait for: finish while the session is open.
       if (plan != null && plan.sends.isEmpty && plan.removals.isNotEmpty) {
-        await _removeEntries(manager, channel, plan);
+        await _removeEntries(manager, channel, plan, background: true);
       }
       prepared = plan;
     });
@@ -498,7 +509,12 @@ class NotificationService {
           if (current.toLowerCase() != plan.eid.toLowerCase()) return;
           sameCard = true;
           // A sequence may have been reused while the network was busy.
-          final fresh = await readCardNotifications(manager, channel);
+          final fresh = await readCardNotifications(
+            manager,
+            channel,
+            background: true,
+          );
+          if (_yieldToForeground) return;
           final entries = _entries(fresh);
           final before = plan.removals.length;
           plan.removals.removeWhere(
@@ -507,7 +523,7 @@ class NotificationService {
           if (plan.removals.length != before && currentEid == plan.eid) {
             await syncAndGetCount(plan.eid, fresh);
           }
-          await _removeEntries(manager, channel, plan);
+          await _removeEntries(manager, channel, plan, background: true);
         });
         if (!ran || !sameCard) break;
       }
@@ -538,8 +554,9 @@ class NotificationService {
     ProfileManager manager,
     Channel channel,
     _Rules rules,
-    String? expectedEid,
-  ) async {
+    String? expectedEid, {
+    bool background = false,
+  }) async {
     final String eid;
     final List<PendingNotification> notifications;
     try {
@@ -551,7 +568,12 @@ class NotificationService {
         _log.info('Skipping notification request for a card that has changed');
         return null;
       }
-      notifications = await readCardNotifications(manager, channel);
+      notifications = await readCardNotifications(
+        manager,
+        channel,
+        background: background,
+      );
+      if (background && _yieldToForeground) return null;
     } finally {
       isFetching.value = false;
     }
@@ -619,15 +641,20 @@ class NotificationService {
     deletePending: 0,
   );
 
+  bool get _yieldToForeground =>
+      _cardTakenElsewhere || ProfilesScreen.isSwitchingGlobal;
+
   /// ListNotification metadata alone cannot prove a previous delivery.
   /// Keep unreadable entries visible, but never send or remove them.
   Future<List<PendingNotification>> readCardNotifications(
     ProfileManager manager,
-    Channel channel,
-  ) async {
+    Channel channel, {
+    bool background = false,
+  }) async {
     final listed = await manager.retrieveNotifications(useChannel: channel);
     final result = <PendingNotification>[];
     for (var n in listed) {
+      if (background && _yieldToForeground) return listed;
       final meta = ProfileManager.extractMetadata(n);
       if (n.asn1 == null && meta?.seqNumber != null) {
         try {
@@ -708,6 +735,9 @@ class NotificationService {
                 encoded: content,
                 connection: connection,
               );
+              // A silent host should cost one timeout per batch, not one per
+              // row. Leave the rest on the card for the next processing pass.
+              if (!result.success && result.statusCode == 0) break;
               if (result.success) {
                 plan.sent.add(seq);
                 if (rules.of(metadata).remove && seq != -1) {
@@ -734,16 +764,19 @@ class NotificationService {
   Future<void> _removeEntries(
     ProfileManager manager,
     Channel channel,
-    _Plan plan,
-  ) async {
+    _Plan plan, {
+    bool background = false,
+  }) async {
+    bool canContinue() =>
+        !isPaused.value && (!background || !_yieldToForeground);
     List<PendingNotification>? remaining;
     // Give the visible queue an early, verified progress event. Subsequent
     // commands still check pause individually but share their readback.
     var reportFirst = _removalProgress.isObserved;
-    while (plan.removals.isNotEmpty && !isPaused.value) {
+    while (plan.removals.isNotEmpty && canContinue()) {
       final attempted = <int, String>{};
       final accepted = <int>{};
-      while (plan.removals.isNotEmpty && !isPaused.value) {
+      while (plan.removals.isNotEmpty && canContinue()) {
         final MapEntry(key: seq, value: iccid) = plan.removals.entries.first;
         processingSeq.value = seq;
         try {
@@ -763,7 +796,14 @@ class NotificationService {
 
       remaining = null;
       try {
-        remaining = await readCardNotifications(manager, channel);
+        if (!background || !_yieldToForeground) {
+          remaining = await readCardNotifications(
+            manager,
+            channel,
+            background: background,
+          );
+          if (background && _yieldToForeground) remaining = null;
+        }
       } catch (e) {
         _log.warning("Could not verify notification removals: $e");
       } finally {

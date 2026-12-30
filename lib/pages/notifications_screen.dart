@@ -42,6 +42,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       {}; // seq -> 'on-card', 'sent', 'failed'
   final Map<String, ProfileMetadata?> _profileMetadataCache = {};
   final Set<int> _removingSeqs = {};
+  final Set<int> _sendingSeqs = {};
   String? _error;
   bool _isProcessing = false; // Prevent recursive processing
   String? _eid;
@@ -182,6 +183,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   Future<void> _primeAndLoadNotifications() async {
+    final service = NotificationService();
+    if (service.isProcessing.value &&
+        service.currentEid == _eid &&
+        _notifications.isNotEmpty) {
+      await _refreshStatusMap(_notifications);
+      return;
+    }
     await _loadNotifications(skipProcessing: !_shouldAutoProcessOnOpen());
   }
 
@@ -344,6 +352,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
       // Selection and notification APDUs share one card reservation.
       await adapter.runExclusive(() async {
+        if (!mounted) return;
         await adapter.connect(widget.reader);
         final channel = await manager.openSession();
         try {
@@ -355,6 +364,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           if (skipProcessing ||
               !settings.isAnyNotificationProcessingEnabled ||
               _isProcessing ||
+              (service.isProcessing.value && service.currentEid == eid) ||
               eid == 'Unknown') {
             final entries = await service.readCardNotifications(
               manager,
@@ -446,7 +456,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           await channel.close();
         }
       });
-      await _loadNotifications(skipProcessing: true);
+      if (mounted) await _loadNotifications(skipProcessing: true);
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -608,11 +618,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       return;
     }
 
-    // Show premium loading indicator
-    PremiumDialogs.showLoadingDialog(
-      context: context,
-      message: AppLocalizations.of(context)!.sendingNotification,
-    );
+    final seq = ProfileManager.extractMetadata(notification)?.seqNumber;
+    if (seq == null || _sendingSeqs.contains(seq)) return;
+    setState(() => _sendingSeqs.add(seq));
 
     try {
       final adapter = CompositeAdapter();
@@ -650,6 +658,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         eid: eid,
       );
       final metadata = ProfileManager.extractMetadata(resolved)!;
+      if (!mounted) return;
       if (success && _willDeleteNotification(metadata)) {
         try {
           await onCard(
@@ -676,9 +685,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         }
       }
 
-      // Close loading dialog
-      if (mounted) Navigator.of(context).pop();
-
       if (success) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -690,7 +696,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ),
           );
         }
-        await _loadNotifications(); // Refresh to update status and counter
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -704,9 +709,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         }
       }
     } catch (e) {
-      // Close loading dialog
-      if (mounted) Navigator.of(context).pop();
-
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -719,6 +721,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           ),
         );
       }
+    } finally {
+      if (mounted) setState(() => _sendingSeqs.remove(seq));
     }
   }
 
@@ -1253,7 +1257,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: ValueListenableBuilder<int?>(
               valueListenable: NotificationService().processingSeq,
               builder: (context, currentSeq, _) {
-                final isThisProcessing = currentSeq == seq;
+                final isThisProcessing =
+                    currentSeq == seq || _sendingSeqs.contains(seq);
                 return ValueListenableBuilder<bool>(
                   valueListenable: NotificationService().isProcessing,
                   builder: (context, globalProcessing, _) {
@@ -1273,24 +1278,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         profileMetadata: profileMeta,
                         status: status,
                         isProcessing: isThisProcessing,
-                        isDeleting: isThisProcessing && willDelete,
-                        onTap: globalProcessing
-                            ? () {}
-                            : () => NotificationDetailsDialog.show(
-                                context: context,
-                                notification: notif,
-                                sequence: seq,
-                                operation: op,
-                                operationColor: opColor,
-                                profileName:
-                                    displayProfileName ??
-                                    displayIccid ??
-                                    "Unknown Profile",
-                                iccid: displayIccid,
-                                address: addr,
-                                metadata: profileMeta,
-                              ),
-                        onMenuSelected: globalProcessing
+                        isDeleting: currentSeq == seq && willDelete,
+                        onTap: () => NotificationDetailsDialog.show(
+                          context: context,
+                          notification: notif,
+                          sequence: seq,
+                          operation: op,
+                          operationColor: opColor,
+                          profileName:
+                              displayProfileName ??
+                              displayIccid ??
+                              "Unknown Profile",
+                          iccid: displayIccid,
+                          address: addr,
+                          metadata: profileMeta,
+                        ),
+                        onMenuSelected: globalProcessing || isThisProcessing
                             ? (v) {}
                             : (value) {
                                 if (value == 'delete') {

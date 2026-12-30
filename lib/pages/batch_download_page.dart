@@ -506,6 +506,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
     final item = _items[index];
     final l10n = AppLocalizations.of(context)!;
     final channel = await widget.profileManager.openSession();
+    final channelClosed = Completer<void>();
     try {
       final smdpSigned2 = session.getSmdpSigned2()!;
       final smdpSignature2 = session.getSmdpSignature2()!;
@@ -528,6 +529,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
           await NotificationService().processPendingNotifications(
             widget.profileManager,
             channel,
+            channelClosed: channelClosed.future,
             autoSendInstall: settings.notifAutoSendInstall,
             autoRemoveInstall: settings.notifAutoRemoveInstall,
             autoSendEnable: settings.notifAutoSendEnable,
@@ -589,6 +591,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
           await NotificationService().processPendingNotifications(
             widget.profileManager,
             channel,
+            channelClosed: channelClosed.future,
             autoSendInstall: settings.notifAutoSendInstall,
             autoRemoveInstall: settings.notifAutoRemoveInstall,
             autoSendEnable: settings.notifAutoSendEnable,
@@ -675,7 +678,11 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       }
       return _InstallResult(finalFree, authAfter, bppBytes.length, eid);
     } finally {
-      await channel.close();
+      try {
+        await channel.close();
+      } finally {
+        channelClosed.complete();
+      }
     }
   }
 

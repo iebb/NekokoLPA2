@@ -47,6 +47,7 @@ import '../widgets/common/simple_dialog_container.dart';
 import '../models/euicc_profile.dart';
 import '../models/asn1/rsp_definitions.g.dart';
 import '../services/notification_service.dart';
+import '../utils/foreground_card_session.dart';
 import '../services/local_notification_service.dart';
 
 import '../services/database_service.dart';
@@ -589,7 +590,6 @@ class _ProfilesScreenState extends State<ProfilesScreen>
 
     AppSettings().addListener(_onSettingsChanged);
     BleManager().addListener(_onBleManagerChanged);
-    NotificationService().isUsingCard.addListener(_onCardUseChanged);
 
     // _adapter.addListener(_onAdapterEvent);
 
@@ -670,15 +670,10 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     _simChangeSub?.cancel();
     BleManager().removeListener(_onBleManagerChanged);
     AppSettings().removeListener(_onSettingsChanged);
-    NotificationService().isUsingCard.removeListener(_onCardUseChanged);
     super.dispose();
   }
 
   final ValueNotifier<Map<String, String>> _readerEids = ValueNotifier({});
-
-  void _onCardUseChanged() {
-    if (mounted) setState(() {});
-  }
 
   void _onSettingsChanged() {
     if (!mounted) return;
@@ -2535,17 +2530,14 @@ class _ProfilesScreenState extends State<ProfilesScreen>
 
   Future<void> _toggleProfile(EuiccProfile p, bool enable) async {
     if (_rejectVoWifiConflict()) return;
-    final isProcessingNotifs = NotificationService().isUsingCard.value;
     final isSwitching = _isSwitching || ProfilesScreen.isSwitchingGlobal;
 
-    if (isProcessingNotifs || isSwitching || _loading) {
+    if (isSwitching || _loading) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              isProcessingNotifs
-                  ? AppLocalizations.of(context)!.notificationProcessingError
-                  : AppLocalizations.of(context)!.operationInProgressError,
+              AppLocalizations.of(context)!.operationInProgressError,
             ),
           ),
         );
@@ -3334,18 +3326,6 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     EuiccProfile profile, {
     GlobalKey? anchorKey,
   }) async {
-    if (NotificationService().isUsingCard.value) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.notificationProcessingError,
-          ),
-          backgroundColor: Colors.orange,
-        ),
-      );
-      return;
-    }
-
     bool hasUsage = false;
     try {
       final status = await DatabaseService().getCardStatus(profile.iccid);
@@ -3455,27 +3435,26 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     if (_rejectVoWifiConflict()) return;
     final reader = _selectedReader;
     if (reader == null) return;
-    if (NotificationService().isUsingCard.value) {
-      _showPremiumInfoDialog(
-        title: AppLocalizations.of(context)!.operationRestricted,
-        message: AppLocalizations.of(
-          context,
-        )!.notificationProcessingDownloadError,
-        isError: true,
-      );
-      return;
-    }
-    await Navigator.push<bool>(
-      context,
-      MaterialPageRoute(
-        builder: (context) => EsimTransferPage(
-          manager: _manager,
-          adapter: _adapter,
-          reader: reader,
-          profile: profile,
+    // The transfer owns a source SIM channel across multiple screens. Let
+    // the current APDU finish, and keep notification cleanup off that reader.
+    ForegroundCardSession.begin();
+    try {
+      await _adapter.runExclusive(() async {});
+      if (!mounted || _selectedReader?.id != reader.id) return;
+      await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => EsimTransferPage(
+            manager: _manager,
+            adapter: _adapter,
+            reader: reader,
+            profile: profile,
+          ),
         ),
-      ),
-    );
+      );
+    } finally {
+      ForegroundCardSession.end();
+    }
     if (mounted) await _listProfiles();
   }
 
@@ -3835,16 +3814,6 @@ class _ProfilesScreenState extends State<ProfilesScreen>
   void _handleDownload() async {
     if (_rejectVoWifiConflict()) return;
     if (_selectedReader == null) return;
-    if (NotificationService().isUsingCard.value) {
-      _showPremiumInfoDialog(
-        title: AppLocalizations.of(context)!.operationRestricted,
-        message: AppLocalizations.of(
-          context,
-        )!.notificationProcessingDownloadError,
-        isError: true,
-      );
-      return;
-    }
     final success = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
@@ -3866,17 +3835,6 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     if (_rejectVoWifiConflict()) return;
     final reader = _selectedReader;
     if (reader == null) return;
-    if (NotificationService().isUsingCard.value) {
-      _showPremiumInfoDialog(
-        title: AppLocalizations.of(context)!.operationRestricted,
-        message: AppLocalizations.of(
-          context,
-        )!.notificationProcessingDownloadError,
-        isError: true,
-      );
-      return;
-    }
-
     final result = await AdaptiveContextMenu.show<String>(
       context: context,
       anchorKey: anchorKey,
@@ -5390,8 +5348,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
             _voWifiOwnsReader ||
             _isSwitching ||
             ProfilesScreen.isSwitchingGlobal ||
-            _loading ||
-            NotificationService().isUsingCard.value;
+            _loading;
 
         final reader = _selectedReader;
         String? currentModeText;

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -70,6 +71,7 @@ class TransferDownloader {
     await adapter.connect(reader);
     onStatus?.call('Connecting to eUICC');
     final channel = await manager.openSession();
+    final channelClosed = Completer<void>();
     try {
       // --- Mutual authentication (ES9+ / ES10b) ---
       onStatus?.call('Getting challenge');
@@ -194,7 +196,7 @@ class TransferDownloader {
 
       if (settings.notifProcessBeforeDownload &&
           settings.isAnyNotificationProcessingEnabled) {
-        await _processNotifications(channel, settings);
+        await _processNotifications(channel, settings, channelClosed.future);
       }
 
       onStatus?.call('Preparing eUICC');
@@ -231,7 +233,7 @@ class TransferDownloader {
 
       if (settings.notifProcessAfterInstall &&
           settings.isAnyNotificationProcessingEnabled) {
-        await _processNotifications(channel, settings);
+        await _processNotifications(channel, settings, channelClosed.future);
       }
 
       // --- Enable the freshly installed profile so the carrier can activate it ---
@@ -240,7 +242,7 @@ class TransferDownloader {
         try {
           await manager.enableProfile(installedIccid, useChannel: channel);
           if (settings.isAnyNotificationProcessingEnabled) {
-            await _processNotifications(channel, settings);
+            await _processNotifications(channel, settings, channelClosed.future);
           }
         } catch (e) {
           _log.warning('Enable after transfer download failed: $e');
@@ -251,18 +253,24 @@ class TransferDownloader {
     } finally {
       try {
         await channel.close();
-      } catch (_) {}
+      } catch (_) {
+        // The adapter may have reset during the profile switch.
+      } finally {
+        channelClosed.complete();
+      }
     }
   }
 
   Future<void> _processNotifications(
     Channel channel,
     AppSettings settings,
+    Future<void> channelClosed,
   ) async {
     try {
       await NotificationService().processPendingNotifications(
         manager,
         channel,
+        channelClosed: channelClosed,
         autoSendInstall: settings.notifAutoSendInstall,
         autoRemoveInstall: settings.notifAutoRemoveInstall,
         autoSendEnable: settings.notifAutoSendEnable,

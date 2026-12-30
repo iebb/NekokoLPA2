@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -371,6 +373,7 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
     await _source?.dispose();
     _setStatus(_l10n.transferEnablingSource);
     final session = await widget.manager.openSession();
+    final channelClosed = Completer<void>();
     try {
       await widget.manager.disableProfile(iccid, useChannel: session);
       await widget.manager.deleteProfile(iccid, useChannel: session);
@@ -380,6 +383,7 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
           await NotificationService().processPendingNotifications(
             widget.manager,
             session,
+            channelClosed: channelClosed.future,
             autoSendInstall: settings.notifAutoSendInstall,
             autoRemoveInstall: settings.notifAutoRemoveInstall,
             autoSendEnable: settings.notifAutoSendEnable,
@@ -398,7 +402,11 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
         }
       }
     } finally {
-      await session.close();
+      try {
+        await session.close();
+      } finally {
+        channelClosed.complete();
+      }
     }
     return true;
   }

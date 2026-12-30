@@ -267,22 +267,13 @@ class _ProfilesHeaderState extends State<ProfilesHeader> {
             ValueListenableBuilder<int>(
               valueListenable: NotificationService().pendingCount,
               builder: (context, badgeCount, _) {
-                return ValueListenableBuilder<bool>(
-                  valueListenable: NotificationService().isProcessing,
-                  builder: (context, isProcessing, _) {
-                    return ValueListenableBuilder<bool>(
-                      valueListenable: NotificationService().isFetching,
-                      builder: (context, isFetching, _) {
-                        return ActionButton(
-                          icon: Icons.notifications_outlined,
-                          badgeCount: badgeCount,
-                          onPressed: widget.onNotifications,
-                          label: AppLocalizations.of(context)!.notifications,
-                          isLoading: isProcessing || isFetching,
-                        );
-                      },
-                    );
-                  },
+                // The queue itself contains Pause and Resume. Keep the button
+                // reachable even while a server is slow or the queue paused.
+                return ActionButton(
+                  icon: Icons.notifications_outlined,
+                  badgeCount: badgeCount,
+                  onPressed: widget.onNotifications,
+                  label: AppLocalizations.of(context)!.notifications,
                 );
               },
             ),

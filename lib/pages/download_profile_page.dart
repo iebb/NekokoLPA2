@@ -136,31 +136,16 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     }
   }
 
-  /// Waits for background card work that is already running to finish.
-  ///
-  /// Claiming the foreground session stops new background passes starting, but
-  /// one that is reading or removing notifications still owns a logical
-  /// channel. Opening ours alongside it gives two sessions on one adapter, and
-  /// whichever finishes first closes the channel under the other -- the card
-  /// answers 6881. A pass that is only sending holds no channel.
-  ///
-  /// Bounded: if the flag were ever left set, a download must still proceed
-  /// rather than hang.
+  /// After claiming the foreground session, wait only for this adapter's
+  /// current reservation. A timeout must never open a competing channel.
   Future<void> _waitForBackgroundCardWork() async {
-    final service = NotificationService();
-    if (!service.isUsingCard.value) return;
-
-    _log.info('Waiting for background notification processing to release the card');
-    final deadline = DateTime.now().add(const Duration(seconds: 20));
-    while (service.isUsingCard.value && DateTime.now().isBefore(deadline)) {
-      await Future.delayed(const Duration(milliseconds: 100));
-    }
-    if (service.isUsingCard.value) {
-      _log.warning('Background card work still running; continuing anyway');
-    } else {
-      _log.info('Background card work finished; taking the card');
-    }
+    if (!widget.adapter.isExclusivelyBusy) return;
+    await widget.adapter.runExclusive(() async {}).timeout(
+      const Duration(seconds: 5),
+      onTimeout: () => throw const ReaderBusyException(),
+    );
   }
+
   EUICCInfo2? _finalEuiccInfo2;
   Channel? _sessionChannel;
   Uint8List? _euiccInfo1Bytes;
@@ -737,6 +722,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
        return channel;
      } catch (e, stackTrace) {
        if (retryingInstall) rethrow;
+       if (_sessionChannel == null) _setHoldsCardSession(false);
        _log.severe("Error during profile download: $e", e, stackTrace);
        if (mounted) {
          setState(() {
@@ -748,8 +734,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
            );
          });
        }
-     } finally {
-       // Keep connection alive between transactions
      }
      return null;
   }
@@ -910,6 +894,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             await NotificationService().processPendingNotifications(
               widget.profileManager,
               channel,
+              channelClosed: channelClosed.future,
               autoSendInstall: settings.notifAutoSendInstall,
               autoRemoveInstall: settings.notifAutoRemoveInstall,
               autoSendEnable: settings.notifAutoSendEnable,
@@ -1188,57 +1173,44 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final notifications = NotificationService();
-    return ListenableBuilder(
-      listenable: Listenable.merge([
-        notifications.isUsingCard,
-        notifications.isFetching,
-      ]),
-      builder: (context, _) => PopScope(
-        canPop: !_isLoading &&
-            !_isInternalUpdating &&
-            !notifications.isUsingCard.value &&
-            !notifications.isFetching.value,
-        onPopInvokedWithResult: (didPop, _) {
-          if (didPop || !mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.downloadBusyCannotLeave),
-            ),
-          );
-        },
-        child: StyledHeaderScaffold(
-          title: AppLocalizations.of(context)!.downloadProfileTitle,
-          body: SizedBox(
-            width: double.infinity,
-            height: double.infinity,
-            child: _buildContent(context),
+    // Only this page's active download owns navigation. A background read
+    // on any card must not hide the scanner or trap the user here.
+    return PopScope(
+      canPop: !_isLoading && !_isInternalUpdating,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.downloadBusyCannotLeave),
           ),
+        );
+      },
+      child: StyledHeaderScaffold(
+        title: AppLocalizations.of(context)!.downloadProfileTitle,
+        body: SizedBox(
+          width: double.infinity,
+          height: double.infinity,
+          child: _buildContent(context),
         ),
       ),
     );
   }
 
   Widget _buildContent(BuildContext context) {
-     if (_error != null) return _buildErrorScreen(context);
-     return ValueListenableBuilder<bool>(
-       valueListenable: NotificationService().isFetching,
-       builder: (context, isFetching, _) {
-         if (_isLoading || isFetching) return _buildLoading(context, isFetching: isFetching);
-         if (_isFinished) return _buildSuccessView(context);
-         if (_metadata != null) return _buildPreview(context);
-         return _buildInput(context);
-       },
-     );
+    if (_error != null) return _buildErrorScreen(context);
+    if (_isLoading) return _buildLoading(context);
+    if (_isFinished) return _buildSuccessView(context);
+    if (_metadata != null) return _buildPreview(context);
+    return _buildInput(context);
   }
 
-  Widget _buildLoading(BuildContext context, {bool isFetching = false}) {
+  Widget _buildLoading(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (_progress == null || isFetching)
+          if (_progress == null)
             const LoadingSpinner()
           else
             Container(
@@ -1292,7 +1264,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                ),
              ),
            const SizedBox(height: 24),
-           Text(isFetching ? AppLocalizations.of(context)!.loadingNotifications : (_statusMessage ?? AppLocalizations.of(context)!.processing), textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: AppTheme.onSurface(context).withValues(alpha: 0.6))),
+           Text(_statusMessage ?? AppLocalizations.of(context)!.processing, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: AppTheme.onSurface(context).withValues(alpha: 0.6))),
          ],
        ),
     );
@@ -2451,6 +2423,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     int? bppSize,
     StackTrace? stackTrace,
   }) {
+    if (_sessionChannel == null) _setHoldsCardSession(false);
     _log.severe("Download failed: $e", e, stackTrace);
     if (mounted) {
       setState(() {

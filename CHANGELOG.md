@@ -4,6 +4,13 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+## [3.0.1+618] - 2026-12-31
+
+### Fixed
+- You can reopen a paused notification queue, leave the scanner and use profile controls while notifications run. Manual sends show progress on their own row.
+- Downloads, batch installs and transfers continue while notification servers respond. A stalled server now leaves its remaining notifications queued for the next pass.
+- Background cleanup yields to a new foreground card session or profile switch.
+
 ## [3.0.1+617] - 2026-12-31
 
 ### Added

@@ -1797,7 +1797,8 @@ void main() {
         ]) {
           busy.value = true;
           await tester.pump();
-          expect(canPop(), isFalse);
+          expect(canPop(), isTrue);
+          expect(find.text(l10n.seHalDownloadUnusedQr), findsOneWidget);
           busy.value = false;
           await tester.pump();
           expect(canPop(), isTrue);

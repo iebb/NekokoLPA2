@@ -360,6 +360,106 @@ void main() {
     },
   );
 
+  test(
+    'queued background jobs cannot block the current reader owner',
+    () async {
+      late Future<void> queued;
+      await manager.adapter.runExclusive(() async {
+        queued = process();
+        await pumpEventQueue();
+        expect(manager.sessions, 0);
+        expect(service.isUsingCard.value, isFalse);
+      });
+      await queued;
+      expect(manager.sessions, 1);
+    },
+  );
+
+  test(
+    'a switch interrupts a backlog of card removals after the current command',
+    () async {
+      manager.card = List.generate(
+        24,
+        (i) => notification(NotificationEvent.notificationLocalDelete, seq: i),
+      );
+      manager.afterRemove = () => ProfilesScreen.isSwitchingGlobal = true;
+      try {
+        await process(remove: true).timeout(const Duration(seconds: 3));
+        expect(manager.removed, [0]);
+        expect(manager.openSessions, 0);
+        expect(service.isUsingCard.value, isFalse);
+        expect(manager.card, hasLength(23));
+      } finally {
+        ProfilesScreen.isSwitchingGlobal = false;
+        manager.afterRemove = null;
+      }
+      await process(remove: true);
+      expect(manager.card, isEmpty);
+      expect(sends, 24);
+    },
+  );
+
+  test(
+    'foreground work can take over during a two-step background scan',
+    () async {
+      final entries = List.generate(
+        24,
+        (i) => notification(NotificationEvent.notificationLocalDelete, seq: i),
+      );
+      manager.card = entries
+          .map(
+            (n) => ProfileManager.createSkeleton(
+              ProfileManager.extractMetadata(n)!,
+            ),
+          )
+          .toList();
+      var reads = 0;
+      manager.resolve = (n) {
+        if (reads == 0) ForegroundCardSession.begin();
+        return entries[reads++];
+      };
+      try {
+        await process();
+        expect(reads, 1);
+        expect(manager.openSessions, 0);
+        expect(service.isUsingCard.value, isFalse);
+        expect(sends, 0);
+      } finally {
+        ForegroundCardSession.end();
+      }
+    },
+  );
+
+  test(
+    'an unreachable server costs one attempt and other servers continue',
+    () async {
+      manager.card = [
+        for (int i = 0; i < 30; i++)
+          notification(NotificationEvent.notificationLocalDelete, seq: i),
+        notification(
+          NotificationEvent.notificationLocalDelete,
+          seq: 30,
+          host: 'healthy.example.test',
+        ),
+      ];
+      service = NotificationService.forTesting(
+        database: store,
+        sender: (n, host) async {
+          sends++;
+          return host.startsWith('healthy.')
+              ? SendResult(true, 204, '')
+              : SendResult(false, 0, 'timeout');
+        },
+      );
+      await process(remove: true);
+      expect(sends, 2);
+      expect(manager.removed, [30]);
+      expect(service.pendingCount.value, 30);
+      expect(service.isProcessing.value, isFalse);
+      expect(await store.getAllNotifications(), hasLength(31));
+    },
+  );
+
   test('pause never traps a borrowed download channel', () async {
     manager.card = [notification(NotificationEvent.notificationLocalDelete)];
     service.togglePause();
@@ -799,6 +899,43 @@ void main() {
       },
     );
 
+    test(
+      'a slow preflight does not block the next install or transfer pass',
+      () async {
+        final closed = Completer<void>(), done = Completer<void>();
+        service.isProcessing.addListener(() {
+          if (!service.isProcessing.value && !done.isCompleted) done.complete();
+        });
+        final channel = _Channel(manager.adapter);
+        Future<void> pass() => process(
+          channel: channel,
+          channelClosed: closed.future,
+          remove: true,
+        ).timeout(const Duration(seconds: 2));
+        await pass();
+        await sending.future;
+        manager.card.add(
+          notification(NotificationEvent.notificationLocalEnable, seq: 8),
+        );
+        await pass();
+        expect(sends, 1);
+        expect(service.isUsingCard.value, isFalse);
+        expect(await store.getAllNotifications(), hasLength(2));
+        closed.complete();
+        await manager.adapter
+            .runExclusive(() async {
+              expect(manager.openSessions, 0);
+              expect(manager.removed, isEmpty);
+            })
+            .timeout(const Duration(seconds: 2));
+        answer.complete(delivered);
+        await done.future.timeout(const Duration(seconds: 3));
+        expect(sends, 2);
+        expect(manager.removed, unorderedEquals([7, 8]));
+        expect(service.isProcessing.value, isFalse);
+      },
+    );
+
     test('a pause before removal leaves the card free', () async {
       final run = process(remove: true);
       await sending.future;
@@ -877,6 +1014,7 @@ class _Manager extends ProfileManager {
   bool leaveOnCard = false;
   var removalStatus = NotificationSentResponse_deleteNotificationStatus.ok;
   Future<void> Function()? beforeFirstRead;
+  void Function()? afterRemove;
   @override
   Future<String> getEid({Channel? useChannel}) async => eidValue;
   @override
@@ -917,6 +1055,7 @@ class _Manager extends ProfileManager {
         !leaveOnCard &&
         seqNumber != retainSeq) {
       removed.add(seqNumber);
+      afterRemove?.call();
       card.removeWhere(
         (n) => ProfileManager.extractMetadata(n)?.seqNumber == seqNumber,
       );
