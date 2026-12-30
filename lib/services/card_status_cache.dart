@@ -20,31 +20,8 @@ class CardStatusCache {
       return _cache[iccid];
     }
 
-    // Fetch from database
-    try {
-      final status = await DatabaseService().getCardStatus(iccid);
-      if (status != null && status['data'] != null) {
-        // Validation: Check expiry
-        if (status['expiry'] != null) {
-          final expiry = status['expiry'] as int;
-          if (DateTime.now().millisecondsSinceEpoch > expiry) {
-            _log.info('Cached status for $iccid expired');
-            // Proceed to return null so it can be refreshed
-            _cache[iccid] = null;
-            return null;
-          }
-        }
-
-        final data = jsonDecode(status['data'] as String);
-        _cache[iccid] = data;
-        return data;
-      }
-    } catch (e) {
-      _log.warning('Failed to get card status for $iccid: $e');
-    }
-
-    _cache[iccid] = null;
-    return null;
+    await preloadCardStatuses([iccid]);
+    return _cache[iccid];
   }
 
   /// Get synchronously from cache only (returns null if not cached)
@@ -54,13 +31,31 @@ class CardStatusCache {
 
   /// Preload card statuses for multiple ICCIDs
   Future<void> preloadCardStatuses(List<String> iccids) async {
-    final futures = <Future>[];
-    for (final iccid in iccids) {
-      if (!_cache.containsKey(iccid)) {
-        futures.add(getCardStatus(iccid));
+    final missing = iccids.where((id) => !_cache.containsKey(id)).toSet();
+    if (missing.isEmpty) return;
+    try {
+      final rows = await DatabaseService().cardStatusRows(missing);
+      final now = DateTime.now().millisecondsSinceEpoch;
+      for (final row in rows) {
+        final id = row['iccid'] as String;
+        final expiry = row['expiry'] as int?;
+        if (row['data'] == null || (expiry != null && now > expiry)) continue;
+        try {
+          // A live plugin update during the query wins over the disk snapshot.
+          _cache.putIfAbsent(
+            id,
+            () => jsonDecode(row['data'] as String) as Map<String, dynamic>?,
+          );
+        } catch (e) {
+          _log.warning('Failed to decode a cached card status: $e');
+        }
       }
+      for (final id in missing) {
+        _cache.putIfAbsent(id, () => null);
+      }
+    } catch (e) {
+      _log.warning('Failed to read card statuses: $e');
     }
-    await Future.wait(futures);
   }
 
   /// Directly update the cache for a specific ICCID

@@ -33,6 +33,25 @@ class SmdpException implements Exception {
   }
 }
 
+/// One ordered group of handleNotification requests. Never share its RSP
+/// transport with the rest of the app or across a proxy change.
+class NotificationConnection {
+  http.Client? _client;
+  (String, String?)? _route;
+
+  http.Client _for(Uri url, String? proxyRule) {
+    final route = (url.origin, proxyRule);
+    if (_route != route) close();
+    _route = route;
+    return _client ??= SmdpClient._openClient(url, proxyRule);
+  }
+
+  void close() {
+    _client?.close();
+    _client = null;
+  }
+}
+
 class SmdpClient {
   static final Logger _log = Logger('SmdpClient');
 
@@ -61,6 +80,8 @@ class SmdpClient {
     required String endpoint,
     required Map<String, dynamic> bodyData,
     bool checkStatus = true,
+    Duration timeout = requestTimeout,
+    NotificationConnection? notificationConnection,
   }) async {
     final smdpAddress0 = smdpAddress.trim();
     final proxyConfig = AppSettings().rspProxyConfig;
@@ -101,11 +122,19 @@ class SmdpClient {
         "(proxy=${proxyConfig.displayLabel}, bodyBytes=${body.length})",
       );
       _log.fine("HEADERS: $headers");
-      _log.fine("BODY: $body");
+      if (kDebugMode) _log.fine(() => "BODY: $body");
 
       final http.Response response;
       try {
-        response = await _post(url, headers: headers, body: body);
+        response = await _post(
+          url,
+          headers: headers,
+          body: body,
+          timeout: timeout,
+          connection: endpoint == 'handleNotification'
+              ? notificationConnection
+              : null,
+        );
       } catch (e) {
         trace(error: e);
         rethrow;
@@ -113,15 +142,16 @@ class SmdpClient {
 
       stopwatch.stop();
       trace(response: response);
+      final responseText = response.body;
       _log.info(
         "SM-DP+ RESPONSE $endpoint <- ${response.statusCode} "
-        "(${stopwatch.elapsedMilliseconds}ms, bodyBytes=${response.body.length})",
+        "(${stopwatch.elapsedMilliseconds}ms, bodyBytes=${response.bodyBytes.length})",
       );
-      _log.fine("BODY: ${response.body}");
+      if (kDebugMode) _log.fine(() => "BODY: $responseText");
 
       if (response.statusCode >= 200 && response.statusCode < 300) {
-        if (response.body.isEmpty) return {};
-        final data = jsonDecode(response.body);
+        if (responseText.isEmpty) return {};
+        final data = jsonDecode(responseText);
         if (data is Map<String, dynamic>) {
           _log.info("SM-DP+ RESPONSE $endpoint keys: ${data.keys.join(', ')}");
         }
@@ -131,7 +161,7 @@ class SmdpClient {
         return data;
       } else {
         throw Exception(
-          "SM-DP+ Network Error ${response.statusCode}: ${response.body}",
+          "SM-DP+ Network Error ${response.statusCode}: $responseText",
         );
       }
     } on SmdpException {
@@ -144,7 +174,7 @@ class SmdpClient {
       );
       throw Exception(
         "SM-DP+ at $smdpAddress0 did not respond within "
-        "${requestTimeout.inSeconds}s",
+        "${timeout.inSeconds}s",
       );
     } catch (e, stackTrace) {
       stopwatch.stop();
@@ -163,38 +193,44 @@ class SmdpClient {
     Uri url, {
     required Map<String, String> headers,
     required String body,
+    required Duration timeout,
+    NotificationConnection? connection,
   }) async {
-    if (kIsWeb) {
-      return http
+    final proxyRule = AppSettings().rspProxyConfig.dartHttpProxyRule;
+    final client =
+        connection?._for(url, proxyRule) ?? _openClient(url, proxyRule);
+    try {
+      return await client
           .post(url, headers: headers, body: body)
-          .timeout(requestTimeout);
+          .timeout(timeout);
+    } catch (_) {
+      // A request that timed out could otherwise still occupy the socket.
+      connection?.close();
+      rethrow;
+    } finally {
+      if (connection == null) client.close();
     }
+  }
 
+  static http.Client _openClient(Uri url, String? proxyRule) {
+    if (kIsWeb) return http.Client();
     // SM-DP+ and SM-DS servers present certificates from GSMA CIs and private
     // roots that no platform trust store carries, and the eUICC, not this
     // connection, authenticates the server. So any certificate is accepted
-    // here, on a client used for this request alone: nothing else in the
+    // here, only on this scoped RSP client: nothing else in the
     // process may inherit that.
     final httpClient = HttpClient()
       ..connectionTimeout = _connectionTimeout
       ..badCertificateCallback = (X509Certificate cert, String host, int port) {
         return true;
       };
-    final proxyRule = AppSettings().rspProxyConfig.dartHttpProxyRule;
     if (proxyRule != null) {
       httpClient.findProxy = (_) => proxyRule;
     } else {
       _applyTestDnsOverride(httpClient, url);
     }
 
-    final client = IOClient(httpClient);
-    try {
-      return await client
-          .post(url, headers: headers, body: body)
-          .timeout(requestTimeout);
-    } finally {
-      client.close();
-    }
+    return IOClient(httpClient);
   }
 
   static void _applyTestDnsOverride(HttpClient client, Uri url) {

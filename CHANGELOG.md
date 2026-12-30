@@ -9,6 +9,11 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ### Fixed
 - Enter a confirmation code once when scanning a QR code. The preview keeps it editable and clears it when you switch to a different activation code.
+- Batch downloads keep earlier results when refreshing the remaining card space.
+
+### Performance
+- After a single install, notifications are backed up on the device and sent in the background. Requests to the same server reuse a connection. Card cleanup verifies removals in groups.
+- Profile refreshes batch database reads and writes. Fast readers update progress less often, and optional size reporting no longer waits for a full download timeout.
 
 ## [3.0.0+616] - 2026-12-28
 

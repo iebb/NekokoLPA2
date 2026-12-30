@@ -55,6 +55,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     NotificationService().currentNotifications.addListener(
       _onNotificationsChanged,
     );
+    NotificationService().isProcessing.addListener(_onProcessingChanged);
     NotificationService().removedSeq.addListener(_onNotificationRemoved);
     NotificationService().sentSeq.addListener(_onNotificationSent);
     _seedCurrentNotifications();
@@ -66,9 +67,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     NotificationService().currentNotifications.removeListener(
       _onNotificationsChanged,
     );
+    NotificationService().isProcessing.removeListener(_onProcessingChanged);
     NotificationService().removedSeq.removeListener(_onNotificationRemoved);
     NotificationService().sentSeq.removeListener(_onNotificationSent);
     super.dispose();
+  }
+
+  void _onProcessingChanged() {
+    // Failed sends change no list, but their status still needs refreshing.
+    if (!NotificationService().isProcessing.value) _onNotificationsChanged();
   }
 
   void _onNotificationsChanged() {
@@ -79,9 +86,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       NotificationService().currentNotifications.value,
     );
 
-    // We need to update _notificationStatus too
-    // This is a bit inefficient to do on every change, but for small lists it's fine.
-    // Better would be to pass EID and do the DB check again.
     _refreshStatusMap(newList);
   }
 
@@ -167,21 +171,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       return;
     }
 
-    final sortedList = List<PendingNotification>.from(current);
-    sortedList.sort((a, b) {
-      final seqA = ProfileManager.extractMetadata(a)?.seqNumber ?? -1;
-      final seqB = ProfileManager.extractMetadata(b)?.seqNumber ?? -1;
-      return seqB.compareTo(seqA);
-    });
-
-    final statusMap = <int, String>{};
-    for (final n in sortedList) {
-      final seq = ProfileManager.extractMetadata(n)?.seqNumber ?? -1;
-      if (seq != -1) statusMap[seq] = 'on-card';
-    }
-
+    final sortedList = _sortNotifications(current);
     _notifications = sortedList;
-    _notificationStatus = statusMap;
+    _notificationStatus = _buildDefaultStatusMap(sortedList);
     unawaited(_preloadProfileMetadata(sortedList));
   }
 
@@ -226,13 +218,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     try {
       final service = await ProfileMetadataService.getInstance();
-      final loaded = <String, ProfileMetadata?>{};
-      for (final iccid in iccids) {
-        loaded[iccid] = await service.getProfile(iccid);
-      }
+      final loaded = await service.getProfiles(iccids);
       if (!mounted) return;
       setState(() {
-        _profileMetadataCache.addAll(loaded);
+        for (final iccid in iccids) {
+          _profileMetadataCache[iccid] = loaded[iccid];
+        }
       });
     } catch (e) {
       _log.warning("Failed to preload notification profile metadata: $e");
@@ -255,41 +246,36 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       return;
     }
     try {
-      final dbNotifs = await DatabaseService().getNotifications(_eid!);
-      final sent = await DatabaseService().getSentNotificationSequences(_eid!);
+      final dbStatusMap = await DatabaseService().getNotificationStatuses(
+        _eid!,
+      );
       if (!mounted || generation != _statusRefreshGeneration) return;
-      final Map<int, int> dbStatusMap = {
-        for (var r in dbNotifs) r.seqNumber: r.status,
-      };
-
       final Map<int, String> statusMap = {};
       for (final n in list) {
         final seq = ProfileManager.extractMetadata(n)?.seqNumber ?? -1;
         if (seq != -1) {
           final dbStatus = dbStatusMap[seq];
-          statusMap[seq] = sent.contains(seq)
+          statusMap[seq] = dbStatus == 1
               ? 'sent'
               : (dbStatus == 2 ? 'failed' : 'on-card');
         }
       }
 
-      if (mounted) {
-        // Sort the list
-        final sortedList = List<PendingNotification>.from(list);
-        sortedList.sort((a, b) {
-          final seqA = ProfileManager.extractMetadata(a)?.seqNumber ?? -1;
-          final seqB = ProfileManager.extractMetadata(b)?.seqNumber ?? -1;
-          return seqB.compareTo(seqA);
-        });
-
-        setState(() {
-          _notifications = sortedList;
-          _notificationStatus = statusMap;
-        });
-      }
+      final sortedList = _sortNotifications(list);
+      setState(() {
+        _notifications = sortedList;
+        _notificationStatus = statusMap;
+        _loading = false;
+      });
       unawaited(_preloadProfileMetadata(list));
     } catch (e) {
       _log.warning("Failed to refresh status map: $e");
+      if (!mounted || generation != _statusRefreshGeneration) return;
+      setState(() {
+        _notifications = _sortNotifications(list);
+        _notificationStatus = _buildDefaultStatusMap(list);
+        _loading = false;
+      });
     }
   }
 
@@ -349,6 +335,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     final settings = AppSettings();
     final adapter = CompositeAdapter();
+    final closed = Completer<void>();
 
     try {
       final manager = ProfileManager(adapter);
@@ -358,68 +345,31 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         await adapter.connect(widget.reader);
         final channel = await manager.openSession();
         try {
-          // 1. Initial Fetch
-          final cardNotifs = await manager.retrieveNotifications(
-            useChannel: channel,
-          );
-
           final eid = await manager
               .getEid(useChannel: channel)
-              .catchError((_) => "Unknown");
+              .catchError((_) => 'Unknown');
           _eid = eid;
-
-          // Identify statuses from DB
-          final dbNotifs = await DatabaseService().getNotifications(eid);
-          final sent = await DatabaseService().getSentNotificationSequences(
-            eid,
-          );
-          final Map<int, int> dbStatusMap = {
-            for (var r in dbNotifs) r.seqNumber: r.status,
-          };
-          final Map<int, String> statusMap = {};
-          final pendingCardNotifs = <PendingNotification>[];
-          for (final n in cardNotifs) {
-            final seq = ProfileManager.extractMetadata(n)?.seqNumber ?? -1;
-            if (seq != -1) {
-              final dbStatus = dbStatusMap[seq];
-              pendingCardNotifs.add(n);
-              statusMap[seq] = sent.contains(seq)
-                  ? 'sent'
-                  : (dbStatus == 2 ? 'failed' : 'on-card');
-            }
+          final service = NotificationService();
+          if (skipProcessing ||
+              !settings.isAnyNotificationProcessingEnabled ||
+              _isProcessing ||
+              eid == 'Unknown') {
+            final entries = await manager.retrieveNotifications(
+              useChannel: channel,
+            );
+            await service.syncAndGetCount(eid, entries);
+            return;
           }
 
-          // Initial Sync (Current Card only)
-          await NotificationService().syncAndGetCount(eid, cardNotifs);
-
-          // Convert and sort
-          final list = _sortNotifications(pendingCardNotifs);
-          unawaited(_preloadProfileMetadata(list));
-
-          // Update UI: Unfreeze and show what we found
-          if (mounted) {
-            setState(() {
-              _notifications = list;
-              _notificationStatus = statusMap;
-              _loading = false; // UI is now interactive
-            });
-          }
-        } finally {
-          await channel.close();
-        }
-      });
-
-      // The service reserves the card itself, and not while it is sending.
-      if (settings.isAnyNotificationProcessingEnabled &&
-          !_isProcessing &&
-          !skipProcessing) {
-        _isProcessing = true;
-        try {
-          await NotificationService().processPendingNotifications(
+          // The service publishes the initial snapshot to our listener before
+          // delivery. Use this channel once and release it before any cleanup.
+          _isProcessing = true;
+          await service.processPendingNotifications(
             manager,
-            null,
-            readerName: widget.reader.id,
-            eid: _eid,
+            channel,
+            channelClosed: closed.future,
+            reportReadErrors: true,
+            eid: eid,
             autoSendInstall: settings.notifAutoSendInstall,
             autoRemoveInstall: settings.notifAutoRemoveInstall,
             autoSendEnable: settings.notifAutoSendEnable,
@@ -435,10 +385,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           );
         } finally {
           _isProcessing = false;
+          await channel.close();
         }
-        // Failed sends change no list, so their status is read here.
-        _onNotificationsChanged();
-      }
+      });
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -446,6 +395,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           _loading = false;
         });
       }
+    } finally {
+      closed.complete();
     }
   }
 

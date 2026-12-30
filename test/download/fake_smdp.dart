@@ -47,6 +47,7 @@ class FakeSmdp {
   final HttpServer _server;
   final StoreMetadataRequest metadata;
   bool requireConfirmationCode = false;
+  final List<int?> clientPorts = [];
 
   /// The subject and reason code with which authenticateClient fails.
   (String, String)? refusal;
@@ -65,6 +66,7 @@ class FakeSmdp {
   Future<void> close() => _server.close(force: true);
 
   Future<void> _answer(HttpRequest request) async {
+    clientPorts.add(request.connectionInfo?.remotePort);
     final endpoint = request.uri.pathSegments.last;
     final body = jsonDecode(await utf8.decodeStream(request));
     requests.add((endpoint, body as Map<String, dynamic>));

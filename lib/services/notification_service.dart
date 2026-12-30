@@ -85,11 +85,19 @@ class _Plan {
   final String? readerId;
 
   /// Notifications to send, by server address.
-  final sends = <String, List<PendingNotification>>{};
+  final sends = <String, List<(PendingNotification, String)>>{};
 
   /// Card entries to remove: sequence number to ICCID.
   final removals = <int, String>{};
   final sent = <int>{};
+}
+
+// The live notification page relies on confirmation events between commands
+// (including to pause). Unattended cleanup can verify the whole group at once.
+class _RemovalProgress extends ValueNotifier<int?> {
+  _RemovalProgress() : super(null);
+
+  bool get isObserved => hasListeners;
 }
 
 class NotificationService {
@@ -130,7 +138,8 @@ class NotificationService {
   bool get pauseRequestedByUser => _pauseRequestedByUser;
   final ValueNotifier<bool> isFetching = ValueNotifier<bool>(false);
   final ValueNotifier<int?> processingSeq = ValueNotifier<int?>(null);
-  final ValueNotifier<int?> removedSeq = ValueNotifier<int?>(null);
+  final _removalProgress = _RemovalProgress();
+  ValueNotifier<int?> get removedSeq => _removalProgress;
   final ValueNotifier<int?> sentSeq = ValueNotifier<int?>(null);
   final ValueNotifier<int> pendingCount = ValueNotifier<int>(0);
   final ValueNotifier<List<PendingNotification>> currentNotifications =
@@ -172,8 +181,10 @@ class NotificationService {
     required String eid,
     required int seq,
     required String iccid,
+    String? encoded,
+    NotificationConnection? connection,
   }) {
-    final content = base64Encode(notification.encode());
+    final content = encoded ?? base64Encode(notification.encode());
     final key = '${eid.toLowerCase()}|$seq|${iccid.toLowerCase()}|$content';
     final running = _deliveries[key];
     if (running != null) return running;
@@ -203,7 +214,12 @@ class NotificationService {
             deletePending: 0,
           ),
         );
-        final result = await sendNotificationRaw(notification, address);
+        final result = await _sendEncoded(
+          notification,
+          address,
+          content,
+          connection,
+        );
         await _database.updateNotificationStatus(
           eid,
           seq,
@@ -229,6 +245,18 @@ class NotificationService {
   Future<SendResult> sendNotificationRaw(
     PendingNotification notification,
     String address,
+  ) async => _sendEncoded(
+    notification,
+    address,
+    base64Encode(notification.encode()),
+    null,
+  );
+
+  Future<SendResult> _sendEncoded(
+    PendingNotification notification,
+    String address,
+    String content,
+    NotificationConnection? connection,
   ) async {
     if (address.isEmpty) return SendResult(false, 0, "Empty address");
     if (_sender != null) return _sender(notification, address);
@@ -237,7 +265,8 @@ class NotificationService {
       final data = await SmdpClient.post(
         smdpAddress: address,
         endpoint: 'handleNotification',
-        bodyData: {'pendingNotification': base64Encode(notification.encode())},
+        bodyData: {'pendingNotification': content},
+        notificationConnection: connection,
       );
       // HTTP errors and explicit SM-DP+ execution failures are not delivered.
       return SendResult(true, 200, jsonEncode(data));
@@ -251,9 +280,16 @@ class NotificationService {
   /// With a [channel], everything runs on it, inside the caller's reservation.
   /// Without one, the card is reserved only to read it and to remove entries;
   /// it is free while servers are contacted.
+  ///
+  /// A download may supply [channelClosed]. In that case only reading and
+  /// backing up the entries are awaited here. Delivery can overlap the rest of
+  /// installation. Cleanup waits for the download to release its channel and
+  /// checks the reader and EID again in a new session.
   Future<void> processPendingNotifications(
     ProfileManager manager,
     Channel? channel, {
+    Future<void>? channelClosed,
+    bool reportReadErrors = false,
     String? readerName,
     String? eid,
     required bool autoSendInstall,
@@ -284,10 +320,18 @@ class NotificationService {
     try {
       if (channel == null) {
         await _processWithOwnSessions(manager, rules, readerName, eid);
+      } else if (channelClosed != null) {
+        final plan = await _usingCard(
+          () => _prepare(manager, channel, rules, eid),
+        );
+        if (plan != null) {
+          unawaited(_finishInBackground(manager, plan, rules, channelClosed));
+        }
       } else {
         await _usingCard(() => _processOn(manager, channel, rules, eid));
       }
     } catch (e) {
+      if (reportReadErrors) rethrow;
       final errStr = e.toString().toLowerCase();
       final isConnectivity =
           errStr.contains('secure element') ||
@@ -380,15 +424,45 @@ class NotificationService {
       // Nothing to wait for: finish while the session is open.
       if (plan != null && plan.sends.isEmpty && plan.removals.isNotEmpty) {
         await _removeEntries(manager, channel, plan);
-        if (plan.removals.isEmpty) await _finalSync(manager, channel, plan);
       }
       prepared = plan;
     });
     final plan = prepared;
     if (plan == null) return;
 
-    final hadSends = plan.sends.isNotEmpty;
+    await _finishWithOwnSessions(manager, plan, rules);
+  }
+
+  Future<void> _finishInBackground(
+    ProfileManager manager,
+    _Plan plan,
+    _Rules rules,
+    Future<void> channelClosed,
+  ) async {
+    _activeRuns++;
+    try {
+      await _finishWithOwnSessions(
+        manager,
+        plan,
+        rules,
+        channelClosed: channelClosed,
+      );
+    } catch (e) {
+      _log.warning('Background notification processing failed: $e');
+    } finally {
+      _activeRuns--;
+      isProcessing.value = _activeRuns != 0;
+    }
+  }
+
+  Future<void> _finishWithOwnSessions(
+    ProfileManager manager,
+    _Plan plan,
+    _Rules rules, {
+    Future<void>? channelClosed,
+  }) async {
     await _sendAll(plan, rules);
+    if (channelClosed != null && plan.removals.isNotEmpty) await channelClosed;
 
     try {
       while (plan.removals.isNotEmpty) {
@@ -404,14 +478,13 @@ class NotificationService {
           if (current.toLowerCase() != plan.eid.toLowerCase()) return;
           sameCard = true;
           await _removeEntries(manager, channel, plan);
-          if (plan.removals.isEmpty) await _finalSync(manager, channel, plan);
         });
         if (!ran || !sameCard) break;
       }
     } finally {
       await _deferRemovals(plan);
     }
-    if (hadSends) await _recount(plan.eid);
+    if (plan.sends.isNotEmpty) await _recount(plan.eid);
   }
 
   Future<void> _processOn(
@@ -427,7 +500,7 @@ class NotificationService {
       await _waitWhilePaused();
       await _removeEntries(manager, channel, plan);
     }
-    await _finalSync(manager, channel, plan);
+    if (plan.sends.isNotEmpty) await _recount(plan.eid);
   }
 
   /// Reads the card and decides what to do with it. Null when there is nothing
@@ -464,18 +537,15 @@ class NotificationService {
         (channel is HalDownloadChannel ||
             manager.adapter.connectedReader?.source is SeHalAdapter) &&
         rules.neverRemoves;
-    if (!halSendOnly) {
-      try {
-        for (final p in await _database.getDeletePendingNotifications(eid)) {
-          plan.removals[p.seqNumber] = p.iccid;
-        }
-      } catch (e) {
-        _log.warning("Error collecting pending deletes: $e");
-      }
-    }
-
     for (final n in notifications) {
-      await _planNotification(manager, channel, rules, plan, n);
+      await _planNotification(
+        manager,
+        channel,
+        rules,
+        plan,
+        n,
+        retryRemovals: !halSendOnly,
+      );
     }
     return plan;
   }
@@ -485,8 +555,9 @@ class NotificationService {
     Channel channel,
     _Rules rules,
     _Plan plan,
-    PendingNotification n,
-  ) async {
+    PendingNotification n, {
+    required bool retryRemovals,
+  }) async {
     final eid = plan.eid;
     var metadata = ProfileManager.extractMetadata(n);
     if (metadata == null) return;
@@ -518,8 +589,16 @@ class NotificationService {
       content: content,
     );
     if (sent) plan.sent.add(seq);
+    // Reuse this row instead of loading every pending delete for the EID.
+    // A reused sequence must never inherit an older payload's pending removal.
+    if (retryRemovals &&
+        existing?.deletePending == 1 &&
+        existing!.content == content &&
+        (sent || existing.status == 3)) {
+      plan.removals[seq] = iccid;
+    }
     // Backup only an unsent payload. Deleting history must stay deleted.
-    if (existing == null && !sent) {
+    if (!sent && (existing == null || existing.content != content)) {
       _log.info("Backing up notification: seq=$seq iccid=$iccid");
       await _database.saveNotification(
         NotificationRecord(
@@ -551,76 +630,117 @@ class NotificationService {
 
     final address = metadata.notificationAddress;
     if (rule.send && address != null && !sent) {
-      plan.sends.putIfAbsent(address, () => []).add(n);
+      plan.sends.putIfAbsent(address, () => []).add((n, content));
     } else if (rule.remove && seq != -1) {
       // We should only remove if it doesn't need sending (or it's already sent)
       plan.removals[seq] = iccid;
     }
   }
 
-  /// Sends to all servers in parallel, and in order to each one.
+  /// Preserve each server's order and reuse its connection. Bound the number
+  /// of simultaneous TLS handshakes when a card has a large mixed backlog.
   Future<void> _sendAll(_Plan plan, _Rules rules) async {
-    if (plan.sends.isEmpty) return;
-    _log.info("Processing sends for ${plan.sends.length} RSPs in parallel...");
-    await Future.wait(
-      plan.sends.entries.map((entry) async {
-        final address = entry.key;
-        for (final n in entry.value) {
-          await _waitWhilePaused();
-          final metadata = ProfileManager.extractMetadata(n);
-          if (metadata == null) continue;
-          final iccid = _iccidOf(metadata) ?? "Unknown";
-          final seq = metadata.seqNumber ?? -1;
-          try {
-            final result = await _deliver(
-              n,
-              address,
-              eid: plan.eid,
-              seq: seq,
-              iccid: iccid,
-            );
-            if (result.success) {
-              plan.sent.add(seq);
-              if (rules.of(metadata).remove && seq != -1) {
-                plan.removals[seq] = iccid;
+    final servers = plan.sends.entries.iterator;
+    Future<void> worker() async {
+      while (servers.moveNext()) {
+        final entry = servers.current;
+        final connection = NotificationConnection();
+        try {
+          for (final (n, content) in entry.value) {
+            await _waitWhilePaused();
+            final metadata = ProfileManager.extractMetadata(n);
+            if (metadata == null) continue;
+            final iccid = _iccidOf(metadata) ?? "Unknown";
+            final seq = metadata.seqNumber ?? -1;
+            try {
+              final result = await _deliver(
+                n,
+                entry.key,
+                eid: plan.eid,
+                seq: seq,
+                iccid: iccid,
+                encoded: content,
+                connection: connection,
+              );
+              if (result.success) {
+                plan.sent.add(seq);
+                if (rules.of(metadata).remove && seq != -1) {
+                  plan.removals[seq] = iccid;
+                }
               }
+            } catch (e) {
+              _log.warning("Error sending notification $seq: $e");
             }
-          } catch (e) {
-            _log.warning("Error in send for RSP $address seq $seq: $e");
           }
+        } finally {
+          connection.close();
         }
-      }),
+      }
+    }
+
+    await Future.wait(
+      List.generate(plan.sends.length.clamp(0, 4), (_) => worker()),
     );
   }
 
-  /// Takes entries off [plan] as the card removes them, until none are left or
-  /// the user pauses. An entry the card keeps is retried on a later run.
+  /// Card writes stay sequential. Verify the accepted writes against a single
+  /// snapshot before publishing removals. A missing readback proves nothing.
   Future<void> _removeEntries(
     ProfileManager manager,
     Channel channel,
     _Plan plan,
   ) async {
-    _log.info("Performing removal of ${plan.removals.length} notifications...");
+    List<PendingNotification>? remaining;
+    // Give the visible queue an early, verified progress event. Subsequent
+    // commands still check pause individually but share their readback.
+    var reportFirst = _removalProgress.isObserved;
     while (plan.removals.isNotEmpty && !isPaused.value) {
-      final MapEntry(key: seq, value: iccid) = plan.removals.entries.first;
-      processingSeq.value = seq;
+      final attempted = <int, String>{};
+      final accepted = <int>{};
+      while (plan.removals.isNotEmpty && !isPaused.value) {
+        final MapEntry(key: seq, value: iccid) = plan.removals.entries.first;
+        processingSeq.value = seq;
+        try {
+          await _requestRemoval(manager, channel, seq);
+          accepted.add(seq);
+        } catch (e) {
+          _log.warning("Failed to remove notification $seq: $e");
+        } finally {
+          attempted[seq] = iccid;
+          plan.removals.remove(seq);
+        }
+        if (reportFirst) {
+          reportFirst = false;
+          break;
+        }
+      }
+
+      remaining = null;
       try {
-        await _performRemoval(manager, channel, seq);
-        await _database.setDeletePending(plan.eid, seq, iccid, false);
-        if (currentEid == plan.eid) {
+        remaining = await manager.retrieveNotifications(useChannel: channel);
+      } catch (e) {
+        _log.warning("Could not verify notification removals: $e");
+      } finally {
+        processingSeq.value = null;
+      }
+      final retained = remaining
+          ?.map((n) => ProfileManager.extractMetadata(n)?.seqNumber)
+          .toSet();
+      for (final MapEntry(key: seq, value: iccid) in attempted.entries) {
+        final verified =
+            accepted.contains(seq) &&
+            retained != null &&
+            !retained.contains(seq);
+        await _database.setDeletePending(plan.eid, seq, iccid, !verified);
+        if (verified && currentEid == plan.eid) {
           if (!plan.sent.contains(seq) && pendingCount.value > 0) {
             pendingCount.value--;
           }
           removedSeq.value = seq;
         }
-      } catch (e) {
-        _log.severe("Failed to remove notification $seq: $e");
-        await _database.setDeletePending(plan.eid, seq, iccid, true);
-      } finally {
-        plan.removals.remove(seq);
-        processingSeq.value = null;
       }
     }
+    if (remaining != null) await syncAndGetCount(plan.eid, remaining);
   }
 
   Future<void> _deferRemovals(_Plan plan) async {
@@ -631,22 +751,6 @@ class NotificationService {
     );
     for (final MapEntry(key: seq, value: iccid) in plan.removals.entries) {
       await _database.setDeletePending(plan.eid, seq, iccid, true);
-    }
-  }
-
-  Future<void> _finalSync(
-    ProfileManager manager,
-    Channel channel,
-    _Plan plan,
-  ) async {
-    try {
-      _log.info("Process finished, performing final notification sync...");
-      await syncAndGetCount(
-        plan.eid,
-        await manager.retrieveNotifications(useChannel: channel),
-      );
-    } catch (e) {
-      _log.warning("Final notification sync failed: $e");
     }
   }
 
@@ -675,11 +779,21 @@ class NotificationService {
 
   Future<void> _waitWhilePaused() async {
     while (isPaused.value) {
-      await Future.delayed(const Duration(milliseconds: 200));
+      final resumed = Completer<void>();
+      void onChange() {
+        if (!isPaused.value && !resumed.isCompleted) resumed.complete();
+      }
+
+      isPaused.addListener(onChange);
+      try {
+        await resumed.future;
+      } finally {
+        isPaused.removeListener(onChange);
+      }
     }
   }
 
-  Future<List<PendingNotification>> _performRemoval(
+  Future<void> _requestRemoval(
     ProfileManager manager,
     Channel channel,
     int seqNumber,
@@ -693,13 +807,6 @@ class NotificationService {
             NotificationSentResponse_deleteNotificationStatus.nothingToDelete) {
       throw StateError('Notification removal failed (${status?.value})');
     }
-    final remaining = await manager.retrieveNotifications(useChannel: channel);
-    if (remaining.any(
-      (n) => ProfileManager.extractMetadata(n)?.seqNumber == seqNumber,
-    )) {
-      throw StateError('Notification removal was not confirmed by the card');
-    }
-    return remaining;
   }
 
   Future<int> syncAndGetCount(
@@ -754,7 +861,13 @@ class NotificationService {
         'The selected eUICC changed before notification removal',
       );
     }
-    final remaining = await _performRemoval(manager, channel, seq);
+    await _requestRemoval(manager, channel, seq);
+    final remaining = await manager.retrieveNotifications(useChannel: channel);
+    if (remaining.any(
+      (n) => ProfileManager.extractMetadata(n)?.seqNumber == seq,
+    )) {
+      throw StateError('Notification removal was not confirmed by the card');
+    }
     await syncAndGetCount(eid, remaining);
     removedSeq.value = seq;
   }

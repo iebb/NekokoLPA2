@@ -2388,8 +2388,11 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     final metadataService = await ProfileMetadataService.getInstance();
     final operatorsMap = <String, Map<String, dynamic>>{};
 
+    final previous = await metadataService.getProfiles(iccids);
+    final scan = <ProfileMetadata>[];
+    final now = DateTime.now();
     for (final profile in profiles) {
-      final existing = await metadataService.getProfile(profile.iccid);
+      final existing = previous[profile.iccid];
 
       // Sync custom icon from DB to in-memory profile
       if (existing?.customIcon != null) {
@@ -2431,21 +2434,24 @@ class _ProfilesScreenState extends State<ProfilesScreen>
         }
       }
 
-      await metadataService.saveProfile(
-        iccid: profile.iccid,
-        nickname: profile.nickname,
-        name: profile.name,
-        providerName: profile.serviceProviderName,
-        mcc: profile.mcc,
-        mnc: profile.mnc,
-        enabled: profile.enabled,
-        profileClass: profile.profileClass,
-        gid1: profile.gid1,
-        gid2: profile.gid2,
-        tags: profile.tags,
-        eid: eid,
-        customIcon: profile
-            .customIcon, // Pass it back to ensure it persists if we overwrite everything
+      scan.add(
+        ProfileMetadata(
+          lastSeen: now,
+          iccid: profile.iccid,
+          nickname: profile.nickname,
+          name: profile.name,
+          providerName: profile.serviceProviderName,
+          mcc: profile.mcc,
+          mnc: profile.mnc,
+          enabled: profile.enabled,
+          profileClass: profile.profileClass,
+          gid1: profile.gid1,
+          gid2: profile.gid2,
+          tags: profile.tags,
+          eid: eid,
+          profileSize: existing?.profileSize,
+          customIcon: profile.customIcon,
+        ),
       );
 
       if (profile.mcc != null && profile.mnc != null) {
@@ -2462,6 +2468,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
       }
     }
 
+    await metadataService.saveScan(scan);
     if (operatorsMap.isNotEmpty) {
       OperatorIconService().fetchMissingIcons(operatorsMap.values.toList());
     }

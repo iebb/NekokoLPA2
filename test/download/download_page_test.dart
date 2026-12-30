@@ -10,6 +10,7 @@ import 'package:nlpa2/services/rsp_proxy_config.dart';
 import 'package:nlpa2/settings/app_settings.dart';
 import 'package:nlpa2/utils/hex_utils.dart';
 import 'package:nlpa2/utils/crypto_utils.dart';
+import 'package:nlpa2/services/smdp_client.dart';
 import 'package:nlpa2/logic/download_checks.dart';
 import 'package:nlpa2/widgets/profile_card.dart';
 import 'package:nlpa2/widgets/restriction_notice.dart';
@@ -247,6 +248,35 @@ void main() {
     await tester.pump();
     expect(shown(l10n.confirmationCodeRequired), isTrue);
     expect(target.card.requests.where((v) => v.startsWith('BF21')), isEmpty);
+  });
+
+  testWidgets('notification sends reuse only the scoped connection', (
+    tester,
+  ) async {
+    final server = await serve(tester);
+    await tester.runAsync(() async {
+      final overrides = HttpOverrides.current;
+      HttpOverrides.global = null;
+      final connection = NotificationConnection();
+      try {
+        for (var i = 0; i < 3; i++) {
+          await SmdpClient.post(
+            smdpAddress: 'smdp.example',
+            endpoint: 'handleNotification',
+            bodyData: {'pendingNotification': 'example-$i'},
+            notificationConnection: connection,
+          );
+          if (i == 1) connection.close();
+        }
+      } finally {
+        connection.close();
+        HttpOverrides.global = overrides;
+      }
+    });
+    expect(server.clientPorts, hasLength(3));
+    expect(server.clientPorts.first, isNotNull);
+    expect(server.clientPorts[0], server.clientPorts[1]);
+    expect(server.clientPorts[2], isNot(server.clientPorts[1]));
   });
 
   testWidgets('a code that names another server stops before the card', (

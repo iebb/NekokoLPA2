@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -60,7 +61,8 @@ class _InstallResult {
   final int? freeMemory;
   final AuthenticateResponseOk? authAfter;
   final int bppSize;
-  _InstallResult(this.freeMemory, this.authAfter, this.bppSize);
+  final String? eid;
+  _InstallResult(this.freeMemory, this.authAfter, this.bppSize, this.eid);
 }
 
 class BatchDownloadPage extends StatefulWidget {
@@ -94,7 +96,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
   @override
   void initState() {
     super.initState();
-    _updateRemainingSpace();
+    unawaited(widget.adapter.runExclusive(_updateRemainingSpace));
   }
 
   @override
@@ -117,7 +119,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
             _remainingSpace = info2.extCardResource?.freeNonVolatileMemory;
             _eid = eid;
           });
-          _parseInput(); // Re-parse to update predictions with EID
+          if (!_isProcessing && !_isFinished) unawaited(_parseInput());
         }
       } finally {
         await channel.close();
@@ -157,7 +159,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       if (newItems.length >= 20) break;
     }
 
-    if (mounted) {
+    if (mounted && !_isProcessing && text == _inputController.text) {
       setState(() {
         _items = newItems;
         _totalPredictedSize = totalPredicted;
@@ -170,7 +172,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
     // Awaited: the parse replaces _items after an async gap, and the batch
     // must run over that list, not the one it replaces.
     await _parseInput();
-    if (!mounted || _items.isEmpty) return;
+    if (!mounted || _isProcessing || _items.isEmpty) return;
 
     setState(() {
       _isProcessing = true;
@@ -188,13 +190,14 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       });
 
       try {
-        await _downloadSingle(i);
+        // A previous notification send may finish while this item is being
+        // installed. Its cleanup must not open a second logical channel.
+        await widget.adapter.runExclusive(() => _downloadSingle(i));
         setState(() {
           _items[i].status = 'Success';
           _items[i].message = null; // Clear any transient status
           _items[i].isSuccess = true;
         });
-        await _updateRemainingSpace();
       } catch (e) {
         _log.severe("Batch item $i failed: $e");
         setState(() {
@@ -294,6 +297,11 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       finalFree = installResult.freeMemory;
       authAfter = installResult.authAfter;
       final bppSize = installResult.bppSize;
+      if (finalFree != null) {
+        _remainingSpace = finalFree;
+      } else {
+        await _updateRemainingSpace();
+      }
 
       // Step 4: Calculate Consumed Storage (for UI)
       if (initialFreeMemory != null && finalFree != null) {
@@ -303,27 +311,20 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
 
           // Save to Database for recognition in profile list
           try {
-            final channel = await widget.profileManager.openSession();
-            try {
-              final eid = await widget.profileManager.getEid(
-                useChannel: channel,
+            final eid = installResult.eid;
+            if (rawIccid != null && eid != null) {
+              await DatabaseService().saveProfileSize(
+                eid,
+                rawIccid,
+                consumed,
+                info2Before: authResult.authBefore != null
+                    ? base64Encode(authResult.authBefore!.encode())
+                    : null,
+                info2After: authAfter != null
+                    ? base64Encode(authAfter.encode())
+                    : null,
+                bppLength: bppSize,
               );
-              if (rawIccid != null) {
-                await DatabaseService().saveProfileSize(
-                  eid,
-                  rawIccid,
-                  consumed,
-                  info2Before: authResult.authBefore != null
-                      ? base64Encode(authResult.authBefore!.encode())
-                      : null,
-                  info2After: authAfter != null
-                      ? base64Encode(authAfter.encode())
-                      : null,
-                  bppLength: bppSize,
-                );
-              }
-            } finally {
-              await channel.close();
             }
           } catch (e) {
             _log.warning("Failed to save profile size to DB: $e");
@@ -332,11 +333,13 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       }
 
       if (authResult.authBefore != null) {
-        await _notifyInstallationReported(
-          session: session,
-          authBefore: authResult.authBefore,
-          authAfter: authAfter,
-          bppSize: bppSize,
+        unawaited(
+          _notifyInstallationReported(
+            session: session,
+            authBefore: authResult.authBefore,
+            authAfter: authAfter,
+            bppSize: bppSize,
+          ),
         );
       }
     } catch (e) {
@@ -606,7 +609,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       int? finalFree;
       AuthenticateResponseOk? authAfter;
       try {
-        if (euiccInfo1 != null) {
+        if (euiccInfo1 != null && settings.enableNekokoStats) {
           final newChallenge = await widget.profileManager.getEuiccChallenge(
             useChannel: channel,
           );
@@ -623,6 +626,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
             euiccChallenge: base64Encode(initAuthReq.euiccChallenge!),
             euiccInfo1: base64Encode(initAuthReq.euiccInfo1!.encode()),
             clientTransactionId: "batch_final_$index",
+            timeout: Es9PlusService.sizeMeasurementTimeout,
           );
 
           if (initAuthResp['serverSigned1'] != null) {
@@ -661,7 +665,15 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
         _log.warning("Failed to fetch fresh info after install: $e");
       }
 
-      return _InstallResult(finalFree, authAfter, bppBytes.length);
+      // getEid is cached on this channel after notification processing.
+      // Avoid opening two more sessions just to rediscover the same values.
+      String? eid;
+      try {
+        eid = await widget.profileManager.getEid(useChannel: channel);
+      } catch (e) {
+        _log.warning('Could not identify the card for size recording: $e');
+      }
+      return _InstallResult(finalFree, authAfter, bppBytes.length, eid);
     } finally {
       await channel.close();
     }

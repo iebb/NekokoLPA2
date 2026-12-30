@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -837,6 +838,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
      int? bppSize;
      Channel? channel;
      var shouldCloseChannel = true;
+     final channelClosed = Completer<void>();
       _log.info("Profile download requested");
       if (attempt.number > 1) {
         _sessionChannel = null;
@@ -997,6 +999,35 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
         await DatabaseService().downloads.recordInstalled(_session!);
 
+        // Back up the signed entries on the installation channel, then let
+        // SM-DP+ delivery overlap the optional statistics exchange.
+        if (_isHalDownload) {
+          try {
+            await NotificationService().processPendingNotifications(widget.profileManager, channel,
+              channelClosed: channelClosed.future,
+              autoSendInstall: true, autoRemoveInstall: false,
+              autoSendEnable: settings.notifHalSendEnable, autoRemoveEnable: false, deleteWithoutSendingEnable: false,
+              autoSendDisable: settings.notifHalSendDisable, autoRemoveDisable: false, deleteWithoutSendingDisable: false,
+              autoSendDelete: false, autoRemoveDelete: false);
+          } catch (e) { _log.warning('HAL installation notification reporting failed; send manually: $e'); }
+        }
+
+        if (!_isHalDownload && settings.notifProcessAfterInstall &&
+            settings.isAnyNotificationProcessingEnabled) {
+          try {
+            await NotificationService().processPendingNotifications(
+              widget.profileManager, channel,
+              channelClosed: channelClosed.future,
+              autoSendInstall: settings.notifAutoSendInstall, autoRemoveInstall: settings.notifAutoRemoveInstall,
+              autoSendEnable: settings.notifAutoSendEnable, autoRemoveEnable: settings.notifAutoRemoveEnable, deleteWithoutSendingEnable: settings.notifDeleteWithoutSendingEnable,
+              autoSendDisable: settings.notifAutoSendDisable, autoRemoveDisable: settings.notifAutoRemoveDisable, deleteWithoutSendingDisable: settings.notifDeleteWithoutSendingDisable,
+              autoSendDelete: settings.notifAutoSendDelete, autoRemoveDelete: settings.notifAutoRemoveDelete,
+            );
+          } catch (e) {
+            _log.warning("Notification processing failed (non-critical): $e");
+          }
+        }
+
         // Post-installation: Get updated free space.
         //
         // The eUICC will report its free space to a plain ES10b GetEUICCInfo2,
@@ -1032,7 +1063,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                 smdpAddress: activationCode.smdpAddress,
                 euiccChallenge: base64Encode(initAuthReq.euiccChallenge!), 
                 euiccInfo1: base64Encode(initAuthReq.euiccInfo1!.encode()),
-                clientTransactionId: "1" // Use different transaction ID
+                clientTransactionId: "1",
+                timeout: Es9PlusService.sizeMeasurementTimeout,
              );
              
              if (initAuthResp['serverSigned1'] != null && 
@@ -1117,49 +1149,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             }
          }
 
-        if (_isHalDownload) {
-          try {
-            await NotificationService().processPendingNotifications(widget.profileManager, channel,
-              autoSendInstall: true, autoRemoveInstall: false,
-              autoSendEnable: settings.notifHalSendEnable, autoRemoveEnable: false, deleteWithoutSendingEnable: false,
-              autoSendDisable: settings.notifHalSendDisable, autoRemoveDisable: false, deleteWithoutSendingDisable: false,
-              autoSendDelete: false, autoRemoveDelete: false);
-          } catch (e) { _log.warning('HAL installation notification reporting failed; send manually: $e'); }
-        }
-
-        if (!_isHalDownload && settings.notifProcessAfterInstall &&
-            settings.isAnyNotificationProcessingEnabled) {
-          try {
-            await NotificationService().processPendingNotifications(
-              widget.profileManager, 
-              channel,
-              autoSendInstall: settings.notifAutoSendInstall, autoRemoveInstall: settings.notifAutoRemoveInstall,
-              autoSendEnable: settings.notifAutoSendEnable, autoRemoveEnable: settings.notifAutoRemoveEnable, deleteWithoutSendingEnable: settings.notifDeleteWithoutSendingEnable,
-              autoSendDisable: settings.notifAutoSendDisable, autoRemoveDisable: settings.notifAutoRemoveDisable, deleteWithoutSendingDisable: settings.notifDeleteWithoutSendingDisable,
-              autoSendDelete: settings.notifAutoSendDelete, autoRemoveDelete: settings.notifAutoRemoveDelete,
-            );
-          } catch (e) {
-            _log.warning("Notification processing failed (non-critical): $e");
-          }
-        }
-
-        // The install is done; the channel is released just below, so let
-        // background card work resume even if this page stays on screen.
-        _setHoldsCardSession(false);
-
-        if (mounted) {
-          setState(() {
-             _isLoading = false;
-             _isFinished = true;
-             _statusMessage = AppLocalizations.of(context)!.profileInstalledSuccessfully;
-          });
-        }
-
-        _notifyInstallationReported(
-          authBefore: _authServerResponse,
-          authAfter: _authServer2Response,
-          bppSize: bppSize,
-        );
       } catch (e) {
         if (isTransientProfileDownloadBluetoothError(e)) {
           shouldCloseChannel = false;
@@ -1178,7 +1167,23 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             if (channel == _sessionChannel) _sessionChannel = null;
           } catch (_) {}
         }
+        channelClosed.complete();
       }
+
+      _setHoldsCardSession(false);
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _isFinished = true;
+          _statusMessage = AppLocalizations.of(context)!.profileInstalledSuccessfully;
+        });
+      }
+
+      _notifyInstallationReported(
+        authBefore: _authServerResponse,
+        authAfter: _authServer2Response,
+        bppSize: bppSize,
+      );
   }
 
   @override
@@ -2224,8 +2229,10 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
       _statusMessage = AppLocalizations.of(context)!.enablingProfile;
     });
     try {
-      await widget.adapter.connect(widget.reader);
-      await widget.profileManager.enableProfile(_installedIccid!);
+      await widget.adapter.runExclusive(() async {
+        await widget.adapter.connect(widget.reader);
+        await widget.profileManager.enableProfile(_installedIccid!);
+      });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.profileEnabledSuccessfully)));
         Navigator.pop(context, true);
@@ -2284,8 +2291,10 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         _statusMessage = AppLocalizations.of(context)!.updatingProfile; // Using existing updatingProfile key
       });
       try {
-        await widget.adapter.connect(widget.reader);
-        await widget.profileManager.renameProfile(_installedIccid!, newName);
+        await widget.adapter.runExclusive(() async {
+          await widget.adapter.connect(widget.reader);
+          await widget.profileManager.renameProfile(_installedIccid!, newName);
+        });
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.profileRenamedSuccessfully)));
           Navigator.pop(context, true);

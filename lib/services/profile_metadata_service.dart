@@ -105,15 +105,47 @@ class ProfileMetadataService {
 
   static ProfileMetadataService? _instance;
 
-  ProfileMetadataService._();
+  ProfileMetadataService._() : _store = DatabaseService();
+
+  ProfileMetadataService.withDatabase(this._store);
+
+  final DatabaseService _store;
 
   static Future<ProfileMetadataService> getInstance() async {
     _instance ??= ProfileMetadataService._();
     return _instance!;
   }
 
-  Future<Database> get _database async {
-    return await DatabaseService().database;
+  Future<Database> get _database => _store.database;
+
+  Future<Map<String, ProfileMetadata>> getProfiles(
+    Iterable<String> iccids,
+  ) async {
+    final rows = await _store.profileRows(iccids);
+    return {
+      for (final row in rows)
+        row['iccid'] as String: ProfileMetadata.fromMap(row),
+    };
+  }
+
+  /// Commit a whole card scan together. The caller merges icons and tags
+  /// with the previous snapshot before submitting these rows.
+  Future<void> saveScan(List<ProfileMetadata> profiles) async {
+    if (profiles.isEmpty) return;
+    final batch = (await _database).batch();
+    for (final profile in profiles) {
+      batch.insert(
+        _tableName,
+        profile.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+    await batch.commit(noResult: true);
+    for (final profile in profiles) {
+      if (profile.eid case final eid?) {
+        await MigrationHelper.reconcile(eid, profile.iccid);
+      }
+    }
   }
 
   Future<void> saveProfile({
@@ -157,17 +189,7 @@ class ProfileMetadataService {
       customIcon: iconParam,
     );
 
-    final db = await _database;
-    await db.insert(
-      _tableName,
-      metadata.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-
-    // Reconcile size migration if needed
-    if (eid != null) {
-      await MigrationHelper.reconcile(eid, iccid);
-    }
+    await saveScan([metadata]);
   }
 
   Future<ProfileMetadata?> getProfile(String iccid) async {

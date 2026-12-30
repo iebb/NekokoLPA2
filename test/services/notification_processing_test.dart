@@ -14,20 +14,24 @@ import 'package:nlpa2/utils/foreground_card_session.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const eid = '89049032000000000000000000000001';
-PendingNotification notification(int event, {int seq = 7, int identity = 1}) =>
-    PendingNotification.decode(
-      PendingNotification(
-        otherSignedNotification: OtherSignedNotification(
-          tbsOtherNotification: NotificationMetadata(
-            seqNumber: seq,
-            profileManagementOperation: NotificationEvent(event),
-            notificationAddress: 'smdp.example.test',
-            iccid: Uint8List.fromList([identity]),
-          ),
-          euiccNotificationSignature: Uint8List.fromList([1, 2, 3]),
-        ),
-      ).encode(),
-    );
+PendingNotification notification(
+  int event, {
+  int seq = 7,
+  int identity = 1,
+  String host = 'smdp.example.test',
+}) => PendingNotification.decode(
+  PendingNotification(
+    otherSignedNotification: OtherSignedNotification(
+      tbsOtherNotification: NotificationMetadata(
+        seqNumber: seq,
+        profileManagementOperation: NotificationEvent(event),
+        notificationAddress: host,
+        iccid: Uint8List.fromList([identity]),
+      ),
+      euiccNotificationSignature: Uint8List.fromList([1, 2, 3]),
+    ),
+  ).encode(),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -64,9 +68,11 @@ void main() {
     bool send = true,
     bool remove = false,
     Channel? channel,
+    Future<void>? channelClosed,
   }) => service.processPendingNotifications(
     manager,
     channel,
+    channelClosed: channelClosed,
     readerName: 'ble:test',
     eid: eid,
     autoSendInstall: send,
@@ -297,6 +303,127 @@ void main() {
     expect(sends, 2);
   });
 
+  test(
+    'one read, one verification for a backlog, even with a retained entry',
+    () async {
+      manager.card = List.generate(
+        24,
+        (i) => notification(NotificationEvent.notificationLocalDelete, seq: i),
+      );
+      manager.retainSeq = 8;
+      await process(remove: true, channel: _Channel(manager.adapter));
+      expect(manager.reads, 2);
+      expect(sends, 24);
+      expect(manager.removed, hasLength(23));
+      expect(service.currentNotifications.value, hasLength(1));
+      expect(
+        (await store.getDeletePendingNotifications(eid)).single.seqNumber,
+        8,
+      );
+      manager.retainSeq = null;
+      await process(remove: true);
+      expect(manager.card, isEmpty);
+      expect(sends, 24);
+      expect(await store.getDeletePendingNotifications(eid), isEmpty);
+    },
+  );
+
+  test(
+    'visible queue reports progress early and shares the remaining verification',
+    () async {
+      manager.card = List.generate(
+        12,
+        (i) => notification(NotificationEvent.notificationLocalDelete, seq: i),
+      );
+      final progress = <int>[];
+      service.removedSeq.addListener(
+        () => progress.add(service.removedSeq.value!),
+      );
+      await process(remove: true);
+      expect(manager.reads, 3);
+      expect(progress, List.generate(12, (i) => i));
+      expect(manager.card, isEmpty);
+    },
+  );
+
+  test(
+    'pending removal does not follow a reused sequence into a failed send',
+    () async {
+      manager.card = [notification(NotificationEvent.notificationLocalEnable)];
+      manager.leaveOnCard = true;
+      await process(remove: true);
+      expect(await store.getDeletePendingNotifications(eid), hasLength(1));
+      manager.leaveOnCard = false;
+      manager.card = [notification(NotificationEvent.notificationLocalDelete)];
+      service = NotificationService.forTesting(
+        database: store,
+        sender: (_, _) async => SendResult(false, 503, ''),
+      );
+      await process(remove: true);
+      expect(manager.card, hasLength(1));
+      expect(manager.removed, isEmpty);
+      expect((await store.getAllNotifications()).single.status, 2);
+    },
+  );
+
+  test('a failed confirmation read keeps every entry retryable', () async {
+    manager.card = List.generate(
+      3,
+      (i) => notification(NotificationEvent.notificationLocalDelete, seq: i),
+    );
+    manager.failRead = 2;
+    await process(remove: true);
+    expect(service.removedSeq.value, isNull);
+    expect(await store.getDeletePendingNotifications(eid), hasLength(3));
+    expect(service.currentNotifications.value, hasLength(3));
+    expect(service.isUsingCard.value, isFalse);
+  });
+
+  test(
+    'send-only borrowed sessions do not re-read an unchanged list',
+    () async {
+      manager.card = [notification(NotificationEvent.notificationLocalEnable)];
+      await process(channel: _Channel(manager.adapter));
+      expect(manager.reads, 1);
+      expect(await store.getNotificationStatuses(eid), {7: 1});
+      await store.deleteNotification(eid, 7, '10');
+      expect(await store.getNotificationStatuses(eid), {7: 1});
+      expect(await store.getNotificationStatuses('another'), isEmpty);
+    },
+  );
+
+  test('orders per host and limits independent server work', () async {
+    manager.card = [
+      for (var seq = 0; seq < 14; seq++)
+        notification(
+          NotificationEvent.notificationLocalEnable,
+          seq: seq,
+          host: 's${seq % 7}.example.test',
+        ),
+    ];
+    final inFlight = <String>{};
+    final seen = <String, List<int>>{};
+    var maximum = 0;
+    service = NotificationService.forTesting(
+      database: store,
+      sender: (n, address) async {
+        expect(inFlight.add(address), isTrue);
+        if (inFlight.length > maximum) maximum = inFlight.length;
+        (seen[address] ??= []).add(
+          ProfileManager.extractMetadata(n)!.seqNumber!,
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 2));
+        inFlight.remove(address);
+        return SendResult(true, 204, '');
+      },
+    );
+    await process();
+    expect(maximum, lessThanOrEqualTo(4));
+    for (var i = 0; i < 7; i++) {
+      expect(seen['s$i.example.test'], [i, i + 7]);
+    }
+  });
+
   group('while a server is slow', () {
     late Completer<SendResult> answer;
     late Completer<void> sending;
@@ -317,6 +444,59 @@ void main() {
 
     Future<NotificationRecord> record() async =>
         (await store.getAllNotifications()).single;
+
+    test(
+      'post-install returns after backup and cannot remove on the open channel',
+      () async {
+        final closed = Completer<void>();
+        final done = Completer<void>();
+        service.isProcessing.addListener(() {
+          if (!service.isProcessing.value) done.complete();
+        });
+        await process(
+          channel: _Channel(manager.adapter),
+          channelClosed: closed.future,
+          remove: true,
+        ).timeout(const Duration(seconds: 3));
+        expect((await record()).status, 0);
+        await sending.future;
+        expect(service.isUsingCard.value, isFalse);
+        expect(service.isProcessing.value, isTrue);
+        answer.complete(delivered);
+        while ((await record()).status != 1) {
+          await pumpEventQueue();
+        }
+        expect(manager.sessions, 0);
+        expect(manager.removed, isEmpty);
+        closed.complete();
+        await done.future;
+        expect(manager.removed, [7]);
+        expect(manager.sessions, 1);
+        expect(manager.openSessions, 0);
+        expect(manager.reads, 2);
+      },
+    );
+
+    test(
+      'post-install cleanup rechecks the EID after the channel closes',
+      () async {
+        final done = Completer<void>();
+        service.isProcessing.addListener(() {
+          if (!service.isProcessing.value) done.complete();
+        });
+        await process(
+          channel: _Channel(manager.adapter),
+          channelClosed: Future.value(),
+          remove: true,
+        );
+        await sending.future;
+        manager.eidValue = 'another';
+        answer.complete(delivered);
+        await done.future;
+        expect(manager.removed, isEmpty);
+        expect((await record()).deletePending, 1);
+      },
+    );
 
     test('the card is free, and is reserved again to remove', () async {
       final run = process(remove: true);
@@ -524,11 +704,14 @@ class _Manager extends ProfileManager {
   }
 
   int sessions = 0, openSessions = 0;
+  int reads = 0;
+  int? retainSeq, failRead;
   Object? openError;
   @override
   Future<List<PendingNotification>> retrieveNotifications({
     Channel? useChannel,
   }) async {
+    if (++reads == failRead) throw StateError('Disconnected');
     final read = beforeFirstRead;
     beforeFirstRead = null;
     await read?.call();
@@ -546,7 +729,8 @@ class _Manager extends ProfileManager {
     Channel? useChannel,
   }) async {
     if (removalStatus == NotificationSentResponse_deleteNotificationStatus.ok &&
-        !leaveOnCard) {
+        !leaveOnCard &&
+        seqNumber != retainSeq) {
       removed.add(seqNumber);
       card.removeWhere(
         (n) => ProfileManager.extractMetadata(n)?.seqNumber == seqNumber,

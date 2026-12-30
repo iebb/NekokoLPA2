@@ -5,15 +5,21 @@ class Es9PlusService {
   factory Es9PlusService() => _instance;
   Es9PlusService._internal();
 
+  // Once the eUICC has accepted a profile the optional size measurement
+  // can fall back to a direct card read. Do not wait a full download timeout.
+  static const sizeMeasurementTimeout = Duration(seconds: 6);
+
   Future<Map<String, dynamic>> initiateAuthentication({
     required String smdpAddress,
     required String euiccChallenge, // Base64
     required String euiccInfo1, // Base64
     required String clientTransactionId,
+    Duration timeout = SmdpClient.requestTimeout,
   }) async {
     return await SmdpClient.post(
       smdpAddress: smdpAddress,
       endpoint: 'initiateAuthentication',
+      timeout: timeout,
       bodyData: {
         'euiccChallenge': euiccChallenge,
         'euiccInfo1': euiccInfo1,

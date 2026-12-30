@@ -1815,6 +1815,10 @@ class ProfileManager {
       }
       final totalSize = bpp.length;
       int totalSentBytes = 0;
+      // Fast readers can acknowledge several blocks per frame. Bound UI and
+      // localized text updates while always reporting the final block.
+      final progressClock = Stopwatch()..start();
+      var lastProgressMs = -50;
 
       final mss = AppSettings().mss;
       _log.info(
@@ -1839,7 +1843,11 @@ class ProfileManager {
               chunkSize = segment.length - offset;
             }
 
-            final chunk = segment.sublist(offset, offset + chunkSize);
+            final chunk = Uint8List.sublistView(
+              segment,
+              offset,
+              offset + chunkSize,
+            );
             final isLastBlockOfSegment = (offset + chunkSize == segment.length);
 
             // Following lpac/SGP.22 STORE DATA: P1=0x11 for more, 0x91 for last. P2=sequence.
@@ -1864,7 +1872,11 @@ class ProfileManager {
             blockNumber++;
 
             if (onProgress != null) {
-              onProgress(totalSentBytes, totalSize);
+              final now = progressClock.elapsedMilliseconds;
+              if (totalSentBytes == totalSize || now - lastProgressMs >= 50) {
+                lastProgressMs = now;
+                onProgress(totalSentBytes, totalSize);
+              }
             }
           }
         }

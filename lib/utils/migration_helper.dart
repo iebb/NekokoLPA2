@@ -124,6 +124,7 @@ class MigrationHelper {
 
   /// To be called when a profile is discovered during scanning
   static Future<void> reconcile(String eid, String iccid) async {
+    if (_memStats.isEmpty) return;
     // Check for exact OR partial match
     String? matchedKey;
     if (_memStats.containsKey(iccid)) {

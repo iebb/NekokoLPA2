@@ -389,16 +389,12 @@ class DatabaseService {
       orderBy: 'timestamp ASC',
     );
     for (final row in sent) {
-      await db.insert(
-        'notification_delivery_receipts',
-        {
-          'eid': row['eid'],
-          'seqNumber': row['seqNumber'],
-          'iccid': row['iccid'],
-          'contentHash': _notificationHash(row['content'] as String),
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      await db.insert('notification_delivery_receipts', {
+        'eid': row['eid'],
+        'seqNumber': row['seqNumber'],
+        'iccid': row['iccid'],
+        'contentHash': _notificationHash(row['content'] as String),
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
   }
 
@@ -409,16 +405,12 @@ class DatabaseService {
     DatabaseExecutor db,
     Map<String, Object?> row,
   ) async {
-    await db.insert(
-      'notification_delivery_receipts',
-      {
-        'eid': row['eid'],
-        'seqNumber': row['seqNumber'],
-        'iccid': row['iccid'],
-        'contentHash': _notificationHash(row['content'] as String),
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.insert('notification_delivery_receipts', {
+      'eid': row['eid'],
+      'seqNumber': row['seqNumber'],
+      'iccid': row['iccid'],
+      'contentHash': _notificationHash(row['content'] as String),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<void> saveNotification(NotificationRecord record) async {
@@ -460,6 +452,27 @@ class DatabaseService {
         }
       }
     });
+  }
+
+  /// The list screen only needs flags. Keep signed payloads and large server
+  /// responses out of the platform channel when refreshing a badge or a row.
+  Future<Map<int, int>> getNotificationStatuses(String eid) async {
+    final db = await database;
+    final rows = await db.rawQuery(
+      '''
+      SELECT seqNumber, status FROM notifications
+        WHERE eid = ? COLLATE NOCASE AND status IN (1, 2)
+      UNION ALL SELECT seqNumber, 1 FROM notification_delivery_receipts
+        WHERE eid = ? COLLATE NOCASE
+    ''',
+      [eid, eid],
+    );
+    final result = <int, int>{};
+    for (final row in rows) {
+      final seq = row['seqNumber'] as int;
+      if (result[seq] != 1) result[seq] = row['status'] as int;
+    }
+    return result;
   }
 
   Future<NotificationRecord?> getNotification(
@@ -557,23 +570,24 @@ class DatabaseService {
     const where =
         'eid = ? COLLATE NOCASE AND seqNumber = ? AND iccid = ? COLLATE NOCASE';
     final args = [eid, seqNumber, iccid];
-    final receipts = await db.query(
-      'notification_delivery_receipts',
-      where: where,
-      whereArgs: args,
+    // Imported databases can contain sent history without ledger entries.
+    // Compare in SQLite so no signed payload has to cross back into Dart.
+    final rows = await db.rawQuery(
+      '''
+      SELECT 1 FROM notification_delivery_receipts WHERE $where
+        ${content == null ? '' : 'AND contentHash = ?'}
+      UNION ALL SELECT 1 FROM notifications WHERE $where AND status = 1
+        ${content == null ? '' : 'AND content = ?'}
+      LIMIT 1
+    ''',
+      [
+        ...args,
+        if (content != null) _notificationHash(content),
+        ...args,
+        ?content,
+      ],
     );
-    if (receipts.any(
-      (r) => content == null || r['contentHash'] == _notificationHash(content),
-    )) {
-      return true;
-    }
-    // Older imported databases may contain sent history without ledger rows.
-    final records = await db.query(
-      'notifications',
-      where: '$where AND status = 1',
-      whereArgs: args,
-    );
-    return records.any((r) => content == null || r['content'] == content);
+    return rows.isNotEmpty;
   }
 
   Future<Set<int>> getSentNotificationSequences(String eid) async {
@@ -783,6 +797,37 @@ class DatabaseService {
       'expiry': expiry,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
+
+  /// Limit bind parameters on mobile SQLite while crossing the platform
+  /// channel once per group instead of once per profile.
+  Future<List<Map<String, Object?>>> _rowsForIccids(
+    String table,
+    Iterable<String> iccids,
+  ) async {
+    final keys = iccids.toSet().toList();
+    if (keys.isEmpty) return const [];
+    final db = await database;
+    final rows = <Map<String, Object?>>[];
+    const chunkSize = 200;
+    for (var i = 0; i < keys.length; i += chunkSize) {
+      final chunk = keys.sublist(i, (i + chunkSize).clamp(0, keys.length));
+      final placeholders = List.filled(chunk.length, '?').join(',');
+      rows.addAll(
+        await db.query(
+          table,
+          where: 'iccid IN ($placeholders)',
+          whereArgs: chunk,
+        ),
+      );
+    }
+    return rows;
+  }
+
+  Future<List<Map<String, Object?>>> profileRows(Iterable<String> iccids) =>
+      _rowsForIccids('profile_metadata', iccids);
+
+  Future<List<Map<String, Object?>>> cardStatusRows(Iterable<String> iccids) =>
+      _rowsForIccids('card_status_cache', iccids);
 
   Future<Map<String, dynamic>?> getCardStatus(String iccid) async {
     final db = await database;

@@ -17,7 +17,8 @@ class ProfileEnhancerService {
   /// Checks if status enhancement is needed and fetches metadata if possible.
   /// Returns the cached or newly fetched status data map, or null if unrelated.
   Future<Map<String, dynamic>?> enhanceProfile(String iccid) async {
-    if (!AppSettings().enableProfileStatusEnhancer) {
+    if (!AppSettings().enableProfileStatusEnhancer ||
+        !iccid.startsWith('8985203')) {
       return null;
     }
 
@@ -39,12 +40,7 @@ class ProfileEnhancerService {
       }
     }
 
-    // 2. Route based on prefix
-    if (iccid.startsWith('8985203')) {
-      return await _fetchThreeHkStatus(iccid);
-    }
-
-    return null;
+    return _fetchThreeHkStatus(iccid);
   }
 
   Future<Map<String, dynamic>?> _fetchThreeHkStatus(String iccid) async {
@@ -129,8 +125,10 @@ class ProfileEnhancerService {
       );
 
       // Update in-memory cache so UI shows the data immediately
-      CardStatusCache().invalidate(iccid);
-      await CardStatusCache().getCardStatus(iccid);
+      CardStatusCache().updateCache(
+        iccid,
+        expiryTime > DateTime.now().millisecondsSinceEpoch ? json : null,
+      );
 
       _log.info(
         'Saved enhanced status for $iccid (Expires: ${DateTime.fromMillisecondsSinceEpoch(expiryTime)})',
