@@ -11,8 +11,7 @@ import '../models/activation_code.dart';
 import '../models/asn1/rsp_definitions.g.dart';
 import '../settings/app_settings.dart';
 import '../utils/crypto_utils.dart';
-import '../utils/hex_utils.dart';
-import '../utils/iccid_formatter.dart';
+import 'database_service.dart';
 import 'es9plus_service.dart';
 import 'notification_service.dart';
 
@@ -227,11 +226,8 @@ class TransferDownloader {
         onStatusMessage: (msg) => onStatus?.call(msg),
       );
 
-      final installedIccid = metadata.iccid != null
-          ? IccidFormatter.forDisplay(
-              HexUtils.swapNibbles(HexUtils.bytesToHex(metadata.iccid!)),
-            )
-          : null;
+      final installedIccid = session.profileIccid;
+      await DatabaseService().downloads.recordInstalled(session);
 
       if (settings.notifProcessAfterInstall &&
           settings.isAnyNotificationProcessingEnabled) {

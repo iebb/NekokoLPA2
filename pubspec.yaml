@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 3.0.0+616
+version: 3.0.1+617
 
 environment:
   sdk: ^3.10.0
@@ -42,6 +42,7 @@ dependencies:
   proletarius_vowifi:
     path: local_packages/proletarius_vowifi
   shared_preferences: ^2.5.4
+  flutter_secure_storage: ^10.3.1
   http: ^1.2.0
   sqflite: ^2.4.1
   path: ^1.9.0

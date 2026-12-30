@@ -670,6 +670,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profileDetails => 'Dettagli profilo';
 
   @override
+  String get profileDownloadHistory => 'Downloads on this device';
+
+  @override
+  String get showDownloadCodes => 'Show download codes';
+
+  @override
+  String get hideDownloadCodes => 'Hide download codes';
+
+  @override
+  String get downloadCodesUnavailable =>
+      'Couldn’t read the saved codes on this device.';
+
+  @override
+  String get downloadCodeNotUsed => 'Not used';
+
+  @override
   String get profileDetailsSubtitle =>
       'Informazioni dalla eUICC per questo slot profilo.';
 
@@ -2265,6 +2281,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get resetDatabase => 'Reimposta il database';
+
+  @override
+  String get resetDatabaseIncomplete =>
+      'Couldn’t clear all local data. Unlock your device and try again.';
 
   @override
   String get resetDatabaseSubtitle =>

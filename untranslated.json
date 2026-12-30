@@ -1,1 +1,91 @@
-{}
+{
+  "ar": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "de": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "es": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "fr": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "it": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "ja": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "ko": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "ru": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "zh": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ],
+
+  "zh_TW": [
+    "profileDownloadHistory",
+    "showDownloadCodes",
+    "hideDownloadCodes",
+    "downloadCodesUnavailable",
+    "downloadCodeNotUsed",
+    "resetDatabaseIncomplete"
+  ]
+}

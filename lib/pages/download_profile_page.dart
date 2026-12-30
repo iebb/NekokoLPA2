@@ -915,7 +915,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         Uint8List? hashCc;
         if (_session!.confirmationCode != null) {
           hashCc = CryptoUtils.computeHashCc(_session!.confirmationCode!, _session!.getTransactionId()!);
-          _log.info("Using Hashed Confirmation Code: ${HexUtils.bytesToHex(hashCc)}");
         }
 
         final settings = AppSettings();
@@ -1003,11 +1002,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         _pendingCancelTransactionIdHex = null;
         _pendingCancelSmdpAddress = null;
 
-        _installedIccid = _metadata?.iccid != null
-            ? IccidFormatter.forDisplay(
-                HexUtils.swapNibbles(HexUtils.bytesToHex(_metadata!.iccid!)),
-              )
-            : null;
+        _installedIccid = _session!.profileIccid;
 
         if (_isHalDownload) {
           final installed = await widget.profileManager.listProfiles(useChannel: channel);
@@ -1015,6 +1010,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             throw InstallationException(l10n.seHalInstallNotVerified);
           }
         }
+
+        await DatabaseService().downloads.recordInstalled(_session!);
 
         // Post-installation: Get updated free space.
         //

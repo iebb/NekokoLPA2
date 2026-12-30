@@ -67,6 +67,7 @@ import '../widgets/profiles_screen/profile_loading_overlay.dart';
 import '../services/update_service.dart';
 import '../utils/update_utils.dart';
 import '../widgets/profiles_screen/profile_list_section.dart';
+import '../widgets/profiles_screen/profile_download_section.dart';
 import '../widgets/profiles_screen/reader_helper.dart';
 import '../widgets/profiles_screen/state_messages.dart';
 import '../widgets/profiles_screen/error_state.dart';
@@ -4005,6 +4006,10 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     _showPremiumInfoDialog(
       title: l10n.profileDetails,
       message: l10n.profileDetailsSubtitle,
+      extraContent: ProfileDownloadSection(
+        iccid: profile.iccid,
+        history: DatabaseService().downloads,
+      ),
       details:
           "${l10n.iccid}: $displayIccid\n"
           "${l10n.provider}: ${profile.serviceProviderName ?? l10n.unavailable}\n"
@@ -4739,6 +4744,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     required String title,
     required String message,
     String? details,
+    Widget? extraContent,
     bool isError = false,
   }) {
     showGeneralDialog(
@@ -4797,6 +4803,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                     ),
                   ),
                 ],
+                ?extraContent,
               ],
             ),
           ),

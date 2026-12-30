@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'db_init_native.dart' if (dart.library.js_interop) 'db_init_web.dart';
 import 'database_transfer_service.dart';
+import 'profile_download_history.dart';
 import '../utils/platform_adapter.dart';
 import 'package:logging/logging.dart';
 
@@ -79,6 +80,7 @@ class DatabaseService {
   DatabaseService.withDatabase(Database database) : _database = database;
 
   Database? _database;
+  late final downloads = ProfileDownloadHistory(() => database);
   final Map<String, int?> _profileSizeCache = {};
   static final Logger _log = Logger('DatabaseService');
 
@@ -129,7 +131,7 @@ class DatabaseService {
       final db = await (factory ?? databaseFactory).openDatabase(
         path,
         options: OpenDatabaseOptions(
-          version: 18,
+          version: 19,
           onCreate: (db, version) async {
             if (kDebugMode) _log.fine('Creating database tables...');
             await db.execute('''
@@ -149,6 +151,7 @@ class DatabaseService {
             )
           ''');
             await createNotificationDeliveryReceipts(db);
+            await ProfileDownloadHistory.createTable(db);
             await db.execute('''
             CREATE TABLE profile_storage (
               eid TEXT,
@@ -354,6 +357,7 @@ class DatabaseService {
               }
             }
             if (oldVersion < 18) await createNotificationDeliveryReceipts(db);
+            if (oldVersion < 19) await ProfileDownloadHistory.createTable(db);
           },
         ),
       );
@@ -820,6 +824,7 @@ class DatabaseService {
   }
 
   Future<void> resetDatabase() async {
+    await downloads.clear();
     final db = await database;
     final tables = [
       'notifications',

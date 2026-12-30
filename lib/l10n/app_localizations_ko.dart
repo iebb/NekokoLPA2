@@ -630,6 +630,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileDetails => '프로파일 세부 정보';
 
   @override
+  String get profileDownloadHistory => 'Downloads on this device';
+
+  @override
+  String get showDownloadCodes => 'Show download codes';
+
+  @override
+  String get hideDownloadCodes => 'Hide download codes';
+
+  @override
+  String get downloadCodesUnavailable =>
+      'Couldn’t read the saved codes on this device.';
+
+  @override
+  String get downloadCodeNotUsed => 'Not used';
+
+  @override
   String get profileDetailsSubtitle => '프로파일 슬롯의 eUICC 정보';
 
   @override
@@ -2178,6 +2194,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get resetDatabase => '데이터베이스 초기화';
+
+  @override
+  String get resetDatabaseIncomplete =>
+      'Couldn’t clear all local data. Unlock your device and try again.';
 
   @override
   String get resetDatabaseSubtitle => '모든 애플리케이션 데이터를 지우고 다시 시작';

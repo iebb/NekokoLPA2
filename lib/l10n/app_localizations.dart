@@ -1315,6 +1315,36 @@ abstract class AppLocalizations {
   /// **'Profile Details'**
   String get profileDetails;
 
+  /// No description provided for @profileDownloadHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads on this device'**
+  String get profileDownloadHistory;
+
+  /// No description provided for @showDownloadCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show download codes'**
+  String get showDownloadCodes;
+
+  /// No description provided for @hideDownloadCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide download codes'**
+  String get hideDownloadCodes;
+
+  /// No description provided for @downloadCodesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read the saved codes on this device.'**
+  String get downloadCodesUnavailable;
+
+  /// No description provided for @downloadCodeNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used'**
+  String get downloadCodeNotUsed;
+
   /// No description provided for @profileDetailsSubtitle.
   ///
   /// In en, this message translates to:
@@ -4176,6 +4206,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset Database'**
   String get resetDatabase;
+
+  /// No description provided for @resetDatabaseIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t clear all local data. Unlock your device and try again.'**
+  String get resetDatabaseIncomplete;
 
   /// No description provided for @resetDatabaseSubtitle.
   ///

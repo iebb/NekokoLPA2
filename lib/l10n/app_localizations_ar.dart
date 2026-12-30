@@ -660,6 +660,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileDetails => 'تفاصيل الشريحة';
 
   @override
+  String get profileDownloadHistory => 'Downloads on this device';
+
+  @override
+  String get showDownloadCodes => 'Show download codes';
+
+  @override
+  String get hideDownloadCodes => 'Hide download codes';
+
+  @override
+  String get downloadCodesUnavailable =>
+      'Couldn’t read the saved codes on this device.';
+
+  @override
+  String get downloadCodeNotUsed => 'Not used';
+
+  @override
   String get profileDetailsSubtitle =>
       'معلومات من بطاقة eUICC لمنفذ الشريحة هذا.';
 
@@ -2241,6 +2257,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetDatabase => 'إعادة تعيين قاعدة البيانات';
+
+  @override
+  String get resetDatabaseIncomplete =>
+      'Couldn’t clear all local data. Unlock your device and try again.';
 
   @override
   String get resetDatabaseSubtitle => 'مسح جميع بيانات التطبيق وإعادة التشغيل';

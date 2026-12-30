@@ -7,9 +7,7 @@ import '../adapter/euicc_adapter.dart';
 import '../models/activation_code.dart';
 import '../models/asn1/rsp_definitions.g.dart';
 import '../services/es9plus_service.dart';
-import '../utils/hex_utils.dart';
 import '../utils/crypto_utils.dart';
-import '../utils/iccid_formatter.dart';
 import '../utils/profile_redaction.dart';
 import '../utils/size_formatter.dart';
 import '../widgets/styled_header_scaffold.dart';
@@ -272,11 +270,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
       final metadata = session.getProfileMetadata();
       if (metadata == null) throw Exception("Failed to retrieve metadata");
 
-      final String? rawIccid = metadata.iccid != null
-          ? IccidFormatter.forDisplay(
-              HexUtils.swapNibbles(HexUtils.bytesToHex(metadata.iccid!)),
-            )
-          : null;
+      final rawIccid = session.profileIccid;
       item.iccid = rawIccid;
 
       // Step 2: Confirmation Code Handling
@@ -582,6 +576,8 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
           });
         },
       );
+
+      await DatabaseService().downloads.recordInstalled(session);
 
       setState(() => item.status = l10n.finalizing);
       if (settings.notifProcessAfterInstall &&

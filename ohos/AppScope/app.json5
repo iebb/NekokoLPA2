@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "ee.nekoko.nlpa2",
     "vendor": "Nekoko",
-    "versionCode": 616,
-    "versionName": "3.0.0",
+    "versionCode": 617,
+    "versionName": "3.0.1",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

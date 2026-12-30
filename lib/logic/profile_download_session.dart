@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import '../models/asn1/rsp_definitions.g.dart';
 import '../utils/hex_utils.dart';
+import '../utils/iccid_formatter.dart';
 
 /// Manages the state and flow of a profile download session
 /// Following SGP.22 ES9+ and ES10 interaction flow
@@ -22,11 +23,12 @@ class ProfileDownloadSession {
 
   // Activation code data
   final String? _smdpAddress;
+  final String? matchingId;
   String? _confirmationCode;
 
   ProfileDownloadSession({
     required String smdpAddress,
-    String? matchingId,
+    this.matchingId,
     String? confirmationCode,
   }) : _smdpAddress = smdpAddress,
        _confirmationCode = confirmationCode;
@@ -121,6 +123,16 @@ class ProfileDownloadSession {
   // Get profile metadata if available
   StoreMetadataRequest? getProfileMetadata() {
     return _authenticateClientResponse?.authenticateClientOk?.profileMetadata;
+  }
+
+  /// Printed order, matching the card's profile list, without BCD padding.
+  String? get profileIccid {
+    final bytes = getProfileMetadata()?.iccid;
+    if (bytes == null || bytes.isEmpty) return null;
+    final iccid = IccidFormatter.forDisplay(
+      HexUtils.swapNibbles(HexUtils.bytesToHex(bytes)),
+    );
+    return iccid.isEmpty ? null : iccid;
   }
 
   // Get SMDP signed data for profile download

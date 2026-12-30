@@ -1401,11 +1401,17 @@ class SettingsPage extends StatelessWidget {
             ),
           );
           if (confirmed == true) {
-            await DatabaseService().resetDatabase();
+            String message;
+            try {
+              await DatabaseService().resetDatabase();
+              message = l10n.success;
+            } catch (_) {
+              message = l10n.resetDatabaseIncomplete;
+            }
             if (context.mounted) {
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(SnackBar(content: Text(l10n.success)));
+              ).showSnackBar(SnackBar(content: Text(message)));
             }
           }
         }
