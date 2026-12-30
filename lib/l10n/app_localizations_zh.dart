@@ -4203,6 +4203,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get profileDetails => '設定檔詳情';
 
   @override
+  String get profileDownloadHistory => 'Downloads on this device';
+
+  @override
+  String get showDownloadCodes => 'Show download codes';
+
+  @override
+  String get hideDownloadCodes => 'Hide download codes';
+
+  @override
+  String get downloadCodesUnavailable =>
+      'Couldn’t read the saved codes on this device.';
+
+  @override
+  String get downloadCodeNotUsed => 'Not used';
+
+  @override
   String get profileDetailsSubtitle => '來自 eUICC 該設定檔插槽的資訊。';
 
   @override
@@ -5728,6 +5744,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get resetDatabase => '重置資料庫';
+
+  @override
+  String get resetDatabaseIncomplete =>
+      'Couldn’t clear all local data. Unlock your device and try again.';
 
   @override
   String get resetDatabaseSubtitle => '清除所有應用資料並重啟';
