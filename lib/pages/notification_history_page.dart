@@ -113,42 +113,16 @@ class _NotificationHistoryPageState extends State<NotificationHistoryPage> {
         );
       }
 
-      final result = await NotificationService().sendNotificationRaw(
-        notif,
-        address,
-      );
-
+      final result = await NotificationService().resend(record);
+      if (!mounted) return;
+      _loadData();
       if (result.success) {
-        final successContent = record.content.isNotEmpty
-            ? record.content
-            : l10n.resentSuccessfully;
-        await DatabaseService().updateNotificationStatus(
-          record.eid,
-          record.seqNumber,
-          record.iccid,
-          1,
-          responseCode: result.statusCode == 0 ? null : result.statusCode,
-          responseContent: successContent,
-        );
-        _loadData();
         if (mounted) {
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text(l10n.sentSuccessfully)));
         }
       } else {
-        final failedContent = result.body.isNotEmpty
-            ? result.body
-            : l10n.resendFailed;
-        await DatabaseService().updateNotificationStatus(
-          record.eid,
-          record.seqNumber,
-          record.iccid,
-          2,
-          responseCode: result.statusCode == 0 ? null : result.statusCode,
-          responseContent: failedContent,
-        );
-        _loadData();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

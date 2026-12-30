@@ -919,8 +919,15 @@ class _ProfilesScreenState extends State<ProfilesScreen>
       NotificationService().currentEid = eid;
       NotificationService().currentNotifications.value = const [];
     }
+    final snapshot = NotificationService().currentNotifications.value;
+    if (snapshot.isNotEmpty) return;
     final unsent = await DatabaseService().getUnsentCount(eid);
-    NotificationService().pendingCount.value = unsent;
+    if (mounted &&
+        _eid == eid &&
+        NotificationService().currentEid == eid &&
+        identical(snapshot, NotificationService().currentNotifications.value)) {
+      NotificationService().pendingCount.value = unsent;
+    }
   }
 
   Future<void> _loadPendingNotificationCount() async {
@@ -2604,6 +2611,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
               _manager,
               null,
               readerName: reader.id,
+              eid: reader.eid,
               autoSendInstall: true,
               autoRemoveInstall: false,
               autoSendEnable: AppSettings().notifHalSendEnable,
@@ -2982,6 +2990,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
         _manager,
         null,
         readerName: reader.id,
+        eid: reader.eid,
         autoSendInstall: settings.notifAutoSendInstall,
         autoRemoveInstall: settings.notifAutoRemoveInstall,
         autoSendEnable: settings.notifAutoSendEnable,
@@ -3264,6 +3273,8 @@ class _ProfilesScreenState extends State<ProfilesScreen>
           NotificationService().processPendingNotifications(
             _manager,
             null,
+            readerName: reader.id,
+            eid: reader.eid,
             autoSendInstall: true,
             autoRemoveInstall: false,
             autoSendEnable: AppSettings().notifHalSendEnable,
@@ -3283,6 +3294,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
             _manager,
             null, // Use fresh session
             readerName: reader.id,
+            eid: reader.eid,
             autoSendInstall: settings.notifAutoSendInstall,
             autoRemoveInstall: settings.notifAutoRemoveInstall,
             autoSendEnable: settings.notifAutoSendEnable,

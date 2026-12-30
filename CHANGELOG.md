@@ -2,13 +2,17 @@
 
 All notable changes to NekokoLPA2 will be documented in this file.
 
-## [3.0.1+617] - Unreleased
+## [Unreleased]
+
+## [3.0.1+617] - 2026-12-31
 
 ### Added
 - Open Profile Details to see downloads saved on this device for the same ICCID. Select a download to reveal its matching ID and confirmation code, if used. Resetting the database clears the saved codes.
 
 ### Fixed
 - Enter a confirmation code once when scanning a QR code. The preview keeps it editable and clears it when you switch to a different activation code.
+- A reused notification number no longer inherits an earlier delivery or removal. Cleanup checks the signed entry after reconnecting to the card.
+- History retries share active sends, preserve successful receipts and show the actual server response. Pausing no longer blocks a download on an open card channel.
 - Batch downloads keep earlier results when refreshing the remaining card space.
 
 ### Performance

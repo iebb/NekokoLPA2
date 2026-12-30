@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 /// One complete frame from the FOESIM BLE reader:
 ///
-///   cmd | len_lo | len_hi | <payload>
+///   `cmd | len_lo | len_hi | <payload>`
 ///
 /// `payload` for APDU frames (cmd 0x04) is the card's response including SW1SW2.
 class FoesimFrame {

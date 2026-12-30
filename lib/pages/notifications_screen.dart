@@ -13,7 +13,6 @@ import '../utils/iccid_formatter.dart';
 import '../utils/profile_redaction.dart';
 import '../services/profile_metadata_service.dart';
 import '../services/notification_service.dart';
-import '../services/database_service.dart';
 
 import '../widgets/common/premium_dialogs.dart';
 import '../widgets/styled_header_scaffold.dart';
@@ -128,6 +127,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       return;
     }
 
+    final selected = _notifications.firstWhere(
+      (n) => ProfileManager.extractMetadata(n)?.seqNumber == seq,
+    );
     setState(() {
       _removingSeqs.add(seq);
     });
@@ -135,10 +137,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     Future.delayed(_removeAnimationDuration, () {
       if (!mounted) return;
       setState(() {
-        _notifications.removeWhere(
-          (n) => (ProfileManager.extractMetadata(n)?.seqNumber ?? -1) == seq,
-        );
-        _notificationStatus.remove(seq);
+        _notifications.removeWhere((n) => identical(n, selected));
+        if (!_notifications.any(
+          (n) => ProfileManager.extractMetadata(n)?.seqNumber == seq,
+        )) {
+          _notificationStatus.remove(seq);
+        }
         _removingSeqs.remove(seq);
       });
     });
@@ -246,9 +250,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       return;
     }
     try {
-      final dbStatusMap = await DatabaseService().getNotificationStatuses(
-        _eid!,
-      );
+      final dbStatusMap = await NotificationService().statusesFor(_eid!, list);
       if (!mounted || generation != _statusRefreshGeneration) return;
       final Map<int, String> statusMap = {};
       for (final n in list) {
@@ -354,8 +356,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               !settings.isAnyNotificationProcessingEnabled ||
               _isProcessing ||
               eid == 'Unknown') {
-            final entries = await manager.retrieveNotifications(
-              useChannel: channel,
+            final entries = await service.readCardNotifications(
+              manager,
+              channel,
             );
             await service.syncAndGetCount(eid, entries);
             return;
@@ -400,7 +403,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
   }
 
-  Future<void> _confirmDelete(int seqNumber) async {
+  Future<void> _confirmDelete(
+    int seqNumber,
+    PendingNotification selected,
+  ) async {
+    final eid = _eid;
     final confirm = await PremiumDialogs.showConfirmDialog(
       context: context,
       title: AppLocalizations.of(context)!.deleteNotification,
@@ -411,12 +418,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       isDestructive: true,
     );
 
-    if (confirm == true) {
-      _removeNotification(seqNumber);
+    if (confirm == true && mounted && eid != null) {
+      await _removeNotification(seqNumber, selected, eid);
     }
   }
 
-  Future<void> _removeNotification(int seqNumber) async {
+  Future<void> _removeNotification(
+    int seqNumber,
+    PendingNotification selected,
+    String eid,
+  ) async {
     final adapter = CompositeAdapter();
     try {
       await adapter.runExclusive(() async {
@@ -428,7 +439,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             manager,
             channel,
             seqNumber,
-            expectedEid: _eid,
+            expectedEid: eid,
+            expectedNotification: selected,
           );
         } finally {
           await channel.close();
@@ -634,7 +646,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       // The card stays free for other work while the server answers.
       final success = await NotificationService().sendNotification(
         resolved,
-        address,
+        ProfileManager.extractMetadata(resolved)?.notificationAddress ?? '',
         eid: eid,
       );
       final metadata = ProfileManager.extractMetadata(resolved)!;
@@ -646,6 +658,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               channel,
               metadata.seqNumber!,
               expectedEid: eid,
+              expectedNotification: resolved,
             ),
           );
         } catch (error) {
@@ -1281,7 +1294,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             ? (v) {}
                             : (value) {
                                 if (value == 'delete') {
-                                  _confirmDelete(seq);
+                                  _confirmDelete(seq, notif);
                                 } else if (value == 'curl') {
                                   _generateAndCopyCurl(notif, addr);
                                 } else if (value == 'send') {

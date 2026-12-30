@@ -82,6 +82,7 @@ class SmdpClient {
     bool checkStatus = true,
     Duration timeout = requestTimeout,
     NotificationConnection? notificationConnection,
+    void Function(int status, String body)? onResponse,
   }) async {
     final smdpAddress0 = smdpAddress.trim();
     final proxyConfig = AppSettings().rspProxyConfig;
@@ -143,6 +144,7 @@ class SmdpClient {
       stopwatch.stop();
       trace(response: response);
       final responseText = response.body;
+      onResponse?.call(response.statusCode, responseText);
       _log.info(
         "SM-DP+ RESPONSE $endpoint <- ${response.statusCode} "
         "(${stopwatch.elapsedMilliseconds}ms, bodyBytes=${response.bodyBytes.length})",
@@ -156,7 +158,11 @@ class SmdpClient {
           _log.info("SM-DP+ RESPONSE $endpoint keys: ${data.keys.join(', ')}");
         }
         if (checkStatus) {
-          _checkResponse(data, response.statusCode);
+          _checkResponse(
+            data,
+            response.statusCode,
+            notification: endpoint == 'handleNotification',
+          );
         }
         return data;
       } else {
@@ -280,12 +286,20 @@ class SmdpClient {
     };
   }
 
-  static void _checkResponse(Map<String, dynamic> data, int httpStatus) {
+  static void _checkResponse(
+    Map<String, dynamic> data,
+    int httpStatus, {
+    required bool notification,
+  }) {
     if (data.containsKey('header')) {
       final header = data['header'];
       if (header.containsKey('functionExecutionStatus')) {
         final status = header['functionExecutionStatus'];
-        if (status['status'] == 'Failed') {
+        final outcome = status['status'];
+        if (outcome == 'Failed' ||
+            (notification &&
+                outcome != 'Executed-Success' &&
+                outcome != 'Executed-WithWarning')) {
           final codeData = status['statusCodeData'] ?? {};
           throw SmdpException(
             subjectCode: codeData['subjectCode'] ?? 'N/A',

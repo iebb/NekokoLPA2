@@ -425,54 +425,112 @@ class DatabaseService {
     });
   }
 
-  Future<void> updateNotificationStatus(
+  Future<bool> updateNotificationStatus(
     String eid,
     int seqNumber,
     String iccid,
     int status, {
+    required String content,
     int? responseCode,
     String? responseContent,
   }) async {
     final db = await database;
-    await db.transaction((tx) async {
+    return db.transaction((tx) async {
       final values = <String, Object?>{'status': status};
       if (responseCode != null) values['responseCode'] = responseCode;
       if (responseContent != null) values['responseContent'] = responseContent;
       const where =
-          'eid = ? COLLATE NOCASE AND seqNumber = ? AND iccid = ? COLLATE NOCASE';
-      final args = [eid, seqNumber, iccid];
-      await tx.update('notifications', values, where: where, whereArgs: args);
-      if (status == 1) {
-        for (final row in await tx.query(
-          'notifications',
-          where: where,
-          whereArgs: args,
-        )) {
-          await _saveDeliveryReceipt(tx, row);
-        }
+          'eid = ? COLLATE NOCASE AND seqNumber = ? AND iccid = ? COLLATE NOCASE AND content = ?';
+      final updated = await tx.update(
+        'notifications',
+        values,
+        where: where,
+        whereArgs: [eid, seqNumber, iccid, content],
+      );
+      if (status == 1 && updated != 0) {
+        await _saveDeliveryReceipt(tx, {
+          'eid': eid,
+          'seqNumber': seqNumber,
+          'iccid': iccid,
+          'content': content,
+        });
       }
+      return updated != 0;
     });
   }
 
-  /// The list screen only needs flags. Keep signed payloads and large server
-  /// responses out of the platform channel when refreshing a badge or a row.
-  Future<Map<int, int>> getNotificationStatuses(String eid) async {
+  /// Match signed entries in SQLite. A sequence may be reused even for the
+  /// same profile. Only return flags, never the history or response bodies.
+  Future<Map<int, int>> getNotificationStatuses(
+    String eid,
+    Map<int, ({String iccid, String content})> entries,
+  ) async {
+    if (entries.isEmpty) return {};
     final db = await database;
-    final rows = await db.rawQuery(
-      '''
-      SELECT seqNumber, status FROM notifications
-        WHERE eid = ? COLLATE NOCASE AND status IN (1, 2)
-      UNION ALL SELECT seqNumber, 1 FROM notification_delivery_receipts
-        WHERE eid = ? COLLATE NOCASE
-    ''',
-      [eid, eid],
-    );
     final result = <int, int>{};
-    for (final row in rows) {
-      final seq = row['seqNumber'] as int;
-      if (result[seq] != 1) result[seq] = row['status'] as int;
+    final requests = entries.entries.toList();
+    // Bound variables for older SQLite versions.
+    for (var start = 0; start < requests.length; start += 150) {
+      final chunk = requests.skip(start).take(150);
+      final rows = await db.rawQuery(
+        '''
+        WITH card(seq, iccid, content, hash) AS (
+          VALUES ${chunk.map((_) => '(?,?,?,?)').join(',')}
+        )
+        SELECT c.seq, CASE WHEN r.contentHash IS NOT NULL THEN 1
+                          ELSE n.status END AS status
+        FROM card c
+        LEFT JOIN notifications n ON n.eid = ? COLLATE NOCASE
+          AND n.seqNumber = c.seq AND n.iccid = c.iccid COLLATE NOCASE
+          AND n.content = c.content
+        LEFT JOIN notification_delivery_receipts r ON r.eid = ?
+          AND r.seqNumber = c.seq AND r.iccid = c.iccid AND r.contentHash = c.hash
+        ''',
+        [
+          for (final entry in chunk) ...[
+            entry.key,
+            entry.value.iccid,
+            entry.value.content,
+            _notificationHash(entry.value.content),
+          ],
+          eid,
+          eid,
+        ],
+      );
+      for (final row in rows) {
+        if (row['status'] case final int status) {
+          result[row['seq'] as int] = status;
+        }
+      }
     }
     return result;
+  }
+
+  /// Save a card snapshot in one transaction. A concurrent delivery may have
+  /// finished since the snapshot was read. Keep its response and receipt.
+  Future<void> backUpNotifications(List<NotificationRecord> records) async {
+    if (records.isEmpty) return;
+    final db = await database;
+    final batch = db.batch();
+    for (final record in records) {
+      final values = record.toMap();
+      batch.rawInsert(
+        '''
+        INSERT OR REPLACE INTO notifications (${values.keys.join(',')})
+        SELECT ${values.keys.map((_) => '?').join(',')}
+        WHERE NOT EXISTS (SELECT 1 FROM notifications WHERE eid = ? COLLATE NOCASE
+          AND seqNumber = ? AND iccid = ? COLLATE NOCASE AND content = ?)
+        ''',
+        [
+          ...values.values,
+          record.eid,
+          record.seqNumber,
+          record.iccid,
+          record.content,
+        ],
+      );
+    }
+    await batch.commit(noResult: true);
   }
 
   Future<NotificationRecord?> getNotification(
@@ -515,15 +573,16 @@ class DatabaseService {
     String eid,
     int seqNumber,
     String iccid,
-    bool isPending,
-  ) async {
+    bool isPending, {
+    required String content,
+  }) async {
     final db = await database;
     await db.update(
       'notifications',
       {'deletePending': isPending ? 1 : 0},
       where:
-          'eid = ? COLLATE NOCASE AND seqNumber = ? AND iccid = ? COLLATE NOCASE',
-      whereArgs: [eid, seqNumber, iccid],
+          'eid = ? COLLATE NOCASE AND seqNumber = ? AND iccid = ? COLLATE NOCASE AND content = ?',
+      whereArgs: [eid, seqNumber, iccid, content],
     );
   }
 
@@ -588,18 +647,6 @@ class DatabaseService {
       ],
     );
     return rows.isNotEmpty;
-  }
-
-  Future<Set<int>> getSentNotificationSequences(String eid) async {
-    final db = await database;
-    final rows = await db.rawQuery(
-      '''
-      SELECT seqNumber FROM notifications WHERE eid = ? COLLATE NOCASE AND status = 1
-      UNION SELECT seqNumber FROM notification_delivery_receipts WHERE eid = ? COLLATE NOCASE
-    ''',
-      [eid, eid],
-    );
-    return rows.map((r) => r['seqNumber'] as int).toSet();
   }
 
   Future<int> getPendingNotificationCount({String? eid}) async {

@@ -268,12 +268,22 @@ void main() {
           );
           if (i == 1) connection.close();
         }
+        server.notificationStatus = 'Expired';
+        await expectLater(
+          SmdpClient.post(
+            smdpAddress: 'smdp.example',
+            endpoint: 'handleNotification',
+            bodyData: {'pendingNotification': 'expired'},
+            notificationConnection: connection,
+          ),
+          throwsA(isA<SmdpException>()),
+        );
       } finally {
         connection.close();
         HttpOverrides.global = overrides;
       }
     });
-    expect(server.clientPorts, hasLength(3));
+    expect(server.clientPorts, hasLength(4));
     expect(server.clientPorts.first, isNotNull);
     expect(server.clientPorts[0], server.clientPorts[1]);
     expect(server.clientPorts[2], isNot(server.clientPorts[1]));

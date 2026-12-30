@@ -66,6 +66,7 @@ void main() {
 
   Future<void> process({
     bool send = true,
+    bool dropEnable = false,
     bool remove = false,
     Channel? channel,
     Future<void>? channelClosed,
@@ -79,7 +80,7 @@ void main() {
     autoRemoveInstall: remove,
     autoSendEnable: send,
     autoRemoveEnable: remove,
-    deleteWithoutSendingEnable: false,
+    deleteWithoutSendingEnable: dropEnable,
     autoSendDisable: send,
     autoRemoveDisable: remove,
     deleteWithoutSendingDisable: false,
@@ -295,6 +296,142 @@ void main() {
     expect(manager.removed, isEmpty);
   });
 
+  test(
+    'a failed replacement stays pending even with a matching old sequence',
+    () async {
+      manager.card = [notification(NotificationEvent.notificationLocalDelete)];
+      await process();
+      final failed = NotificationService.forTesting(
+        database: store,
+        sender: (_, _) async => SendResult(false, 500, ''),
+      );
+      for (final identity in [1, 2]) {
+        manager.card = [
+          notification(
+            NotificationEvent.notificationLocalEnable,
+            identity: identity,
+          ),
+        ];
+        expect(await failed.syncAndGetCount(eid, manager.card), 1);
+        expect(await failed.statusesFor(eid, manager.card), isEmpty);
+        service = failed;
+        await process(remove: true);
+        expect(await failed.statusesFor(eid, manager.card), {7: 2});
+        expect(service.pendingCount.value, 1);
+        expect(manager.removed, isEmpty);
+      }
+    },
+  );
+
+  test(
+    'old removal flags cannot override current send-only settings',
+    () async {
+      manager.card = [notification(NotificationEvent.notificationLocalDelete)];
+      manager.retainSeq = 7;
+      await process(remove: true);
+      manager.retainSeq = null;
+      await process();
+      expect(manager.removed, isEmpty);
+      expect(sends, 1);
+    },
+  );
+
+  test('a malformed address cannot cause delivery or cleanup', () async {
+    manager.card = [
+      notification(NotificationEvent.notificationLocalDelete, host: 'bad/path'),
+    ];
+    await process(remove: true);
+    expect(manager.removed, isEmpty);
+    expect(sends, 0);
+    expect(service.pendingCount.value, 1);
+  });
+
+  test(
+    'explicit discard only removes its own event type without sending',
+    () async {
+      manager.card = [
+        notification(NotificationEvent.notificationLocalEnable),
+        notification(NotificationEvent.notificationLocalDelete, seq: 8),
+      ];
+      await process(send: false, dropEnable: true, remove: true);
+      expect(manager.removed, [7]);
+      expect(sends, 0);
+      expect(service.pendingCount.value, 1);
+    },
+  );
+
+  test('pause never traps a borrowed download channel', () async {
+    manager.card = [notification(NotificationEvent.notificationLocalDelete)];
+    service.togglePause();
+    await process(
+      channel: _Channel(manager.adapter),
+      remove: true,
+    ).timeout(const Duration(seconds: 2));
+    expect(sends, 0);
+    expect(service.isUsingCard.value, isFalse);
+    expect(manager.removed, isEmpty);
+    service.togglePause();
+    await process(remove: true);
+    expect(sends, 1);
+  });
+
+  test('manual removal rechecks the selected signed entry', () async {
+    final old = notification(NotificationEvent.notificationLocalDelete);
+    manager.card = [notification(NotificationEvent.notificationLocalEnable)];
+    await expectLater(
+      service.removeFromCard(
+        manager,
+        _Channel(manager.adapter),
+        7,
+        expectedEid: eid,
+        expectedNotification: old,
+      ),
+      throwsStateError,
+    );
+    expect(manager.removed, isEmpty);
+  });
+
+  test(
+    'two-step listing resolves reused sequences from the card and isolates failures',
+    () async {
+      manager.card = [notification(NotificationEvent.notificationLocalDelete)];
+      await process();
+      final next = notification(NotificationEvent.notificationLocalEnable);
+      manager.card = [
+        ProfileManager.createSkeleton(ProfileManager.extractMetadata(next)!),
+        ProfileManager.createSkeleton(
+          ProfileManager.extractMetadata(
+            notification(NotificationEvent.notificationLocalDelete, seq: 8),
+          )!,
+        ),
+        notification(NotificationEvent.notificationLocalDelete, seq: 9),
+      ];
+      manager.resolve = (entry) {
+        if (ProfileManager.extractMetadata(entry)?.seqNumber == 8)
+          throw StateError('unreadable');
+        return next;
+      };
+      await process(remove: true);
+      expect(sends, 3);
+      expect(manager.removed, [7, 9]);
+      expect(service.pendingCount.value, 1);
+    },
+  );
+
+  test('receipt matching is batched for large backlogs', () async {
+    manager.card = List.generate(
+      301,
+      (i) => notification(NotificationEvent.notificationLocalDelete, seq: i),
+    );
+    await service.sendNotification(
+      manager.card.last,
+      'smdp.example.test',
+      eid: eid,
+    );
+    expect(await service.syncAndGetCount(eid, manager.card), 300);
+    expect(await service.statusesFor(eid, manager.card), {300: 1});
+  });
+
   test('a reused sequence with another payload is not suppressed', () async {
     manager.card = [notification(NotificationEvent.notificationLocalEnable)];
     await process();
@@ -340,7 +477,7 @@ void main() {
         () => progress.add(service.removedSeq.value!),
       );
       await process(remove: true);
-      expect(manager.reads, 3);
+      expect(manager.reads, 4);
       expect(progress, List.generate(12, (i) => i));
       expect(manager.card, isEmpty);
     },
@@ -371,7 +508,7 @@ void main() {
       3,
       (i) => notification(NotificationEvent.notificationLocalDelete, seq: i),
     );
-    manager.failRead = 2;
+    manager.failRead = 3;
     await process(remove: true);
     expect(service.removedSeq.value, isNull);
     expect(await store.getDeletePendingNotifications(eid), hasLength(3));
@@ -385,10 +522,10 @@ void main() {
       manager.card = [notification(NotificationEvent.notificationLocalEnable)];
       await process(channel: _Channel(manager.adapter));
       expect(manager.reads, 1);
-      expect(await store.getNotificationStatuses(eid), {7: 1});
+      expect(await service.statusesFor(eid, manager.card), {7: 1});
       await store.deleteNotification(eid, 7, '10');
-      expect(await store.getNotificationStatuses(eid), {7: 1});
-      expect(await store.getNotificationStatuses('another'), isEmpty);
+      expect(await service.statusesFor(eid, manager.card), {7: 1});
+      expect(await service.statusesFor('another', manager.card), isEmpty);
     },
   );
 
@@ -473,7 +610,7 @@ void main() {
         expect(manager.removed, [7]);
         expect(manager.sessions, 1);
         expect(manager.openSessions, 0);
-        expect(manager.reads, 2);
+        expect(manager.reads, 3);
       },
     );
 
@@ -615,6 +752,53 @@ void main() {
       expect((await record()).status, 1);
     });
 
+    test(
+      'late success cannot acknowledge or delete another signed entry',
+      () async {
+        final run = process(remove: true);
+        await sending.future;
+        manager.card = [
+          notification(NotificationEvent.notificationLocalEnable),
+        ];
+        final replacement = manager.card.single;
+        final other = NotificationService.forTesting(
+          database: store,
+          sender: (_, _) async => SendResult(false, 503, 'retry'),
+        );
+        final original = service;
+        service = other;
+        await process(remove: true);
+        answer.complete(delivered);
+        await run;
+        expect(manager.removed, isEmpty);
+        expect((await record()).content, base64Encode(replacement.encode()));
+        expect((await record()).status, 2);
+        expect((await record()).deletePending, 0);
+        expect(original.pendingCount.value, 1);
+        expect(original.sentSeq.value, isNull);
+      },
+    );
+
+    test(
+      'history shares delivery and retains the real response after a failed retry',
+      () async {
+        final run = process();
+        await sending.future;
+        final retry = service.resend(await record());
+        answer.complete(SendResult(true, 200, 'response'));
+        await run;
+        expect((await retry).success, isTrue);
+        expect(sends, 1);
+        final failed = NotificationService.forTesting(
+          database: store,
+          sender: (_, _) async => SendResult(false, 500, 'error'),
+        );
+        expect((await failed.resend(await record())).success, isFalse);
+        expect((await record()).status, 1);
+        expect((await record()).responseContent, 'response');
+      },
+    );
+
     test('a pause before removal leaves the card free', () async {
       final run = process(remove: true);
       await sending.future;
@@ -718,11 +902,12 @@ class _Manager extends ProfileManager {
     return card.toList();
   }
 
+  PendingNotification Function(PendingNotification)? resolve;
   @override
   Future<PendingNotification> resolveNotification(
     PendingNotification n, {
     Channel? useChannel,
-  }) async => n;
+  }) async => resolve?.call(n) ?? n;
   @override
   Future<NotificationSentResponse_deleteNotificationStatus?> removeNotification(
     int seqNumber, {

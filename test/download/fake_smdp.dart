@@ -47,6 +47,7 @@ class FakeSmdp {
   final HttpServer _server;
   final StoreMetadataRequest metadata;
   bool requireConfirmationCode = false;
+  String notificationStatus = 'Executed-Success';
   final List<int?> clientPorts = [];
 
   /// The subject and reason code with which authenticateClient fails.
@@ -75,7 +76,11 @@ class FakeSmdp {
       jsonEncode({
         'header': {
           'functionExecutionStatus': failure == null
-              ? {'status': 'Executed-Success'}
+              ? {
+                  'status': endpoint == 'handleNotification'
+                      ? notificationStatus
+                      : 'Executed-Success',
+                }
               : {
                   'status': 'Failed',
                   'statusCodeData': {

@@ -424,7 +424,9 @@ class AppSettings extends ChangeNotifier {
       _notifAutoSendInstall ||
       _notifAutoSendEnable ||
       _notifAutoSendDisable ||
-      _notifAutoSendDelete;
+      _notifAutoSendDelete ||
+      _notifDeleteWithoutSendingEnable ||
+      _notifDeleteWithoutSendingDisable;
 
   bool _enableBleConnector = true;
   bool get enableBleConnector => !PlatformX.isOhos && _enableBleConnector;
