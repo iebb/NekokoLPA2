@@ -9,6 +9,7 @@ import 'package:nlpa2/pages/download_profile_page.dart';
 import 'package:nlpa2/services/rsp_proxy_config.dart';
 import 'package:nlpa2/settings/app_settings.dart';
 import 'package:nlpa2/utils/hex_utils.dart';
+import 'package:nlpa2/utils/crypto_utils.dart';
 import 'package:nlpa2/logic/download_checks.dart';
 import 'package:nlpa2/widgets/profile_card.dart';
 import 'package:nlpa2/widgets/restriction_notice.dart';
@@ -156,6 +157,96 @@ void main() {
       tester.widget<TextField>(find.byType(TextField).first).controller!.text,
       _code,
     );
+  });
+
+  const flagged = _code + r'$$1';
+  Finder codeField() => find.byWidgetPredicate(
+    (w) =>
+        w is TextField && w.decoration?.labelText == l10n.confirmationCodeLabel,
+  );
+
+  for (final edit in [false, true]) {
+    testWidgets('scan code carries through to installation (edit: $edit)', (
+      tester,
+    ) async {
+      final server = await serve(tester);
+      server.requireConfirmationCode = true;
+      final stats = AppSettings().enableNekokoStats;
+      await AppSettings().setEnableNekokoStats(false);
+      addTearDown(() => AppSettings().setEnableNekokoStats(stats));
+      target.card.answersByTag['BF21'] = HexUtils.bytesToHex(
+        const PrepareDownloadResponse(
+          downloadResponseOk: PrepareDownloadResponseOk(),
+        ).encode(),
+      );
+      target.card.answersByTag['BF36'] = 'BF3600';
+      await show(tester);
+      clipboard(tester, flagged);
+      await tester.tap(find.text(l10n.pasteActivationCode));
+      await tester.pumpAndSettle();
+      await tester.enterText(codeField(), '0042');
+      await tester.pump();
+      expect(
+        tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+        flagged,
+      );
+      await online(
+        tester,
+        server,
+        () => tapContinue(tester),
+        () => shown(l10n.download),
+      );
+      expect(tester.widget<TextField>(codeField()).controller!.text, '0042');
+      if (edit) await tester.enterText(codeField(), '0912');
+      await online(
+        tester,
+        server,
+        () => tester.tap(find.text(l10n.download)),
+        () => shown(l10n.enableProfileNow),
+      );
+      final command = target.card.requests.singleWhere(
+        (v) => v.startsWith('BF21'),
+      );
+      final request = PrepareDownloadRequest.decode(
+        HexUtils.hexToBytes(command),
+      );
+      expect(
+        request.hashCc,
+        CryptoUtils.computeHashCc(
+          edit ? '0912' : '0042',
+          request.smdpSigned2!.transactionId!,
+        ),
+      );
+      expect(target.card.requests, contains('BF3603BF2300'));
+    });
+  }
+
+  testWidgets(
+    'a different QR must not inherit the previous confirmation code',
+    (tester) async {
+      await show(tester, initialCode: flagged);
+      await tester.enterText(codeField(), '0042');
+      clipboard(tester, r'LPA:1$smdp.example$CD-34$$1');
+      await tester.tap(find.text(l10n.pasteActivationCode));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(codeField()).controller!.text, isEmpty);
+    },
+  );
+
+  testWidgets('the QR flag alone is not a confirmation code', (tester) async {
+    final server = await serve(tester);
+    server.requireConfirmationCode = true;
+    await show(tester, initialCode: flagged);
+    await online(
+      tester,
+      server,
+      () => tapContinue(tester),
+      () => shown(l10n.download),
+    );
+    await tester.tap(find.text(l10n.download));
+    await tester.pump();
+    expect(shown(l10n.confirmationCodeRequired), isTrue);
+    expect(target.card.requests.where((v) => v.startsWith('BF21')), isEmpty);
   });
 
   testWidgets('a code that names another server stops before the card', (

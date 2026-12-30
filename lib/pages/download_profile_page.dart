@@ -87,7 +87,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
   StoreMetadataRequest? _metadata;
   ProfileDownloadSession? _session;
   String? _installedIccid;
-  String? _actualConfirmationCode;
+  // Only a change of activation text, not cursor movement, starts a new order.
+  String? _lastActivationText;
   bool _showCcInput = false;
   bool _showValidationErrors = false;
   bool _showManualEntry = false;
@@ -107,7 +108,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
   double? _progress;
 
   bool _isConfirmationCodeRequired = false;
-  final TextEditingController _confirmationCodeController = TextEditingController();
   AuthenticateResponseOk? _authServerResponse; // Store for euiccInfo2 access
   AuthenticateResponseOk? _authServer2Response;
 
@@ -175,7 +175,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     _controller.addListener(_onFullCodeChanged);
     _smdpController.addListener(_onAddressOrMatchingIdChanged);
     _matchingIdController.addListener(_onAddressOrMatchingIdChanged);
-    _ccController.addListener(_onSplitCodeChanged);
 
     // Track touches via focus nodes
     _fullFocusNode.addListener(() { if (!_fullFocusNode.hasFocus) setState(() => _touchedFields.add('full')); });
@@ -200,31 +199,21 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     _updateFullFromSplit();
   }
 
-  void _onSplitCodeChanged() {
-    if (_isInternalUpdating) return;
-    _touchedFields.add('cc');
-    _updateFullFromSplit();
-  }
-
   void _updateSplitFromFull() {
+    final text = _controller.text.trim();
+    if (_lastActivationText == text) return;
+    _lastActivationText = text;
     setState(() {
       _isInternalUpdating = true;
-      final ac = ActivationCode.parse(_controller.text);
+      final ac = ActivationCode.parse(text);
+      // The QR's "1" is a flag. Keep the actual input local to this order
+      // and use the same editable value on the scan and preview pages.
+      _showCcInput = ac?.confirmationCode == '1';
+      _ccController.text = _showCcInput ? '' : ac?.confirmationCode ?? '';
       if (ac != null) {
         _smdpController.text = ac.smdpAddress;
         _matchingIdController.text = ac.matchingId;
         _smdpOidController.text = ac.smdpOid ?? "";
-        
-        // Only show CC box if the LPA code has '1' in that bit
-        if (ac.confirmationCode == '1') {
-          _showCcInput = true;
-          _ccController.text = _actualConfirmationCode ?? "";
-        } else {
-          _showCcInput = false;
-          // If it's not '1', we don't show the box, but if it's something else, 
-          // we might want to store it anyway (though user said "otherwise don't give the box")
-          _actualConfirmationCode = ac.confirmationCode;
-        }
         
         // When we successfully populate fields from a pasted/scanned LPA string, 
         // we should show any validation errors (like invalid FQDN) immediately.
@@ -238,10 +227,14 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     _isInternalUpdating = true;
     final smdp = _smdpController.text.trim();
     final matchingId = _matchingIdController.text.trim();
-    final ccInput = _ccController.text.trim();
-    _actualConfirmationCode = ccInput.isNotEmpty ? ccInput : (_showCcInput ? null : _actualConfirmationCode);
     final oid = _smdpOidController.text.trim();
-    
+    final current = ActivationCode.parse(_controller.text.trim());
+    final sameOrder = current != null &&
+        current.smdpAddress == smdp &&
+        current.matchingId == matchingId &&
+        (current.smdpOid ?? '') == oid;
+    if (!sameOrder) _ccController.clear();
+
     // Strict FQDN check
     final isValidSmdp = ActivationCode.smdpFqdnPattern.hasMatch(smdp);
 
@@ -252,13 +245,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     final isValidMatchingId = ActivationCode.matchingIdPattern.hasMatch(matchingId);
 
     if (isValidSmdp && isValidOid && isValidMatchingId) {
-      // Parse current state to know what the '1' bit currently is
-      final currentAc = ActivationCode.parse(_controller.text);
-      
-      // If user is typing in CC box, it should be '1' if not empty.
-      // Otherwise, if the box is hidden but the original LPA had '1', keep the '1'.
-      final canonicalCc = ccInput.isNotEmpty ? "1" : (currentAc?.confirmationCode == '1' ? "1" : null);
-      
+      // Never write a typed confirmation code into the activation string.
+      final canonicalCc = _showCcInput ? '1' : (sameOrder ? current.confirmationCode : null);
       final finalAc = ActivationCode(
         format: "LPA:1",
         smdpAddress: smdp,
@@ -267,7 +255,10 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         smdpOid: oid.isNotEmpty ? oid : null,
       );
 
-      _controller.text = finalAc.toString();
+      _lastActivationText = finalAc.toString();
+      if (_controller.text != _lastActivationText) {
+        _controller.text = _lastActivationText!;
+      }
     }
     
     _isInternalUpdating = false;
@@ -328,7 +319,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     _controller.removeListener(_onFullCodeChanged);
     _smdpController.removeListener(_onAddressOrMatchingIdChanged);
     _matchingIdController.removeListener(_onAddressOrMatchingIdChanged);
-    _ccController.removeListener(_onSplitCodeChanged);
     _fullFocusNode.dispose();
     _smdpFocusNode.dispose();
     _matchingIdFocusNode.dispose();
@@ -338,7 +328,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     _matchingIdController.dispose();
     _ccController.dispose();
     _smdpOidController.dispose();
-    _confirmationCodeController.dispose();
     if (_pendingCancelTransactionIdHex != null) {
       // Leaving without the Cancel button: no card I/O is possible from here,
       // so the SM-DP+ falls back to its own session timeout.
@@ -567,12 +556,10 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             _log.warning("Size prediction failed: $e");
           }
           
-          // Use the actual confirmation code if we have one, otherwise fallback to parsed
+          final input = _ccController.text.trim();
           final effectiveCc = retryingInstall
               ? confirmationCode
-              : ((_actualConfirmationCode != null && _actualConfirmationCode!.isNotEmpty)
-                  ? _actualConfirmationCode
-                  : (ac.confirmationCode != '1' ? ac.confirmationCode : null));
+              : (input.isEmpty ? null : input);
 
           // Create download session
           final session = ProfileDownloadSession(
@@ -788,10 +775,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
     final activationCode = ActivationCode.parse(_controller.text);
     if (activationCode == null) return;
-    final enteredConfirmationCode = _confirmationCodeController.text.trim();
-    final confirmationCode = enteredConfirmationCode.isNotEmpty
-        ? enteredConfirmationCode
-        : previewSession.confirmationCode;
+    final confirmationCode = previewSession.confirmationCode;
 
     setState(() {
       _isLoading = true;
@@ -1497,6 +1481,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                         TextField(
                           controller: _ccController,
                           textDirection: TextDirection.ltr,
+                          enableSuggestions: false,
+                          autocorrect: false,
                           focusNode: _ccFocusNode,
                           style: AppTheme.mono(TextStyle(fontSize: 14, color: AppTheme.confirmationCode(context))),
                           decoration: InputDecoration(
@@ -1941,7 +1927,11 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             Container(
               constraints: const BoxConstraints(maxWidth: 400),
               child: TextField(
-                controller: _confirmationCodeController,
+                controller: _ccController,
+                textDirection: TextDirection.ltr,
+                obscureText: true,
+                enableSuggestions: false,
+                autocorrect: false,
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.confirmationCodeLabel,
                   hintText: AppLocalizations.of(context)!.enterConfirmationCode,
@@ -1965,7 +1955,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                   return;
                 }
                 if (_isConfirmationCodeRequired) {
-                  final code = _confirmationCodeController.text.trim();
+                  final code = _ccController.text.trim();
                   if (code.isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text(AppLocalizations.of(context)!.confirmationCodeRequired)),

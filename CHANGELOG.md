@@ -7,6 +7,9 @@ All notable changes to NekokoLPA2 will be documented in this file.
 ### Added
 - Open Profile Details to see downloads saved on this device for the same ICCID. Select a download to reveal its matching ID and confirmation code, if used. Resetting the database clears the saved codes.
 
+### Fixed
+- Enter a confirmation code once when scanning a QR code. The preview keeps it editable and clears it when you switch to a different activation code.
+
 ## [3.0.0+616] - 2026-12-28
 
 ### HarmonyOS

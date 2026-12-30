@@ -46,6 +46,7 @@ class FakeSmdp {
 
   final HttpServer _server;
   final StoreMetadataRequest metadata;
+  bool requireConfirmationCode = false;
 
   /// The subject and reason code with which authenticateClient fails.
   (String, String)? refusal;
@@ -103,11 +104,19 @@ class FakeSmdp {
               'transactionId': _transactionId,
               'profileMetadata': _base64(metadata.encode()),
               'smdpSigned2': _base64(
-                HexUtils.hexToBytes('300D8008000000001D006587010100'),
+                SmdpSigned2(
+                  transactionId: HexUtils.hexToBytes(_transactionId),
+                  ccRequiredFlag: requireConfirmationCode,
+                ).encode(),
               ),
               'smdpSignature2': _base64(HexUtils.hexToBytes('5F370101')),
               'smdpCertificate': _base64(
                 HexUtils.hexToBytes(serverCertificateHex),
+              ),
+            },
+            'getBoundProfilePackage' => {
+              'boundProfilePackage': _base64(
+                HexUtils.hexToBytes('BF3603BF2300'),
               ),
             },
             _ => const <String, dynamic>{},
