@@ -12,6 +12,8 @@ Automatic processing runs after the applicable profile operation or refresh. It 
 
 Before removing entries, the app checks that the same eUICC is still in the same reader and that no profile switch, download or Wi-Fi calling session needs it. Otherwise the entries stay on the card, and the next automatic run removes them without sending them again. Pausing also releases the card.
 
-Notifications processed during a download, batch download or eSIM transfer use that operation's card session, which stays open while they are sent.
+When pre-download processing is enabled, the app reads pending notifications before requesting the eUICC challenge. It holds that snapshot until the user proceeds with installation. Leaving the preview discards the snapshot. This keeps unrelated commands out of the [authenticated download session](profile-download.md).
+
+The download, batch item or transfer can continue while delivery runs. Automatic removal waits for the download channel to close, then verifies the card and signed entries again before deleting anything.
 
 The fixes for issues #42 and #43 are covered by automated card and network-failure simulations. Physical iOS/9eSIM V3 confirmation remains pending; these changes are newer than release 2.4.2+602.

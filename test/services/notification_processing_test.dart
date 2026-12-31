@@ -683,6 +683,59 @@ void main() {
         (await store.getAllNotifications()).single;
 
     test(
+      'a preview snapshots entries but sends nothing until confirmed',
+      () async {
+        final closed = Completer<void>();
+        final done = Completer<void>();
+        service.isProcessing.addListener(() {
+          if (!service.isProcessing.value) done.complete();
+        });
+        final start = await service.readBeforeDownload(
+          manager,
+          _Channel(manager.adapter),
+        );
+        expect(start, isNotNull);
+        expect(manager.reads, 1);
+        expect(sends, 0);
+        expect(manager.removed, isEmpty);
+        expect(await store.getAllNotifications(), isEmpty);
+        expect(service.isUsingCard.value, isFalse);
+        expect(service.isProcessing.value, isFalse);
+
+        // No further card commands during authentication, even after delivery.
+        await start!(closed.future);
+        await sending.future;
+        expect(service.isProcessing.value, isTrue);
+        answer.complete(delivered);
+        while ((await record()).status != 1) {
+          await pumpEventQueue();
+        }
+        expect(manager.reads, 1);
+        expect(manager.sessions, 0);
+        expect(manager.removed, isEmpty);
+        closed.complete();
+        await done.future;
+        expect(manager.removed, [7]);
+        expect(sends, 1);
+      },
+      timeout: const Timeout(Duration(seconds: 5)),
+    );
+
+    test(
+      'a failed preflight read leaves no work on the authenticated channel',
+      () async {
+        manager.failRead = 1;
+        expect(
+          await service.readBeforeDownload(manager, _Channel(manager.adapter)),
+          isNull,
+        );
+        expect(service.isUsingCard.value, isFalse);
+        expect(manager.reads, 1);
+        expect(sends, 0);
+      },
+    );
+
+    test(
       'post-install returns after backup and cannot remove on the open channel',
       () async {
         final closed = Completer<void>();

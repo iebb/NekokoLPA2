@@ -23,6 +23,15 @@ import '../settings/app_settings.dart';
 import '../services/database_service.dart';
 import 'package:logging/logging.dart';
 
+/// Authentication was lost before the bound profile package was requested.
+class PrepareDownloadSessionLost implements Exception {
+  const PrepareDownloadSessionLost(this.reason);
+  final String reason;
+
+  @override
+  String toString() => 'PrepareDownload failed: $reason';
+}
+
 class InstallationException implements Exception {
   final String message;
   final PendingNotification? notification;
@@ -1731,7 +1740,14 @@ class ProfileManager {
       final requestData = request.encode();
       _log.info("Sending PrepareDownloadRequest (${requestData.length} bytes)");
 
-      final responseData = await transmitLogicalApdu(channel, requestData);
+      final Uint8List responseData;
+      try {
+        responseData = await transmitLogicalApdu(channel, requestData);
+      } on LogicalChannelUnavailableException {
+        throw const PrepareDownloadSessionLost(
+          'logical channel unavailable (6881)',
+        );
+      }
       final resp = PrepareDownloadResponse.decode(responseData);
       _logAsn1Response(resp);
 
@@ -1742,6 +1758,9 @@ class ProfileManager {
             ? "${errorCode.name} (${errorCode.value})"
             : "Unknown";
         _log.severe("PrepareDownload error: $errorMsg");
+        if (errorCode == DownloadErrorCode.noSession) {
+          throw PrepareDownloadSessionLost(errorMsg);
+        }
         throw Exception("PrepareDownload failed: $errorMsg");
       }
       if (resp.downloadResponseOk == null) {

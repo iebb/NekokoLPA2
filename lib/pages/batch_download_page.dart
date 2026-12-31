@@ -265,35 +265,56 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
     AuthenticateResponseOk? authAfter;
 
     try {
-      // Step 1: Authentication & Metadata
-      authResult = await _authenticate(ac, index);
-      final session = authResult.session;
-      final initialFreeMemory = authResult.initialFreeMemory;
+      setState(() => item.status = l10n.connectingToEuicc);
+      await widget.adapter.connect(widget.reader);
+      final channel = await widget.profileManager.openSession();
+      final channelClosed = Completer<void>();
+      final ProfileDownloadSession session;
+      final _InstallResult installResult;
+      try {
+        final beforeDownload = await NotificationService().readBeforeDownload(
+          widget.profileManager,
+          channel,
+        );
+        // Step 1: Authentication & Metadata
+        authResult = await _authenticate(ac, index, channel);
+        session = authResult.session;
 
-      final metadata = session.getProfileMetadata();
-      if (metadata == null) throw Exception("Failed to retrieve metadata");
+        final metadata = session.getProfileMetadata();
+        if (metadata == null) throw Exception("Failed to retrieve metadata");
 
-      final rawIccid = session.profileIccid;
-      item.iccid = rawIccid;
+        item.iccid = session.profileIccid;
 
-      // Step 2: Confirmation Code Handling
-      final signed2 = session.getSmdpSigned2();
-      if (signed2?.ccRequiredFlag == true) {
-        setState(() => item.status = l10n.confirmationCodeRequired);
-        final code = await _promptConfirmationCode(index, ac.smdpAddress);
-        if (code == null) throw Exception("Confirmation code required");
-        session.setConfirmationCode(code);
-      } else if (ac.confirmationCode != null && ac.confirmationCode != '1') {
-        session.setConfirmationCode(ac.confirmationCode!);
+        // Step 2: Confirmation Code Handling
+        final signed2 = session.getSmdpSigned2();
+        if (signed2?.ccRequiredFlag == true) {
+          setState(() => item.status = l10n.confirmationCodeRequired);
+          final code = await _promptConfirmationCode(index, ac.smdpAddress);
+          if (code == null) throw Exception("Confirmation code required");
+          session.setConfirmationCode(code);
+        } else if (ac.confirmationCode != null && ac.confirmationCode != '1') {
+          session.setConfirmationCode(ac.confirmationCode!);
+        }
+
+        // Step 3: Download & Install
+        await beforeDownload?.call(channelClosed.future);
+        installResult = await _install(
+          channel,
+          channelClosed.future,
+          session,
+          ac,
+          index,
+          authResult.euiccInfo1,
+        );
+      } finally {
+        try {
+          await channel.close();
+        } finally {
+          channelClosed.complete();
+        }
       }
-
-      // Step 3: Download & Install
-      final installResult = await _install(
-        session,
-        ac,
-        index,
-        authResult.euiccInfo1,
-      );
+      final initialFreeMemory = authResult.initialFreeMemory;
+      final rawIccid = session.profileIccid;
       finalFree = installResult.freeMemory;
       authAfter = installResult.authAfter;
       final bppSize = installResult.bppSize;
@@ -355,117 +376,112 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
     }
   }
 
-  Future<_AuthResult> _authenticate(ActivationCode ac, int index) async {
+  Future<_AuthResult> _authenticate(
+    ActivationCode ac,
+    int index,
+    Channel channel,
+  ) async {
     final item = _items[index];
     final l10n = AppLocalizations.of(context)!;
 
-    setState(() => item.status = l10n.connectingToEuicc);
-    await widget.adapter.connect(widget.reader);
-    final channel = await widget.profileManager.openSession();
+    setState(() => item.status = l10n.gettingChallenge);
+    final challengeBytes = await widget.profileManager.getEuiccChallenge(
+      useChannel: channel,
+    );
+    final info1Bytes = await widget.profileManager.getEuiccInfo1(
+      useChannel: channel,
+    );
+
+    // Try to get initial free memory for size calculation
+    int? initialFree;
+    AuthenticateResponseOk? authBefore;
     try {
-      setState(() => item.status = l10n.gettingChallenge);
-      final challengeBytes = await widget.profileManager.getEuiccChallenge(
+      final info2 = await widget.profileManager.getEuiccInfo2(
         useChannel: channel,
       );
-      final info1Bytes = await widget.profileManager.getEuiccInfo1(
-        useChannel: channel,
-      );
+      initialFree = info2.extCardResource?.freeNonVolatileMemory;
+    } catch (_) {}
 
-      // Try to get initial free memory for size calculation
-      int? initialFree;
-      AuthenticateResponseOk? authBefore;
-      try {
-        final info2 = await widget.profileManager.getEuiccInfo2(
-          useChannel: channel,
-        );
-        initialFree = info2.extCardResource?.freeNonVolatileMemory;
-      } catch (_) {}
+    final session = ProfileDownloadSession(
+      smdpAddress: ac.smdpAddress,
+      matchingId: ac.matchingId,
+    );
+    session.processEuiccInfo1(info1Bytes);
+    session.processEuiccChallenge(challengeBytes);
 
-      final session = ProfileDownloadSession(
-        smdpAddress: ac.smdpAddress,
-        matchingId: ac.matchingId,
-      );
-      session.processEuiccInfo1(info1Bytes);
-      session.processEuiccChallenge(challengeBytes);
+    setState(() => item.status = l10n.authenticatingWithSmdp);
+    final initAuthReq = session.getInitiateAuthenticationRequest();
+    final initAuthResp = await Es9PlusService().initiateAuthentication(
+      smdpAddress: ac.smdpAddress,
+      euiccChallenge: base64Encode(initAuthReq.euiccChallenge!),
+      euiccInfo1: base64Encode(initAuthReq.euiccInfo1!.encode()),
+      clientTransactionId: "batch_$index",
+    );
 
-      setState(() => item.status = l10n.authenticatingWithSmdp);
-      final initAuthReq = session.getInitiateAuthenticationRequest();
-      final initAuthResp = await Es9PlusService().initiateAuthentication(
-        smdpAddress: ac.smdpAddress,
-        euiccChallenge: base64Encode(initAuthReq.euiccChallenge!),
-        euiccInfo1: base64Encode(initAuthReq.euiccInfo1!.encode()),
-        clientTransactionId: "batch_$index",
-      );
+    final serverSigned1 = base64Decode(initAuthResp['serverSigned1']);
+    final serverSignature1 = base64Decode(initAuthResp['serverSignature1']);
+    final euiccCiPKId = base64Decode(initAuthResp['euiccCiPKIdToBeUsed']);
+    final serverCert = base64Decode(initAuthResp['serverCertificate']);
+    final txnId = initAuthResp['transactionId'] as String;
 
-      final serverSigned1 = base64Decode(initAuthResp['serverSigned1']);
-      final serverSignature1 = base64Decode(initAuthResp['serverSignature1']);
-      final euiccCiPKId = base64Decode(initAuthResp['euiccCiPKIdToBeUsed']);
-      final serverCert = base64Decode(initAuthResp['serverCertificate']);
-      final txnId = initAuthResp['transactionId'] as String;
+    verifyServerOid(serverCert, ac.smdpOid);
 
-      verifyServerOid(serverCert, ac.smdpOid);
+    session.processInitiateAuthenticationResponse(
+      'Executed-Success',
+      txnId,
+      serverCert,
+    );
 
-      session.processInitiateAuthenticationResponse(
-        'Executed-Success',
-        txnId,
-        serverCert,
-      );
+    setState(() => item.status = l10n.verifyingSignatures);
+    final authServerResp = await widget.profileManager.authenticateServer(
+      serverSigned1: serverSigned1,
+      serverSignature1: serverSignature1,
+      euiccCiPKIdToBeUsed: euiccCiPKId,
+      serverCertificate: serverCert,
+      matchingId: ac.matchingId,
+      useChannel: channel,
+    );
+    authBefore = authServerResp;
+    session.processAuthenticateServerResponse(authServerResp);
 
-      setState(() => item.status = l10n.verifyingSignatures);
-      final authServerResp = await widget.profileManager.authenticateServer(
-        serverSigned1: serverSigned1,
-        serverSignature1: serverSignature1,
-        euiccCiPKIdToBeUsed: euiccCiPKId,
-        serverCertificate: serverCert,
-        matchingId: ac.matchingId,
-        useChannel: channel,
-      );
-      authBefore = authServerResp;
-      session.processAuthenticateServerResponse(authServerResp);
+    setState(() => item.status = l10n.retrievingMetadata);
+    final authClientReq = session.getAuthenticateClientRequest();
+    final clientResp = await Es9PlusService().authenticateClient(
+      smdpAddress: ac.smdpAddress,
+      transactionId: txnId,
+      authenticateServerResponse: base64Encode(
+        authClientReq.authenticateServerResponse!.encode(),
+      ),
+    );
 
-      setState(() => item.status = l10n.retrievingMetadata);
-      final authClientReq = session.getAuthenticateClientRequest();
-      final clientResp = await Es9PlusService().authenticateClient(
-        smdpAddress: ac.smdpAddress,
-        transactionId: txnId,
-        authenticateServerResponse: base64Encode(
-          authClientReq.authenticateServerResponse!.encode(),
+    if (clientResp['profileMetadata'] != null) {
+      final metadataBytes = base64Decode(clientResp['profileMetadata']);
+      final metadata = StoreMetadataRequest.decode(metadataBytes);
+
+      final authClientResponse = AuthenticateClientResponseEs9(
+        authenticateClientOk: AuthenticateClientOk(
+          transactionId: session.getTransactionId(),
+          profileMetadata: metadata,
+          smdpSigned2: clientResp['smdpSigned2'] != null
+              ? SmdpSigned2.decode(base64Decode(clientResp['smdpSigned2']))
+              : null,
+          smdpSignature2: clientResp['smdpSignature2'] != null
+              ? base64Decode(clientResp['smdpSignature2'])
+              : null,
+          smdpCertificate: clientResp['smdpCertificate'] != null
+              ? Certificate.decode(base64Decode(clientResp['smdpCertificate']))
+              : null,
         ),
       );
 
-      if (clientResp['profileMetadata'] != null) {
-        final metadataBytes = base64Decode(clientResp['profileMetadata']);
-        final metadata = StoreMetadataRequest.decode(metadataBytes);
-
-        final authClientResponse = AuthenticateClientResponseEs9(
-          authenticateClientOk: AuthenticateClientOk(
-            transactionId: session.getTransactionId(),
-            profileMetadata: metadata,
-            smdpSigned2: clientResp['smdpSigned2'] != null
-                ? SmdpSigned2.decode(base64Decode(clientResp['smdpSigned2']))
-                : null,
-            smdpSignature2: clientResp['smdpSignature2'] != null
-                ? base64Decode(clientResp['smdpSignature2'])
-                : null,
-            smdpCertificate: clientResp['smdpCertificate'] != null
-                ? Certificate.decode(
-                    base64Decode(clientResp['smdpCertificate']),
-                  )
-                : null,
-          ),
-        );
-
-        session.processAuthenticateClientResponse(
-          'Executed-Success',
-          authClientResponse,
-        );
-        await _acceptRestrictions(ac, txnId, metadata, channel);
-        return _AuthResult(session, initialFree, authBefore, info1Bytes);
-      } else {
-        throw Exception("No profile metadata returned.");
-      }
-    } finally {
-      await channel.close();
+      session.processAuthenticateClientResponse(
+        'Executed-Success',
+        authClientResponse,
+      );
+      await _acceptRestrictions(ac, txnId, metadata, channel);
+      return _AuthResult(session, initialFree, authBefore, info1Bytes);
+    } else {
+      throw Exception("No profile metadata returned.");
     }
   }
 
@@ -498,6 +514,8 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
   }
 
   Future<_InstallResult> _install(
+    Channel channel,
+    Future<void> channelClosed,
     ProfileDownloadSession session,
     ActivationCode ac,
     int index,
@@ -505,185 +523,147 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
   ) async {
     final item = _items[index];
     final l10n = AppLocalizations.of(context)!;
-    final channel = await widget.profileManager.openSession();
-    final channelClosed = Completer<void>();
-    try {
-      final smdpSigned2 = session.getSmdpSigned2()!;
-      final smdpSignature2 = session.getSmdpSignature2()!;
-      final serverCert = session.getServerCertificate()!;
-      final txnId = session.getTransactionIdHex()!;
+    final smdpSigned2 = session.getSmdpSigned2()!;
+    final smdpSignature2 = session.getSmdpSignature2()!;
+    final serverCert = session.getServerCertificate()!;
+    final txnId = session.getTransactionIdHex()!;
 
-      Uint8List? hashCc;
-      if (session.confirmationCode != null) {
-        hashCc = CryptoUtils.computeHashCc(
-          session.confirmationCode!,
-          session.getTransactionId()!,
-        );
-      }
-
-      setState(() => item.status = l10n.preparingEuicc);
-      final settings = AppSettings();
-      if (settings.notifProcessBeforeDownload &&
-          settings.isAnyNotificationProcessingEnabled) {
-        try {
-          await NotificationService().processPendingNotifications(
-            widget.profileManager,
-            channel,
-            channelClosed: channelClosed.future,
-            autoSendInstall: settings.notifAutoSendInstall,
-            autoRemoveInstall: settings.notifAutoRemoveInstall,
-            autoSendEnable: settings.notifAutoSendEnable,
-            autoRemoveEnable: settings.notifAutoRemoveEnable,
-            deleteWithoutSendingEnable:
-                settings.notifDeleteWithoutSendingEnable,
-            autoSendDisable: settings.notifAutoSendDisable,
-            autoRemoveDisable: settings.notifAutoRemoveDisable,
-            deleteWithoutSendingDisable:
-                settings.notifDeleteWithoutSendingDisable,
-            autoSendDelete: settings.notifAutoSendDelete,
-            autoRemoveDelete: settings.notifAutoRemoveDelete,
-          );
-        } catch (e) {
-          _log.warning("Pre-download notification processing failed: $e");
-        }
-      }
-
-      final prepareDownloadResp = await widget.profileManager.prepareDownload(
-        smdpSigned2: smdpSigned2.encode(),
-        smdpSignature2: smdpSignature2,
-        smdpCertificate: serverCert,
-        hashCc: hashCc,
-        useChannel: channel,
+    Uint8List? hashCc;
+    if (session.confirmationCode != null) {
+      hashCc = CryptoUtils.computeHashCc(
+        session.confirmationCode!,
+        session.getTransactionId()!,
       );
-
-      setState(() => item.status = l10n.fetchingProfilePackage);
-      final bppResp = await Es9PlusService().getBoundProfilePackage(
-        smdpAddress: ac.smdpAddress,
-        transactionId: txnId,
-        prepareDownloadResponse: base64Encode(prepareDownloadResp.encode()),
-      );
-
-      if (bppResp['boundProfilePackage'] == null) {
-        throw Exception("No boundProfilePackage returned from SM-DP+");
-      }
-
-      final bppBytes = base64Decode(bppResp['boundProfilePackage']);
-      setState(() {
-        item.status = l10n.installing(0, bppBytes.length);
-      });
-
-      await widget.profileManager.loadBoundProfilePackage(
-        bppBytes,
-        useChannel: channel,
-        onProgress: (sent, total) {
-          setState(() {
-            item.status = l10n.installing(sent, total);
-          });
-        },
-      );
-
-      await DatabaseService().downloads.recordInstalled(session);
-
-      setState(() => item.status = l10n.finalizing);
-      if (settings.notifProcessAfterInstall &&
-          settings.isAnyNotificationProcessingEnabled) {
-        try {
-          await NotificationService().processPendingNotifications(
-            widget.profileManager,
-            channel,
-            channelClosed: channelClosed.future,
-            autoSendInstall: settings.notifAutoSendInstall,
-            autoRemoveInstall: settings.notifAutoRemoveInstall,
-            autoSendEnable: settings.notifAutoSendEnable,
-            autoRemoveEnable: settings.notifAutoRemoveEnable,
-            deleteWithoutSendingEnable:
-                settings.notifDeleteWithoutSendingEnable,
-            autoSendDisable: settings.notifAutoSendDisable,
-            autoRemoveDisable: settings.notifAutoRemoveDisable,
-            deleteWithoutSendingDisable:
-                settings.notifDeleteWithoutSendingDisable,
-            autoSendDelete: settings.notifAutoSendDelete,
-            autoRemoveDelete: settings.notifAutoRemoveDelete,
-          );
-        } catch (_) {}
-      }
-
-      // Post-installation: Get updated free space via re-auth (normal behavior)
-      int? finalFree;
-      AuthenticateResponseOk? authAfter;
-      try {
-        if (euiccInfo1 != null && settings.enableNekokoStats) {
-          final newChallenge = await widget.profileManager.getEuiccChallenge(
-            useChannel: channel,
-          );
-          final tempSession = ProfileDownloadSession(
-            smdpAddress: ac.smdpAddress,
-            matchingId: ac.matchingId,
-          );
-          tempSession.processEuiccInfo1(euiccInfo1);
-          tempSession.processEuiccChallenge(newChallenge);
-
-          final initAuthReq = tempSession.getInitiateAuthenticationRequest();
-          final initAuthResp = await Es9PlusService().initiateAuthentication(
-            smdpAddress: ac.smdpAddress,
-            euiccChallenge: base64Encode(initAuthReq.euiccChallenge!),
-            euiccInfo1: base64Encode(initAuthReq.euiccInfo1!.encode()),
-            clientTransactionId: "batch_final_$index",
-            timeout: Es9PlusService.sizeMeasurementTimeout,
-          );
-
-          if (initAuthResp['serverSigned1'] != null) {
-            final serverSigned1 = base64Decode(initAuthResp['serverSigned1']);
-            final serverSignature1 = base64Decode(
-              initAuthResp['serverSignature1'],
-            );
-            final euiccCiPKId = base64Decode(
-              initAuthResp['euiccCiPKIdToBeUsed'],
-            );
-            final serverCert = base64Decode(initAuthResp['serverCertificate']);
-
-            authAfter = await widget.profileManager.authenticateServer(
-              serverSigned1: serverSigned1,
-              serverSignature1: serverSignature1,
-              euiccCiPKIdToBeUsed: euiccCiPKId,
-              serverCertificate: serverCert,
-              matchingId: ac.matchingId,
-              useChannel: channel,
-            );
-            finalFree = authAfter
-                .euiccSigned1
-                ?.euiccInfo2
-                ?.extCardResource
-                ?.freeNonVolatileMemory;
-          }
-        }
-
-        if (finalFree == null) {
-          final info2 = await widget.profileManager.getEuiccInfo2(
-            useChannel: channel,
-          );
-          finalFree = info2.extCardResource?.freeNonVolatileMemory;
-        }
-      } catch (e) {
-        _log.warning("Failed to fetch fresh info after install: $e");
-      }
-
-      // getEid is cached on this channel after notification processing.
-      // Avoid opening two more sessions just to rediscover the same values.
-      String? eid;
-      try {
-        eid = await widget.profileManager.getEid(useChannel: channel);
-      } catch (e) {
-        _log.warning('Could not identify the card for size recording: $e');
-      }
-      return _InstallResult(finalFree, authAfter, bppBytes.length, eid);
-    } finally {
-      try {
-        await channel.close();
-      } finally {
-        channelClosed.complete();
-      }
     }
+
+    setState(() => item.status = l10n.preparingEuicc);
+    final settings = AppSettings();
+    final prepareDownloadResp = await widget.profileManager.prepareDownload(
+      smdpSigned2: smdpSigned2.encode(),
+      smdpSignature2: smdpSignature2,
+      smdpCertificate: serverCert,
+      hashCc: hashCc,
+      useChannel: channel,
+    );
+
+    setState(() => item.status = l10n.fetchingProfilePackage);
+    final bppResp = await Es9PlusService().getBoundProfilePackage(
+      smdpAddress: ac.smdpAddress,
+      transactionId: txnId,
+      prepareDownloadResponse: base64Encode(prepareDownloadResp.encode()),
+    );
+
+    if (bppResp['boundProfilePackage'] == null) {
+      throw Exception("No boundProfilePackage returned from SM-DP+");
+    }
+
+    final bppBytes = base64Decode(bppResp['boundProfilePackage']);
+    setState(() {
+      item.status = l10n.installing(0, bppBytes.length);
+    });
+
+    await widget.profileManager.loadBoundProfilePackage(
+      bppBytes,
+      useChannel: channel,
+      onProgress: (sent, total) {
+        setState(() {
+          item.status = l10n.installing(sent, total);
+        });
+      },
+    );
+
+    await DatabaseService().downloads.recordInstalled(session);
+
+    setState(() => item.status = l10n.finalizing);
+    if (settings.notifProcessAfterInstall &&
+        settings.isAnyNotificationProcessingEnabled) {
+      try {
+        await NotificationService().processPendingNotifications(
+          widget.profileManager,
+          channel,
+          channelClosed: channelClosed,
+          autoSendInstall: settings.notifAutoSendInstall,
+          autoRemoveInstall: settings.notifAutoRemoveInstall,
+          autoSendEnable: settings.notifAutoSendEnable,
+          autoRemoveEnable: settings.notifAutoRemoveEnable,
+          deleteWithoutSendingEnable: settings.notifDeleteWithoutSendingEnable,
+          autoSendDisable: settings.notifAutoSendDisable,
+          autoRemoveDisable: settings.notifAutoRemoveDisable,
+          deleteWithoutSendingDisable:
+              settings.notifDeleteWithoutSendingDisable,
+          autoSendDelete: settings.notifAutoSendDelete,
+          autoRemoveDelete: settings.notifAutoRemoveDelete,
+        );
+      } catch (_) {}
+    }
+
+    // Post-installation: Get updated free space via re-auth (normal behavior)
+    int? finalFree;
+    AuthenticateResponseOk? authAfter;
+    try {
+      if (euiccInfo1 != null && settings.enableNekokoStats) {
+        final newChallenge = await widget.profileManager.getEuiccChallenge(
+          useChannel: channel,
+        );
+        final tempSession = ProfileDownloadSession(
+          smdpAddress: ac.smdpAddress,
+          matchingId: ac.matchingId,
+        );
+        tempSession.processEuiccInfo1(euiccInfo1);
+        tempSession.processEuiccChallenge(newChallenge);
+
+        final initAuthReq = tempSession.getInitiateAuthenticationRequest();
+        final initAuthResp = await Es9PlusService().initiateAuthentication(
+          smdpAddress: ac.smdpAddress,
+          euiccChallenge: base64Encode(initAuthReq.euiccChallenge!),
+          euiccInfo1: base64Encode(initAuthReq.euiccInfo1!.encode()),
+          clientTransactionId: "batch_final_$index",
+          timeout: Es9PlusService.sizeMeasurementTimeout,
+        );
+
+        if (initAuthResp['serverSigned1'] != null) {
+          final serverSigned1 = base64Decode(initAuthResp['serverSigned1']);
+          final serverSignature1 = base64Decode(
+            initAuthResp['serverSignature1'],
+          );
+          final euiccCiPKId = base64Decode(initAuthResp['euiccCiPKIdToBeUsed']);
+          final serverCert = base64Decode(initAuthResp['serverCertificate']);
+
+          authAfter = await widget.profileManager.authenticateServer(
+            serverSigned1: serverSigned1,
+            serverSignature1: serverSignature1,
+            euiccCiPKIdToBeUsed: euiccCiPKId,
+            serverCertificate: serverCert,
+            matchingId: ac.matchingId,
+            useChannel: channel,
+          );
+          finalFree = authAfter
+              .euiccSigned1
+              ?.euiccInfo2
+              ?.extCardResource
+              ?.freeNonVolatileMemory;
+        }
+      }
+
+      if (finalFree == null) {
+        final info2 = await widget.profileManager.getEuiccInfo2(
+          useChannel: channel,
+        );
+        finalFree = info2.extCardResource?.freeNonVolatileMemory;
+      }
+    } catch (e) {
+      _log.warning("Failed to fetch fresh info after install: $e");
+    }
+
+    // getEid is cached on this channel after notification processing.
+    // Avoid opening two more sessions just to rediscover the same values.
+    String? eid;
+    try {
+      eid = await widget.profileManager.getEid(useChannel: channel);
+    } catch (e) {
+      _log.warning('Could not identify the card for size recording: $e');
+    }
+    return _InstallResult(finalFree, authAfter, bppBytes.length, eid);
   }
 
   Future<void> _notifyInstallationReported({

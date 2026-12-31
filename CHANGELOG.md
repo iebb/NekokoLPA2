@@ -4,6 +4,13 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+## [3.0.2+619] - 2026-12-31
+
+### Fixed
+- Downloads keep the authenticated card channel open from preview through installation. This fixes a “noSession (4)” error on cards that lose authentication when the app selects the card application again or reads notifications.
+- If a preview expires, the app can authenticate once more before fetching the profile. It verifies the card, profile and accepted restrictions before continuing.
+- Batch downloads and eSIM transfers keep notification reads outside the authenticated exchange. Opening a preview alone does not send pending notifications.
+
 ## [3.0.1+618] - 2026-12-31
 
 ### Fixed

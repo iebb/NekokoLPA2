@@ -148,6 +148,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
   EUICCInfo2? _finalEuiccInfo2;
   Channel? _sessionChannel;
+  String? _previewEid;
+  BeforeDownloadNotifications? _beforeDownload;
   Uint8List? _euiccInfo1Bytes;
 
   @override
@@ -419,35 +421,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     }
   }
 
-  /// Whether the channel kept from the preview step is still usable.
-  ///
-  /// The preview's channel can be closed by an intermediate cleanup while
-  /// [_sessionChannel] still points at it. Reusing that channel number makes
-  /// the card answer 6881 ("logical channel not supported"), which aborts the
-  /// whole download. Selecting ISD-R again is cheap and has no effect on the
-  /// RSP session state, so it works as a liveness probe.
-  Future<bool> _isSessionChannelAlive(Channel channel) async {
-    try {
-      final aid = HexUtils.hexToBytes('A0000005591010FFFFFFFF8900000100');
-      final resp = await channel.transmit(0x00, 0xA4, 0x04, 0x00, aid);
-      if (resp.length < 2) return false;
-      final sw1 = resp[resp.length - 2];
-      final sw2 = resp[resp.length - 1];
-      final alive = (sw1 == 0x90 && sw2 == 0x00) || sw1 == 0x61;
-      if (!alive) {
-        _log.fine(
-          'Session channel probe answered '
-          '${sw1.toRadixString(16).padLeft(2, '0')}'
-          '${sw2.toRadixString(16).padLeft(2, '0')}',
-        );
-      }
-      return alive;
-    } catch (e) {
-      _log.fine('Session channel liveness probe failed: $e');
-      return false;
-    }
-  }
-
   Future<Channel?> _authenticateDownloadSession({
     ActivationCode? activationCode,
     String? confirmationCode,
@@ -501,16 +474,30 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
        _setHoldsCardSession(true);
        await _waitForBackgroundCardWork();
        if (!retryingInstall) {
-         await widget.adapter.connect(widget.reader);
-         if (_isHalDownload) {
-           await SeHalHost.halBeginDownload(_halSlot);
-         }
-         _sessionChannel?.close();
+         await _sessionChannel?.close();
+         _previewEid = null;
        }
        _sessionChannel = null;
+       _beforeDownload = null;
+       await widget.adapter.connect(widget.reader);
+       if (_isHalDownload && !retryingInstall) {
+         await SeHalHost.halBeginDownload(_halSlot);
+       }
        
        final channel = await widget.profileManager.openSession();
+       var handedOff = false;
        try {
+          if (retryingInstall && _previewEid != null) {
+            final eid = await widget.profileManager.getEid(useChannel: channel);
+            if (eid != _previewEid) {
+              throw StateError('Card changed since download preview');
+            }
+          }
+          final beforeDownload = _isHalDownload || retryingInstall
+              ? null
+              : await NotificationService().readBeforeDownload(
+                  widget.profileManager, channel,
+                );
           // Step 1 & 2: Get eUICC Info and Challenge
           if (mounted) {
             setState(() => _statusMessage = AppLocalizations.of(context)!.gettingChallenge);
@@ -666,8 +653,15 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
                 // The server and the card both hold the session from here on.
                 _sessionChannel = channel;
+                handedOff = true;
                 _pendingCancelTransactionIdHex = session.getTransactionIdHex();
                 _pendingCancelSmdpAddress = ac.smdpAddress;
+                if (retryingInstall &&
+                    (session.profileIccid != _session?.profileIccid ||
+                        (ccRequired && session.confirmationCode == null))) {
+                  await _cancelRspSession(reason: CancelSessionReason.metadataMismatch);
+                  throw StateError('Profile changed since download preview');
+                }
                 final restrictions = await _checkRestrictions(
                   metadata!,
                   retryingInstall: retryingInstall,
@@ -702,6 +696,8 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                       _predictedSize = improvedPrediction;
                     }
                   }
+                  _previewEid = currentEid;
+                  _beforeDownload = beforeDownload;
                   _session = session;
                   _isConfirmationCodeRequired = ccRequired;
                   _authServerResponse = authServerResp; // Store for preview
@@ -714,8 +710,12 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
               throw Exception("No profile metadata returned.");
           }
        } catch (e) {
-          if (!retryingInstall || !isTransientProfileDownloadBluetoothError(e)) {
-            await channel.close();
+          // A rejected retry already closed the channel via CancelSession.
+          if (!handedOff || _sessionChannel == channel) {
+            _sessionChannel = null;
+            if (!retryingInstall || !isTransientProfileDownloadBluetoothError(e)) {
+              await channel.close();
+            }
           }
           rethrow;
        }
@@ -778,13 +778,26 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
             'Profile download attempt '
             '${attempt.number}/${attempt.maxAttempts} started',
           );
-          await _downloadProfileAttempt(
+          Future<void> install() => _downloadProfileAttempt(
             attempt: attempt,
             activationCode: activationCode,
             confirmationCode: confirmationCode,
             onBppSize: (value) => bppSize = value,
             l10n: l10n,
           );
+          final usingPreview = attempt.number == 1 && _sessionChannel != null;
+          try {
+            await install();
+          } on PrepareDownloadSessionLost {
+            // Only the original preview can expire while waiting for consent.
+            // Never replay a HAL write or a package fetch/installation.
+            if (!usingPreview || _isHalDownload || !mounted ||
+                _previewEid == null || previewSession.profileIccid == null) {
+              rethrow;
+            }
+            _log.warning('Preview session lost; authenticating once more');
+            await install();
+          }
         },
         beforeRetry: (event) async {
           _sessionChannel = null;
@@ -834,7 +847,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         }
         await widget.adapter.reconnect();
       }
-      await widget.adapter.connect(widget.reader);
 
       _log.info(
         "Profile download context: reader=${widget.reader.id}, "
@@ -842,20 +854,11 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         "matchingIdLength=${activationCode.matchingId.length}, "
         "hasConfirmationCode=${confirmationCode != null}",
       );
-      if (attempt.number == 1 &&
-          _sessionChannel != null &&
-          await _isSessionChannelAlive(_sessionChannel!)) {
-        _log.info("Reusing existing authenticated session channel");
+      // Reconnecting or SELECTing ISD-R here can clear the authenticated
+      // session even when SELECT returns 9000. PrepareDownload is the next APDU.
+      if (attempt.number == 1 && _sessionChannel != null) {
         channel = _sessionChannel;
       } else {
-        if (_sessionChannel != null) {
-          _log.warning(
-            'Cached session channel is no longer usable (closed by an '
-            'intermediate cleanup); starting a fresh session instead of '
-            'reusing a dead channel number, which the card answers with 6881',
-          );
-          _sessionChannel = null;
-        }
         _log.info(
           'Profile download attempt ${attempt.number}/${attempt.maxAttempts} '
           'starting a fresh eUICC and SM-DP+ session',
@@ -888,31 +891,9 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         }
 
         final settings = AppSettings();
-        if (!_isHalDownload && settings.notifProcessBeforeDownload &&
-            settings.isAnyNotificationProcessingEnabled) {
-          try {
-            await NotificationService().processPendingNotifications(
-              widget.profileManager,
-              channel,
-              channelClosed: channelClosed.future,
-              autoSendInstall: settings.notifAutoSendInstall,
-              autoRemoveInstall: settings.notifAutoRemoveInstall,
-              autoSendEnable: settings.notifAutoSendEnable,
-              autoRemoveEnable: settings.notifAutoRemoveEnable,
-              deleteWithoutSendingEnable:
-                  settings.notifDeleteWithoutSendingEnable,
-              autoSendDisable: settings.notifAutoSendDisable,
-              autoRemoveDisable: settings.notifAutoRemoveDisable,
-              deleteWithoutSendingDisable:
-                  settings.notifDeleteWithoutSendingDisable,
-              autoSendDelete: settings.notifAutoSendDelete,
-              autoRemoveDelete: settings.notifAutoRemoveDelete,
-            );
-          } catch (e) {
-            if (isTransientProfileDownloadBluetoothError(e)) rethrow;
-            _log.warning("Pre-download notification processing failed: $e");
-          }
-        }
+        final beforeDownload = _beforeDownload;
+        _beforeDownload = null;
+        await beforeDownload?.call(channelClosed.future);
 
         final prepareDownloadResp = await widget.profileManager.prepareDownload(
           smdpSigned2: smdpSigned2.encode(),
@@ -1137,7 +1118,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
       } catch (e) {
         if (isTransientProfileDownloadBluetoothError(e)) {
           shouldCloseChannel = false;
-          if (channel == _sessionChannel) _sessionChannel = null;
           _log.warning(
             'Profile download attempt '
             '${attempt.number}/${attempt.maxAttempts} lost its Bluetooth '
@@ -1146,10 +1126,10 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
         }
         rethrow;
       } finally {
+        if (channel == _sessionChannel) _sessionChannel = null;
         if (shouldCloseChannel) {
           try {
             await channel.close();
-            if (channel == _sessionChannel) _sessionChannel = null;
           } catch (_) {}
         }
         channelClosed.complete();
@@ -2373,7 +2353,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     if (kIsWeb) return;
     
     try {
-      final eid = await widget.profileManager.getEid().catchError((_) => 'unknown');
+      final eid = _previewEid ?? 'unknown';
       if (!mounted) return;
       final filename = '$prefix.$eid.der';
       

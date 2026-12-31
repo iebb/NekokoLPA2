@@ -106,7 +106,7 @@ class _FakeChannel extends BaseChannel {
 }
 
 class TestTarget {
-  TestTarget() : card = FakeCard() {
+  TestTarget({FakeCard? adapter}) : card = adapter ?? FakeCard() {
     target = DevToolsTarget(
       manager: ProfileManager(card),
       adapter: card,

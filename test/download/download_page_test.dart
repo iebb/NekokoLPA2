@@ -3,7 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nlpa2/adapter/euicc_adapter.dart';
 import 'package:nlpa2/l10n/app_localizations.dart';
+import 'package:nlpa2/pages/batch_download_page.dart';
+import 'package:nlpa2/services/transfer_downloader.dart';
 import 'package:nlpa2/models/asn1/rsp_definitions.g.dart';
 import 'package:nlpa2/pages/download_profile_page.dart';
 import 'package:nlpa2/services/rsp_proxy_config.dart';
@@ -28,6 +31,64 @@ StoreMetadataRequest _metadata([int rules = 0]) => StoreMetadataRequest(
   profileName: 'A plan with a name that needs more than one line to show',
   profilePolicyRules: rules == 0 ? null : PprIds(rules),
 );
+
+/// A card that only retains authentication until the next ES10 operation.
+/// Reconnecting, closing the channel or selecting the applet again clears it.
+class _SessionCard extends FakeCard {
+  bool authenticated = false;
+  int lostChannels = 0;
+  int expired = 0;
+  int preparations = 0;
+  void Function()? onPrepare;
+  DownloadErrorCode? rejection;
+
+  _SessionCard() {
+    enableDownloads(this);
+    answersByTag['BF36'] = 'BF3600';
+  }
+
+  @override
+  Future<void> connect(Reader reader) {
+    authenticated = false;
+    return super.connect(reader);
+  }
+
+  @override
+  Future<Uint8List> sendRawApdu(Uint8List apdu) async {
+    final ins = apdu[1];
+    if (ins == 0xA4 || ins == 0x70) authenticated = false;
+    if (ins == 0xE2 && apdu[3] == 0 && apdu.length >= 7) {
+      final tag = (apdu[5] << 8) | apdu[6];
+      final active = authenticated;
+      authenticated = tag == 0xBF38;
+      if (tag == 0xBF21) {
+        preparations++;
+        onPrepare?.call();
+        if (lostChannels > 0) {
+          lostChannels--;
+          return Uint8List.fromList([0x68, 0x81]);
+        }
+        final error = !active || expired > 0
+            ? DownloadErrorCode.noSession
+            : rejection;
+        if (expired > 0) expired--;
+        answersByTag['BF21'] = HexUtils.bytesToHex(
+          (error == null
+                  ? const PrepareDownloadResponse(
+                      downloadResponseOk: PrepareDownloadResponseOk(),
+                    )
+                  : PrepareDownloadResponse(
+                      downloadResponseError: PrepareDownloadResponseError(
+                        downloadErrorCode: error,
+                      ),
+                    ))
+              .encode(),
+        );
+      }
+    }
+    return super.sendRawApdu(apdu);
+  }
+}
 
 void main() {
   late AppLocalizations l10n;
@@ -158,6 +219,182 @@ void main() {
       tester.widget<TextField>(find.byType(TextField).first).controller!.text,
       _code,
     );
+  });
+
+  group('authenticated channel', () {
+    late _SessionCard card;
+
+    setUp(() async {
+      card = _SessionCard();
+      target = TestTarget(adapter: card);
+      final stats = AppSettings().enableNekokoStats;
+      await AppSettings().setEnableNekokoStats(false);
+      addTearDown(() => AppSettings().setEnableNekokoStats(stats));
+    });
+
+    Future<FakeSmdp> install(
+      WidgetTester tester, {
+      void Function(FakeSmdp server)? afterPreview,
+    }) async {
+      final server = await serve(tester);
+      await show(tester, initialCode: _code);
+      await online(
+        tester,
+        server,
+        () => tapContinue(tester),
+        () => shown(l10n.download),
+      );
+      afterPreview?.call(server);
+      await online(
+        tester,
+        server,
+        () => tester.tap(find.text(l10n.download)),
+        () => shown(l10n.enableProfileNow) || shown(l10n.tryAgain),
+      );
+      return server;
+    }
+
+    testWidgets('retains the preview until PrepareDownload', (tester) async {
+      final server = await install(tester);
+      expect(
+        shown(l10n.enableProfileNow),
+        isTrue,
+        reason: '${card.requests.map((s) => s.substring(0, 4))}',
+      );
+      expect(
+        server.endpoints.where((e) => e == 'authenticateClient'),
+        hasLength(1),
+      );
+      expect(card.raw.where((s) => s.substring(2, 4) == 'A4'), isEmpty);
+      expect(card.preparations, 1);
+      final tags = card.requests.map((s) => s.substring(0, 4)).toList();
+      expect(tags.indexOf('BF2B'), greaterThanOrEqualTo(0));
+      expect(tags.indexOf('BF2B'), lessThan(tags.indexOf('BF2E')));
+      expect(tags.indexOf('BF21'), tags.indexOf('BF38') + 1);
+    });
+
+    for (final stale in [false, true]) {
+      testWidgets('refreshes a lost preview once (6881: $stale)', (
+        tester,
+      ) async {
+        if (stale) {
+          card.lostChannels = 1;
+        } else {
+          card.expired = 1;
+        }
+        final server = await install(tester);
+        expect(shown(l10n.enableProfileNow), isTrue);
+        expect(card.preparations, 2);
+        expect(
+          server.endpoints.where((e) => e == 'authenticateClient'),
+          hasLength(2),
+        );
+        expect(
+          server.endpoints.where((e) => e == 'getBoundProfilePackage'),
+          hasLength(1),
+        );
+        expect(card.requests.where((e) => e.startsWith('BF36')), hasLength(1));
+      });
+    }
+
+    testWidgets('a changed profile stops before a second PrepareDownload', (
+      tester,
+    ) async {
+      card.expired = 1;
+      final server = await install(
+        tester,
+        afterPreview: (server) {
+          // Only the second authenticateClient response has a different ICCID.
+          server.metadata.iccid!.last = 0x31;
+        },
+      );
+      expect(shown(l10n.tryAgain), isTrue);
+      expect(
+        server.endpoints.where((e) => e == 'authenticateClient'),
+        hasLength(2),
+      );
+      expect(server.endpoints, contains('cancelSession'));
+      expect(server.endpoints, isNot(contains('getBoundProfilePackage')));
+      expect(card.preparations, 1);
+    });
+
+    testWidgets('a swapped card cannot inherit the preview', (tester) async {
+      card.expired = 1;
+      card.onPrepare = () {
+        card.answers['BF3E035C015A'] =
+            'BF3E125A1089049032000000000000000000000043';
+      };
+      final server = await install(tester);
+      expect(shown(l10n.tryAgain), isTrue);
+      expect(card.preparations, 1);
+      expect(
+        server.endpoints.where((e) => e == 'initiateAuthentication'),
+        hasLength(1),
+      );
+      expect(server.endpoints, isNot(contains('getBoundProfilePackage')));
+    });
+
+    for (final error in [
+      DownloadErrorCode.noSession,
+      DownloadErrorCode.invalidSignature,
+    ]) {
+      testWidgets('bounds recovery for ${error.name}', (tester) async {
+        card.rejection = error;
+        final server = await install(tester);
+        expect(shown(l10n.tryAgain), isTrue);
+        expect(card.preparations, error == DownloadErrorCode.noSession ? 2 : 1);
+        expect(server.endpoints, isNot(contains('getBoundProfilePackage')));
+      });
+    }
+
+    testWidgets('batch keeps the authenticated channel for installation', (
+      tester,
+    ) async {
+      final server = await serve(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: BatchDownloadPage(
+            profileManager: target.target.manager,
+            adapter: card,
+            reader: target.target.reader,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, _code);
+      await tester.pumpAndSettle();
+      await online(
+        tester,
+        server,
+        () => tester.tap(find.text(l10n.startBatch)),
+        () =>
+            card.requests.any((r) => r.startsWith('BF36')) ||
+            shown(l10n.startBatch) && card.preparations > 0,
+      );
+      expect(card.requests, contains('BF3603BF2300'));
+      expect(card.preparations, 1);
+    });
+
+    testWidgets('transfer keeps the authenticated channel for installation', (
+      tester,
+    ) async {
+      final server = await serve(tester);
+      final transfer = TransferDownloader(
+        manager: target.target.manager,
+        adapter: card,
+        reader: target.target.reader,
+      );
+      await online(tester, server, () async {
+        await transfer.downloadInstallEnable(
+          activationCode: _code,
+          acceptRestrictions: (_, _) async => true,
+        );
+      }, () => card.requests.contains('BF3603BF2300'));
+      expect(card.preparations, 1);
+    });
   });
 
   const flagged = _code + r'$$1';

@@ -73,6 +73,10 @@ class TransferDownloader {
     final channel = await manager.openSession();
     final channelClosed = Completer<void>();
     try {
+      final beforeDownload = await NotificationService().readBeforeDownload(
+        manager,
+        channel,
+      );
       // --- Mutual authentication (ES9+ / ES10b) ---
       onStatus?.call('Getting challenge');
       final challengeBytes = await manager.getEuiccChallenge(
@@ -194,10 +198,7 @@ class TransferDownloader {
         );
       }
 
-      if (settings.notifProcessBeforeDownload &&
-          settings.isAnyNotificationProcessingEnabled) {
-        await _processNotifications(channel, settings, channelClosed.future);
-      }
+      await beforeDownload?.call(channelClosed.future);
 
       onStatus?.call('Preparing eUICC');
       final prepareDownloadResp = await manager.prepareDownload(
@@ -242,7 +243,11 @@ class TransferDownloader {
         try {
           await manager.enableProfile(installedIccid, useChannel: channel);
           if (settings.isAnyNotificationProcessingEnabled) {
-            await _processNotifications(channel, settings, channelClosed.future);
+            await _processNotifications(
+              channel,
+              settings,
+              channelClosed.future,
+            );
           }
         } catch (e) {
           _log.warning('Enable after transfer download failed: $e');

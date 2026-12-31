@@ -30,6 +30,12 @@ class CardBusyException implements Exception {
   String toString() => "CardBusyException: $message";
 }
 
+/// The APDU was rejected on a logical channel that is no longer available.
+class LogicalChannelUnavailableException extends CardBusyException {
+  LogicalChannelUnavailableException()
+    : super('Card busy - session unavailable (6881)');
+}
+
 /// Raised when a profile state change is refused because the card already has
 /// a Card Application Toolkit session the terminal cannot finish.
 ///
@@ -76,7 +82,7 @@ class ApduValidator {
       );
     }
     if (sw1 == 0x68 && sw2 == 0x81) {
-      throw CardBusyException("Card busy - session unavailable (6881)");
+      throw LogicalChannelUnavailableException();
     }
 
     // Generic

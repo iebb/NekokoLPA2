@@ -23,6 +23,20 @@ beforehand. The card decides during installation.
 TLS certificates are not checked: SM-DP+ servers use GSMA roots that platforms
 do not carry, and the card authenticates the server.
 
+## Keeping the authenticated card session
+
+A single download, each batch item and a carrier transfer keep one logical
+channel open from authentication through installation. After
+`AuthenticateServer`, the next card operation is `PrepareDownload`.
+Reconnecting, selecting ISD-R again or reading notifications in that gap can
+invalidate the session on some cards, even if the extra command succeeds.
+
+If the original interactive preview expires, the app can authenticate once
+more when `PrepareDownload` returns `noSession (4)` or the channel returns
+`6881`. Recovery requires a known EID and ICCID, checks both identities and
+rechecks the accepted policy rules. It runs before requesting the bound
+profile package. This recovery is disabled for SE HAL writes.
+
 ## Without an activation code
 
 - When the card has a default SM-DP+ address, the page offers to ask that

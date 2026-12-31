@@ -4,6 +4,7 @@ import 'notification_processing_queue.dart';
 import 'package:flutter/foundation.dart';
 import '../models/asn1/rsp_definitions.g.dart';
 import '../logic/profile_manager.dart';
+import '../settings/app_settings.dart';
 import '../adapter/euicc_adapter.dart';
 import '../utils/notification_address.dart';
 import '../utils/foreground_card_session.dart';
@@ -13,6 +14,11 @@ import 'package:logging/logging.dart';
 import '../services/smdp_client.dart';
 import '../pages/profiles_screen.dart';
 import '../vowifi/session_owner.dart';
+
+/// Starts delivery only after the user proceeds with the download. Deletion
+/// must wait until the authenticated channel has been released.
+typedef BeforeDownloadNotifications =
+    Future<void> Function(Future<void> channelClosed);
 
 // Helper class for send result
 class SendResult {
@@ -471,6 +477,7 @@ class NotificationService {
     Future<void> channelClosed,
   ) async {
     _activeRuns++;
+    isProcessing.value = true;
     try {
       await _finishWithOwnSessions(
         manager,
@@ -548,6 +555,60 @@ class NotificationService {
     if (plan.sends.isNotEmpty) await _recount(plan.eid);
   }
 
+  /// Some eUICCs lose their RSP session on an unrelated ES10 command.
+  /// Read before GetEuiccChallenge, but do not send or drop anything merely
+  /// because the user opened a preview. The callback never uses this channel.
+  Future<BeforeDownloadNotifications?> readBeforeDownload(
+    ProfileManager manager,
+    Channel channel,
+  ) async {
+    final settings = AppSettings();
+    if (!settings.notifProcessBeforeDownload ||
+        !settings.isAnyNotificationProcessingEnabled) {
+      return null;
+    }
+    final readerId = manager.adapter.connectedReader?.id;
+    final String eid;
+    final List<PendingNotification> notifications;
+    try {
+      (eid, notifications) = await _usingCard(
+        () async => (
+          await manager.getEid(useChannel: channel),
+          await readCardNotifications(manager, channel),
+        ),
+      );
+    } catch (e) {
+      _log.warning('Could not read notifications before download: $e');
+      return null;
+    }
+    return (channelClosed) async {
+      if (!settings.notifProcessBeforeDownload ||
+          !settings.isAnyNotificationProcessingEnabled) {
+        return;
+      }
+      final rules = _Rules(
+        sendInstall: settings.notifAutoSendInstall,
+        removeInstall: settings.notifAutoRemoveInstall,
+        sendEnable: settings.notifAutoSendEnable,
+        removeEnable: settings.notifAutoRemoveEnable,
+        dropEnable: settings.notifDeleteWithoutSendingEnable,
+        sendDisable: settings.notifAutoSendDisable,
+        removeDisable: settings.notifAutoRemoveDisable,
+        dropDisable: settings.notifDeleteWithoutSendingDisable,
+        sendDelete: settings.notifAutoSendDelete,
+        removeDelete: settings.notifAutoRemoveDelete,
+      );
+      try {
+        final plan = await _plan(eid, readerId, notifications, rules);
+        if (plan != null) {
+          unawaited(_finishInBackground(manager, plan, rules, channelClosed));
+        }
+      } catch (e) {
+        _log.warning('Pre-download notification processing failed: $e');
+      }
+    };
+  }
+
   /// Reads the card and decides what to do with it. Null when there is nothing
   /// to do or the card is not [expectedEid].
   Future<_Plan?> _prepare(
@@ -578,11 +639,25 @@ class NotificationService {
       isFetching.value = false;
     }
 
+    return _plan(
+      eid,
+      manager.adapter.connectedReader?.id,
+      notifications,
+      rules,
+    );
+  }
+
+  Future<_Plan?> _plan(
+    String eid,
+    String? readerId,
+    List<PendingNotification> notifications,
+    _Rules rules,
+  ) async {
     final entries = _entries(notifications);
     final statuses = await _sync(eid, notifications, entries);
     if (entries.isEmpty || !rules.anyEnabled) return null;
 
-    final plan = _Plan(eid, manager.adapter.connectedReader?.id);
+    final plan = _Plan(eid, readerId);
     final backups = <NotificationRecord>[];
     final drops = <int, String>{};
     for (final n in notifications) {
