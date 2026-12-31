@@ -589,6 +589,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     });
 
     AppSettings().addListener(_onSettingsChanged);
+    PluginManager().readerRevision.addListener(_onPluginReadersChanged);
     BleManager().addListener(_onBleManagerChanged);
 
     // _adapter.addListener(_onAdapterEvent);
@@ -668,6 +669,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     ProfilesScreen.isSwitchingGlobal = false;
     _simChangeDebounce?.cancel();
     _simChangeSub?.cancel();
+    PluginManager().readerRevision.removeListener(_onPluginReadersChanged);
     BleManager().removeListener(_onBleManagerChanged);
     AppSettings().removeListener(_onSettingsChanged);
     super.dispose();
@@ -1136,6 +1138,10 @@ class _ProfilesScreenState extends State<ProfilesScreen>
       _log.info('Unsupported-card SIM probe failed for ${reader.name}: $error');
       return null;
     }
+  }
+
+  void _onPluginReadersChanged() {
+    if (mounted) unawaited(_loadReaders(skipLoading: true, force: true));
   }
 
   Future<void> _loadReaders({

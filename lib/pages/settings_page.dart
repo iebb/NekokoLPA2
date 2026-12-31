@@ -326,6 +326,25 @@ class SettingsPage extends StatelessWidget {
                       _buildOtBridgeHintTile(context, width),
                     if (PlatformX.isAndroid)
                       _buildAdbBridgeTile(context, width),
+                    for (final link in PluginManager().settingsLinks(context))
+                      _buildResponsiveTile(
+                        context,
+                        screenWidth: width,
+                        icon: Icon(
+                          link.icon,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        title: link.title,
+                        subtitle: link.subtitle,
+                        child: Icon(
+                          Icons.chevron_right,
+                          color: AppTheme.onSurfaceVerySubtle(context),
+                        ),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: link.builder),
+                        ),
+                      ),
                     for (final toggle in PluginManager().settingsToggles(
                       context,
                     ))

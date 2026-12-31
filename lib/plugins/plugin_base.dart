@@ -60,6 +60,12 @@ abstract class ProfilePlugin {
   /// any scan or reader restore.
   List<BleReaderKind> get bleReaderKinds => const [];
 
+  /// Configured readers, independent of physical reader discovery.
+  List<BaseAdapter> get readerAdapters => const [];
+
+  /// Navigation entries shown only in Settings > Connectivity.
+  List<PluginSettingsLink> settingsLinks(BuildContext context) => const [];
+
   /// Switches this plugin adds to the reader settings.
   List<PluginSettingsToggle> settingsToggles(BuildContext context) => const [];
 
@@ -100,6 +106,20 @@ class AppTabSpec {
     required this.activeIcon,
     required this.builder,
   });
+}
+
+class PluginSettingsLink {
+  const PluginSettingsLink({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.builder,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final WidgetBuilder builder;
 }
 
 /// A switch a plugin adds to the reader settings.

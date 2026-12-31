@@ -25,6 +25,7 @@ import 'serial_phoenix/phoenix_adapter.dart';
 import 'remote/remocard_adapter.dart';
 import '../settings/app_settings.dart';
 import '../config.dart';
+import '../plugins/plugin_manager.dart';
 import '../logic/profile_manager.dart';
 import 'package:logging/logging.dart';
 import '../utils/error_codes.dart';
@@ -299,6 +300,14 @@ class CompositeAdapter extends BaseAdapter {
 
     if (PlatformX.isAndroid) {
       await _deduplicateAndroidEuiccReaders(uniqueReaders);
+    }
+
+    for (final adapter in PluginManager().readerAdapters) {
+      try {
+        addReaders(await adapter.listReaders(force: force));
+      } catch (_) {
+        _log.warning('Cannot list readers for ${adapter.runtimeType}');
+      }
     }
 
     // 7. Update cache and return

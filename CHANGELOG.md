@@ -4,6 +4,12 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+## [3.0.3+620] - 2026-12-31
+
+### Added
+- **NLPA Pro** adds a software eUICC for SGP.26 testing under **Settings → Connectivity → vEUICC**. Import a test identity, download and manage test profiles, and export or restore the card as a ZIP. Use test credentials only. The signing key and applet data are stored unencrypted on disk and in exports.
+- Plugins can provide configured readers and settings pages. The reader list refreshes when a plugin adds or removes a reader.
+
 ## [3.0.2+619] - 2026-12-31
 
 ### Fixed

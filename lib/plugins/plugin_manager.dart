@@ -35,6 +35,14 @@ class PluginManager extends ChangeNotifier {
     }
   }
 
+  final readerRevision = ValueNotifier<int>(0);
+
+  Iterable<BaseAdapter> get readerAdapters =>
+      _availablePlugins.expand((plugin) => plugin.readerAdapters);
+
+  Iterable<PluginSettingsLink> settingsLinks(BuildContext context) =>
+      _availablePlugins.expand((plugin) => plugin.settingsLinks(context));
+
   List<PluginSettingsToggle> settingsToggles(BuildContext context) => [
     for (final plugin in _availablePlugins) ...plugin.settingsToggles(context),
   ];

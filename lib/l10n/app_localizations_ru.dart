@@ -9,6 +9,78 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get virtualEuiccTitle => 'vEUICC';
+
+  @override
+  String get virtualEuiccSubtitle => 'Software eUICCs for SGP.26 testing';
+
+  @override
+  String get virtualEuiccAdd => 'Add a test eUICC';
+
+  @override
+  String get virtualEuiccHelp =>
+      'Add a test identity here. Select its reader to download and manage test profiles.';
+
+  @override
+  String get virtualEuiccPlaintext =>
+      'Use test credentials only. The signing key, profiles and applets are unencrypted on disk and in exported ZIPs.';
+
+  @override
+  String get virtualEuiccFiles =>
+      'Select one ZIP or choose the files together. Include ci.der, eum.der, euicc.der, euicc-key.pem and either dpauth.der plus dppb.der or dp-oid.der.';
+
+  @override
+  String get virtualEuiccChoose => 'Choose identity files';
+
+  @override
+  String get virtualEuiccSelected => 'Identity files ready';
+
+  @override
+  String get virtualEuiccLabel => 'Card name';
+
+  @override
+  String get virtualEuiccServer =>
+      'Enter the test SM-DP+ host, optionally followed by a port.';
+
+  @override
+  String get virtualEuiccInvalid =>
+      'Check the identity files, EID, server address and matching key. The card was not added.';
+
+  @override
+  String get virtualEuiccError =>
+      'Could not access the virtual card. Check its files and available storage.';
+
+  @override
+  String get virtualEuiccViewKey => 'View signing key';
+
+  @override
+  String get virtualEuiccExport => 'Export card as ZIP';
+
+  @override
+  String get virtualEuiccDelete =>
+      'Permanently delete the signing key, profiles and applets for this card from this device?';
+
+  @override
+  String get virtualEuiccBusy =>
+      'A card operation is in progress. Try again when it finishes.';
+
+  @override
+  String get virtualEuiccEmpty => 'No virtual cards yet';
+
+  @override
+  String get virtualEuiccNameRequired => 'Enter a card name.';
+
+  @override
+  String get virtualEuiccCards => 'Test cards';
+
+  @override
+  String get virtualEuiccIdentity => 'Test identity';
+
+  @override
+  String get virtualEuiccRedb =>
+      'This ZIP contains a redb database. To create an empty card, select the identity files only. Existing profiles cannot be imported from redb.';
+
+  @override
   String get addBluetoothReader => 'Добавить Bluetooth-считыватель';
 
   @override

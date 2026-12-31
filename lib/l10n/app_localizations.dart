@@ -115,6 +115,132 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @virtualEuiccTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'vEUICC'**
+  String get virtualEuiccTitle;
+
+  /// No description provided for @virtualEuiccSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Software eUICCs for SGP.26 testing'**
+  String get virtualEuiccSubtitle;
+
+  /// No description provided for @virtualEuiccAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a test eUICC'**
+  String get virtualEuiccAdd;
+
+  /// No description provided for @virtualEuiccHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a test identity here. Select its reader to download and manage test profiles.'**
+  String get virtualEuiccHelp;
+
+  /// No description provided for @virtualEuiccPlaintext.
+  ///
+  /// In en, this message translates to:
+  /// **'Use test credentials only. The signing key, profiles and applets are unencrypted on disk and in exported ZIPs.'**
+  String get virtualEuiccPlaintext;
+
+  /// No description provided for @virtualEuiccFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one ZIP or choose the files together. Include ci.der, eum.der, euicc.der, euicc-key.pem and either dpauth.der plus dppb.der or dp-oid.der.'**
+  String get virtualEuiccFiles;
+
+  /// No description provided for @virtualEuiccChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose identity files'**
+  String get virtualEuiccChoose;
+
+  /// No description provided for @virtualEuiccSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity files ready'**
+  String get virtualEuiccSelected;
+
+  /// No description provided for @virtualEuiccLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Card name'**
+  String get virtualEuiccLabel;
+
+  /// No description provided for @virtualEuiccServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the test SM-DP+ host, optionally followed by a port.'**
+  String get virtualEuiccServer;
+
+  /// No description provided for @virtualEuiccInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the identity files, EID, server address and matching key. The card was not added.'**
+  String get virtualEuiccInvalid;
+
+  /// No description provided for @virtualEuiccError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access the virtual card. Check its files and available storage.'**
+  String get virtualEuiccError;
+
+  /// No description provided for @virtualEuiccViewKey.
+  ///
+  /// In en, this message translates to:
+  /// **'View signing key'**
+  String get virtualEuiccViewKey;
+
+  /// No description provided for @virtualEuiccExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export card as ZIP'**
+  String get virtualEuiccExport;
+
+  /// No description provided for @virtualEuiccDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete the signing key, profiles and applets for this card from this device?'**
+  String get virtualEuiccDelete;
+
+  /// No description provided for @virtualEuiccBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A card operation is in progress. Try again when it finishes.'**
+  String get virtualEuiccBusy;
+
+  /// No description provided for @virtualEuiccEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No virtual cards yet'**
+  String get virtualEuiccEmpty;
+
+  /// No description provided for @virtualEuiccNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a card name.'**
+  String get virtualEuiccNameRequired;
+
+  /// No description provided for @virtualEuiccCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Test cards'**
+  String get virtualEuiccCards;
+
+  /// No description provided for @virtualEuiccIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Test identity'**
+  String get virtualEuiccIdentity;
+
+  /// No description provided for @virtualEuiccRedb.
+  ///
+  /// In en, this message translates to:
+  /// **'This ZIP contains a redb database. To create an empty card, select the identity files only. Existing profiles cannot be imported from redb.'**
+  String get virtualEuiccRedb;
+
   /// No description provided for @addBluetoothReader.
   ///
   /// In en, this message translates to:
