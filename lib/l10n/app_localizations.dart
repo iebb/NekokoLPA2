@@ -6966,6 +6966,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add AID'**
   String get addAidTooltip;
+
+  /// No description provided for @carrierPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier phone number'**
+  String get carrierPhoneNumber;
+
+  /// No description provided for @carrierPhoneNumberDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets the number Android shows for this line in SIM settings. Stored in Android only — the profile, EF-MSISDN and IMS registration are not changed. Clear it to remove the number again.'**
+  String get carrierPhoneNumberDescription;
+
+  /// No description provided for @carrierPhoneNumberSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Android subscription'**
+  String get carrierPhoneNumberSubscription;
+
+  /// No description provided for @carrierPhoneNumberPrivileges.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier privileges'**
+  String get carrierPhoneNumberPrivileges;
+
+  /// No description provided for @carrierPhoneNumberGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Granted'**
+  String get carrierPhoneNumberGranted;
+
+  /// No description provided for @carrierPhoneNumberNotGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not granted'**
+  String get carrierPhoneNumberNotGranted;
+
+  /// No description provided for @carrierPhoneNumberUicc.
+  ///
+  /// In en, this message translates to:
+  /// **'Number on SIM'**
+  String get carrierPhoneNumberUicc;
+
+  /// No description provided for @carrierPhoneNumberCarrier.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier number'**
+  String get carrierPhoneNumberCarrier;
+
+  /// No description provided for @carrierPhoneNumberIms.
+  ///
+  /// In en, this message translates to:
+  /// **'IMS number'**
+  String get carrierPhoneNumberIms;
+
+  /// No description provided for @carrierPhoneNumberUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting a carrier number requires Android 13 or later.'**
+  String get carrierPhoneNumberUnsupported;
+
+  /// No description provided for @carrierPhoneNumberNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is not an active Android subscription, so there is no line to set a number on. Enable the profile first.'**
+  String get carrierPhoneNumberNotFound;
+
+  /// No description provided for @carrierPhoneNumberNoPrivileges.
+  ///
+  /// In en, this message translates to:
+  /// **'This app does not have carrier privileges for this subscription, so Android would reject the change.'**
+  String get carrierPhoneNumberNoPrivileges;
+
+  /// No description provided for @carrierPhoneNumberInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the number in international format, for example +37251234567.'**
+  String get carrierPhoneNumberInvalid;
+
+  /// No description provided for @carrierPhoneNumberSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier phone number saved.'**
+  String get carrierPhoneNumberSaved;
+
+  /// No description provided for @carrierPhoneNumberCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier phone number cleared.'**
+  String get carrierPhoneNumberCleared;
+
+  /// No description provided for @carrierPhoneNumberClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get carrierPhoneNumberClear;
+
+  /// No description provided for @carrierPhoneNumberFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not set the carrier phone number.'**
+  String get carrierPhoneNumberFailed;
 }
 
 class _AppLocalizationsDelegate

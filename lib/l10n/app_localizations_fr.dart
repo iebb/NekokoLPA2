@@ -3914,4 +3914,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get addAidTooltip => 'Ajouter un AID';
+
+  @override
+  String get carrierPhoneNumber => 'Carrier phone number';
+
+  @override
+  String get carrierPhoneNumberDescription =>
+      'Sets the number Android shows for this line in SIM settings. Stored in Android only — the profile, EF-MSISDN and IMS registration are not changed. Clear it to remove the number again.';
+
+  @override
+  String get carrierPhoneNumberSubscription => 'Android subscription';
+
+  @override
+  String get carrierPhoneNumberPrivileges => 'Carrier privileges';
+
+  @override
+  String get carrierPhoneNumberGranted => 'Granted';
+
+  @override
+  String get carrierPhoneNumberNotGranted => 'Not granted';
+
+  @override
+  String get carrierPhoneNumberUicc => 'Number on SIM';
+
+  @override
+  String get carrierPhoneNumberCarrier => 'Carrier number';
+
+  @override
+  String get carrierPhoneNumberIms => 'IMS number';
+
+  @override
+  String get carrierPhoneNumberUnsupported =>
+      'Setting a carrier number requires Android 13 or later.';
+
+  @override
+  String get carrierPhoneNumberNotFound =>
+      'This profile is not an active Android subscription, so there is no line to set a number on. Enable the profile first.';
+
+  @override
+  String get carrierPhoneNumberNoPrivileges =>
+      'This app does not have carrier privileges for this subscription, so Android would reject the change.';
+
+  @override
+  String get carrierPhoneNumberInvalid =>
+      'Enter the number in international format, for example +37251234567.';
+
+  @override
+  String get carrierPhoneNumberSaved => 'Carrier phone number saved.';
+
+  @override
+  String get carrierPhoneNumberCleared => 'Carrier phone number cleared.';
+
+  @override
+  String get carrierPhoneNumberClear => 'Clear';
+
+  @override
+  String get carrierPhoneNumberFailed =>
+      'Could not set the carrier phone number.';
 }

@@ -484,6 +484,8 @@ class TelephonyPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                     "cleanupAllChannels" -> handleCleanupAllChannels(call, result)
                     "transmit" -> handleTransmit(call, result)
                     "sendTerminalCapabilities" -> handleSendTerminalCapabilities(call, result)
+                    "getCarrierPhoneNumberInfo" -> handleGetCarrierPhoneNumberInfo(call, result)
+                    "setCarrierPhoneNumber" -> handleSetCarrierPhoneNumber(call, result)
                     else -> runOnUiThread { result.notImplemented() }
                 }
             } catch (e: Exception) {
@@ -871,6 +873,37 @@ class TelephonyPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
         } catch (e: Exception) {
             val root = e.rootCause()
             runOnUiThread { result.error("ERROR", root.readableMessage(), root.stackTraceToString()) }
+        }
+    }
+
+    private fun handleGetCarrierPhoneNumberInfo(call: MethodCall, result: Result) {
+        val ctx =
+                context
+                        ?: return runOnUiThread {
+                            result.error("NOT_AVAILABLE", "Context not available", null)
+                        }
+        val iccid = call.argument<String>("iccid") ?: ""
+        try {
+            val info = CarrierPhoneNumber.info(ctx, iccid)
+            runOnUiThread { result.success(info.toMap()) }
+        } catch (e: CarrierPhoneNumber.CarrierPhoneNumberException) {
+            runOnUiThread { result.error(e.code, e.message, null) }
+        }
+    }
+
+    private fun handleSetCarrierPhoneNumber(call: MethodCall, result: Result) {
+        val ctx =
+                context
+                        ?: return runOnUiThread {
+                            result.error("NOT_AVAILABLE", "Context not available", null)
+                        }
+        val iccid = call.argument<String>("iccid") ?: ""
+        val number = call.argument<String>("number") ?: ""
+        try {
+            val info = CarrierPhoneNumber.set(ctx, iccid, number)
+            runOnUiThread { result.success(info.toMap()) }
+        } catch (e: CarrierPhoneNumber.CarrierPhoneNumberException) {
+            runOnUiThread { result.error(e.code, e.message, null) }
         }
     }
 

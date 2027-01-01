@@ -4,6 +4,9 @@ All notable changes to NekokoLPA2 will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- On Android 13 and later, the profile menu of an enabled profile now has **Carrier phone number**. It sets or clears the number Android shows for that line in SIM settings, using `SubscriptionManager.setCarrierPhoneNumber`. The value is stored in Android only; the profile, EF-MSISDN and IMS registration are not changed. Android only accepts this from an app with carrier privileges for the subscription, which NekokoLPA has on a removable eUICC (#82).
+
 ## [3.0.3+620] - 2026-12-31
 
 ### Added

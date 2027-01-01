@@ -31,6 +31,7 @@ import '../logic/profile_state_transition.dart';
 import '../utils/apdu_exception.dart';
 import '../utils/profile_tag_utils.dart';
 import '../utils/profile_redaction.dart';
+import '../services/carrier_phone_number_service.dart';
 import '../services/profile_metadata_service.dart';
 import '../services/tag_notification_service.dart';
 import '../models/activation_code.dart';
@@ -3387,6 +3388,12 @@ class _ProfilesScreenState extends State<ProfilesScreen>
           icon: Icons.edit_outlined,
           value: 'rename',
         ),
+        if (CarrierPhoneNumberService.isSupportedPlatform && profile.enabled)
+          AdaptiveContextMenuItem(
+            label: AppLocalizations.of(context)!.carrierPhoneNumber,
+            icon: Icons.phone_outlined,
+            value: 'carrier_number',
+          ),
         AdaptiveContextMenuItem(
           label: AppLocalizations.of(context)!.changeIcon,
           icon: Icons.image_outlined,
@@ -3427,6 +3434,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     }
     if (result == 'details') _showProfileDetails(profile);
     if (result == 'rename') _renameProfile(profile);
+    if (result == 'carrier_number') _showCarrierPhoneNumber(profile);
     if (result == 'change_icon') _changeProfileIcon(profile);
     if (result == 'tags') _openTagManager(profile);
     if (result == 'copy_iccid') _copyIccid(profile);
@@ -4134,6 +4142,189 @@ class _ProfilesScreenState extends State<ProfilesScreen>
         _updateReaderSession(readerId, (s) => s.loading = false);
       }
     }
+  }
+
+  /// Shows and edits the Android-side carrier phone number of the active
+  /// subscription belonging to [profile]. This only changes the display
+  /// number in Android's subscription database; the card is not touched.
+  Future<void> _showCarrierPhoneNumber(EuiccProfile profile) async {
+    final messenger = ScaffoldMessenger.of(context);
+    CarrierPhoneNumberInfo info;
+    try {
+      info = await CarrierPhoneNumberService.getInfo(profile.iccid);
+    } on PlatformException catch (e) {
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            '${AppLocalizations.of(context)!.carrierPhoneNumberFailed} '
+            '${e.message ?? e.code}',
+          ),
+        ),
+      );
+      return;
+    }
+    if (!mounted) return;
+
+    final controller = TextEditingController(text: info.carrierNumber ?? '');
+    var busy = false;
+    String? error;
+
+    await showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: AppLocalizations.of(context)!.dismiss,
+      barrierColor: Colors.black.withValues(alpha: 0.5),
+      transitionDuration: const Duration(milliseconds: 200),
+      pageBuilder: (dialogContext, anim1, anim2) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            final l10n = AppLocalizations.of(context)!;
+
+            Future<void> apply(String number, String successMessage) async {
+              setDialogState(() {
+                busy = true;
+                error = null;
+              });
+              try {
+                await CarrierPhoneNumberService.setNumber(
+                  profile.iccid,
+                  number,
+                );
+                if (!dialogContext.mounted) return;
+                Navigator.pop(dialogContext);
+                messenger.showSnackBar(SnackBar(content: Text(successMessage)));
+              } on PlatformException catch (e) {
+                if (!dialogContext.mounted) return;
+                setDialogState(() {
+                  busy = false;
+                  error =
+                      '${l10n.carrierPhoneNumberFailed} '
+                      '${e.message ?? e.code}';
+                });
+              }
+            }
+
+            Widget row(String label, String? value) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppTheme.onSurfaceSubtle(context),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    value ?? '—',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            );
+
+            final explanation = !info.supported
+                ? l10n.carrierPhoneNumberUnsupported
+                : info.subscriptionId == null
+                ? l10n.carrierPhoneNumberNotFound
+                : !info.hasCarrierPrivileges
+                ? l10n.carrierPhoneNumberNoPrivileges
+                : null;
+
+            return RepaintBoundary(
+              child: SimpleDialogContainer(
+                title: l10n.carrierPhoneNumber,
+                primaryActionLabel: l10n.save,
+                secondaryActionLabel: l10n.cancel,
+                isLoading: busy,
+                onPrimaryAction: info.canSet
+                    ? () {
+                        final number = controller.text.trim();
+                        if (!CarrierPhoneNumberService.isValidE164(number)) {
+                          setDialogState(
+                            () => error = l10n.carrierPhoneNumberInvalid,
+                          );
+                          return;
+                        }
+                        apply(number, l10n.carrierPhoneNumberSaved);
+                      }
+                    : null,
+                onSecondaryAction: () => Navigator.pop(dialogContext),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.carrierPhoneNumberDescription,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppTheme.onSurfaceSubtle(context),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      row(
+                        l10n.carrierPhoneNumberSubscription,
+                        info.subscriptionId?.toString(),
+                      ),
+                      row(
+                        l10n.carrierPhoneNumberPrivileges,
+                        info.hasCarrierPrivileges
+                            ? l10n.carrierPhoneNumberGranted
+                            : l10n.carrierPhoneNumberNotGranted,
+                      ),
+                      row(l10n.carrierPhoneNumberUicc, info.uiccNumber),
+                      row(l10n.carrierPhoneNumberCarrier, info.carrierNumber),
+                      row(l10n.carrierPhoneNumberIms, info.imsNumber),
+                      if (explanation != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          explanation,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: controller,
+                        enabled: info.canSet && !busy,
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          labelText: l10n.carrierPhoneNumber,
+                          hintText: '+372…',
+                          errorText: error,
+                        ),
+                      ),
+                      if (info.canSet && info.carrierNumber != null)
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: busy
+                                ? null
+                                : () =>
+                                      apply('', l10n.carrierPhoneNumberCleared),
+                            child: Text(l10n.carrierPhoneNumberClear),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+    controller.dispose();
   }
 
   Future<void> _changeProfileIcon(EuiccProfile profile) async {
