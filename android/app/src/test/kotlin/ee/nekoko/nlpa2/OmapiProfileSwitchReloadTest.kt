@@ -85,6 +85,89 @@ class OmapiProfileSwitchReloadTest {
         receiver.join()
     }
 
+    @Test
+    fun disablingLastActiveProfileCompletesAfterNotReadyWithoutLoaded() {
+        val reload =
+                requireNotNull(
+                        OmapiProfileSwitchReload.forCommand(
+                                "SIM1",
+                                switchCommand(tag = 0x32),
+                                disableSettleMillis = 50,
+                        )
+                )
+
+        val receiver = thread {
+            Thread.sleep(30)
+            reload.observe(0, "NOT_READY")
+        }
+        assertTrue(reload.awaitReload(5_000))
+        receiver.join()
+    }
+
+    @Test
+    fun disablingLastActiveProfileCompletesAfterAbsentWithoutLoaded() {
+        val reload =
+                requireNotNull(
+                        OmapiProfileSwitchReload.forCommand(
+                                "SIM1",
+                                switchCommand(tag = 0x32),
+                                disableSettleMillis = 50,
+                        )
+                )
+
+        reload.observe(0, "ABSENT")
+        assertTrue(reload.awaitReload(5_000))
+    }
+
+    @Test
+    fun disableProfileStillIgnoresOtherSlotsAndStaleLoaded() {
+        val reload =
+                requireNotNull(
+                        OmapiProfileSwitchReload.forCommand(
+                                "SIM1",
+                                switchCommand(tag = 0x32),
+                                disableSettleMillis = 50,
+                        )
+                )
+
+        reload.observe(1, "NOT_READY")
+        reload.observe(1, "ABSENT")
+        reload.observe(0, "LOADED")
+        assertFalse(reload.awaitReload(30))
+    }
+
+    @Test
+    fun disableProfileWakesImmediatelyWhenFallbackProfileLoads() {
+        val reload =
+                requireNotNull(
+                        OmapiProfileSwitchReload.forCommand(
+                                "SIM1",
+                                switchCommand(tag = 0x32),
+                                disableSettleMillis = 5_000,
+                        )
+                )
+
+        val startNanos = System.nanoTime()
+        val receiver = thread {
+            Thread.sleep(40)
+            reload.observe(0, "NOT_READY")
+            Thread.sleep(40)
+            reload.observe(0, "LOADED")
+        }
+        assertTrue(reload.awaitReload(5_000))
+        val elapsedMillis = (System.nanoTime() - startNanos) / 1_000_000L
+        assertTrue("Expected early wakeup on LOADED, took ${elapsedMillis}ms", elapsedMillis < 2_000)
+        receiver.join()
+    }
+
+    @Test
+    fun enableProfileStillRequiresLoadedOrLockedAfterNotReadyOrAbsent() {
+        val reload = requireNotNull(OmapiProfileSwitchReload.forCommand("SIM1", switchCommand()))
+        reload.observe(0, "NOT_READY")
+        reload.observe(0, "ABSENT")
+        assertFalse(reload.awaitReload(30))
+    }
+
     private class FakeChannel(val open: Boolean = false, val basic: Boolean = false, val binderDead: Boolean = false)
 
     private fun closedByService(vararg channels: FakeChannel) =
