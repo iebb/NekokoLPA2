@@ -1525,5 +1525,22 @@
   "errorBluetoothLost": "The Bluetooth card reader isn't responding. Turn it on, keep it close and try again.",
   "copyAddress": "Copy address",
   "showOrHidePassword": "Show or hide password",
-  "addAidTooltip": "Add AID"
+  "addAidTooltip": "Add AID",
+  "carrierPhoneNumber": "Carrier phone number",
+  "carrierPhoneNumberDescription": "Sets the number Android shows for this line in SIM settings. Stored in Android only — the profile, EF-MSISDN and IMS registration are not changed. Clear it to remove the number again.",
+  "carrierPhoneNumberSubscription": "Android subscription",
+  "carrierPhoneNumberPrivileges": "Carrier privileges",
+  "carrierPhoneNumberGranted": "Granted",
+  "carrierPhoneNumberNotGranted": "Not granted",
+  "carrierPhoneNumberUicc": "Number on SIM",
+  "carrierPhoneNumberCarrier": "Carrier number",
+  "carrierPhoneNumberIms": "IMS number",
+  "carrierPhoneNumberUnsupported": "Setting a carrier number requires Android 13 or later.",
+  "carrierPhoneNumberNotFound": "This profile is not an active Android subscription, so there is no line to set a number on. Enable the profile first.",
+  "carrierPhoneNumberNoPrivileges": "This app does not have carrier privileges for this subscription, so Android would reject the change.",
+  "carrierPhoneNumberInvalid": "Enter the number in international format, for example +37251234567.",
+  "carrierPhoneNumberSaved": "Carrier phone number saved.",
+  "carrierPhoneNumberCleared": "Carrier phone number cleared.",
+  "carrierPhoneNumberClear": "Clear",
+  "carrierPhoneNumberFailed": "Could not set the carrier phone number."
 }
