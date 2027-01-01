@@ -4169,10 +4169,20 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     final controller = TextEditingController(text: info.carrierNumber ?? '');
     var busy = false;
     String? error;
+    // Mirror ProfileRedaction.redactPhoneNumber: numbers are masked unless
+    // sensitive data is revealed or no redactions are configured.
+    final settings = AppSettings();
+    final hideNumbers =
+        settings.fullHideSensitiveData ||
+        (!settings.revealSensitiveProfileData &&
+            !settings.hasNoRedactionsConfigured);
 
     await showGeneralDialog<void>(
       context: context,
-      barrierDismissible: true,
+      // Not barrier-dismissible: while a write is in flight the dialog must
+      // stay up so apply() cannot pop the underlying route after dismissal.
+      // Cancel/Back still work whenever no write is running (PopScope).
+      barrierDismissible: false,
       barrierLabel: AppLocalizations.of(context)!.dismiss,
       barrierColor: Colors.black.withValues(alpha: 0.5),
       transitionDuration: const Duration(milliseconds: 200),
@@ -4219,7 +4229,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                     ),
                   ),
                   Text(
-                    value ?? '—',
+                    (value == null || value.isEmpty) ? '—' : value,
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -4237,9 +4247,11 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                 ? l10n.carrierPhoneNumberNoPrivileges
                 : null;
 
-            return RepaintBoundary(
-              child: SimpleDialogContainer(
-                title: l10n.carrierPhoneNumber,
+            return PopScope(
+              canPop: !busy,
+              child: RepaintBoundary(
+                child: SimpleDialogContainer(
+                  title: l10n.carrierPhoneNumber,
                 primaryActionLabel: l10n.save,
                 secondaryActionLabel: l10n.cancel,
                 isLoading: busy,
@@ -4255,7 +4267,10 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                         apply(number, l10n.carrierPhoneNumberSaved);
                       }
                     : null,
-                onSecondaryAction: () => Navigator.pop(dialogContext),
+                // No-op while busy (null would fall back to a default pop).
+                onSecondaryAction: busy
+                    ? () {}
+                    : () => Navigator.pop(dialogContext),
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Column(
@@ -4280,9 +4295,18 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                             ? l10n.carrierPhoneNumberGranted
                             : l10n.carrierPhoneNumberNotGranted,
                       ),
-                      row(l10n.carrierPhoneNumberUicc, info.uiccNumber),
-                      row(l10n.carrierPhoneNumberCarrier, info.carrierNumber),
-                      row(l10n.carrierPhoneNumberIms, info.imsNumber),
+                      row(
+                        l10n.carrierPhoneNumberUicc,
+                        ProfileRedaction.redactPhoneNumber(info.uiccNumber),
+                      ),
+                      row(
+                        l10n.carrierPhoneNumberCarrier,
+                        ProfileRedaction.redactPhoneNumber(info.carrierNumber),
+                      ),
+                      row(
+                        l10n.carrierPhoneNumberIms,
+                        ProfileRedaction.redactPhoneNumber(info.imsNumber),
+                      ),
                       if (explanation != null) ...[
                         const SizedBox(height: 8),
                         Text(
@@ -4297,6 +4321,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                       TextField(
                         controller: controller,
                         enabled: info.canSet && !busy,
+                        obscureText: hideNumbers,
                         keyboardType: TextInputType.phone,
                         decoration: InputDecoration(
                           labelText: l10n.carrierPhoneNumber,
@@ -4317,6 +4342,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                         ),
                     ],
                   ),
+                ),
                 ),
               ),
             );
